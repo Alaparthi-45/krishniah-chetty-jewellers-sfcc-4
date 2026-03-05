@@ -1,0 +1,68 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/testimonialSection.css');
+    assets.addJs('/js/experience/components/slickVideoPlayback.js');
+</isscript>
+<isinclude template="/common/layout/svgicons/videoSvgIcons" sf-toolkit="on" />
+<div class="d-flex ${pdict.displayReverse ? 'flex-column-reverse' : 'flex-column'}">
+    <isif condition="${(pdict.image)}">
+        <img class="carousel-image ${pdict.separateImageAndContent ? 'static-img' : 'position-absolute h-100'} w-100"
+            src="${pdict.image.src.desktop}" alt="" />
+    </isif>
+    <isif condition="${pdict.customVideo}">
+        <div class="tm-video-container">
+            <div class="video-controls-container d-none">
+                <div class="main-controls-wrapper d-flex align-items-center">
+                    <button class="tm-volume-button btn">
+                        <svg class="unmuteIcon d-none" width="50" height="50">
+                            <use xlink:href="#unmute-icon"></use>
+                        </svg>
+                        <svg class="muteIcon" width="50" height="50">
+                            <use xlink:href="#mute-icon"></use>
+                        </svg>
+                    </button>
+                    <button class="tm-play-btn btn">
+                        <svg class="pauseIcon d-none" width="50" height="50">
+                            <use xlink:href="#pause-icon"></use>
+                        </svg>
+                        <svg class="playIcon" width="50" height="50">
+                            <use xlink:href="#play-icon"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <video preload="metadata" playsinline="1" class="video-layer w-100 ${pdict.separateImageAndContent ? 'static-img' : 'position-absolute h-100'} mix-video-cus video-frames bedar-video"
+                ${pdict.loopEnabled ? 'loop' : ''} ${pdict.muteEnabled ? 'muted' : ''}>
+                <source src="${pdict.customVideo}" type="video/mp4" />
+            </video>
+        </div>
+    </isif>
+
+    <div
+        class="text-section d-flex flex-column align-items-start justify-content-end position-relative h-100 ${pdict.separateImageAndContent ? 'text-below-img' : ''} ${pdict.image || pdict.customVideo ? 'img-n-video' : 'non-img-n-video'}">
+
+        <isif condition="${!pdict.separateImageAndContent}">
+            <svg class="opening-double-quote">
+                <use xlink:href="#opening-double-quote"></use>
+            </svg>
+        </isif>
+
+        <p class="testimonial-text position-relative">${pdict.userReview}</p>
+
+        <p class="user-name">${pdict.userName}</p>
+        <div class="rating-review d-flex align-items-center">
+
+            <ul class="rating-list list-unstyled d-flex mb-0">
+                <isloop begin="1" end="${pdict.stars}" step="1" var="i">
+                    <li class="d-flex">
+                        <svg width="18" height="17">
+                            <use xlink:href="#star"></use>
+                        </svg>
+                    </li>
+                </isloop>
+            </ul>
+            <p class="review-timestamp mb-0">${pdict.reviewTimestamp}</p>
+
+        </div>
+    </div>
+</div>

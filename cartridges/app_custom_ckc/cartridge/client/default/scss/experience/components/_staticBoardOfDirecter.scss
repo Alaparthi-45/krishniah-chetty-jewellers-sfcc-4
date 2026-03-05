@@ -1,0 +1,63 @@
+
+.board-container {
+    display: flex;
+    gap: rem(13) rem(11);
+    flex-wrap: wrap;
+    padding: 0 rem(16);
+    @include media-breakpoint-up(lg){
+        gap: rem(68) rem(26);
+        max-width: rem(1084);
+        margin: 0 auto;
+    }
+
+    .board-cards {
+        flex: 0 0 calc(50% - rem(11));
+        background-color: $ckc-white-1;
+        color: $ckc-white-1;
+
+        @include media-breakpoint-up(lg){
+            flex: 0 0 calc(25% - rem(26));
+        }
+
+        .board-images {
+            background-color: $ckc-white-1;
+            width: 100%;
+            margin: 0 0 rem(12) 0;
+            height: auto;
+
+            picture,
+            img {
+                width: 100%;
+                aspect-ratio: 1;
+                object-fit: cover;
+                display: block;
+            }
+
+        }
+
+        .board-text {
+            color: $ckc-black-1;
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(14);
+            line-height: rem(17);
+            margin: 0;
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(23);
+            }
+        }
+
+        .board-subtext {
+            color: $ckc-gray-66;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-light-font;
+            font-size: rem(12);
+            line-height: rem(21);
+            margin: 0;
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+            }
+        }
+    }
+}

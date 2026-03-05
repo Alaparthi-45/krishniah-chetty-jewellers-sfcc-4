@@ -1,0 +1,11 @@
+<isdecorate template="emails/common/globalEmailLayout">
+    <isreplace>
+        <p>${Resource.msgf('email.common.greeting', 'email', null, pdict.customerName)}</p>
+        <p>${Resource.msgf('email.payment.failure.message', 'email', null, pdict.customerName, pdict.amount)}</p>
+        <p>${Resource.msg('email.payment.failure.support', 'email', null)}</p>
+        <p>${Resource.msgf('email.payment.failure.phone', 'email', null, pdict.supportPhone)}<br/>
+        ${Resource.msgf('email.payment.failure.email', 'email', null, pdict.supportEmail)}</p>
+        <p>${Resource.msg('email.payment.failure.thankyou', 'email', null)}</p>
+        <p>${Resource.msg('email.common.regards', 'email', null)}<br/>${Resource.msg('email.common.company', 'email', null)}</p>
+    </isreplace>
+</isdecorate>

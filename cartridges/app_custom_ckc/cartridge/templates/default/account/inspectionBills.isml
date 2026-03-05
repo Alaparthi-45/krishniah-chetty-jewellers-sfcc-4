@@ -1,0 +1,284 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+
+<isset name="currencySymbol" value="${session.currency.symbol}" scope="page" />
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/inspectionBills.js');
+    assets.addJs('/js/razorpay.js');
+</isscript>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<div class="inspection-bills-container test container">
+    <div class="inspection-bills-header d-flex">
+        <div class="inspection-title">
+            <h2 class="inspection-heading">${Resource.msg('heading.inspection.bills', 'account', null)}</h2>
+            <h3 class="inspection-subheading">${Resource.msg('description.inspection.bills', 'account', null)}</h3>
+        </div>
+        <div class="inspection-summary">
+            <div class="summary-card d-flex active-bills-details">
+                <span class="summary-value">${pdict.bills && pdict.totalCount > 0 ? pdict.totalCount.toFixed(0) : '0'}<span class="count-slash">${Resource.msg('label.slash.line', 'account', null)} ${pdict.bills && pdict.totalCount > 0 ? pdict.totalCount.toFixed(0) : '0'}</span></span>
+                <span class="summary-label">${Resource.msg('label.total.bills', 'account', null)}</span>
+            </div>
+
+            <div class="summary-card d-flex bills-due-amount-details">
+                <span class="summary-value">
+                    <isif condition="${pdict.bills && pdict.totalCount > 0 && pdict.totalDueAmount}">
+                        <isprint value="${currencySymbol}" />
+                        <isprint value="${dw.util.StringUtils.formatNumber(pdict.totalDueAmount, '#,##0')}" />
+                    <iselse/>
+                        -
+                    </isif>
+                </span>
+                <span class="summary-label">${Resource.msg('label.bill.dueAmount', 'account', null)}<span
+                        class="in-total-txt">${Resource.msg('label.in.total', 'account', null)}</span></span>
+            </div>
+        </div>
+    </div>
+
+    <isif condition="${pdict.bills && pdict.totalCount > 0}">
+        <div class="product-bills-cards d-flex">
+            <isloop items="${pdict.bills}" var="bill" status="loopStatus">
+                <div class="bill-card d-flex">
+                    <div class="bill-product d-flex">
+                        <img src="" alt="product-image"
+                            onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';"
+                            class="bill-product-image h-100" />
+                        <div class="bill-product-details">
+                            <h4 class="bill-title">Heritage Polki Bridal necklace</h4>
+                            <p class="bill-value">
+                                <span class="bill-amount">
+                                    <isif condition="${bill.orderItemEstimation}">
+                                        <isprint value="${currencySymbol}" />
+                                        <isprint value="${bill.orderItemEstimation}" />
+                                    <iselse/>
+                                        -
+                                    </isif>
+                                </span>
+                                <span class="bill-approx-value">${Resource.msg('label.inspection.bill.approx.value', 'account', null)}</span>
+                            </p>
+                            <div class="bill-weight d-flex">
+                                <isset name="purityValue" value="-" scope="page" />
+                                <isif condition="${bill.stoneItems && bill.stoneItems.length > 0}">
+                                    <isloop items="${bill.stoneItems}" var="stoneItem">
+                                        <isif
+                                            condition="${(!stoneItem.jewelType || stoneItem.jewelType === '') && stoneItem.metalType}">
+                                            <isset name="purityValue" value="${stoneItem.metalType}" scope="page" />
+                                            <isbreak/>
+                                        </isif>
+                                    </isloop>
+                                </isif>
+                                <p class="bill-weight-item product-grossWt"><span
+                                        class="bill-weight-label">${Resource.msg('label.bill.product.grossWt', 'account', null)}</span> <span class="bill-weight-value">
+                                        <isprint value="${bill.grossWt ? Number(bill.grossWt).toFixed(3) : '-'}" />
+                                    </span></p>
+                                <div class="divider">|</div>
+                                <p class="bill-weight-item product-netWt"><span
+                                        class="bill-weight-label">${Resource.msg('label.bill.product.netWt', 'account', null)}</span> <span class="bill-weight-value">
+                                        <isprint value="${bill.netWt ? Number(bill.netWt).toFixed(3) : '-'}" /></span>
+                                </p>
+                                <div class="divider">|</div>
+                                <p class="bill-weight-item product-purity"><span
+                                        class="bill-weight-label">${Resource.msg('label.bill.product.purity', 'account', null)}</span> <span class="bill-weight-value">
+                                        <isprint value="${purityValue}" /></span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bill-meta-info d-flex">
+                        <div class="bill-meta-attribute d-flex inspection-bill-no-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.inspectionBillNo', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isprint value="${bill.orderNo ? bill.orderNo : '-'}" /></span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex inspection-serial-no-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.inspectionSerialNo', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isprint value="${bill.orderSlNo ? bill.orderSlNo : '-'}" /></span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex paid-amount-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.paidAmount', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isif
+                                    condition="${typeof bill.orderAdvance !== 'undefined' && bill.orderAdvance !== null}">
+                                    <isprint value="${currencySymbol}" />
+                                    <isprint value="${bill.orderAdvance}" />
+                                <iselse/>
+                                    -
+                                </isif>
+                            </span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex due-amount-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.dueAmount', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isif condition="${typeof bill.dueAmout !== 'undefined' && bill.dueAmout !== null}">
+                                    <isprint value="${currencySymbol}" />
+                                    <isprint value="${bill.dueAmout}" />
+                                <iselse/>
+                                    -
+                                </isif>
+                            </span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex created-date-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.createdDate', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isif condition="${bill.orderDate}">
+                                    <isprint value="${new Date(bill.orderDate)}" formatter="dd/MM/yyyy" />
+                                <iselse/>
+                                    -
+                                </isif>
+                            </span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex status-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.status', 'account', null)}</span>
+                            <span
+                                class="bill-meta-value status-${bill.orderStatus ? bill.orderStatus.toLowerCase() : 'pending'}">${bill.orderStatus ? Resource.msg('label.status.open', 'account', null) : Resource.msg('label.status.pending', 'account',
+                                                                                                                                null)}</span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex due-date-details">
+                            <span class="bill-meta-label">${Resource.msg('label.bill.dueDate', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isprint value="${bill.orderItemDueDate ? new Date(bill.orderItemDueDate) : '-'}"
+                                    formatter="dd/MM/yyyy" />
+                            </span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex showroom-name-details">
+                            <span class="bill-meta-label">${Resource.msg('label.showroomName', 'account', null)}</span>
+                            <span class="bill-meta-value">
+                                <isprint value="${bill.storeName ? bill.storeName : '-'}" />
+                            </span>
+                        </div>
+                        <div class="pay-now-btn-des d-none d-lg-inline-flex align-items-center">
+                            <iscomment> Desktop View </iscomment>
+                            <isif condition="${bill.orderType === 'ZIB'}">
+                                <a href="" class="ckc-link bill-paynow-link" type="button"
+                                    data-dueamount="${bill.dueAmout}" data-adavanceamount="${bill.orderAdvance}"
+                                    data-servicename="${bill.serverName}"
+                                    data-url="${URLUtils.url('Account-CreateTemporaryBasketForPayment')}"
+                                    data-order-no="${bill.orderNo}" data-order-slno="${bill.orderSlNo}"
+                                    data-orderdate="${bill.orderDate}">${Resource.msg('label.actions.payNow', 'account', null)}</a>
+                            <iselse/>
+                                -
+                            </isif>
+                        </div>
+                    </div>
+                    <div class="pay-now-btn-mob d-lg-none">
+                        <iscomment> Mobile View </iscomment>
+                        <isif condition="${bill.orderType === 'ZIB'}">
+                            <a href="" class="ckc-link bill-paynow-link" type="button" data-dueamount="${bill.dueAmout}"
+                                data-adavanceamount="${bill.orderAdvance}" data-servicename="${bill.serverName}"
+                                data-url="${URLUtils.url('Account-CreateTemporaryBasketForPayment')}"
+                                data-order-no="${bill.orderNo}" data-order-slno="${bill.orderSlNo}"
+                                data-orderdate="${bill.orderDate}">${Resource.msg('label.actions.payNow', 'account', null)}</a>
+                        <iselse/>
+                            -
+                        </isif>
+                    </div>
+                    <isset name="stoneCollapseId" value="${'inspectionBill-' + loopStatus.count}" scope="page" />
+                    <button
+                        class="btn accordion-button w-100 collapsed text-left d-flex align-items-center justify-content-between"
+                        type="button" data-toggle="collapse" data-target="${'#' + stoneCollapseId}"
+                        aria-expanded="false" aria-controls="${stoneCollapseId}">
+                        ${Resource.msg('label.stoneInformation', 'account', null)}
+                        <svg class="down-arrow" height="16" width="16">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </button>
+
+                    <div id="${stoneCollapseId}" class="accordion-collapse collapse"
+                        aria-labelledby="${'heading-' + stoneCollapseId}">
+                        <div class="bill-accordion-body">
+                            <isif condition="${bill.stoneItems && bill.stoneItems.length > 0}">
+                                <isloop items="${bill.stoneItems}" var="stoneItem" status="stoneStatus">
+                                    <div class="bill-accordion-content d-flex">
+                                        <div class="stone-info-details bill-info-item d-flex col-lg-4">
+                                            <span
+                                                class="stone-info-label bill-info-label">${Resource.msg('label.stoneName', 'account', null)}</span>
+                                            <span class="stone-info-value bill-info-value">
+                                                <isprint
+                                                    value="${stoneItem.orderItemDetails ? stoneItem.orderItemDetails : '-'}" />
+                                            </span>
+                                        </div>
+                                        <div class="stone-info-details bill-info-item d-flex col-lg-4">
+                                            <span
+                                                class="stone-info-label bill-info-label">${Resource.msg('label.totalPieces', 'account', null)}</span>
+                                            <span class="stone-info-value bill-info-value">
+                                                <isprint value="${stoneItem.noOfPieces ? stoneItem.noOfPieces : '-'}" />
+                                            </span>
+                                        </div>
+                                        <div class="stone-info-details bill-info-item d-flex col-lg-4">
+                                            <span
+                                                class="stone-info-label bill-info-label">${Resource.msg('label.totalDiamondWeight', 'account', null)}</span>
+                                            <span class="stone-info-value bill-info-value">
+                                                <isprint
+                                                    value="${stoneItem.netWt ? Number(stoneItem.netWt).toFixed(3) : '-'}" />
+                                            </span>
+                                        </div>
+                                    </div>
+                                </isloop>
+                            <iselse/>
+                                <div class="bill-accordion-content d-flex">
+                                    <p class="m-0 pl-3">-</p>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </isloop>
+        </div>
+    <iselse/>
+        <div class="no-bills-message">
+            <p class="no-bills-text m-0 text-center">${Resource.msg('message.no.inspection.bills', 'account', null)}</p>
+        </div>
+    </isif>
+
+    <!--- Hidden inputs for Razorpay integration --->
+    <iscomment>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    </iscomment>
+    <input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack', 'isInspectionBill', 'true')}"
+        class="handlecallback" value="" />
+    <input type="hidden" data-url="${URLUtils.url('RazorPay-InitiatePayment')}" class="razorpayservicecall" value="" />
+    <input type="hidden" data-url="${URLUtils.https('Account-Show', 'page', 'inspectionbills')}" class="redirectCheckout" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+</div>
+
+<div class="modal" tabindex="-1" id="inspection-bill-payment-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <div class="modal-title">${Resource.msg('rpp.account.payment.modal.title', 'rpp', null)}</div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg class="close">
+                        <use xlink:href="#pe-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <div class="payment-card">
+                    <div class="cards-body">
+                        <div class="amount-note">${Resource.msg('rpp.account.payment.amountNote', 'rpp', null)}</div>
+                        <div class="form-group d-flex flex-column">
+                            <span class="d-flex">
+                                <span>₹</span>
+                                <input type="text"
+                                    data-required-msg="${Resource.msg('rpp.account.payment.amount.missing', 'rpp', null)}"
+                                    data-zero-msg="${Resource.msg('rpp.account.payment.amount.zero', 'rpp', null)}"
+                                    class="form-control paying-amount" id="paying-amount" />
+                            </span>
+                            <div class="invalid-feedback" id="paying-amount-error"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-wrapper d-flex justify-content-end align-items-center">
+                <iscomment> <span>${Resource.msg('rpp.account.payment.suggestedNote', 'rpp', null)}</span> </iscomment>
+                <button class="make-payment-btn install-button btn ckc-button ckc-button-primary-red" data-order-no=""
+                    data-dueamount="" data-adavanceamount="" data-orderdate="" data-servicename="" type="submit"
+                    data-url="${URLUtils.url('Account-CreateTemporaryBasketForPayment')}">
+                    ${Resource.msg('account.rpp.make.payment.button.title', 'account', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

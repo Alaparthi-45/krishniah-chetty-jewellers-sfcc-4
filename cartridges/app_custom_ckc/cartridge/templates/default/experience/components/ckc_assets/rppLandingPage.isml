@@ -1,0 +1,16 @@
+<div class="rp-landing-page-container ">
+    <div class="rp-landing-page-year-section">
+        <p class="rp-landing-page-year">${pdict.yearTitle}</p>
+    </div>
+    <div class="rp-landing-page-details">
+        <div class="rp-landing-title-section">
+            <p class="rp-landing-title text-capitalize text-uppercase">${pdict.title}<span class="rp-landing-title-year">${pdict.titleyear}</span></p>
+        </div>
+        <p class="rp-landing-subtitle text-capitalize">${pdict.subtitle}</p>
+        <p class="rp-landing-benifit text-uppercase">${pdict.totalbenefits}</p>
+        <picture class="rp-landing-img">
+            <source media="(min-width:1024px)" srcset="${pdict.imgdesktop.src.desktop}" />
+            <img class="carousel-image w-100" src="${pdict.imgmobile.src.mobile}" alt="RP Landing Page" />
+        </picture>
+    </div>
+</div>

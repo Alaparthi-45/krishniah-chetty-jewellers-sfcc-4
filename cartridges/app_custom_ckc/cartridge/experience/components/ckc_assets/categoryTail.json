@@ -1,0 +1,132 @@
+{
+  "name": "[CKC] Category Tail",
+  "description": "This is an image component with CTA",
+  "group": "ckc_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "ITCImage",
+      "attribute_definitions": [
+        {
+          "id": "desktopImage",
+          "name": "Desktop Image",
+          "type": "image",
+          "required": true
+        },
+        {
+          "id": "mobileImage",
+          "name": "Mobile Image",
+          "type": "image",
+          "required": false
+        },
+        {
+          "id": "alt",
+          "name": "Alt Text",
+          "description": "The image alt text shown by the component.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "imageLink",
+          "name": "Image Link",
+          "type": "url",
+          "required": false
+        },
+        {
+          "id": "textHeadline",
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "ITCText",
+          "name": "Text Below Image",
+          "type": "string",
+          "required": false
+        }
+
+      ]
+    },
+    {
+      "id": "extraSmallConfiguration",
+      "name": "Phone configurations",
+      "description": "Configuration for how the text will display on phones.",
+      "attribute_definitions": [
+        {
+          "id": "xsText",
+          "name": "Display text on phones",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "xsTextPosition",
+          "name": "Display text position on phones",
+          "type": "enum",
+          "values": ["Top","Center","Bottom"],
+          "required": false
+        },
+        {
+          "id": "xsTextAlign",
+          "name": "Display text align on phones",
+          "type": "enum",
+          "values": ["Left","Middle","Right"],
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "smallConfiguration",
+      "name": "Tablet configurations",
+      "description": "Configuration for how the text will display on tablets.",
+      "attribute_definitions": [
+        {
+          "id": "smText",
+          "name": "Display text on tablets",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "smTextPosition",
+          "name": "Display text position on tablets",
+          "type": "enum",
+          "values": ["Top","Center","Bottom"],
+          "required": false
+        },
+        {
+          "id": "smTextAlign",
+          "name": "Display text align on tablets",
+          "type": "enum",
+          "values": ["Left","Middle","Right"],
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "mediumConfiguration",
+      "name": "Desktop configurations",
+      "description": "Configuration for how the text will display on desktop.",
+      "attribute_definitions": [
+        {
+          "id": "mdText",
+          "name": "Display text on desktop",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "mdTextPosition",
+          "name": "Display text position on desktop",
+          "type": "enum",
+          "values": ["Top","Center","Bottom"],
+          "required": false
+        },
+        {
+          "id": "mdTextAlign",
+          "name": "Display text align on desktop",
+          "type": "enum",
+          "values": ["Left","Middle","Right"],
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

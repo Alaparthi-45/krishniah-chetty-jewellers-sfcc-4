@@ -1,0 +1,20 @@
+<div class="modal inscription-modal" id="inscriptionModal" tabindex="-1" aria-labelledby="inscriptionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title text-uppercase" id="inscriptionModalLabel">${Resource.msg('label.modal.title', 'inscription', null)}</span>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg class="d-none d-lg-block" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <use xlink:href="#close-white"></use>
+                    </svg>
+                    <svg class="d-block d-lg-none" width="16" height="16">
+                        <use xlink:href="#close-black"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body d-flex flex-column scroll-bar">
+                <isinclude url="${URLUtils.url('Inscription-Show')}" />
+            </div>
+        </div>
+    </div>
+</div>

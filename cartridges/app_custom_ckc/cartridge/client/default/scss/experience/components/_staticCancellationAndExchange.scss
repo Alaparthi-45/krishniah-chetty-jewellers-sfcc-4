@@ -1,0 +1,39 @@
+.cancellation-exchange-wrapper {
+    .cancellation-exchange-section {
+        margin-bottom: rem(55);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(75);
+        }
+
+        .cancellation-exchange-text {
+            color: $ckc-black-9;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(14);
+            line-height: rem(20);
+            margin: 0;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(25);
+            }
+        }
+
+        .cancellation-content {
+            padding-top: rem(20);
+
+            @include media-breakpoint-up(lg) {
+                padding-top: rem(25);
+            }
+        }
+    }
+
+    .exchange-field {
+        width: 96%;
+
+        @include media-breakpoint-up(lg) {
+            max-width: 67.5%;
+        }
+    }
+}

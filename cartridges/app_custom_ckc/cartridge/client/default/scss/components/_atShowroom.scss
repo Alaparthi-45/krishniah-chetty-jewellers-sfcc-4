@@ -1,0 +1,793 @@
+.at-showroom-modal {
+    .modal-dialog {
+        margin: 0;
+
+        @include media-breakpoint-up(lg) {
+            margin: auto;
+            justify-content: center;
+            position: unset;
+            align-items: center;
+            height: 100%;
+            max-width: rem(690);
+        }
+
+        .modal-content {
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            padding: 0;
+            margin: 0;
+            background-color: $ckc-grey-30;
+            border-radius: rem(12) rem(12) 0 0;
+            border: none;
+            max-height: 94%;
+
+            @include media-breakpoint-up(lg) {
+                position: unset;
+                border-radius: 0;
+            }
+        }
+
+        .modal-body {
+            border-radius: rem(24) rem(24) 0 0;
+            padding: 0;
+
+            @include media-breakpoint-up(lg) {
+                border-radius: 0;
+                background: $ckc-white-1;
+                flex: 1 1 auto;
+            }
+        }
+    }
+
+    .store-selection {
+        background: $ckc-white-1;
+        padding: 0 rem(12) 0;
+        border-radius: rem(20);
+        overflow: auto;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            border-radius: 0;
+        }
+    }
+
+    .modal-header {
+        flex-direction: column;
+        align-items: unset;
+        padding: rem(12);
+        gap: rem(8);
+        border: none;
+        border-radius: 0;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(20);
+            background: $ckc-black-32;
+        }
+
+        .close {
+            opacity: 1;
+            padding: rem(6) rem(14);
+            font-size: 0;
+            line-height: 0;
+            margin: 0;
+
+            &:hover {
+                opacity: 1;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(6);
+            }
+        }
+    }
+
+    .modal-title {
+        color: $ckc-black-1;
+        font-weight: $ckc-mediumbold-font;
+        font-size: rem(16);
+        line-height: rem(24);
+        letter-spacing: 0;
+
+        @include media-breakpoint-up(lg) {
+            color: $ckc-white-1 !important;
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(20);
+            line-height: rem(22);
+        }
+    }
+
+    .bopis-form {
+        border-radius: rem(24) rem(24) 0 0;
+        height: 100%;
+        margin: 0 !important;
+        overflow-y: auto;
+        max-height: 68vh;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: 0;
+            padding: 20px 20px 0;
+            max-height: calc(80vh - rem(140));
+        }
+    }
+
+    .scroll-bar {
+        &::-webkit-scrollbar {
+            width: rem(3);
+        }
+    }
+
+    .store-list {
+        &.scroll-bar {
+            overflow-y: auto;
+            max-height: rem(450);
+            background: $ckc-white-1;
+            padding-right: rem(4);
+
+            @include media-breakpoint-up(lg) {
+                max-height: rem(474);
+            }
+
+            .store-item {
+                cursor: pointer;
+                margin-bottom: rem(12);
+                border-radius: rem(8);
+                border: rem(1) solid $ckc-grey-4;
+                align-items: start;
+                padding: rem(4) rem(14) rem(4) rem(4);
+                justify-content: flex-start;
+                gap: rem(8);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(4) rem(22) rem(14) rem(4);
+                    margin-bottom: rem(24);
+                    gap: rem(16)
+                }
+                
+                .store-item-container{
+                    margin: rem(2) 0;
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(12) 0 rem(6);
+                    }
+                }
+
+                #at-showroom-radio-btn {
+                    display: none !important;
+                }
+
+                .store-image {
+                    max-width: rem(104);
+                    object-fit: cover;
+                    aspect-ratio: 1;
+
+                    @include media-breakpoint-up(lg) {
+                        max-width: rem(126);
+                    }
+                }
+
+                .store-details {
+                    flex-direction: column;
+                    gap: rem(4);
+                    padding: 0;
+                    margin: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        gap: rem(8);
+                    }
+                }
+
+                .store-name {
+                    color: $ckc-black-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(16);
+                    line-height: rem(20);
+                    margin-right: rem(22);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(20);
+                        letter-spacing: 0;
+                        margin-right: rem(34);
+                    }
+                }
+
+                .store-address,
+                .store-phone {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    color: $ckc-black-9;
+                    font-size: rem(12);
+                    line-height: rem(20);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                    }
+                }
+
+                .text-success {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    color: $ckc-green-1 !important;
+                    font-size: rem(12);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(20);
+                    }
+                }
+
+                .text-muted {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(20);
+                    }
+                }
+
+                &:last-child {
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+
+            // radio button
+            .form-check-label {
+                position: relative;
+                line-height: rem(24);
+                cursor: pointer;
+
+                input[type="radio"] {
+                    opacity: 0;
+                    z-index: -1;
+                }
+
+                .custom-radio {
+                    width: rem(20);
+                    height: rem(20);
+                    display: inline-block;
+                    position: absolute;
+                    right: rem(14);
+
+                    @include media-breakpoint-up(lg) {
+                        right: rem(20);
+                    }
+
+                    &::before,
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        border-radius: 50%;
+                        transition: all ease 0.3s;
+                    }
+
+                    &::before {
+                        width: rem(20);
+                        height: rem(20);
+                        top: 0;
+                        left: 0;
+                        border: rem(2) solid $ckc-grey-45;
+                        background-color: $ckc-white-1;
+                        opacity: 0.5;
+                    }
+
+                    &::after {
+                        width: rem(10);
+                        height: rem(10);
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background-color: $ckc-grey-45;
+                        opacity: 0;
+                        transition: opacity 0.3s ease;
+                    }
+
+                }
+
+                input[type="radio"]:checked+.custom-radio {
+                    &::before,
+                    &::after {
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
+
+    .date-time-slot {
+        border-radius: rem(20);
+        background: $ckc-white-1;
+        margin: rem(16) rem(1) rem(1) !important;
+        padding: rem(12) rem(12) rem(16);
+        flex-direction: column;
+
+        @include media-breakpoint-up(lg) {
+            margin: rem(20) 0 0 !important;
+            padding: 0;
+        }
+
+        .pickup-datetime-container {
+            flex-direction: column;
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row;
+                gap: rem(20);
+            }
+
+            .invalid-pis-pickupdate,
+            .invalid-pis-pickupslot {
+                margin-bottom: 0;
+            }
+        }
+
+        .select-date-time {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(14);
+            line-height: rem(20);
+            letter-spacing: 0;
+            margin-bottom: rem(12);
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+            }
+        }
+
+        .date-slot-select,
+        .time-slot-select {
+            padding: 0;
+
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+                flex: 1;
+            }
+        }
+
+        .date-slot,
+        .time-slot {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            color: $ckc-black-1;
+            font-size: rem(14);
+            line-height: rem(16);
+            letter-spacing: rem(0);
+            margin-bottom: rem(4);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(24);
+                letter-spacing: rem(0.32);
+                margin-bottom: rem(34);
+            }
+        }
+
+        .date-picker {
+            border-bottom: rem(1) solid $ckc-black-5;
+            gap: rem(8);
+            padding: rem(8) 0 rem(8);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 0 rem(16);
+            }
+
+            &.is-invalid {
+                border-color: $ckc-red-1 !important;
+            }
+
+            .bopis-form-date-input {
+                border-radius: 0;
+                border: 0;
+                padding: 0;
+                margin: 0;
+                font-size: rem(18);
+                line-height: rem(22);
+                letter-spacing: 0;
+                background: $ckc-white-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 !important;
+                }
+
+                &:focus {
+                    box-shadow: none;
+                    border-color: $ckc-grey-1;
+                }
+            }
+        }
+
+        .form-group input {
+            @include media-breakpoint-up(lg) {
+                margin: 0 0 rem(2);
+                padding-bottom: rem(14) !important
+            }
+        }
+
+        .custom-drop-down {
+            justify-content: space-between;
+            border: 0;
+            border-bottom: rem(1) solid $ckc-black-5;
+            padding: rem(8) 0 rem(8);
+
+            &.is-invalid {
+                border-color: $ckc-red-1;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 0 rem(18);
+            }
+
+            .selected-value {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                color: $ckc-black-1;
+                font-size: rem(18);
+                line-height: rem(22);
+                letter-spacing: 0;
+            }
+        }
+
+        .custom-option-values {
+            padding-right: rem(22);
+            margin-top: rem(6);
+            background: $ckc-white-1;
+            border: rem(1) solid $ckc-black-36;
+            box-shadow: 0 rem(4) rem(4) 0 $ckc-black-6;
+            cursor: default;
+
+            .pickup-slot-scroll {
+                &.scroll-bar {
+                    overflow-y: auto;
+                    max-height: rem(252);
+
+                    &::-webkit-scrollbar {
+                        width: rem(6);
+                    }
+
+                    &::-webkit-scrollbar-thumb {
+                        border-radius: rem(14);
+                    }
+                }
+            }
+
+            .custom-options {
+                gap: rem(30);
+                height: 100%;
+            }
+
+            .time-slot-session {
+                border-bottom: rem(1) solid $ckc-black-29;
+                margin: 0 rem(58) 0 rem(8);
+                padding-bottom: rem(30);
+
+                &:last-of-type {
+                    border: none;
+                    padding-bottom: rem(18);
+                }
+            }
+
+            .session-name {
+                font-family: $ckc-quicksand-font;
+                color: $ckc-black-1;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(16);
+                line-height: rem(24);
+                letter-spacing: rem(0.32);
+                padding-left: rem(8);
+                margin-bottom: rem(6);
+            }
+
+            .session-time-slots {
+                padding: 0;
+                padding-left: rem(8);
+                flex-direction: column;
+                gap: rem(4);
+
+                .custom-option-value {
+                    padding: 0;
+                    margin: 0;
+                    cursor: pointer;
+                }
+
+                .strick-out {
+                    color: $ckc-black-5;
+                    font-weight: $ckc-medium-font;
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+
+    .showroom-modal-footer {
+        flex-wrap: nowrap;
+        background: $ckc-black-1;
+        justify-content: center;
+        gap: rem(12);
+        padding: rem(16) rem(12);
+        margin: 0;
+
+        @include media-breakpoint-up(lg) {
+            border-top: none;
+            padding: 0;
+            background: $ckc-white-1;
+            margin: rem(24) rem(20) rem(20);
+        }
+
+        .ckc-button {
+            font-size: rem(16);
+            line-height: rem(20);
+            letter-spacing: rem(3.2);
+            width: 100%;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(22);
+                letter-spacing: rem(3);
+                margin: 0;
+            }
+        }
+
+        .ckc-button-secondary {
+            border-color: $ckc-white-6;
+            color: $ckc-white-1;
+
+            @include media-breakpoint-up(lg) {
+                border-color: $ckc-black-7;
+                color: $ckc-black-1;
+
+                &:active {
+                    color: $ckc-white-1;
+                    border-color: $ckc-red-3;
+                }
+            }
+
+            @include media-breakpoint-up(xl) {
+                &:hover {
+                    color: $ckc-white-1;
+                    border-color: $ckc-red-3;
+                }
+            }
+        }
+    }
+
+    .time-slot-value-highlight {
+        font-weight: $ckc-mediumbold-font !important;
+    }
+}
+
+#appointment-details-modal,
+#appointment-confirmation-modal {
+    .tas-modal-dialog {
+        color: $ckc-black-1;
+        margin: auto;
+        justify-content: center;
+        position: unset;
+        align-items: center;
+        height: 100%;
+        padding: 0 rem(12) 0;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            max-width: rem(600);
+        }
+
+        .tas-modal-content {
+            padding: 0 !important;
+            border: rem(1) solid $ckc-white-2;
+            box-shadow: 0 rem(2) rem(2) 0 $ckc-black-25;
+            background: $ckc-grey-30;
+            bottom: 0;
+            position: fixed;
+            border-radius: rem(12) rem(12) 0 0;
+            max-height: 100%;
+
+            @include media-breakpoint-up(lg) {
+                background: $ckc-white-1;
+                position: unset;
+                border-radius: rem(12);
+            }
+
+            .tas-close-lg {
+                padding: rem(28) rem(26) 0 0;
+            }
+
+            .tas-modal-header {
+                padding: rem(12);
+                align-items: center;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 rem(32) rem(16) rem(32);
+                    justify-content: center;
+                }
+
+                .tas-modal-title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        text-align: center;
+                        font-size: rem(26);
+                        line-height: rem(36);
+                        letter-spacing: rem(1.82);
+                    }
+                }
+            }
+
+            .tas-modal-close {
+                opacity: 1;
+                line-height: 0;
+                padding: rem(6) rem(14);
+                margin: 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                }
+            }
+
+            .tas-modal-body {
+                border-radius: rem(12) rem(12) 0 0;
+                background: $ckc-white-1;
+                padding: 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 rem(32) rem(32);
+                    border-radius: 0;
+                    background: unset;
+                    flex: 1 1 auto;
+                    overflow-y: auto;
+                    max-height: calc(50vh - rem(30));
+                    margin-right: rem(4);
+                }
+
+                .tas-modal-info {
+                    border: rem(1) solid $ckc-black-6;
+                    border-radius: rem(12);
+                    padding: rem(12);
+                    flex-direction: column;
+                    text-align: left;
+                    margin: rem(16) rem(12) 0 rem(12);
+
+                    &.scroll-bar {
+                        overflow-y: auto;
+                        max-height: calc(50vh - rem(20));
+
+                        @include media-breakpoint-up(lg) {
+                            max-height: unset;
+                        }
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        flex-direction: row;
+                        border-radius: rem(2);
+                        margin: 0;
+                    }
+
+                    .tas-modal-details {
+                        width: 100%;
+                        gap: rem(8);
+                        margin-bottom: rem(16);
+
+                        @include media-breakpoint-up(lg) {
+                            padding-right: rem(124);
+                            margin-bottom: 0;
+                        }
+
+                        .tas-modal-location,
+                        .tas-modal-date,
+                        .tas-modal-slot {
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(16);
+                            line-height: rem(20);
+                            letter-spacing: 0;
+                            color: $ckc-black-1;
+                            gap: rem(8);
+                            margin: 0;
+                        }
+
+                        .tas-location-label,
+                        .tas-date-label,
+                        .tas-slot-label {
+                            width: 24%;
+
+                            @include media-breakpoint-up(lg) {
+                                width: 27%;
+                            }
+                        }
+                    }
+
+                    .tas-modal-image {
+                        aspect-ratio: 1.37;
+                        width: 100%;
+                        border-radius: rem(2);
+
+                        @include media-breakpoint-up(lg) {
+                            aspect-ratio: 1;
+                            width: 25%;
+                        }
+                    }
+                }
+
+                .tas-modal-message {
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                    letter-spacing: 0;
+                    text-align: center;
+                    padding: 0 rem(22) 0;
+                    margin-bottom: rem(16);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        padding: 0 rem(32) 0;
+                        margin-top: rem(12) !important;
+                    }
+                }
+
+                .tas-modal-footer {
+                    padding: rem(12);
+                    flex-wrap: nowrap;
+                    gap: rem(12);
+                    margin: 0;
+                    background: $ckc-black-1;
+
+                    @include media-breakpoint-up(lg) {
+                        margin-top: rem(28);
+                        padding: 0;
+                        background: $ckc-white-1;
+                    }
+
+                    .tas-edit-btn,
+                    .tas-confirm-btn {
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(18);
+                        line-height: rem(22);
+                        letter-spacing: rem(3.6);
+                        text-align: center;
+                        margin: 0;
+                        padding-top: rem(8);
+                        padding-bottom: rem(8);
+                        width: 100%;
+                    }
+
+                    .ckc-button-secondary {
+                        border-color: $ckc-white-6;
+                        color: $ckc-white-1;
+
+                        @include media-breakpoint-up(lg) {
+                            border-color: $ckc-black-7;
+                            color: $ckc-black-1;
+
+                            &:active {
+                                color: $ckc-white-1;
+                                border-color: $ckc-red-3;
+                            }
+                        }
+
+                        @include media-breakpoint-up(xl) {
+                            &:hover {
+                                color: $ckc-white-1;
+                                border-color: $ckc-red-3;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

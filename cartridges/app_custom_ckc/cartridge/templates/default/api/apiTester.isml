@@ -1,0 +1,233 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+    </isscript>
+
+    <style>
+        .api-tester-container {
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+        .response-body {
+            background: #f5f5f5;
+            padding: 10px;
+            overflow-x: auto;
+            min-height: 100px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+        .card {
+            border: 1px solid rgba(0,0,0,.125);
+            border-radius: .25rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-content {
+            padding: 1.25rem;
+        }
+        .card-title {
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 500;
+            display: block;
+        }
+    </style>
+
+    <div class="container api-tester-container">
+        <div class="row">
+            <div class="col-12">
+                <h4 class="text-center mb-4">SFCC API Tester</h4>
+                <div class="card">
+                    <div class="card-content">
+                        <form id="api-tester-form">
+                            <iscomment> Method and URL </iscomment>
+                            <div class="row">
+                                <div class="col-md-3 form-group">
+                                    <label for="method">Method</label>
+                                    <select id="method" name="method" class="form-control">
+                                        <option value="GET" selected>GET</option>
+                                        <option value="POST">POST</option>
+                                        <option value="PUT">PUT</option>
+                                        <option value="DELETE">DELETE</option>
+                                        <option value="PATCH">PATCH</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-9 form-group">
+                                    <label for="url">Request URL</label>
+                                    <input id="url" name="url" type="text" class="form-control" required placeholder="https://api.example.com/v1/resource" />
+                                </div>
+                            </div>
+
+                            <iscomment> Authentication </iscomment>
+                            <div class="row">
+                                <div class="col-md-3 form-group">
+                                    <label for="authType">Authorization Type</label>
+                                    <select id="authType" name="authType" class="form-control">
+                                        <option value="None" selected>No Auth</option>
+                                        <option value="Bearer">Bearer Token</option>
+                                        <option value="Basic">Basic Auth</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-9 form-group" id="auth-token-wrapper">
+                                    <label for="authToken">Token / Credentials</label>
+                                    <input id="authToken" name="authToken" type="text" class="form-control" />
+                                </div>
+                                <div class="col-md-9 offset-md-3" id="basic-auth-fields" style="display: none;">
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label for="username">Username</label>
+                                            <input id="username" name="username" type="text" class="form-control" />
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label for="password">Password</label>
+                                            <input id="password" name="password" type="password" class="form-control" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <iscomment> Headers </iscomment>
+                            <div class="row">
+                                <div class="col-12 form-group">
+                                    <label for="headers">Headers (JSON)</label>
+                                    <textarea id="headers" name="headers" class="form-control" rows="3" placeholder='{"Content-Type": "application/json"}'></textarea>
+                                </div>
+                            </div>
+
+                            <iscomment> Body </iscomment>
+                            <div class="row">
+                                <div class="col-12 form-group">
+                                    <label for="body">Request Body</label>
+                                    <textarea id="body" name="body" class="form-control" rows="5" placeholder='{"key": "value"}'></textarea>
+                                </div>
+                            </div>
+
+                            <iscomment> Submit </iscomment>
+                            <div class="row">
+                                <div class="col-12 text-center">
+                                    <button class="btn ckc-button ckc-button-primary-red" type="submit" id="send-btn">
+                                        Send Request
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <iscomment> Response Section </iscomment>
+                <div class="card" id="response-card" style="display: none;">
+                    <div class="card-content">
+                        <span class="card-title">Response</span>
+                        <div class="row mb-2">
+                            <div class="col-6">
+                                <strong>Status:</strong> <span id="response-status"></span>
+                            </div>
+                            <div class="col-6 text-right">
+                                <iscomment> Time could be calculated client side or server side </iscomment>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <pre id="response-body" class="response-body"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle Auth Type Change
+            var authTypeSelect = document.getElementById('authType');
+            authTypeSelect.addEventListener('change', function() {
+                var val = this.value;
+                var tokenWrapper = document.getElementById('auth-token-wrapper');
+                var basicAuthFields = document.getElementById('basic-auth-fields');
+                var authTokenLabel = document.querySelector('label[for="authToken"]');
+                
+                if (val === 'Basic') {
+                    tokenWrapper.style.display = 'none';
+                    basicAuthFields.style.display = 'block';
+                } else if (val === 'Bearer') {
+                    tokenWrapper.style.display = 'block';
+                    basicAuthFields.style.display = 'none';
+                    authTokenLabel.textContent = 'Bearer Token';
+                } else {
+                    tokenWrapper.style.display = 'block';
+                    basicAuthFields.style.display = 'none';
+                    authTokenLabel.textContent = 'Token / Credentials';
+                }
+            });
+
+            // Handle Form Submit
+            document.getElementById('api-tester-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                var btn = document.getElementById('send-btn');
+                var originalText = btn.innerHTML;
+                btn.disabled = true;
+                btn.innerHTML = 'Sending...';
+
+                var formData = new FormData(this);
+                var data = {};
+                formData.forEach(function(value, key){
+                    data[key] = value;
+                });
+
+                // Parse Headers
+                try {
+                    if (data.headers && data.headers.trim() !== '') {
+                        data.headers = JSON.parse(data.headers);
+                    } else {
+                        data.headers = {};
+                    }
+                } catch (e) {
+                    alert('Invalid Headers JSON');
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    return;
+                }
+
+                fetch('${URLUtils.url("ApiTester-Execute")}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(result => {
+                    var responseCard = document.getElementById('response-card');
+                    var responseStatus = document.getElementById('response-status');
+                    var responseBody = document.getElementById('response-body');
+
+                    responseCard.style.display = 'block';
+                    
+                    if (result.success) {
+                        responseStatus.textContent = result.data.statusCode + ' ' + result.data.statusMessage;
+                        responseStatus.className = result.data.statusCode >= 200 && result.data.statusCode < 300 ? 'text-success' : 'text-danger';
+                        
+                        try {
+                            var jsonBody = JSON.parse(result.data.text);
+                            responseBody.textContent = JSON.stringify(jsonBody, null, 2);
+                        } catch (e) {
+                            responseBody.textContent = result.data.text;
+                        }
+                    } else {
+                        responseStatus.textContent = 'Error';
+                        responseStatus.className = 'text-danger';
+                        responseBody.textContent = JSON.stringify(result, null, 2);
+                    }
+                })
+                .catch(error => {
+                    alert('Request Failed');
+                    console.error('Error:', error);
+                })
+                .finally(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                });
+            });
+        });
+    </script>
+</isdecorate>

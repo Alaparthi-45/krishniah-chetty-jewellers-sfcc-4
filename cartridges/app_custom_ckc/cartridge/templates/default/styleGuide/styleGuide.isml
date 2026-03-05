@@ -1,0 +1,72 @@
+<isdecorate template="common/layout/page">
+    <div class="container">
+        <div class="row">
+            <iscomment> CKC Primary Buttons </iscomment>
+            <div class="col-12">
+                <button class="btn ckc-button ckc-button-primary">Primary Button</button>
+                <button class="btn ckc-button ckc-button-primary-red">Primary Button</button>
+            </div>
+
+            <iscomment> CKC Secondary Buttons </iscomment>
+            <div class="col-12">
+                <button class="btn ckc-button ckc-button-secondary">Secondary Button</button>
+                <button class="btn ckc-button ckc-button-secondary-white">Secondary Button</button>
+            </div>
+
+            <iscomment> CKC Quick Links </iscomment>
+            <div class="col-12">
+                <a href="javascript:void(0)" class="ckc-link">Quick Link</a>
+            </div>
+
+            <iscomment> CKC Form Input Elements </iscomment>
+            <div class="form-group
+                ${pdict.formObj.firstName.mandatory === true ? 'required' : ''}">
+                <iscomment> Change the formObj to the obj being sent from the controller </iscomment>
+                <input type="text" class="form-control" id="firstName"
+                    placeholder="${Resource.msg('priceRequest.label.firstName', 'product', null)}"
+                    data-missing-error="${Resource.msg('priceRequest.error.missing.fname','forms',null)}"
+                    <isprint value="${pdict.formObj.firstName.attributes}" encoding="off"/>>
+                <div class="placeholder">${Resource.msg('priceRequest.label.firstName', 'product', null)}<span class="${pdict.formObj.firstName.mandatory === true ? 'required' : ''}">*</span></div>
+                <div class="invalid-feedback"></div>
+            </div>
+            <iscomment> checkboxes </iscomment>
+            <div class="col-12 col-lg-6">
+                <div class="form-check ckc-checkbox">
+                    <input class="form-check-input" type="checkbox" checked value="" id="defaultCheck1">
+                    <label class="form-check-label" for="defaultCheck1">
+                        Checkbox checked state
+                    </label>
+                </div>
+                <div class="form-check ckc-checkbox">
+                    <input class="form-check-input" type="checkbox" value="" id="defaultCheck2">
+                    <label class="form-check-label" for="defaultCheck2">
+                        Default checkbox
+                    </label>
+                </div>
+                <div class="form-check ckc-checkbox">
+                    <input class="form-check-input" disabled type="checkbox" value="" id="defaultCheck3">
+                    <label class="form-check-label" for="defaultCheck3">
+                        disabled checkbox
+                    </label>
+                </div>
+            </div>
+            <iscomment>Radio Buttons </iscomment>
+            <div class="col-12 col-lg-6">
+                 <div class="form-check ckc-radio">
+                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                    <label class="form-check-label" for="exampleRadios1">
+                        <span class="custom-radio"></span>
+                        Radio checked
+                    </label>
+                </div>
+                <div class="form-check ckc-radio">
+                    <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
+                    <label class="form-check-label" for="exampleRadios2">
+                    <span class="custom-radio"></span>
+                        Default radio
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

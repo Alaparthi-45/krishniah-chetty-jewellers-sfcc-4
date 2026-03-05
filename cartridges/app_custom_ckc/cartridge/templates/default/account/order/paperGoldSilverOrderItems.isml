@@ -1,0 +1,286 @@
+<isif condition="${!pdict.apiResponseOk}">
+	<div class="alert alert-warning" role="alert">
+		Paper metal orders are temporarily unavailable. Please try again later.
+	</div>
+<iselse/>
+
+		<isif condition="${(pdict.paperGoldOrders && pdict.paperGoldOrders.length) || (pdict.paperSilverOrders && pdict.paperSilverOrders.length)}">
+			<isif condition="${(empty(pdict.orderFilter) || pdict.orderFilter === 'paper-gold') && pdict.paperGoldOrders && pdict.paperGoldOrders.length}">
+					<ul class="paper-orders list-unstyled mb-0 d-flex flex-column w-100">
+						<isloop items="${pdict.paperGoldOrders}" var="orderItem" status="goldLoop">
+							<isset name="orderNumber" value="${orderItem.OrderNumber ? orderItem.OrderNumber : (orderItem.orderNumber ? orderItem.orderNumber : (orderItem.OrderNo ? orderItem.OrderNo : (orderItem.orderNo ? orderItem.orderNo : (orderItem.BillNumber ? orderItem.BillNumber : ''))))}" scope="page" />
+							<isset name="orderDate" value="${orderItem.orderDate ? orderItem.orderDate : (orderItem.OrderDate ? orderItem.OrderDate : (orderItem.BillDate ? orderItem.BillDate : (orderItem.TransactionDate ? orderItem.TransactionDate : '')))}" scope="page" />
+							<isset name="orderDueDate" value="${orderItem.orderItemDueDate ? orderItem.orderItemDueDate : (orderItem.OrderItemDueDate ? orderItem.OrderItemDueDate : '')}" scope="page" />
+							<isset name="schemeName" value="${orderItem.SchemeName ? orderItem.SchemeName : (orderItem.schemeName ? orderItem.schemeName : (orderItem.PlanName ? orderItem.PlanName : (orderItem.planName ? orderItem.planName : '')))}" scope="page" />
+							<isset name="installmentInfo" value="${orderItem.InstallmentNumber ? orderItem.InstallmentNumber : (orderItem.installmentNumber ? orderItem.installmentNumber : (orderItem.InstallmentCount ? orderItem.InstallmentCount : ''))}" scope="page" />
+							<isset name="paidAmount" value="${orderItem.OrderAmount ? orderItem.OrderAmount : (orderItem.orderAmount ? orderItem.orderAmount : (orderItem.Amount ? orderItem.Amount : (orderItem.amount ? orderItem.amount : (orderItem.PaidAmount ? orderItem.PaidAmount : ''))))}" scope="page" />
+							<isset name="orderStatus" value="${orderItem.Status ? orderItem.Status : (orderItem.status ? orderItem.status : (orderItem.OrderStatus ? orderItem.OrderStatus : (orderItem.orderStatus ? orderItem.orderStatus : '')))}" scope="page" />
+							<isset name="orderDetails" value="${orderItem.orderItemDetails ? orderItem.orderItemDetails : (orderItem.OrderItemDetails ? orderItem.OrderItemDetails : '')}" scope="page" />
+							<isset name="orderSummary" value="${orderItem.orderCompDetails ? orderItem.orderCompDetails : (orderItem.OrderCompDetails ? orderItem.OrderCompDetails : '')}" scope="page" />
+							<isset name="netWeightRaw" value="${orderItem.netWt ? orderItem.netWt : (orderItem.NetWt ? orderItem.NetWt : (orderItem.NetWeight ? orderItem.NetWeight : (orderItem.netWeight ? orderItem.netWeight : '')))}" scope="page" />
+                            <isset name="netWeight" value="${netWeightRaw ? Number(netWeightRaw).toFixed(3) : ''}" scope="page" />
+							<isset name="grossWeightRaw" value="${orderItem.grossWt ? orderItem.grossWt : (orderItem.GrossWt ? orderItem.GrossWt : (orderItem.grossWeight ? orderItem.grossWeight : ''))}" scope="page" />
+                            <isset name="grossWeight" value="${grossWeightRaw ? Number(grossWeightRaw).toFixed(3) : ''}" scope="page" />
+							<isset name="quantity" value="${orderItem.orderItemQuantity ? orderItem.orderItemQuantity : (orderItem.OrderItemQuantity ? orderItem.OrderItemQuantity : '')}" scope="page" />
+							<isset name="jewelDescription" value="${orderItem.jewelTypeDesc ? orderItem.jewelTypeDesc : (orderItem.JewelTypeDesc ? orderItem.JewelTypeDesc : '')}" scope="page" />
+							<isset name="metalType" value="${orderItem.metalType ? orderItem.metalType : (orderItem.MetalType ? orderItem.MetalType : '')}" scope="page" />
+							<isset name="location" value="${orderItem.orderTakenStoreName ? orderItem.orderTakenStoreName : (orderItem.OrderTakenStoreName ? orderItem.OrderTakenStoreName : (orderItem.Branch ? orderItem.Branch : (orderItem.branch ? orderItem.branch : '')))}" scope="page" />
+							<isset name="capturedBy" value="${orderItem.orderTakenBy ? orderItem.orderTakenBy : (orderItem.OrderTakenBy ? orderItem.OrderTakenBy : '')}" scope="page" />
+							<isset name="advancePaid" value="${orderItem.orderAdvance ? orderItem.orderAdvance : (orderItem.OrderAdvance ? orderItem.OrderAdvance : '')}" scope="page" />
+							<isset name="estimation" value="${orderItem.orderItemEstimation ? orderItem.orderItemEstimation : (orderItem.OrderItemEstimation ? orderItem.OrderItemEstimation : '')}" scope="page" />
+							<isset name="invoiceCopy" value="${orderItem.orderInvoiceCopy ? orderItem.orderInvoiceCopy : (orderItem.OrderInvoiceCopy ? orderItem.OrderInvoiceCopy : '')}" scope="page" />
+							<isset name="serverName" value="${orderItem.serverName ? orderItem.serverName : (orderItem.ServerName ? orderItem.ServerName : '')}" scope="page" />
+
+							<li class="bill-card">
+
+									<div class="row align-items-center bill-product mx-0">
+										<img class="img-fluid bill-product-image" src="" alt=""
+										onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';">
+										<div class="bill-product-details col">
+
+											<div class="bill-product-summary d-flex align-items-start align-items-lg-center flex-column flex-lg-row justify-content-between">
+												<div>
+													<isif condition="${orderDetails}">
+														<p class="bill-title">${orderDetails}</p>
+													</isif>
+
+													<isif condition="${estimation}">
+														<p class="bill-value d-flex mb-0">
+															<span class="bill-amount">${estimation}</span>
+														</p>
+													</isif>
+												</div>
+
+												<isif condition="${invoiceCopy}">
+													<button type="button" class="order-invoice-link btn ckc-button"
+														data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+														data-bill-id="${invoiceCopy}"
+														data-product-id="${orderItem.stockKeepingUnit}"
+														data-entity="${serverName}">
+													${Resource.msg('label.download.invoice','account',null)}
+													</button>
+												</isif>
+												
+											</div>
+
+											<div class="bill-weight d-none d-lg-flex">
+												
+												<isif condition="${quantity}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+														<span class="bill-weight-value">${quantity}</span>
+													</p>
+												</isif>
+
+												<isif condition="${grossWeight}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('label.showroom.weight','account',null)}</span>
+														<span class="bill-weight-value">${grossWeight}</span>
+													</p>
+												</isif>
+
+												<isif condition="${orderDate}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('giftVoucher.order.issuedOn','orderDetails',null)}</span>
+														<span class="bill-weight-value">
+															<isprint value="${orderDate}" encoding="on" />
+														</span>
+													</p>
+												</isif>
+
+												<isif condition="${orderDueDate}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('giftVoucher.order.validUpto','orderDetails',null)}</span>
+														<span class="bill-weight-value">
+															<isprint value="${orderDueDate}" encoding="on" />
+														</span>
+													</p>
+												</isif>
+												
+											</div>
+											
+										</div>
+									</div>
+
+									<div class="bill-weight d-flex d-lg-none">
+												
+										<isif condition="${quantity}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+												<span class="bill-weight-value">${quantity}</span>
+											</p>
+										</isif>
+
+										<isif condition="${grossWeight}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('label.showroom.weight','account',null)}</span>
+												<span class="bill-weight-value">${grossWeight}</span>
+											</p>
+										</isif>
+
+										<isif condition="${orderDate}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('giftVoucher.order.issuedOn','orderDetails',null)}</span>
+												<span class="bill-weight-value">
+													<isprint value="${orderDate}" encoding="on" />
+												</span>
+											</p>
+										</isif>
+
+										<isif condition="${orderDueDate}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('giftVoucher.order.validUpto','orderDetails',null)}</span>
+												<span class="bill-weight-value">
+													<isprint value="${orderDueDate}" encoding="on" />
+												</span>
+											</p>
+										</isif>
+										
+									</div>
+							</li>
+						</isloop>
+					</ul>
+			</isif>
+
+			<isif condition="${(empty(pdict.orderFilter) || pdict.orderFilter === 'paper-silver') && pdict.paperSilverOrders && pdict.paperSilverOrders.length}">
+					<ul class="paper-orders list-unstyled mb-0 d-flex flex-column w-100">
+						<isloop items="${pdict.paperSilverOrders}" var="orderItem" status="silverLoop">
+							<isset name="orderNumber" value="${orderItem.OrderNumber ? orderItem.OrderNumber : (orderItem.orderNumber ? orderItem.orderNumber : (orderItem.OrderNo ? orderItem.OrderNo : (orderItem.orderNo ? orderItem.orderNo : (orderItem.BillNumber ? orderItem.BillNumber : ''))))}" scope="page" />
+							<isset name="orderDate" value="${orderItem.orderDate ? orderItem.orderDate : (orderItem.OrderDate ? orderItem.OrderDate : (orderItem.BillDate ? orderItem.BillDate : (orderItem.TransactionDate ? orderItem.TransactionDate : '')))}" scope="page" />
+							<isset name="orderDueDate" value="${orderItem.orderItemDueDate ? orderItem.orderItemDueDate : (orderItem.OrderItemDueDate ? orderItem.OrderItemDueDate : '')}" scope="page" />
+							<isset name="schemeName" value="${orderItem.SchemeName ? orderItem.SchemeName : (orderItem.schemeName ? orderItem.schemeName : (orderItem.PlanName ? orderItem.PlanName : (orderItem.planName ? orderItem.planName : '')))}" scope="page" />
+							<isset name="installmentInfo" value="${orderItem.InstallmentNumber ? orderItem.InstallmentNumber : (orderItem.installmentNumber ? orderItem.installmentNumber : (orderItem.InstallmentCount ? orderItem.InstallmentCount : ''))}" scope="page" />
+							<isset name="paidAmount" value="${orderItem.OrderAmount ? orderItem.OrderAmount : (orderItem.orderAmount ? orderItem.orderAmount : (orderItem.Amount ? orderItem.Amount : (orderItem.amount ? orderItem.amount : (orderItem.PaidAmount ? orderItem.PaidAmount : ''))))}" scope="page" />
+							<isset name="orderStatus" value="${orderItem.Status ? orderItem.Status : (orderItem.status ? orderItem.status : (orderItem.OrderStatus ? orderItem.OrderStatus : (orderItem.orderStatus ? orderItem.orderStatus : '')))}" scope="page" />
+							<isset name="orderDetails" value="${orderItem.orderItemDetails ? orderItem.orderItemDetails : (orderItem.OrderItemDetails ? orderItem.OrderItemDetails : '')}" scope="page" />
+							<isset name="orderSummary" value="${orderItem.orderCompDetails ? orderItem.orderCompDetails : (orderItem.OrderCompDetails ? orderItem.OrderCompDetails : '')}" scope="page" />
+							<isset name="netWeightRaw" value="${orderItem.netWt ? orderItem.netWt : (orderItem.NetWt ? orderItem.NetWt : (orderItem.NetWeight ? orderItem.NetWeight : (orderItem.netWeight ? orderItem.netWeight : '')))}" scope="page" />
+                            <isset name="netWeight" value="${netWeightRaw ? Number(netWeightRaw).toFixed(3) : ''}" scope="page" />
+							<isset name="grossWeightRaw" value="${orderItem.grossWt ? orderItem.grossWt : (orderItem.GrossWt ? orderItem.GrossWt : (orderItem.grossWeight ? orderItem.grossWeight : ''))}" scope="page" />
+                            <isset name="grossWeight" value="${grossWeightRaw ? Number(grossWeightRaw).toFixed(3) : ''}" scope="page" />
+							<isset name="quantity" value="${orderItem.orderItemQuantity ? orderItem.orderItemQuantity : (orderItem.OrderItemQuantity ? orderItem.OrderItemQuantity : '')}" scope="page" />
+							<isset name="jewelDescription" value="${orderItem.jewelTypeDesc ? orderItem.jewelTypeDesc : (orderItem.JewelTypeDesc ? orderItem.JewelTypeDesc : '')}" scope="page" />
+							<isset name="metalType" value="${orderItem.metalType ? orderItem.metalType : (orderItem.MetalType ? orderItem.MetalType : '')}" scope="page" />
+							<isset name="location" value="${orderItem.orderTakenStoreName ? orderItem.orderTakenStoreName : (orderItem.OrderTakenStoreName ? orderItem.OrderTakenStoreName : (orderItem.Branch ? orderItem.Branch : (orderItem.branch ? orderItem.branch : '')))}" scope="page" />
+							<isset name="capturedBy" value="${orderItem.orderTakenBy ? orderItem.orderTakenBy : (orderItem.OrderTakenBy ? orderItem.OrderTakenBy : '')}" scope="page" />
+							<isset name="advancePaid" value="${orderItem.orderAdvance ? orderItem.orderAdvance : (orderItem.OrderAdvance ? orderItem.OrderAdvance : '')}" scope="page" />
+							<isset name="estimation" value="${orderItem.orderItemEstimation ? orderItem.orderItemEstimation : (orderItem.OrderItemEstimation ? orderItem.OrderItemEstimation : '')}" scope="page" />
+							<isset name="invoiceCopy" value="${orderItem.orderInvoiceCopy ? orderItem.orderInvoiceCopy : (orderItem.OrderInvoiceCopy ? orderItem.OrderInvoiceCopy : '')}" scope="page" />
+							<isset name="serverName" value="${orderItem.serverName ? orderItem.serverName : (orderItem.ServerName ? orderItem.ServerName : '')}" scope="page" />
+
+							<li class="bill-card">
+
+									<div class="row align-items-center bill-product mx-0">
+										<img class="img-fluid bill-product-image C" src="" alt=""
+										onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';">
+										<div class="bill-product-details col">
+
+											<div class="bill-product-summary d-flex align-items-start align-items-lg-center flex-column flex-lg-row justify-content-between">
+												<div>
+													<isif condition="${orderDetails}">
+														<p class="bill-title">${orderDetails}</p>
+													</isif>
+
+													<isif condition="${estimation}">
+														<p class="bill-value d-flex mb-0">
+															<span class="bill-amount">${estimation}</span>
+														</p>
+													</isif>
+												</div>
+
+												<isif condition="${invoiceCopy}">
+													<button type="button" class="order-invoice-link btn ckc-button"
+														data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+														data-bill-id="${invoiceCopy}"
+														data-product-id="${orderItem.stockKeepingUnit}"
+														data-entity="${serverName}">
+													${Resource.msg('label.download.invoice','account',null)}
+													</button>
+												</isif>
+												
+											</div>
+
+											<div class="bill-weight d-none d-lg-flex">
+												
+												<isif condition="${quantity}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+														<span class="bill-weight-value">${quantity}</span>
+													</p>
+												</isif>
+
+												<isif condition="${grossWeight}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('label.showroom.weight','account',null)}</span>
+														<span class="bill-weight-value">${grossWeight}</span>
+													</p>
+												</isif>
+
+												<isif condition="${orderDate}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('giftVoucher.order.issuedOn','orderDetails',null)}</span>
+														<span class="bill-weight-value">
+															<isprint value="${orderDate}" encoding="on"/>
+														</span>
+													</p>
+												</isif>
+
+												<isif condition="${orderDueDate}">
+													<p class="bill-weight-item position-relative mb-0 d-flex">
+														<span class="bill-weight-label">${Resource.msg('giftVoucher.order.validUpto','orderDetails',null)}</span>
+														<span class="bill-weight-value">
+															<isprint value="${new Date(orderDueDate)}" encoding="on" formatter="dd/MM/yyyy"/>
+														</span>
+													</p>
+												</isif>
+												
+											</div>
+											
+										</div>
+									</div>
+
+									<div class="bill-weight d-flex d-lg-none">
+												
+										<isif condition="${quantity}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+												<span class="bill-weight-value">${quantity}</span>
+											</p>
+										</isif>
+
+										<isif condition="${grossWeight}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('label.showroom.weight','account',null)}</span>
+												<span class="bill-weight-value">${grossWeight}</span>
+											</p>
+										</isif>
+
+										<isif condition="${orderDate}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('giftVoucher.order.issuedOn','orderDetails',null)}</span>
+												<span class="bill-weight-value">
+													<isprint value="${new Date(orderDate)}" encoding="on" formatter="dd/MM/yyyy"/>
+												</span>
+											</p>
+										</isif>
+
+										<isif condition="${orderDueDate}">
+											<p class="bill-weight-item position-relative mb-0 d-flex">
+												<span class="bill-weight-label">${Resource.msg('giftVoucher.order.validUpto','orderDetails',null)}</span>
+												<span class="bill-weight-value">
+													<isprint value="${new Date(orderDueDate)}" encoding="on" formatter="dd/MM/yyyy"/>
+												</span>
+											</p>
+										</isif>
+										
+									</div>
+							</li>
+						</isloop>
+					</ul>
+			</isif>
+		<iselse/>
+			<div class="alert alert-info" role="status">
+				No paper gold or silver orders were found for the selected period.
+			</div>
+		</isif>
+</isif>

@@ -1,0 +1,6 @@
+<isset name="schemaData" value="${dw.system.Site.current.preferences.custom.organizationSchema}" scope="page" />
+<isif condition="${schemaData}">
+    <script type="application/ld+json">
+        <isprint value="${schemaData}" encoding="off" />
+    </script>
+</isif>

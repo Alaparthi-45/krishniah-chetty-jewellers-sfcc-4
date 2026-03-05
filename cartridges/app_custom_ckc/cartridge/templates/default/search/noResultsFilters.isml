@@ -1,0 +1,15 @@
+<div class="no-results-filters-text d-flex flex-column-reverse">
+    <div class="text-section d-flex flex-column">
+        <h3 class="no-results-filters-heading m-0">
+            <isprint value="${Resource.msg('label.noResults.msg', 'search', null)}" />
+        </h3>
+        <iscontentasset aid="no-results-filters-description" />
+    </div>
+    <button class="reset-filter-btn btn ckc-button ckc-button-secondary" data-href="${pdict.productSearch.resetLink}"
+        data-seo-href="${pdict.productSearch.resetLinkSeo || pdict.productSearch.resetLink}">
+        ${Resource.msg('link.reset', 'search', null)}
+    </button>
+</div>
+<div class="inner-container">
+    <isslot id="no-search-filters-recommendations" description="Recommendations for no result filters" context="global" />
+</div>

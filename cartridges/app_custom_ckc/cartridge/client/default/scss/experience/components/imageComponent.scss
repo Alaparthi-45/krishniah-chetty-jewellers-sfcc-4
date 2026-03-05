@@ -1,0 +1,21 @@
+@import "../../variables";
+@import "../../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.image-gallery-layout {
+    .ckc-image-component {
+        @include media-breakpoint-up(lg) {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .image {
+            aspect-ratio: 1.698;
+            object-fit: cover;
+
+            @include media-breakpoint-up(lg) {
+                aspect-ratio: 1.578;
+            }
+        }
+    }
+}

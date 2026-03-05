@@ -1,0 +1,105 @@
+<div class="modal fade" id="mob-product-zoom-popup">
+    <div class="modal-dialog d-flex w-100">
+        <div class="modal-content">
+
+            <svg class="close-mob-product-zoom" width="14" height="16" type="button" data-dismiss="modal">
+                <use xlink:href="#modal-close-icon"></use>
+            </svg>
+
+            <div class="product-image-popup">
+                <div class="swiper image-slider position-relative">
+                    <ul class="swiper-wrapper d-flex list-unstyled">
+                        <isloop items="${product.images['xl-medium']}" var="image" status="loopStatus">
+                            <isif condition="${loopStatus.index == 3 && !empty(product.productVideoId)}">
+                                <li class="swiper-slide">
+
+                                    <div class="swiper-zoom-container d-flex">
+                                        <iframe id="castrVideo" class="media-video w-100"
+                                            src="https://player.castr.com/vod/${product.productVideoId}"
+                                            width="100%" frameborder="0" scrolling="no"
+                                            allowfullscreen webkitallowfullscreen mozallowfullscreen
+                                            oallowfullscreen msallowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </li>
+
+                                <li class="swiper-slide">
+                                    <div class="swiper-zoom-container d-flex">
+                                        <img class="d-block img-fluid productimg-main" id="" src="${image.url}" alt="${image.alt}" />
+                                    </div>
+                                </li>
+                            <iselse/>
+                                <iscomment> Normal image for other iterations </iscomment>
+                                <li class="swiper-slide">
+                                    <div class="swiper-zoom-container d-flex">
+                                        <img class="d-block img-fluid productimg-main" id="" src="${image.url}" alt="${image.alt}" />
+                                    </div>
+                                </li>
+                                <iscomment> Case 2: If it's the last image but total images < 4, append iframe at the end </iscomment>
+                                <isif condition="${loopStatus.last && loopStatus.index < 3 && !empty(product.productVideoId)}">
+                                    <li class="swiper-slide">
+                                        <div class="swiper-zoom-container d-flex">
+                                            <iframe id="castrVideo" class="media-video w-100"
+                                                src="https://player.castr.com/vod/${product.productVideoId}"
+                                                width="100%" frameborder="0" scrolling="no"
+                                                allowfullscreen webkitallowfullscreen mozallowfullscreen
+                                                oallowfullscreen msallowfullscreen>
+                                            </iframe>
+                                        </div>
+                                    </li>
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </ul>
+
+                    <div class="swiper-pagination d-flex justify-content-center"></div>
+
+                    <svg class="zoom-icon position-absolute" width="24" height="24">
+                        <use xlink:href="#product-zoom"></use>
+                    </svg>
+
+                    <svg class="zoom-out-icon d-none position-absolute" width="24" height="24">
+                        <use xlink:href="#product-out"></use>
+                    </svg>
+
+                </div>
+
+                <ul class="thumb-scroll-horizontal list-unstyled d-flex">
+                    <isloop items="${product.images['small']}" var="image" status="loopStatus">
+
+                        <isif condition="${loopStatus.index == 3 && !empty(product.productVideoId)}">
+                            <li class="slide-trigger">
+                                <iframe id="castrVideo" class="media-video w-100"
+                                    src="https://player.castr.com/vod/${product.productVideoId}"
+                                    width="100%" frameborder="0" scrolling="no"
+                                    allowfullscreen webkitallowfullscreen mozallowfullscreen
+                                    oallowfullscreen msallowfullscreen>
+                                </iframe>
+                            </li>
+                            <li class="slide-trigger">
+                                <img class="" src="${image.url}" alt="${image.alt}" />
+                            </li>
+                        <iselse/>
+                            <iscomment> Normal image for other iterations </iscomment>
+                            <li class="slide-trigger ${loopStatus.index == 0 ? 'active' : ''}">
+                                <img class="" src="${image.url}" alt="${image.alt}" />
+                            </li>
+
+                            <iscomment> Case 2: If it's the last image but total images < 4, append iframe at the end </iscomment>
+                            <isif condition="${loopStatus.last && loopStatus.index < 3 && !empty(product.productVideoId)}">
+                                <li class="slide-trigger">
+                                    <iframe id="castrVideo" class="media-video w-100"
+                                        src="https://player.castr.com/vod/${product.productVideoId}"
+                                        width="100%" frameborder="0" scrolling="no"
+                                        allowfullscreen webkitallowfullscreen mozallowfullscreen
+                                        oallowfullscreen msallowfullscreen>
+                                    </iframe>
+                                </li>
+                            </isif>
+                        </isif>
+                    </isloop>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

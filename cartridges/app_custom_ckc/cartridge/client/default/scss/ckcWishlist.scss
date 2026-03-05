@@ -1,0 +1,113 @@
+@import './variables';
+@import './mixins/typographyMixin';
+@import "bootstrap/scss/mixins/breakpoints";
+
+.wishlist-main-content {
+    margin-top: rem(24);
+    color: $ckc-black-1;
+
+    @include media-breakpoint-up(lg) {
+        margin: rem(18) 0 rem(100) rem(60);
+    }
+
+    .wishlist-header-section {
+        margin-bottom: rem(40);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(50);
+        }
+
+        .wishlist-heading {
+            font-size: rem(24);
+            line-height: rem(34);
+            font-family: $ckc-cinzel-font;
+            margin-bottom: rem(8);
+            text-align: start;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(28);
+                line-height: rem(23);
+                margin-bottom: rem(12);
+
+                &.wishlist-heading-lg {
+                    text-align: center !important;
+                }
+            }
+        }
+
+        .wishlist-subheading {
+            font-size: rem(14);
+            line-height: rem(20);
+            text-align: start;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(23);
+
+                &.wishlist-subheading-lg {
+                    text-align: center !important;
+                }
+            }
+        }
+    }
+
+    .empty-wishlist {
+        margin: 0 rem(12) rem(20);
+
+        @include media-breakpoint-up(lg) {
+            text-align: center;
+            margin: 0;
+        }
+        
+        .empty-wishlist-title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(24);
+            letter-spacing: 0;
+            margin-bottom: rem(24);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(24);
+                letter-spacing: rem(0.48);
+            }
+        }
+
+        .explore-collections {
+            line-height: rem(22);
+            width: 100%;
+
+            @include media-breakpoint-up(lg) {
+                line-height: rem(22);
+                width: fit-content;
+                letter-spacing: rem(3.6);
+                font-size: rem(16);
+            }
+        }
+
+    }
+
+    .wishlist-products-grid {
+        .wishlistform-btn,
+        .wishlist-icon-btn {
+            display: none;
+        }
+        
+        /* Hide primary buy / add-to-cart buttons on wishlist pages */
+        .ckc-button-primary-red.btn-n.buy.ckc-button.add-to-cart.buy-now {
+            display: none !important;
+        }
+        
+        /* Show remove button as flex on wishlist */
+        .wishlist-remove-btn {
+            svg {
+                width: rem(18);
+                aspect-ratio: 1;
+
+                @include media-breakpoint-up(lg) {
+                    width: rem(29);
+                }
+            }
+        }
+    }
+}

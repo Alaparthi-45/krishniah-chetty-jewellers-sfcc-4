@@ -1,0 +1,104 @@
+<div
+    class="modal-dialog ckc-co-modal-dialog modal-dialog-centered modal-dialog-mobile-end align-items-end align-items-lg-center justify-content-center">
+    <div class="modal-content content-container address-book-modal-container">
+
+        <iscomment> Modal header </iscomment>
+        <div class="modal-header header-container d-flex justify-content-between align-items-center">
+            <p class="modal-title">${Resource.msg('label.my.address.book', 'checkout', null)}</p>
+            <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                aria-label="Close">
+                <svg width="14" height="16" class="d-block d-lg-none">
+                    <use xlink:href="#checkout-modal-close-icon-mob"></use>
+                </svg>
+                <svg width="24" height="24" class="d-none d-lg-block">
+                    <use xlink:href="#checkout-modal-close-icon-desk"></use>
+                </svg>
+            </button>
+        </div>
+        <iscomment> Modal body </iscomment>
+        <div class="modal-body">
+
+            <iscomment> Address Book list </iscomment>
+            <form data-action-url="${pdict.isShipping ? (pdict.usingMultiShipping ? URLUtils.url('CheckoutAddressServices-AddNewAddress', 'fromAddressBook',
+                                   true) : URLUtils.url('CheckoutShippingServices-SubmitShipping', 'fromAddressBook', true)) : URLUtils.url(
+                                   'CheckoutAddressServices-SaveBillingAddress', 'fromAddressBook', true)}"
+                method="post" id="addressFormFromAddressBook" class="address-form-container">
+
+                <div class="address-content-wrapper address-book-container scroll-bar">
+                    <isloop items="${pdict.addressBook}" var="addresses" status="loopstatus">
+                        <div class="address" data-address-uuid="${addresses.address.UUID}"
+                            data-address-id="${addresses.address.ID}">
+                            <input type="radio" name="addressId" id="address-${loopstatus.index}"
+                                value="${addresses.address.ID}" ${addresses.address.ID == pdict.selectedAddressID ? 'checked' : ''} class="address-radio-input d-none" />
+                            <div class="address-label d-flex flex-column">
+                                <div class="name-wrapper d-flex align-items-center justify-content-between">
+                                    <p class="address-fullname">${addresses.address.customerTitle.displayValue ? addresses.address.customerTitle.displayValue + ' ' : ''}${addresses.address.firstName}
+                                        ${addresses.address.lastName}</p>
+                                    <div class="icons d-flex align-items-center">
+                                        <isif condition="${(addresses.address.ID != pdict.defaultAddress) || (!pdict.erpCustomerId)}">
+                                            <div class="edit-address" data-address-id="${addresses.address.ID}"
+                                                data-action-url="${pdict.isShipping ? URLUtils.url('CheckoutAddressServices-EditShippingAddress', 'addressId', addresses.address.ID,
+                                                                 'isAddressBookAddress', true) : URLUtils.url('CheckoutAddressServices-EditBillingAddress', 'addressId',
+                                                                 addresses.address.ID, 'isAddressBookAddress', true)}">
+                                                <svg class="address-edit-icon" width="32" height="32">
+                                                    <use xlink:href="#address-edit-icon"></use>
+                                                </svg>
+                                            </div>
+                                        </isif>
+                                        <label class="custom-radio m-0" for="address-${loopstatus.index}"></label>
+                                    </div>
+                                </div>
+                                <p class="address-container">
+                                    <span class="address-line1">${addresses.address.address1 ? addresses.address.address1 + ', ' : ''}</span>
+                                    <isif condition="${addresses.address.address2}">
+                                        <span class="address-line2">${addresses.address.address2 + ','}</span>
+                                    </isif>
+                                    <span class="address-city-state-zip">
+                                        ${addresses.address.city ? addresses.address.city : ''}${addresses.address.stateCode ? ', ' + addresses.address.stateCode : ''}
+                                        ${addresses.address.countryCode ? ', ' + addresses.address.countryCode.displayValue : ''} ${addresses.address.postalCode && addresses.address.postalCode != 'null' ? ' - ' + addresses.address.postalCode : ''}
+                                    </span>
+                                </p>
+                                <div
+                                    class="address-phone-default-wrapper d-flex justify-content-between align-items-center">
+                                    <div class="address-phone-wrapper d-flex align-items-center">
+                                        <svg class="address-phone-icon d-block d-lg-none" width="28" height="28">
+                                            <use xlink:href="#co-mobile-phone-icon"></use>
+                                        </svg>
+                                        <svg class="address-phone-icon d-none d-lg-block" width="32" height="32">
+                                            <use xlink:href="#co-desk-phone-icon"></use>
+                                        </svg>
+                                        <span class="address-phone">${addresses.address.mobileDialingCode ? addresses.address.mobileDialingCode : ''} ${addresses.address.phone}</span>
+                                    </div>
+                                    <isif condition="${addresses.address.ID === pdict.defaultAddress}">
+                                        <p class="default-address-text">${Resource.msg('label.default.address', 'checkout', null)}</p>
+                                    </isif>
+                                </div>
+                            </div>
+                        </div>
+                    </isloop>
+                </div>
+
+                <input name="productLineItemUUID" type="hidden" value="" />
+                <input name="originalShipmentUUID" type="hidden" value="" />
+                <input name="shipmentUUID" type="hidden" value="" />
+
+                <input type="hidden" id="ckc-guest-address-form-token" name="${dw.web.CSRFProtection.getTokenName()}"
+                    value="${dw.web.CSRFProtection.generateToken()}" />
+
+                <iscomment> Modal Footer </iscomment>
+                <div class="modal-footer d-flex justify-content-end align-items-center">
+                    <div class="action-btns d-flex">
+                        <button type="button" class="btn ckc-button ckc-button-secondary cancel-btn modal-btns"
+                            data-dismiss="modal">
+                            ${Resource.msg('label.checkout.cancel', 'checkout', null)}
+                        </button>
+                        <button type="submit" class="btn ckc-button ckc-button-primary-red proceed-btn modal-btns"
+                            id="saveShippingAddressBtn">
+                            ${Resource.msg('label.select.address', 'checkout', null)}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

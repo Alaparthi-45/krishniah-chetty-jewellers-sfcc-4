@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field formid="thdate"
+        label="tryAtHome.label.date"
+        type="string"
+        mandatory="true"
+        max-length="10"
+        missing-error="tryAtHome.error.missing.date"/>
+
+    <field formid="thtimeslot"
+        label="tryAtHome.label.timeslot"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.timelslot"/>
+
+    <field formid="thfirstName"
+        label="tryAtHome.label.fname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.fname"/>
+
+    <field formid="thlastName"
+        label="tryAtHome.label.lname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.lname"/>
+
+    <field formid="thphone"
+        label="tryAtHome.label.phone"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="10"
+        missing-error="tryAtHome.error.missing.phone"
+        parse-error="tryAtHome.error.parse.phone"
+        regexp="^(?!0{10})[0-9]{10}$"/>
+
+    <field formid="themail"
+        label="tryAtHome.label.email"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.email"
+        parse-error="tryAtHome.error.parse.email"
+        regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+        type="string"/>
+
+    <field formid="thaddressOne"
+        label="tryAtHome.label.addressOne"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.addressOne"/>
+
+    <field formid="thaddressTwo"
+        label="tryAtHome.label.addressTwo"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.addressTwo"/>
+
+    <field formid="thpincode"
+        label="tryAtHome.label.pincode"
+        type="string"
+        mandatory="true"
+        min-length="6"
+        max-length="6"
+        missing-error="tryAtHome.error.missing.pincode"/>
+
+    <field formid="thcity"
+        label="tryAtHome.label.city"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="tryAtHome.error.missing.city"/>
+
+    <field formid="tryAtHomeTerms"
+        label="tryAtHome.label.terms"
+        type="boolean"
+        mandatory="true"
+        missing-error="tryAtHome.error.missing.terms"/>
+
+</form>

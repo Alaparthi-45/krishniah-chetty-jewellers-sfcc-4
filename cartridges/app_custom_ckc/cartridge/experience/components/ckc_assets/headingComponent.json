@@ -1,0 +1,46 @@
+{
+    "name": "[CKC] Heading Component",
+    "description": "Heading component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+        "id": "headingComponent",
+        "name": "Heading Component",
+        "description": "Heading Configurations",
+        "attribute_definitions": [
+            {
+                "id": "heading",
+                "name": "Heading",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "tag",
+                "name": "Heading Tag",
+                "type": "enum",
+                "values": ["h2", "h3", "h4", "h5", "h6"],
+                "default_value": "h2",
+                "required": false
+            },
+            {
+                "id": "description",
+                "name": "Description",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "customId",
+                "name": "Custom ID",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "leftAlignMobile",
+                "name": "Left Align Heading on Mobile",
+                "type": "boolean",
+                "default_value": false,
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}

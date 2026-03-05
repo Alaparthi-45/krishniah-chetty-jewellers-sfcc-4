@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field  formid="firstName"
+            label="label.input.firstname.profile"
+            type="string"
+            binding="firstName"
+            max-length="50"
+            missing-error="error.firstName.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="lastName"
+            label="label.input.lastname.profile"
+            type="string"
+            binding="lastName"
+            max-length="50"
+            missing-error="error.lastName.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="email"
+            label="label.input.email.profile"
+            max-length="50"
+            missing-error="error.email.required"
+            parse-error="error.message.parse.email.profile.form"
+            range-error="error.message.50orless"
+            regexp="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+            value-error="ValueErrorText"
+            type="string"/>
+
+    <field  formid="placeofbirth"
+            label="label.input.city"
+            type="string"
+            binding="placeofbirth"
+            missing-error="error.placeofbirth.required"
+            range-error="error.message.between2and50"/>
+
+     <field formid="phone"
+            label="label.input.phonenumber"
+            description="address.phone.example"
+            type="string"
+            binding="phone"
+            max-length="10"
+            missing-error="error.phone.required"
+            range-error="error.message.between10and10"
+            parse-error="error.message.parse.phone"/>
+
+    <field  formid="timeofbirth"
+            label="label.input.city"
+            type="string"
+            binding="timeofbirth"
+            missing-error="error.timeofbirth.required"
+            range-error="error.message.between2and50"/>
+
+    <field  formid="dateofbirth"
+            label="user.label.dob"
+            mandatory="false"
+            type="string"
+            format="DD-MM-YYYY"
+            missing-error="error.dateofbirth.required" />
+</form>

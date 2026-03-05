@@ -1,0 +1,20 @@
+<isif condition="${pdict.countryRegion}">
+    <ul class="list-unstyled country-region-container w-100 scroll-bar track-transparent" id="accordion-countries-container">
+        <isloop items="${Object.keys(pdict.countryRegion)}" var="regionKey">
+                <li class="main-texts open-country-modal country-region collapsed d-flex justify-content-between " data-region="${regionKey}" data-toggle="collapse" data-target="${'#countries-accordion-' + regionKey}" data-imgurl="${regionKey === 'India' ? URLUtils.staticURL('/images/svgIcons/india-flag.svg') : ''}">
+                    ${regionKey}
+                </li>
+
+            <div id="${'countries-accordion-' + regionKey}" data-parent="#accordion-countries-container" class="collapse accordion-country-body d-lg-none" data-region="${regionKey}">
+                <ul class="country-data-list list-unstyled  scroll-bar track-transparent" data-region="${regionKey}">
+                    <isloop items="${pdict.countryRegion[regionKey]}" var="country">
+                        <li class="country-item country-flag-and-name d-flex align-items-center" data-country="${country.countryName}" data-abbreviation="${country.countryAbbreviation}" data-currencycode="${country.currencyCode}" data-image="${URLUtils.staticURL('ContextLibrary', null, 'images/flags/' + country.countryAbbreviation.toLowerCase() + '.svg')}" data-url="${URLUtils.url('Page-LocaleUpdate')}" >
+                            <img src="${URLUtils.staticURL('ContextLibrary', null, 'images/flags/' + country.countryAbbreviation.toLowerCase() + '.svg')}" alt="">
+                            <span class="country-name"> ${country.countryName}</span>
+                        </li>
+                    </isloop>
+                </ul>
+            </div>
+        </isloop>
+    </ul>
+</isif>

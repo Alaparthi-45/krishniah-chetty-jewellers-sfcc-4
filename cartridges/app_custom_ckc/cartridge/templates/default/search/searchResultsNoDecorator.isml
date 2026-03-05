@@ -1,0 +1,191 @@
+<isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+    <isinclude template="reporting/reportingUrls" />
+</isif>
+<isinclude template="/components/modules" />
+<input type="hidden" value="${pdict.showTopCategories}">
+<input type="hidden" name="pageSize" class="default-page-size"
+    value="${require('*/cartridge/config/preferences').defaultPageSize}">
+<div
+    class="container search-results overflow-hidden ${(!pdict.productSearch.isCategorySearch && pdict.productSearch.productIds.length == 0) ? 'no-results' : ''}">
+    <isif condition="${pdict.noSearchResults}">
+        <isinclude template="search/components/plpBreadcrumbs" />
+    </isif>
+    <isif condition="${pdict.isAlreadyInCart}">
+        <input type="hidden" class="js-already-in-cart-message"
+            value="${Resource.msg('already.produc.cart.message', 'product', null)}" />
+    </isif>
+    <div class="row">
+        <div class="tab-content col-12">
+            <div class="tab-pane container active" id="product-search-results" role="tabpanel"
+                aria-labelledby="product-tab">
+
+                <isif condition="${pdict.productSearch.productIds.length > 0}">
+                    <!--- Refinement bar --->
+                    <div class="row m-lg-0">
+                        <div class="refinement-bar-section col-12 col-lg-3 scroll-bar scroll-bar-visible">
+                            <div class="row sort-refinement-section">
+                                <div class="col-6 col-lg-12 sort-section">
+                                    <div class="sort-by">
+                                        <isinclude template="search/sortOrderMenu" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refinement-bar d-lg-block">
+                                <isinclude
+                                    url="${pdict.refineurl + '&currencyCode=' + session.currency.currencyCode}" />
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-9 plp-product-wrapper">
+
+                            <isif condition="${pdict.catBannerID && pdict.catBannerID != ''}">
+                                <iscontentasset aid="${pdict.catBannerID}" />
+                            </isif>
+
+                            <isif condition="${pdict.isDiamondAirOrGemstone}">
+                                <!-- Fallback: render static shape tiles component directly under banner -->
+                                <isinclude template="search/components/shapeTiles" />
+                            </isif>
+
+                            <div class="search-result-page ${pdict.productSearch.searchKeywords ? 'slp-spacing' : ''}">
+                                <isif condition="${pdict.productSearch.searchKeywords}">
+                                    <div class="search-result-header col-lg-12 p-0">
+                                        <div class="non-category-search-heading">
+                                            <span class="searchTerm d-none">${pdict.productSearch.searchKeywords}</span>
+                                            <span class="search-results-text">
+                                                ${Resource.msgf('label.search.results.text', 'search', null, pdict.searchPhrase)}
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                </isif>
+                                <div class="categroy-wrapper col-lg-12 p-0">
+                                    <div class="categroy-name d-flex justify-content-center">
+                                        <span class="category-styling text-uppercase">
+                                            <isif condition="${empty(pdict.searchPhrase)}">
+                                                <isloop items="${pdict.breadcrumbs}" var="breadcrumb"
+                                                    status="loopState">
+                                                    <isif condition="${loopState.last}">
+                                                        <isif condition="${breadcrumb.htmlValue}">
+                                                            <isprint value="${breadcrumb.htmlValue}" encoding="on" />
+                                                        </isif>
+                                                    </isif>
+                                                </isloop>
+                                            <iselse/>
+                                                <isif condition="${pdict.searchPhrase}">
+                                                    <isprint value="${pdict.searchPhrase}" encoding="on" />
+                                                </isif>
+                                            </isif>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid-header">
+                                <div class="result-count">
+                                    <isinclude template="search/resultsCount" />
+                                </div>
+                                <!--- Selected filters bar --->
+                                <isif condition="${pdict.productSearch.selectedFilters.length > 0}">
+                                    <div class="filter-bar">
+                                        <isinclude template="search/filterBar" />
+                                    </div>
+                                </isif>
+                            </div>
+
+                            <div class="plp-recommendation">
+                                <isif condition="${pdict.showRecommendation}">
+                                    <span class="carousel-title text-uppercase d-none">
+                                        <isif condition="${!empty(pdict.recommendationTitle)}">
+                                            <isprint value="${pdict.recommendationTitle}" encoding="on" />
+                                        <iselse/>
+                                            ${Resource.msg('label.recommendation.title', 'search', null)}
+                                            <isloop items="${pdict.breadcrumbs}" var="breadcrumb" status="loopState">
+                                                <isif condition="${loopState.last && breadcrumb.htmlValue}">
+                                                    <isprint value="${breadcrumb.htmlValue}" encoding="on" />
+                                                </isif>
+                                            </isloop>
+                                        </isif>
+                                    </span>
+
+                                    <isslot id="plp-recommendation" context="category"
+                                        description="plp recommendation slot" context-object="${pdict.category}" />
+                                </isif>
+                            </div>
+
+                            <!--- Product Grid --->
+                            <div class="row product-grid" itemtype="http://schema.org/SomeProducts" itemid="#product">
+                                <isinclude template="search/productGrid" />
+                            </div>
+                        </div>
+                    </div>
+                    <isif condition="${pdict.registryId}">
+                        <button type="button" class="show-all-registry-btn w-100" data-pid="${product.id}" data-url="${URLUtils.https('GiftRegistry-ShowRegistry')}">
+                            <img src="${URLUtils.staticURL('/images/svgIcons/registery-side-icon.svg')}" alt="CKC Icon"
+                                    class="tier-icon d-none d-lg-block" />
+                            <img src="${URLUtils.staticURL('/images/svgIcons/registery-mobile-side-icon.svg')}" alt="CKC Icon"
+                                    class="tier-icon d-block d-lg-none" />
+                        </button>
+                    </isif>
+                </isif>
+                <div class="no-search-results-page">
+                    <div class="no-search-results">
+                        <isif
+                            condition="${!pdict.productSearch.isCategorySearch && pdict.productSearch.productIds.length == 0}">
+                            <isinclude template="/search/noSearchResults" sf-toolkit="on" />
+                        </isif>
+                    </div>
+                </div>
+
+                <!-- No Results Page for applied filters -->
+                <div
+                    class="no-results-filters-recommendations-page ${(pdict.productSearch.productIds.length == 0 && pdict.productSearch.selectedFilters.length == 0 && pdict.productSearch
+                                                                   .isCategorySearch) ? '' : 'd-none'}">
+                    <div class="inner-container">
+                        <isinclude template="/search/noResultsFilters" />
+                    </div>
+                </div>
+
+            </div>
+            <!--- Content Grid --->
+            <div class="tab-pane container" id="content-search-results-pane" role="tabpanel"
+                aria-labelledby="articles-tab">
+                <div id="content-search-results" class="content-grid-header"></div>
+            </div>
+
+        </div>
+    </div>
+    <isif condition="${pdict.registryId}">
+        <isinclude template="product/giftRegistry/registryConfirmationModal" />
+    </isif>
+    <isinclude template="components/priceRequestModal" />
+    <div class="modal hw-action-modal existing-request-modal" id="allreadyhaveresponserequestprice">
+        <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#close-icon-black-2"></use>
+                    </svg>
+                </button>
+                <div class="modal-body">
+                    <p data-modal-name="allreadyhaveresponserequestprice" class="message-text">
+                        ${Resource.msg('request.price.customer.already.present', 'product', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<isif condition="${!pdict.noSearchResults}">
+    <div class="bottom-line"></div>
+    <isif condition="${pdict.plpBannerAssetID}">
+        <iscontentasset aid="${pdict.plpBannerAssetID}" />
+    </isif>
+    <iscontentasset aid="find-us-section" />
+    <iscontentasset aid="homepage-our-locations" />
+</isif>
+
+<isinclude template="/common/layout/svgicons/commonPLPSvgIcon" sf-toolkit="on" />
+<isif condition="${pdict.showTopCategories && pdict.productSearch.productIds.length > 0}">
+    <isinclude template="search/topCategories" sf-toolkit="on" />
+</isif>

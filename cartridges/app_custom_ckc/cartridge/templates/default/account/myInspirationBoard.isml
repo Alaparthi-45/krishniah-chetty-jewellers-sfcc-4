@@ -1,0 +1,137 @@
+<isset name="hasImages" value="${pdict.inspirationImages && pdict.inspirationImages.length > 0}" scope="page" />
+<isset name="atMaxLimit" value="${pdict.currentImageCount >= pdict.maxImagesLimit}" scope="page" />
+<isset name="existingFileNames" value="${pdict.existingFileNames}" scope="page" />
+<isset name="fileNamesArray" value="${existingFileNames.split(',')}" scope="page" />
+
+<isinclude template="common/layout/svgicons/commonAccountIcons" />
+
+<div class="my-inspiration-board-wrapper" data-delete-url="${URLUtils.url('Account-DeleteInspirationImage')}"
+    data-max-limit="${pdict.maxImagesLimit}" data-current-count="${pdict.currentImageCount}">
+    <div
+        class="my-inspiration-board-header my-inspiration-board-header-with-images d-flex flex-column justify-content-between align-items-start">
+        <div class="header-content d-flex flex-column align-items-start justify-content-between">
+            <h2 class="my-inspiration-board-title">${pdict.customerName}'s
+                ${Resource.msg('account.inspirationboard.gallery', 'account', null)}</h2>
+            <p class="my-inspiration-board-description">
+                ${Resource.msg('account.inspirationboard.gallery.description', 'account', null)}</p>
+        </div>
+        <div class="upload-section d-flex flex-column align-items-end w-100">
+            <isif condition="${atMaxLimit}">
+                <span class="upload-btn upload-btn-disabled">
+                    ${Resource.msg('account.inspirationboard.gallery.max.limit', 'account', null)}
+                </span>
+            <iselse/>
+                <isif condition="${hasImages}">
+                    <button type="button" id="open-upload-modal-btn" class="upload-btn btn ckc-button ckc-button-secondary">
+                        ${Resource.msg('account.inspirationboard.gallery.upload.button', 'account', null)}
+                    </button>
+                </isif>
+            </isif>
+        </div>
+    </div>
+    <isif condition="${hasImages}">
+        <iscomment>Image Grid Section - Masonry Layout</iscomment>
+        <div class="my-inspiration-board-body scroll-bar w-100" id="inspiration-gallery">
+            <div class="inspiration-images-masonry">
+                <isloop items="${fileNamesArray}" var="fileName" status="loopStatus">
+                    <div class="masonry-item" data-image-id="${fileName}">
+                        <div class="masonry-item-content">
+                            <img class="masonry-image w-100" src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY, null, 'customers/' + pdict.customerNo + '/Gallery/' + fileName)}"
+                                alt="Inspiration image"
+                                loading="${loopStatus.index < 6 ? 'eager' : 'lazy'}" decoding="async"
+                                fetchpriority="${loopStatus.index < 6 ? 'high' : 'low'}" />
+                            <div class="icon-group">
+                                <svg class="delete-icon" width="24" height="24" data-image-id="${fileName}">
+                                    <use xlink:href="#delete-trash-icon"></use>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+        </div>
+    <iselse/>
+        <iscomment>Empty State Section</iscomment>
+        <p class="no-items-text">${Resource.msg('account.inspirationboard.gallery.noitems', 'account', null)}</p>
+
+        <iscomment>Upload Form Section</iscomment>
+        <div class="my-inspiration-board-upload d-flex justify-content-center w-100">
+            <form class="upload-container w-100 d-flex flex-column align-items-center justify-content-center"
+                action="${URLUtils.url('Account-UploadInspirationImage')}" method="post" enctype="multipart/form-data">
+                <p class="upload-instructions text-center mb-3">
+                    ${Resource.msg('account.inspirationboard.gallery.upload.instructions', 'account', null)}</p>
+                <button type="button" for="inspiration-file-upload"
+                    class="btn ckc-button ckc-button-secondary upload-btn">${Resource.msg('account.inspirationboard.gallery.upload.button', 'account', null)}</button>
+                <input type="file" id="inspiration-file-upload" name="inspirationImage" accept=".jpg,.jpeg,.png" multiple />
+            </form>
+        </div>
+    </isif>
+
+    <iscomment>Upload Modal Popup</iscomment>
+    <div id="inspiration-upload-modal" data-backdrop="true" data-keyboard="true" aria-modal="true" class="modal p-0">
+        <div class="modal-dialog ckc-co-modal-dialog modal-dialog-centered m-0">
+            <div class="modal-content">
+                <svg class="modal-close-btn" id="close-upload-modal-btn" data-dismiss="modal" aria-label="Close"
+                    width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g class="SVGRepo_iconCarrier">
+                        <path d="M14.04 1.96L1.96 14.04M1.96 1.96L14.04 14.04" stroke="rgba(0, 0, 0, 0.79)"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                </svg>
+                <form class="modal-upload-form w-100" action="${URLUtils.url('Account-UploadInspirationImage')}"
+                    method="post" enctype="multipart/form-data">
+                    <div class="content-wrapper d-flex align-items-center justify-content-center flex-column">
+                        <p class="upload-instructions-modal">
+                            ${Resource.msg('account.inspirationboard.gallery.upload.instructions', 'account', null)}
+                        </p>
+                        <button type="button" for="inspiration-file-upload-modal" class="btn ckc-button ckc-button-secondary upload-inspiration-btn upload-btn">
+                            <span>${Resource.msg('account.inspirationboard.modal.upload.button', 'account', null)}</span>
+                        </button>
+                        <input type="file" class="d-none" id="inspiration-file-upload-modal" name="inspirationImage" data-file-size-error-msg="${Resource.msg('account.inspirationboard.modal.upload.file.size.error', 'account', null)}"
+                            accept=".jpg,.jpeg,.png" multiple />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Delete Inspiration image modal </iscomment>
+    <div class="modal fade remove-inspiration-image-modal" id="removeInspirationModal" tabindex="-1" role="dialog"
+        aria-labelledby="removeInspirationModalLabel">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <svg width="16" height="16" data-dismiss="modal" class="d-none d-lg-block">
+                    <use xlink:href="#close-11"></use>
+                </svg>
+                <div class="modal-header delete-confirmation-header">
+                    <h2 class="modal-title" id="removeInspirationModalLabel">
+                        ${Resource.msg('heading.remove.inspiration.image.confirmation.modal', 'account', null)}
+                    </h2>
+                    <span class="d-lg-none">
+                        <svg class="close-model-md-add-wishlist-modal" data-dismiss="modal" height="10" width="10">
+                            <use xlink:href="#close-icon-white-md-pis"></use>
+                        </svg>
+                    </span>
+                </div>
+                <div class="modal-body delete-confirmation-body">
+                    <p class="body-text">${Resource.msg('msg.remove.inspiration.image.confirmation.modal', 'account', null)}</p>
+                </div>
+                <div class="modal-footer d-flex">
+                    <button type="button" class="btn ckc-button-secondary ckc-button cart-delete-confirmation-btn"
+                        data-dismiss="modal">${Resource.msg('label.cancel', 'account', null)}</button>
+                    <button type="button" id="deleteInspirationImage" data-image-id=""
+                            data-delete-url="${URLUtils.url("Account-DeleteInspirationImage")}"
+                            class="btn ckc-button ckc-button-primary-red move-to-wishlist-btn" >
+                            ${Resource.msg('label.delete', 'account', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="uploadImageLabel" value="${Resource.msg('label.image.uploaded.successfully', 'account', null)}" />
+    <input type="hidden" id="deletionImageLabel" value="${Resource.msg('label.image.deleted.successfully', 'account', null)}" />
+    <input type="hidden" id="uploadErrorLabel" value="${Resource.msg('error.failed.to.upload.image', 'account', null)}" />
+    <input type="hidden" id="deletionErrorLabel" value="${Resource.msg('error.failed.to.delete.image', 'account', null)}" />
+    <input type="hidden" id="maximumImageLimitErrorLabel" value="${Resource.msgf('error.maximum.image.limit.reached', 'account', null, atMaxLimit)}" />
+</div>

@@ -1,0 +1,67 @@
+{
+    "name": "[CKC] Divider Image",
+    "description": "Image with Text and Image component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "dividerImage",
+            "name": "Divider Image Configurations",
+            "description": "Divider Image Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundColor",
+                    "name": "Background color",
+                    "type": "custom",
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    },
+                    "required": false
+                },
+                                {
+                    "id": "image",
+                    "name": "Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "description",
+                    "name": "Description",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionMaxWidth",
+                    "name": "Description max width (e.g. 600px)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionFontWeight",
+                    "name": "Description font weight (e.g. 400, 600, bold)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "markup",
+                    "required": false
+                },
+                {
+                    "id": "reverse",
+                    "name": "Reverse Layout",
+                    "type": "boolean",
+                    "default_value": false,
+                    "required": false
+                },
+                {
+                    "id": "bottomMargin",
+                    "name": "Bottom margin (e.g. 20px, 1rem)",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

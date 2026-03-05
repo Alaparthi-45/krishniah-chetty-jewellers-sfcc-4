@@ -1,0 +1,32 @@
+{
+  "name": "[CKC] Verical Tab Structure Layout",
+  "group": "ckc_layouts",
+  "attribute_definition_groups": [
+    {
+      "id": "basicConfiguration",
+      "name": "Basic Configuration",
+      "attribute_definitions": [
+        {
+          "id": "tabSectionTitle",
+          "name": "Tab Section Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "tabOneHeading",
+          "name": "Tab Heading Values",
+          "description": "Comma-separated values. Format: heading1, heading2 ...",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "region_definitions": [
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "component_type_exclusions": []
+    }
+  ]
+}

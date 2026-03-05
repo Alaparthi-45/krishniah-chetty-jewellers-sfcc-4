@@ -1,0 +1,103 @@
+.look-book-image-sec {
+    max-width: rem(1058);
+    padding: 0;
+
+    .row {
+        gap: rem(11) rem(5);
+        margin: 0;
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(13);
+        }
+
+        .half-width {
+            flex: 0 0 calc(50% - rem(2.5));
+
+            @include media-breakpoint-up(lg) {
+                flex: 0 0 calc(50% - rem(6.5));
+            }
+        }
+    }
+
+    .divider-card {
+        img {
+            width: 100%;
+        }
+    }
+}
+
+/* stylelint-disable-next-line selector-id-pattern */
+#lookBookCollections {
+    .main-heading {
+        @include media-breakpoint-up(lg) {
+            font-size: rem(56);
+            line-height: rem(76);
+            letter-spacing: rem(3.92);
+        }
+    }
+}
+
+.look-book-collection {
+    padding-inline: rem(30);
+
+    @include media-breakpoint-up(lg) {
+        padding-inline: rem(32);
+    }
+
+    .row {
+        gap: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(53) rem(74);
+            justify-content: center;
+        }
+
+        .col-lg-6 {
+            @include media-breakpoint-up(lg) {
+                flex: 0 0 calc(50% - rem(94));
+            }
+        }
+
+        .look-book-text {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(20);
+            line-height: rem(27);
+            letter-spacing: 0.4px;
+            color: $ckc-white-1;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                top: unset;
+                bottom: rem(24);
+                transform: translate(-50%, 0);
+                font-size: rem(32);
+                line-height: rem(43);
+                letter-spacing: 0.64px;
+            }
+        }
+    }
+}
+
+#lookbook {
+    .main-controls-wrapper {
+        bottom: rem(20) !important;
+
+        @include media-breakpoint-up(lg) {
+            bottom: rem(2) !important;
+        }
+    }
+
+    .carousel-indicators {
+        bottom: 0 !important;
+        margin-bottom: rem(6) !important;
+
+        @include media-breakpoint-up(lg) {
+            bottom: rem(52) !important;
+            margin-bottom: rem(6) !important;
+        }
+    }
+}

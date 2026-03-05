@@ -1,0 +1,18 @@
+.pd-button {
+    margin-top: rem(24);
+    padding-bottom: rem(10);
+
+    @include media-breakpoint-up(lg ) {
+        margin-top: rem(60);
+    }
+
+    .button-text {
+        min-width: rem(280);
+        line-height: rem(23);
+        width: 100%;
+
+        @include media-breakpoint-up(lg ) {
+            width: auto;
+        }
+    }
+}

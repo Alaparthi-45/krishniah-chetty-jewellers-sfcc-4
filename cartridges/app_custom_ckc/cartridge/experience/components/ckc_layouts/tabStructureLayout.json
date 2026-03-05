@@ -1,0 +1,79 @@
+{
+  "name": "[CKC] Tab Structure Layout",
+  "group": "ckc_layouts",
+  "attribute_definition_groups": [
+    {
+      "id": "basicConfiguration",
+      "name": "Basic Configuration",
+      "attribute_definitions": [
+        {
+          "id": "tabSectionTitle",
+          "name": "Tab Section Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "tabOneHeading",
+          "name": "Tab Heading Values",
+          "description": "Comma-separated values. Format: desktopID::mobileID",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "useSVGHeadings",
+          "name": "Use SVG Headings",
+          "description": "Render tab headings as SVG icons",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "svgWidths",
+          "name": "SVG Widths (Desktop)",
+          "description": "Comma-separated widths for desktop SVGs",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "svgHeights",
+          "name": "SVG Heights (Desktop)",
+          "description": "Comma-separated heights for desktop SVGs",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "svgWidthsMobile",
+          "name": "SVG Widths (Mobile)",
+          "description": "Comma-separated widths for mobile SVGs",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "svgHeightsMobile",
+          "name": "SVG Heights (Mobile)",
+          "description": "Comma-separated heights for mobile SVGs",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "hideContent",
+      "name": "Hide The Component",
+      "attribute_definitions": [
+        {
+          "id": "hide",
+          "name": "Hide Component",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": [
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "component_type_exclusions": []
+    }
+  ]
+}

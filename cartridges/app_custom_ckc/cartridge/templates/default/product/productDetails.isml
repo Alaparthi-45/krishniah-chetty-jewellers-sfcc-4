@@ -1,0 +1,291 @@
+<isinclude template="/components/modules" />
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/productDetail.js');
+        assets.addCss('/css/product/detail.css');
+        assets.addCss('/css/shareOption.css');
+        assets.addCss('/css/product/moreSwatchModal.css');
+        assets.addJs('/js/shareopt.js');
+        assets.addJs('/js/login.js');
+        assets.addJs('/js/weddingRegistry/addToRegistry.js');
+    </isscript>
+
+    <isinclude template="/common/layout/svgicons/commonPDPIcon" sf-toolkit="on" />
+
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isset name="isQuickView" value="${false}" scope="page" />
+    <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
+    <isobject object="${product.raw}" view="detail">
+        <div class="container product-detail product-wrapper ${!product.paperGold && !product.paperSilver ? 'normal-product' : 'paper-gold-n-paper-silver-product'}" data-pid="${product.id}" style="color: #1f1f33;"
+            data-Carttitle="${Resource.msg('Cart.title', 'common', null)}"
+            data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+            data-WishlistTile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+            data-RemoveLabel="${Resource.msg('wishlist.remove', 'common', null)}"
+            data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+            <input type="hidden" class="product-article-type" value="${pdict.product.raw.custom.articleType}" />
+            <input type="hidden" class="session-currency-code" value="${pdict.currencyCode}" />
+            <input type="hidden" class="session-locale-selected" value="${pdict.localeSelected}" />
+            <input type="hidden" class="pref-gift-voucher-article-type" value="${pdict.giftVoucherArticleType}" />
+            <input type="hidden" class="pref-paper-gold-article-type" value="${pdict.paperGoldArticleType}" />
+            <input type="hidden" class="pref-paper-silver-article-type" value="${pdict.paperSilverArticleType}" />
+            <input type="hidden" class="msg-gift-voucher-error" value="${Resource.msg('giftVoucher.non.in.error.message', 'checkout', null)}" />
+            <input type="hidden" class="msg-paper-gold-error" value="${Resource.msg('paperGold.non.in.error.message', 'checkout', null)}" />
+            <input type="hidden" class="msg-paper-silver-error" value="${Resource.msg('paperSilver.non.in.error.message', 'checkout', null)}" />
+            <input type="hidden" class="in-productlist" value="${pdict.inProductlist}" />
+
+                <isinclude template="search/components/plpBreadcrumbs" />
+            <div class="row product-gallery-pdp align-items-lg-end">
+                <!-- Product Images Carousel -->
+                <div class="image-carousel-wrapper col-lg-6">
+                    <isinclude template="product/components/imageCarousel" />
+                </div>
+                <!-- Product Details -->
+                <div class="product-details-right col-lg-6">
+                    <!-- Product Name -->
+                    <div class="row">
+                        <div class="col">
+                            <p class="product-name product-first-name">${product.titleDescription}</p>
+                            <div class="product-child d-flex align-items-center">
+                                <p class="product-childthemedescription text-uppercase">${product.childThemeDescription}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="share-btn d-flex align-items-center">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <button type="button" class="btn" data-toggle="modal"
+                                data-target="#staticBackdrop">
+                                <svg width="15" height="17">
+                                    <use xlink:href="#share-icon" class="d-lg-block"></use>
+                                </svg>
+                            </button>
+                            <isinclude url="${URLUtils.url('Product-Wishliststatus' , 'pid', product.id)}" sf-toolkit="on" />
+                        </div>
+                    </div>
+
+
+                    <isif condition="${pdict.isCustomizable}">
+                        <div class="customize-order-container">
+                            <div class="customize-form-border"></div>
+                            <p class="customize-jewellery">${Resource.msg('lets.customize.your.jewellery','forms',null)}</p>
+                            <div class="jewel-type-purity-weight-container row">
+                                <span class="jewel-type-wrap col-4 col-lg-auto">
+                                    <div class="d-flex flex-column flex-lg-row">
+                                        <span class="jewel-type">${Resource.msg('jewel-type','forms',null)}</span><span class="jewel-value">${product.JewelType}</span>
+                                    </div>
+                                </span>
+                                <span class="purity-wrapper col-4 col-lg-auto">
+                                    <div class="d-flex flex-column flex-lg-row">
+                                        <span class="purity">${Resource.msg('purity','forms',null)}</span><span class="purity-value">${pdict.product.metalPurity.displayValue}</span>
+                                    </div>
+                                </span>
+                                <span class="gross-weight-wrapper col-4 col-lg-auto">
+                                    <div class="d-flex flex-column flex-lg-row">
+                                        <span class="gross-weight">${Resource.msg('gross-weight','forms',null)}</span><span class="gross-weight-value">${product.grossItemWeight} ${Resource.msg('grams','forms',null)}</span>
+                                    </div>
+                                </span>
+                            </div>
+                            <isinclude template="/customizeOrder/customizeOrder" sf-toolkit="on" />
+                        </div>
+                    </isif>
+                   
+
+                    <isset name="itemValue" value="${pdict.product.price.sales.value}" scope="page" />
+                    <isif condition="${(itemValue < pdict.priceRequestThreshold && pdict.currencyCode === 'INR') || ((itemValue < pdict.priceRequestThreshold) || (!pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR'))}">
+                        <div class="prices price-and-pricebreakup align-items-center p-0 ${pdict.isCustomizable ? 'd-none' : 'd-flex d-lg-flex justify-content-lg-between'}">
+                            <isset name="price" value="${product.price}" scope="page" />
+                            <isinclude template="product/components/pricing/main" />
+                        <div class="pricedetails-section d-lg-inline d-none">
+                            <isif condition="${!product.giftVoucher}">
+                                <span id="price-details" class="price-details d-flex align-items-center">
+                                    <span>${Resource.msg('label.price.details', 'product', null)}</span>
+                                    <svg width="16" height="16">
+                                        <use xlink:href="#caret-right"></use>
+                                    </svg>
+                                </span>
+                            </isif>
+                        </div>
+                            <!-- Quantity Drop Down Menu -->
+                            <isif
+                                condition="${(pdict.productAvailabilityDetails.productAvailabilityMessage !== 'Available') && (!pdict.productAvailabilityDetails.isProductPerpetual)}">
+                                <span class="availability sold-out">
+                                    ${!empty(pdict.productAvailabilityDetails.productAvailabilityMessage) ? pdict.productAvailabilityDetails.productAvailabilityMessage : Resource.msg(
+                                    'label.sold.out', 'common', null)}
+                                </span>
+                            <iselse/>
+                                <isset name="productPerpetualMaxPurchaseQty" value="${pdict.productAvailabilityDetails.productPerpetualMaxPurchaseQty}" scope="page"/>
+                                <isset name="minPurchaseQuantity" value="${product.minPurchaseQuantity}" scope="page" />
+                                <isset name="ATS" value="${pdict.productAvailabilityDetails.availableToSell}" scope="page" />
+                                    <div class="attribute quantity ${((ATS === minPurchaseQuantity) ||(productPerpetualMaxPurchaseQty === minPurchaseQuantity) || ATS === minPurchaseQuantity ? 'd-none' : '')}">
+                                        <isinclude template="product/components/quantity" />
+                                    </div>
+                            </isif>
+                        </div>
+                        <div class="price-details-section ${pdict.isCustomizable ? 'd-none' : 'd-lg-none d-inline-block'}">
+                            <isif condition="${!product.giftVoucher && !product.paperGold && !product.paperSilver}">
+                                <span id="price-details" class="price-details d-flex align-items-center">
+                                    <span>${Resource.msg('label.price.details', 'product', null)}</span>
+                                    <svg width="18" height="18">
+                                        <use xlink:href="#caret-right"></use>
+                                    </svg>
+                                </span>
+                            </isif>
+                        </div>
+                    </isif>
+                    <input type="hidden" id="limit-msg" value="${Resource.msgf('label.max.quantity.limit.exceeded', 'common', null, pdict.productAvailabilityDetails.availableToSell)}">
+                    <input type="hidden" id="warning-msg" value="${Resource.msg('label.quantity.limit.exceeded', 'common', null)}">
+                    <div class="ckc-max-limit-message warning-msg d-none"></div>
+
+                    <!-- Check Delivery availability-->
+
+                    <isif condition="${!product.giftVoucher && !product.paperGold && !product.paperSilver && pdict.productAvailabilityDetails.productAvailabilityMessage === 'Available'}">
+                        <div class='delivery-check-section  ${pdict.isCustomizable ? 'd-none' : ''}'>
+
+                            <isinclude url="${URLUtils.url('Serviceability-Show', 'productId', pdict.product.id)}" sf-toolkit="on" />
+                        </div>
+                    </isif>
+
+                     <!-- Product Availability -->
+                    <isinclude template="product/components/productAvailability" />
+
+                    <div class="attributes">
+                        <!-- Attributes and Quantity -->
+                        <isinclude template="product/components/mainAttributes" />
+
+                        <isset name="isBundle" value="${false}" scope="page" />
+                        <isset name="loopState" value="${{count: 1}}" scope="page" />
+                        <isif condition="${!pdict.isCustomizable && product.variationAttributes}">
+                            <div class="attribute-wrapper row justify-content-between">
+                                <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                    <div class="wrapper ${attr.swatchable ? 'swatchable-atrribute-wrapper' : ''}">
+                                        <isinclude template="product/components/variationAttribute" />
+                                    </div>
+                                </isloop>
+                            </div>
+                        </isif>
+
+                        <isif condition="${pdict.sizeGuideProductId && itemValue < pdict.priceRequestThreshold}">
+                            <button class="btn size-guide-btn d-none d-lg-flex align-items-center justify-content-center text-capitalize" data-toggle="modal" data-target="#sizeGuideModal">
+                                ${Resource.msg('label.find.your.ring.size.btn', 'productTile', null)}
+                                <svg width="16" height="16" class="right-arrow">
+                                    <use xlink:href="#caret-right"></use>
+                                </svg>
+                            </button>
+                            <button class="btn size-guide-btn w-100 d-flex justify-content-between  text-capitalize d-lg-none" data-toggle="modal" data-target="#sizeGuideModal">
+                                ${Resource.msg('label.size.guide.btn', 'productTile', null)}
+                                <svg width="16" height="16">
+                                    <use xlink:href="#caret-right"></use>
+                                </svg>
+                            </button>
+                        </isif>
+                    </div>
+                    <!-- Size Chart -->
+                    <isif condition="${product.variationAttributes && product.sizeChartId}">
+                        <div class="row">
+                            <div class="size-chart col-12">
+                                <isinclude template="product/components/sizeChart" />
+                            </div>
+                        </div>
+                    </isif>
+                    
+                    <isif condition="${pdict.productOrderable === false}">
+                        <iscontentasset aid="coinNotAvailable" />
+                    </isif>
+                    <isset name="isCustomizable" value="${pdict.isCustomizable}" scope="page" />
+                    <isif condition="${(!product.paperGold && !product.paperSilver) || session.currency.currencyCode === 'INR'}">
+                        <isinclude url="${URLUtils.url('Product-PDPButtonActions', 'pid', product.id, 'isCustomizable', isCustomizable)}" sf-toolkit="on" />
+                    <iselse/>
+                        <isset name="restrictionMsg" value="${product.paperGold ? Resource.msg('paperGold.details.subheading', 'product', null) : (product.paperSilver ? Resource.msg('paperSilver.details.subheading', 'product', null) : '')}" scope="page" />
+                        <input type="hidden" class="product-restriction-message" name="" value="${restrictionMsg}"/>
+                    </isif>
+
+                    <!-- Bulk Order text -->
+                    <isif condition="${pdict.enableBulkOrder && product.isBulkOrderEligible && itemValue < pdict.priceRequestThreshold}">
+                        <iscontentasset aid="bulk-order-details" />
+                    </isif>
+                    <!-- Enquire Button and Modal -->
+                    <div class="col-12 pdp-enquire-section p-0">
+                        <isinclude template="product/components/enquireButton" />
+                    </div>
+
+                    <!-- loyalty points CTA -->
+                    <isif condition="${itemValue < pdict.priceRequestThreshold}">
+                        <div class="reward-points">
+                            <isinclude template="product/components/loyaltyPointsCTA" />
+                        </div>
+                    </isif>
+
+                    <!-- Applicable Promotions -->
+                    <div class="row d-none">
+                        <div class="col-12 promotions">
+                            <isinclude template="product/components/promotions" />
+                        </div>
+                    </div>
+                    <isinclude template="product/components/tryAtSection" />
+                    <isinclude template="product/components/descriptionAndDetails" />
+                </div>
+
+                <iscontentasset aid="terms-n-conditions-modal" />
+                <isinclude template="product/shareOptions" sf-toolkit="on" />
+                <isinclude template="product/components/enquireFormModal" />
+                <isinclude template="product/components/rewardPointsModal" />
+                <isinclude url="${URLUtils.url('Product-SizeGuide', 'pid', product.id)}" />
+                <isif condition="${product.isBulkOrderEligible === true && pdict.enableBulkOrder == true}">
+                    <isinclude url="${URLUtils.url('Product-FormBulkOrder', 'pid', product.id)}" />
+                </isif>
+                <div id="tryAtShowroomModalContainer">
+                    <!-- Empty modal container (content will be injected here) -->
+                </div>
+                <input type="hidden" id="tryAtShowroomHolidaysData" value='${JSON.stringify(pdict.tryAtShowRoomHolidays)}' />
+                <input type="hidden" id="tryAtHomeHolidaysData" value='${JSON.stringify(pdict.tryAtHomeHolidays)}' />
+                <div id="appointmentDetailsContainer">
+                    <!-- Empty modal container (content will be injected here) -->
+                </div>
+                <div id="tryAtHomeAlreadyBooked">
+                    <!-- Empty modal container (content will be injected here) -->
+                </div>
+                <isinclude template="product/components/tryAtShowRoom/tryAtShowroomConfirmationModal" />
+
+            </div>
+            <isset name="loopState" value="${{count: 1}}" scope="page" />
+            <isinclude template="product/components/productRecommendations" />
+        </div>
+
+        <div>
+                <isslot id="cts-recommendations-m" description="Complete the set products" context="global" context-object="${pdict.product.raw}" />
+        </div>
+
+        <isinclude url="${URLUtils.url('Product-StoneFacts', 'pid', product.id)}" />
+        <isif condition="${pdict.product.price.sales.value >= pdict.priceRequestThreshold}">
+            <isinclude template="components/priceRequestModal" />
+        </isif>
+    </isobject>
+    <!-- Modal -->
+    <div class="wishlist-modal fade modal" id="modallogin" tabindex="-1" aria-labelledby="loginModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-uppercase" id="wishlistLoginModalLabel">Login or Sign Up</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-content-body">
+                    <isinclude template="account/components/loginForm" />
+                    <div class="mt-3 text-center">
+                        <a href="${URLUtils.https('Login-Show')}"
+                            class="btn btn-block ckc-button ckc-button-primary-red text-uppercase">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <isif condition="${product.tryAtHome && pdict.currentLocale.country === 'IN'}">
+        <isinclude url="${URLUtils.url('TryAtHome-Show')}" />
+    </isif>
+    <isif condition="${pdict.productAvailabilityDetails.productAvailabilityMessage === 'Available'}">
+        <isinclude url="${URLUtils.url('Product-StickyRow', 'pid', product.id, 'isCustomizable', pdict.isCustomizable)}" sf-toolkit="on" />
+    </isif>
+    <isinclude template="product/components/moreSwatchModal" />
+</isdecorate>

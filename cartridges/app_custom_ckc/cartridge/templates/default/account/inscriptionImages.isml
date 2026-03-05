@@ -1,0 +1,17 @@
+<isif condition="${pdict.customer && pdict.customer.profile && pdict.customer.profile.custom.inscriptionFileNames}">
+    <isset name="fileNames" value="${pdict.customer.profile.custom.inscriptionFileNames.split(',')}" scope="page" />
+    <isset name="customerNo" value="${pdict.customer.profile.customerNo}" scope="page" />
+    
+    <isloop items="${fileNames}" var="fileEntry" status="loopStatus">
+        <isif condition="${fileEntry && fileEntry.trim() !== ''}">
+            <isset name="parts" value="${fileEntry.split('|')}" scope="page" />
+            <isset name="productId" value="${parts.length > 1 ? parts[0] : ''}" scope="page" />
+            <isset name="fileName" value="${parts.length > 1 ? parts[1] : fileEntry}" scope="page" />
+            
+            <img class="inscription-img mb-0" 
+                 alt="${fileName}" 
+                 src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY, null, 'customers/' + customerNo + '/Inscription/' + productId + '/' + fileName.trim())}" 
+                 title="${fileName}" />
+        </isif>
+    </isloop>
+</isif>

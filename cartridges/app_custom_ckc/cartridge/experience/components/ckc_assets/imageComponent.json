@@ -1,0 +1,38 @@
+{
+  "name": "[CKC] Image Component",
+  "description": "This is an image component",
+  "group": "ckc_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "ITCImage",
+      "attribute_definitions": [
+        {
+          "id": "desktopImage",
+          "name": "Desktop Image",
+          "type": "image",
+          "required": true
+        },
+        {
+          "id": "mobileImage",
+          "name": "Mobile Image",
+          "type": "image",
+          "required": false
+        },
+        {
+          "id": "alt",
+          "name": "Alt Text",
+          "description": "The image alt text shown by the component.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "imageLink",
+          "name": "Image Link",
+          "type": "url",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

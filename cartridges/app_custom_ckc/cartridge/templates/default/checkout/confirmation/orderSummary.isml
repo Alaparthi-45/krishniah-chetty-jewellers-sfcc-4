@@ -1,0 +1,149 @@
+    <isinclude template="/common/layout/svgicons/commonCheckoutIcons" sf-toolkit="on" />
+    <div class="cart-order-summary w-100">
+        <p class="order-summary-header m-0">${Resource.msg('order.summary', 'cart', null)}</p>
+        <isset name="totals" value="${pdict.totals}" scope="page" />
+
+        <isif condition="${pdict.totals.productSavings && pdict.totals.productSavings.amount.value > 0}">
+            <div class="saving-plan">
+                <div class="order-summary-saving justify-content-center d-none d-lg-flex flex-wrap">
+                    <span class="order-summary-saving-text"> ${Resource.msg('label.you.saved', 'cart', null)} </span>
+                    <span class="saving-text d-inline-block"> <isprint value="${pdict.totals.productSavings.amount}"/> </span>
+                    <span class="order-summary-saving-text">${Resource.msg('label.you.saved.on.purchase', 'cart', null)} </span>
+                </div>
+            </div>
+        </isif>
+        <div class="order-summary-content">
+            <div class="order-summary-top">
+                <iscomment> <div class="order-summary-total d-flex justify-content-between">
+                    <span class="col-6 heading p-0">Total</span>
+                    <span class="col-6 value p-0">
+                        <isprint value="${totals.totalAdjustmentAmount}" /></span>
+                </div> </iscomment>
+                <div class="order-summary-total d-flex justify-content-between">
+                    <span class="heading col-6 p-0">${Resource.msg('label.sub.total', 'cart', null)}</span>
+                    <span class="value col-6 p-0 text-nowrap"><isprint value="${pdict.totals.orderSubTotalBeforeCustomAdjustments}" /></span>
+                </div>
+                <isif condition="${totals.rateProtectionAdjustments}">
+                    <isloop items="${totals.rateProtectionAdjustments}" var="adjustment">
+                        <div class="order-summary-item rpp">
+                            <span class="col-6 label p-0">${adjustment.description}<sup
+                                    class="summary-prefix">${Resource.msg('label.trade.mark', 'cart', null)}</sup>
+                                <p class="sub-label m-0">${Resource.msg('label.plan.no', 'cart', null)} ${adjustment.externalAdjustmentId}</p>
+                            </span>
+                            <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${dw.value.Money(adjustment.amountApplied, session.currency.currencyCode)}" /></span>
+                        </div>
+                    </isloop>
+                </isif>
+                <isif condition="${totals.rppGSTAdjustments}">
+                    <isloop items="${totals.rppGSTAdjustments}" var="gstAdjustment">
+                        <div class="order-summary-item rpp-gst">
+                            <span class="col-6 label p-0">${gstAdjustment.description}<sup
+                                    class="summary-prefix">${Resource.msg('label.trade.mark', 'cart', null)}</sup> ${Resource.msg('label.gst', 'cart', null)}
+                            </span>
+                            <span class="col-6 value p-0"><isprint value="${dw.value.Money(gstAdjustment.taxAmount, session.currency.currencyCode)}" /></span>
+                        </div>
+                    </isloop>
+                </isif>
+                <isif condition="${totals.erpDiscountOverrideAdjustments}">
+                    <isloop items="${totals.erpDiscountOverrideAdjustments}" var="adjustment">
+                        <div class="order-summary-item erp-override-product-promotion">
+                            <span class="col-6 label p-0">${adjustment.description}<p class="sub-label m-0">${Resource.msg('label.product.id', 'cart', null)} ${adjustment.productID}</p>
+                            </span>
+                            <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${dw.value.Money(adjustment.amountApplied, session.currency.currencyCode)}" /></span>
+                        </div>
+                    </isloop>
+                </isif>
+                <isif condition="${totals.discountVoucherAdjustments}">
+                    <isloop items="${totals.discountVoucherAdjustments}" var="adjustment">
+                        <div class="order-summary-item ppa-remove discount-voucher" id="voucher-${adjustment.externalAdjustmentId}">
+                            <span class="col-6 label p-0">${adjustment.description}
+                                <p class="sub-label m-0">${Resource.msg('label.voucher.no', 'cart', null)} ${adjustment.externalAdjustmentId}</p>
+                            </span>
+                            <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${dw.value.Money(adjustment.amountApplied, session.currency.currencyCode)}" /></span>
+                        </div>
+                    </isloop>
+                </isif>
+                <iscomment> CKCJ </iscomment>
+                <isif condition="${totals.loyalitySummary.CKCJ != null && totals.loyalitySummary.CKCJ.loyaltyAppliedPoints > 0}">
+                    <div class="order-summary-item loyalty-ckcj">
+                        <span class="col-6 label p-0">${Resource.msg('ckcj.loyality.label', 'cart', null)}<sup class="summary-prefix">${Resource.msg('label.trade.mark', 'cart', null)}</sup>
+                            <p class="sub-label m-0">${Resource.msg('label.loyality.points', 'cart', null)}</p>
+                        </span>
+                        <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${dw.value.Money(Number(totals.loyalitySummary.CKCJ.loyaltyAppliedPoints.toFixed(0)), session.currency.currencyCode)}"/> </span>
+                    </div>
+                </isif>
+
+                <iscomment> CKCS </iscomment>
+                <isif condition="${totals.loyalitySummary.CKCS != null && totals.loyalitySummary.CKCS.loyaltyAppliedPoints > 0}">
+                    <div class="order-summary-item loyalty-ckcs">
+                        <span class="col-6 label p-0">${Resource.msg('ckcs.loyality.label', 'cart', null)}<sup class="summary-prefix">™</sup>
+                            <p class="sub-label m-0">${Resource.msg('label.loyality.points', 'cart', null)}</p>
+                        </span>
+                        <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${dw.value.Money(Number(totals.loyalitySummary.CKCS.loyaltyAppliedPoints.toFixed(0)), session.currency.currencyCode)}"/> </span>
+                    </div>
+                </isif>
+                <isif condition="${totals.myDayDiscountSummary && totals.myDayDiscountSummary.myDayTotalDiscountAmount && totals.myDayDiscountSummary.myDayTotalDiscountAmount.value > 0}">
+                    <div class="order-summary-item myday">
+                        <span class="col-6 discount p-0">${Resource.msg('label.display.myday.voucher', 'cart', null)}
+                            <iscomment><p class="sub-label m-0">Valid Till: <isprint value="${totals.myDayDiscountSummary.validTill}" /></p> </iscomment>
+                        </span>
+                        <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${totals.myDayDiscountSummary.myDayTotalDiscountAmount}" /></span>
+                    </div>
+                </isif> 
+
+            <!-- Coupon Discount --> 
+            <isif condition="${totals.ecomCouponAdjustmentAmount}">
+                <isloop items="${totals.ecomCouponAdjustmentAmount}" var="discount">
+                    <div class="order-summary-item coupon-adjustment" id="coupon-${adjustment.externalAdjustmentId}">
+                        <span class="col-6 label p-0">
+                            ${discount.description}
+                            <p class="sub-label m-0">
+                                ${Resource.msg('label.promo.code', 'cart', null)} ${discount.externalAdjustmentId}
+                            </p>
+                        </span>
+                        <span class="col-6 value p-0">
+                            <span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span>
+                            <isprint
+                                value="${dw.value.Money(discount.amountApplied, session.currency.currencyCode)}" />
+                        </span>
+                    </div>
+                </isloop>
+            </isif>
+        </div>
+        <isinclude template="checkout/confirmationTotals" />
+    </div>
+
+    <div class="order-checkout d-lg-none d-flex align-items-center">
+        <isif condition="${pdict.totals.productSavings && pdict.totals.productSavings.amount.value > 0}">
+            <div class="saving-section order-saving-section d-flex">
+                <span class="saving-text p-0">${Resource.msg('label.you.saved', 'cart', null)}
+                <span class="d-inline-block"><isprint value="${pdict.totals.productSavings.amount}" /></span>
+                    </span>
+                <span class="saving-text p-0"> <isprint value="${pdict.totals.productSavings.percentage}" /> ${Resource.msg('label.percentage.saved', 'cart', null)}</span>
+            </div>
+        </isif>
+        <div class="see-order-summarybtn">
+            <span class="seeordersummary p-0">${Resource.msg('label.order.summary', 'cart', null)}</span>
+            <svg class="arrow-right" width="11" height="11">
+                <use xlink:href="#see-ordersummary"></use>
+            </svg>
+        </div>
+    </div>
+    <div class="cart-checkout-buttons d-flex flex-row justify-content-between align-items-center">
+        <div class="row order-summary-item m-0 d-lg-none d-flex flex-column">
+            <div class="checktotalprice p-0">
+                <p class="text-right grand-total remove-space">${pdict.totals.grandTotal}</p>
+            </div>
+            <div class="checktotallabel p-0">
+                <p class="m-0">${Resource.msg('label.estimatedtotal.order.confirmation', 'cart', null)}</p>
+            </div>
+        </div>
+        <div class="d-lg-none">
+            <a href="${URLUtils.https('Checkout-Begin')}"
+                class="btn-block ckc-button-primary-red btn-n ckc-button d-flex justify-content-center align-items-center checkbtn proceed-to-checkout-btn ${pdict.valid.error ? 'disabled' : ''}"
+                role="button" data-action-url="${URLUtils.https('Cart-Get')}">
+                ${Resource.msg('button.continue.shopping', 'cart', null)}
+            </a>
+        </div>
+    </div>
+</div>

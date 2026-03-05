@@ -1,0 +1,493 @@
+.cart-page,
+.checkout-page {
+    .cartbannner-container,
+    .checkout-summary-details {
+        .cart-order-summary {
+            border-radius: rem(12);
+            background-color: $ckc-black-1;
+            overflow: hidden;
+            box-shadow: 0 rem(2) rem(6) $ckc-black-6;
+            margin: rem(20) 0 rem(66) 0;
+
+            .order-summary-header {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-mediumbold-font;
+                background: $ckc-black-1;
+                font-size: rem(16);
+                color: $ckc-white-1;
+                line-height: rem(24);
+                letter-spacing: 0;
+                padding: rem(12);
+
+                @include media-breakpoint-up(lg) {
+                    margin: 0;
+                    padding: rem(14) rem(34);
+                    font-size: rem(18);
+                    line-height: rem(25);
+
+                }
+            }
+
+            .saving-plan {
+                background-color: $ckc-black-1;
+
+                .order-summary-saving {
+                    background: $ckc-grey-61;
+                    border-radius: rem(12) rem(12) 0 0;
+                    padding: rem(8) rem(20) rem(18) rem(12);
+                    margin-bottom: rem(-11);
+                    gap: 0 rem(8);
+
+                    .saving-text,
+                    .saving-percent {
+                        color: $ckc-green-3;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(14);
+                        line-height: rem(20);
+                        letter-spacing: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(22);
+                        }
+                    }
+
+                    .order-summary-saving-text{
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(21);
+                        color: $ckc-black-1;
+                    }
+                }
+            }
+
+            .order-summary-content {
+                padding: 0 rem(12);
+                background-color: $ckc-white-1;
+                border-radius: rem(12) rem(12) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(18) rem(13) rem(9) rem(13);
+                }
+
+                .order-summary-top {
+                    border-bottom: rem(1) dashed $ckc-black-4;
+                    background-color: $ckc-white-1;
+                    padding-bottom: rem(16);
+
+                    @include media-breakpoint-up(lg) {
+                        padding-bottom: rem(17);
+                    }
+
+                    .order-summary-total {
+                        padding: rem(16) 0 rem(7);
+
+                        @include media-breakpoint-up(lg) {
+                            padding: 0 0 rem(8);
+                        }
+
+                        .heading,
+                        .value {
+                            color: $ckc-black-1;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(14);
+                            line-height: rem(21);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(18);
+                                line-height: rem(22);
+                            }
+                        }
+
+                        .value {
+                            display: flex;
+                            justify-content: end;
+                            align-items: center;
+                        }
+                    }
+
+                    .order-summary-item {
+                        display: flex;
+                        justify-content: space-between;
+                        padding: rem(8) 0;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(8) 0;
+                        }
+
+                        .label,
+                        .value,
+                        .discount {
+                            margin-bottom: 0 !important;
+                            color: $ckc-black-33;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(14);
+                            line-height: rem(21);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(16);
+                                line-height: rem(24);
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                            }
+
+                            .sub-label {
+                                display: block;
+                                font-size: rem(10);
+                                line-height: rem(11);
+                                font-weight: $ckc-medium-font;
+                                color: $ckc-black-9;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(11);
+                                    line-height: rem(14);
+                                }
+                            }
+                        }
+
+                        .summary-prefix {
+                            color: $ckc-black-33;
+                            font-size: rem(7);
+                            line-height: rem(7);
+                            font-weight: $ckc-medium-font;
+                            top: rem(-9.5);
+                        }
+
+                        .value {
+                            color: $ckc-black-22;
+                            display: flex;
+                            justify-content: end;
+                            align-items: center;
+                        }
+
+                        .discount {
+                            font-weight: $ckc-medium-font;
+                        }
+                    }
+                }
+
+                .order-summary-bottom {
+                    background-color: $ckc-white-1;
+                    padding: rem(16) 0 rem(16);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(10) 0 0;
+                    }
+
+                    .order-summary-subtotal {
+                        padding: rem(7) 0;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(8) 0;
+                        }
+
+                        .label,
+                        .value {
+                            color: $ckc-black-1;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(14);
+                            line-height: rem(21);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(18);
+                                line-height: rem(22);
+                            }
+                        }
+
+                        .value {
+                            display: flex;
+                            justify-content: end;
+                            align-items: center;
+                        }
+                    }
+
+                    .order-summary-item {
+                        display: flex;
+                        justify-content: space-between;
+                        padding: rem(7) 0;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(8) 0;
+                        }
+
+                        .label,
+                        .value {
+                            margin-bottom: 0 !important;
+                            color: $ckc-black-33;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(14);
+                            line-height: rem(21);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(16);
+                                line-height: rem(24);
+                            }
+
+                            &.confirmation-total-label,
+                            &.confirmation-shipping-value,
+                            &.confirmation-total-value{
+                                color: $ckc-green-4;
+                            }
+
+                            .sub-label {
+                                display: block;
+                                font-size: rem(10);
+                                line-height: rem(11);
+                                font-weight: $ckc-medium-font;
+                                color: $ckc-black-9;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(11);
+                                    line-height: rem(14);
+                                }
+                            }
+                        }
+
+                        .value {
+                            font-weight: $ckc-semibold-font;
+                            display: flex;
+                            justify-content: end;
+                            align-items: center;
+                        }
+
+                        .checktotal {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(18);
+                            line-height: rem(27);
+                            letter-spacing: 0;
+                            color: $ckc-black-1;
+
+                            .grand-total  {
+                                font-weight: $ckc-mediumbold-font;
+                            }
+                        }
+
+                        .order-checktotal {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(20);
+                            line-height: rem(16);
+                            letter-spacing: 0;
+                            color: $ckc-black-1;
+                            @include media-breakpoint-up(lg){
+                                margin-top: rem(8);
+                            }
+
+                            .order-grand-total  {
+                                font-weight: $ckc-mediumbold-font;
+                                @include media-breakpoint-up(lg){
+                                    margin-top: rem(8);
+                                }
+                            }
+                        }
+                    }
+
+                    .confiramtion-total-wrapper{
+                        border-top: rem(1) dashed $ckc-black-4;
+                    }
+                }
+            }
+
+            .checkout-btn {
+                background-color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    background-color: $ckc-white-1;
+                    padding: rem(8) rem(19) rem(20);
+                    align-items: center;
+                    margin-top: rem(-1);
+                }
+
+                .button-space {
+                    padding: rem(6) rem(20);
+                    text-align: center;
+                    letter-spacing: rem(1.8);
+
+                    @include media-breakpoint-up (lg) {
+                        padding: rem(10.5);
+                        font-size: rem(12);
+                    }
+
+                    @include media-breakpoint-up (xl) {
+                        padding: rem(6);
+                        font-size: rem(18);
+                    }
+                }
+            }
+
+            .cart-checkout-buttons {
+                padding: rem(16) rem(12);
+                position: fixed;
+                bottom: rem(-1);
+                background-color: $ckc-black-1;
+                width: 100%;
+                z-index: 15;
+                left: 0;
+                border-radius: rem(12) rem(12) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                }
+
+                .checkbtn {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(16);
+                    line-height: rem(20);
+                    letter-spacing: rem(1.6);
+                    padding: rem(9.5) rem(39);
+                }
+
+                .checktotalprice {
+                    font-family: $ckc-quicksand-font;
+                    color: $ckc-white-1;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(22);
+                    line-height: rem(33);
+                    letter-spacing: 0;
+                    text-align: right;
+                }
+
+                .checktotallabel {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    color: $ckc-grey-62;
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    letter-spacing: 0;
+                }
+            }
+
+            .order-checkout {
+                position: fixed;
+                bottom: rem(74);
+                background-color: $ckc-grey-61;
+                width: 100%;
+                padding: rem(8) rem(16) rem(22) rem(12);
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: rem(-7);
+                border-radius: rem(12) rem(12) 0 0;
+                color: $ckc-black-1;
+                z-index: 14;
+                left: 0;
+
+                .order-saving-section{
+                    gap: 0 rem(10);
+                    flex-wrap: wrap;
+                    width: 50%;
+                }
+
+                .saving-text {
+                    color: $ckc-green-3;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    letter-spacing: 0;
+                }
+
+                .see-order-summarybtn {
+                    cursor: pointer;
+                    padding: 0;
+                    line-height: 0;
+                    margin-left: auto;
+
+                    .seeordersummary {
+                        margin-right: rem(15);
+                    }
+
+                    .arrow-right {
+                        padding-top: rem(3);
+                    }
+                }
+
+                .seeordersummary {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(12);
+                    line-height: rem(24);
+                    letter-spacing: 0;
+                    color: $ckc-black-1;
+                }
+            }
+
+            .custom-zindex {
+                z-index: 1050;
+
+                @include media-breakpoint-up(lg) {
+                    z-index: 0;
+                }
+            }
+
+            .remove-space {
+                margin: 0 !important;
+            }
+        }
+
+        .cart-voucher-section {
+            margin-top: rem(16);
+
+            .cart-myday-discount {
+                .voucher-details {
+                    padding: rem(16) rem(20) rem(23) rem(12);
+                    top: 0;
+                    cursor: pointer;
+
+                    @include media-breakpoint-up(lg){
+                        gap: rem(60);
+                        padding: rem(16) rem(12) rem(23) rem(12);
+                    }
+
+                    .voucher-content {
+                        width: 100%;
+
+                        .voucher-title {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(22);
+                            line-height: rem(29);
+                            letter-spacing: 0;
+                            text-transform: uppercase;
+                            margin-bottom: rem(8);
+                            color: $ckc-white-1;
+                        }
+
+                        .voucher-subtitle {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(16);
+                            line-height: rem(24);
+                            letter-spacing: 0;
+                            border-top: rem(1) solid $ckc-grey-63;
+                            padding-top: rem(3);
+                            color: $ckc-white-1;
+                        }
+
+                    }
+
+                    .my-day-add-btn {
+                        padding: rem(12) rem(16);
+                        border-radius: 50%;
+                        align-self: center;
+                        background-color: $ckc-black-11;
+                        border: none;
+                        cursor: pointer;
+                        width: rem(40);
+                    }
+                }
+            }
+        }
+    }
+}

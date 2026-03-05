@@ -1,0 +1,372 @@
+<iscomment> Personal Details </iscomment>
+<div class="form-group-wrapper-container">
+    <p class="form-group-label">${Resource.msg('loyalty.section.personal.Details.label', 'loyalty', null)}</p>
+
+    <div class="form-group-wrapper row-container row">
+
+        <iscomment> Title and Firstname </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="first-name-title-wrapper d-flex align-items-center fields-wrapper">
+                <div class="title-section">
+                    <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                        <input type="hidden" class="dropdown-selected-value" value="${pdict.customerDetails.customerTitle && pdict.customerDetails.customerTitle.value ? pdict.customerDetails.customerTitle
+                                                                                    .value : pdict.customerTitlesList[0].code}" />
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value">${pdict.customerDetails.customerTitle && pdict.customerDetails.customerTitle.value ? pdict.customerDetails.customerTitle
+                                                         .displayValue : pdict.customerTitlesList[0].title}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.customerTitlesList}" var="customerTitle" status="loopstatus">
+                                    <li class="custom-option-value title-code-option ${pdict.customerDetails && pdict.customerDetails.customerTitle ? pdict.customerDetails.customerTitle.value ===
+                                                                                     customerTitle.code ? 'selected' : '' : (loopstatus.count == 1 ? 'selected' : '')}"
+                                        data-value="${customerTitle.code}" data-code="${customerTitle.code}"
+                                        data-title="${customerTitle.title}">
+                                        ${customerTitle.title}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <input type="text" class="form-control first-name-field required" id="loyaltyFirstName"
+                    name="loyaltyFirstName"
+                    value="${pdict.customerDetails && pdict.customerDetails.firstName ? pdict.customerDetails.firstName : ''}"
+                    placeholder="${Resource.msg('loyalty.label.firstName', 'loyalty', null)}"
+                    data-missing-error="${Resource.msg('loyalty.error.missing.firstname', 'loyalty', null)}" />
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Lastname </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control last-name-field required" id="loyaltyLastName" name="loyaltyLastName"
+                value="${pdict.customerDetails && pdict.customerDetails.lastName ? pdict.customerDetails.lastName : ''}"
+                placeholder="${Resource.msg('loyalty.label.lastName', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.lastname', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Email </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="email" class="form-control email-field required" id="loyaltyEmail" name="loyaltyEmail"
+                value="${pdict.customerDetails && pdict.customerDetails.email ? pdict.customerDetails.email : ''}"
+                placeholder="${Resource.msg('loyalty.label.email', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.email', 'loyalty', null)}"
+                data-invalid-error="${Resource.msg('loyalty.error.invalid.email', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Mobile </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="mobile-dial-code-phone-wrapper d-flex align-items-center fields-wrapper">
+                <div class="mobile-dial-code-section">
+                    <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                        <input type="hidden" class="child-mobile-dial-code dropdown-selected-value"
+                            name="loyaltyMobileDialingCode" value="${pdict.customerDetails && pdict.customerDetails.mobileDialCode ? pdict.customerDetails.mobileDialCode : pdict
+                                                                   .countriesList[0].phoneDialingCode}" />
+
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value">${pdict.customerDetails && pdict.customerDetails.mobileDialCode ? pdict.customerDetails.mobileDialCode : pdict
+                                                         .countriesList[0].phoneDialingCode}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.countriesList}" var="country" status="loopstatus">
+                                    <li class="custom-option-value dialing-code-option ${pdict.customerDetails && pdict.customerDetails.mobileDialCode ? pdict.customerDetails.mobileDialCode == country
+                                                                                       .phoneDialingCode ? 'selected' : '' : (loopstatus.count == 1 ? 'selected' : '')}"
+                                        data-id="${country.phoneDialingCode}" data-value="${country.phoneDialingCode}"
+                                        data-phonelength="${country.phoneMaxLength}">
+                                        ${country.phoneDialingCode}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <input type="tel" class="form-control mobile-field required" name="loyaltyMobile"
+                    value="${pdict.customerDetails && pdict.customerDetails.phone ? pdict.customerDetails.phone : ''}"
+                    maxlength="${pdict.countriesList[0].phoneMaxLength}"
+                    data-dialing-code="${pdict.customerDetails && pdict.customerDetails.mobileDialCode ? pdict.customerDetails.mobileDialCode : pdict
+                                       .countriesList[0].phoneDialingCode}"
+                    placeholder="${Resource.msg('loyalty.label.mobile', 'loyalty', null)}"
+                    data-missing-error="${Resource.msg('loyalty.error.missing.mobile', 'loyalty', null)}"
+                    data-invalid-error="${Resource.msg('loyalty.error.invalid.mobile', 'loyalty', null)}" />
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Marital Status </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="custom-drop-down-section custom-loyalty-dropdown marital-status-dropdown">
+                <input class="dropdown-selected-value required marital-status-field"
+                    data-missing-error="${Resource.msg('loyalty.error.missing.maritalStatus', 'loyalty', null)}"
+                    type="hidden" name="maritalStatus" value="" />
+                <div class="custom-drop-down marital-status-dd d-flex">
+                    <span class="selected-value">${Resource.msg('loyalty.label.maritalStatus', 'loyalty', null)}</span>
+                    <svg class="down-arrow sort-down">
+                        <use xlink:href="#dropdown-arrow-login"></use>
+                    </svg>
+                </div>
+                <div class="custom-option-values">
+                    <ul class="custom-options scroll-bar">
+                        <isloop items="${Object.keys(pdict.maritalStatusOptions)}" var="statusKey">
+                            <li class="custom-option-value child-title-code-option" data-value="${statusKey}">
+                                ${pdict.maritalStatusOptions[statusKey]}
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<iscomment> Partner Details </iscomment>
+<div class="form-group-wrapper-container partner-details-section d-none">
+    <p class="form-group-label">${Resource.msg('loyalty.section.partner.Details.label', 'loyalty', null)}</p>
+    <div class="form-group-wrapper row-container row">
+
+        <iscomment> Partner Title and Firstname </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="first-name-title-wrapper d-flex align-items-center fields-wrapper">
+                <div class="title-section">
+                    <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                        <input type="hidden" class="dropdown-selected-value" id="loyaltyPartnerTitleCode"
+                            name="loyaltyPartnerTitleCode" value="${pdict.customerTitlesList[0].code}" />
+
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value">${pdict.customerTitlesList[0].title}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.customerTitlesList}" var="customerTitle" status="loopstatus">
+                                    <li class="custom-option-value title-code-option ${loopstatus.count == 1 ? 'selected' : ''}"
+                                        data-value="${customerTitle.code}" data-code="${customerTitle.code}"
+                                        data-title="${customerTitle.title}">
+                                        ${customerTitle.title}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <input type="text" class="form-control first-name-field required" id="loyaltyPartnerFirstName"
+                    name="loyaltyPartnerFirstName"
+                    placeholder="${Resource.msg('loyalty.label.firstName', 'loyalty', null)}"
+                    data-missing-error="${Resource.msg('loyalty.error.missing.firstname', 'loyalty', null)}" />
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Partner Lastname </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control lastname-field required" id="loyaltyPartnerLastName"
+                name="loyaltyPartnerLastName" placeholder="${Resource.msg('loyalty.label.lastName', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.lastname', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Partner Email </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="email" class="form-control email-field required" id="loyaltyPartnerEmail"
+                name="loyaltyPartnerEmail" placeholder="${Resource.msg('loyalty.label.email', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.email', 'loyalty', null)}"
+                data-invalid-error="${Resource.msg('loyalty.error.invalid.email', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Partner Mobile </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="mobile-dial-code-phone-wrapper d-flex align-items-center fields-wrapper">
+                <div class="mobile-dial-code-section">
+                    <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                        <input type="hidden" class="mobile-dial-code dropdown-selected-value"
+                            name="loyaltyPartnerMobileDialCode" value="${pdict.countriesList[0].phoneDialingCode}" />
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value">${pdict.countriesList[0].phoneDialingCode}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.countriesList}" var="country" status="loopstatus">
+                                    <li class="custom-option-value dialing-code-option ${loopstatus.count == 1 ? 'selected' : ''}"
+                                        data-value="${country.phoneDialingCode}" data-id="${country.phoneDialingCode}"
+                                        data-phonelength="${country.phoneMaxLength}">
+                                        ${country.phoneDialingCode}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <input type="tel" class="form-control mobile-field required" id="loyaltyPartnerMobile"
+                    maxlength="${pdict.countriesList[0].phoneMaxLength}"
+                    data-dialing-code="${pdict.countriesList[0].phoneDialingCode}" name="loyaltyPartnerMobile"
+                    placeholder="${Resource.msg('loyalty.label.mobile', 'loyalty', null)}"
+                    data-missing-error="${Resource.msg('loyalty.error.missing.mobile', 'loyalty', null)}"
+                    data-invalid-error="${Resource.msg('loyalty.error.invalid.mobile', 'loyalty', null)}" />
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<iscomment> Address </iscomment>
+<div class="form-group-wrapper-container">
+    <p class="form-group-label">${Resource.msg('loyalty.section.address.Details.label', 'loyalty', null)}</p>
+    <div class="form-group-wrapper row-container row">
+
+        <iscomment> Address line 1 </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control address-line1-field required" id="loyaltyAddressLine1"
+                name="loyaltyAddressLine1" value="${pdict.customerDetails && pdict.customerDetails.address && pdict.customerDetails.address.address1 ? pdict.customerDetails
+                                                  .address.address1 : ''}"
+                placeholder="${Resource.msg('loyalty.label.address.line1', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.address.line1', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Address line 2 </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control address-line2-field" id="loyaltyAddressLine2"
+                name="loyaltyAddressLine2" value="${pdict.customerDetails && pdict.customerDetails.address && pdict.customerDetails.address.address2 ? pdict.customerDetails
+                                                  .address.address2 : ''}"
+                placeholder="${Resource.msg('loyalty.label.address.line2', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.address.line2', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> State </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control state-field required" id="loyaltyAddressState" readonly
+                name="loyaltyAddressState" value="${pdict.customerDetails && pdict.customerDetails.address && pdict.customerDetails.address.stateCode ? pdict
+                                                  .customerDetails.address.stateCode : ''}"
+                placeholder="${Resource.msg('loyalty.label.state', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.state', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> City </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control city-field required" id="loyaltyAddressCity"
+                name="loyaltyAddressCity" value="${pdict.customerDetails && pdict.customerDetails.address && pdict.customerDetails.address.city ? pdict.customerDetails
+                                                 .address.city : ''}"
+                placeholder="${Resource.msg('loyalty.label.city', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.city', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Pin Code </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control pin-code-field required" id="loyaltyAddressPinCode"
+                name="loyaltyAddressPinCode" value="${pdict.customerDetails && pdict.customerDetails.address && pdict.customerDetails.address.postalCode ? pdict
+                                                    .customerDetails.address.postalCode : ''}"
+                placeholder="${Resource.msg('loyalty.label.pinCode', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('loyalty.error.missing.pincode', 'loyalty', null)}"
+                data-invalid-error="${Resource.msg('loyalty.error.invalid.pincode', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<iscomment> Contact Details </iscomment>
+<div class="form-group-wrapper-container">
+    <p class="form-group-label">${Resource.msg('loyalty.section.contact.Details.label', 'loyalty', null)}</p>
+    <div class="form-group-wrapper row-container row">
+
+        <iscomment> Residential number </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="mobile-dial-code-phone-wrapper d-flex align-items-center fields-wrapper">
+                <div class="mobile-dial-code-section">
+                    <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                        <input type="hidden" class="dropdown-selected-value" name="loyaltyResidentialMobileDialCode"
+                            value="${pdict.countriesList[0].phoneDialingCode}" />
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value">${pdict.countriesList[0].phoneDialingCode}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar loyalty-residential-mobile-dropdown">
+                                <isloop items="${pdict.countriesList}" var="country" status="loopstatus">
+                                    <li class="custom-option-value dialing-code-option ${loopstatus.count == 1 ? 'selected' : ''}"
+                                        data-value="${country.phoneDialingCode}" data-id="${country.phoneDialingCode}"
+                                        data-phonelength="${country.phoneMaxLength}">
+                                        ${country.phoneDialingCode}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <input type="tel" class="form-control" id="loyaltyResidentialMobile" name="loyaltyResidentialMobile"
+                    maxlength="${pdict.countriesList[0].phoneMaxLength}"
+                    data-dialing-code="${pdict.countriesList[0].phoneDialingCode}"
+                    placeholder="${Resource.msg('loyalty.label.residentialMobile', 'loyalty', null)}"
+                    data-missing-error="${Resource.msg('priceRequest.error.missing.mobile', 'forms', null)}"
+                    data-invalid-error="${Resource.msg('loyalty.label.invalid.residentialMobile', 'loyalty', null)}" />
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Office number </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <div class="mobile-dial-code-phone-wrapper d-flex align-items-center fields-wrapper">
+                <div class="mobile-dial-code-section">
+                    <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                        <input type="hidden" class="dropdown-selected-value" name="loyaltyOfficeMobileDialCode"
+                            value="${pdict.countriesList[0].phoneDialingCode}" />
+
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value">${pdict.countriesList[0].phoneDialingCode}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar loyalty-office-mobile-dropdown">
+                                <isloop items="${pdict.countriesList}" var="country" status="loopstatus">
+                                    <li class="custom-option-value dialing-code-option ${loopstatus.count == 1 ? 'selected' : ''}"
+                                        data-id="${country.phoneDialingCode}" data-value="${country.phoneDialingCode}"
+                                        data-phonelength="${country.phoneMaxLength}">
+                                        ${country.phoneDialingCode}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <input type="tel" class="form-control" id="loyaltyOfficeMobile" name="loyaltyOfficeMobile"
+                    maxlength="${pdict.countriesList[0].phoneMaxLength}"
+                    data-dialing-code="${pdict.countriesList[0].phoneDialingCode}"
+                    placeholder="${Resource.msg('loyalty.label.officeNumber', 'loyalty', null)}"
+                    data-missing-error="${Resource.msg('priceRequest.error.missing.mobile', 'forms', null)}"
+                    data-invalid-error="${Resource.msg('loyalty.label.invalid.officeNumber', 'loyalty', null)}" />
+            </div>
+            <div class="invalid-feedback"></div>
+        </div>
+
+        <iscomment> Fax number </iscomment>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="tel" class="form-control" id="loyaltyFaxNumber" name="loyaltyFaxNumber" minlength="20"
+                maxlength="60" placeholder="${Resource.msg('loyalty.label.faxNumber', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('priceRequest.error.missing.mobile', 'forms', null)}"
+                data-invalid-error="${Resource.msg('loyalty.label.invalid.faxNumber', 'loyalty', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>

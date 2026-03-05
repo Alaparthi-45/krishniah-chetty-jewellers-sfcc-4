@@ -1,0 +1,39 @@
+name: CI - Deploy to Staging
+
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    name: Deploy - Staging
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.18.3]
+    steps:
+    # Check out the repository
+    - uses: actions/checkout@v3
+    # Install Node.js
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+    - name: create env file
+      run: |
+        touch .env
+        echo REF_NAME=${{  github.ref_name }} >> .env
+        echo CLIENT_ID=${{ secrets.SFCC_CLIENT_ID }} >> .env
+        echo CLIENT_SECRET=${{ secrets.SFCC_CLIENT_SECRET }} >> .env
+        echo CERT_PASSPHRASE=${{ secrets.STAGE_CERT_PASSPHRASE }} >> .env
+
+    - name: Install Dependencies
+      run: npm run setup:project
+    - name: Run Lint
+      run: npm run lint
+    - name: AM Auth
+      run: npx sfcc-ci client:auth ${{ 'e92f7d88-4ad7-4992-a0e7-41e624cb5e97' }} ${{ 'Krishniah@123' }}
+    - name: Generate Build Target (dw.json)
+      run: npm run config:generate:environment ${{ 'cert.staging.ap01.ckc.demandware.net' }}
+    # - name: Run staging data upload
+      # run: npm run dataupload:staging
+    - name: Trigger build against Staging
+      run: npm run deploy:staging

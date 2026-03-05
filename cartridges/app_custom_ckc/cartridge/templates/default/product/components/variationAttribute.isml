@@ -1,0 +1,121 @@
+<iscomment>
+
+Template Notes:
+
+- This template is intended to be referenced from an <isinclude> tag within an <isloop> in another
+  source template.  The <isloop> is expected to have a "status" attribute, named "attributeStatus".
+- ${attributeStatus.last} is checked to see whether a particular attribute row should include the
+  Quantity drop-down menu
+
+</iscomment>
+
+<div class="attribute col-12 p-0">
+    <isif condition="${attr.swatchable}">
+        <div class="col-12 p-0">
+            <isloop items="${attr.values}" var="attrValue">
+                <isif condition="${attrValue.selected}">
+                    <isset name="selectedDesign" value="${attrValue.displayValue}" scope="page" />
+                </isif>
+            </isloop>
+            <span class="${attr.id} non-input-label text-transform-capitalize">
+                <span class="label">${Resource.msg('label.select', 'common', null)}</span>
+                <span class="value selected-design">${selectedDesign}</span>
+            </span>
+
+            <div class="swatch-wrapper row justify-content-start">
+                <!-- Circular Swatch Image Attribute Values -->
+                <isloop items="${attr.values}" var="attrValue" end="6" status="loopStatus">
+                    <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected) }">
+                        <button title="${attrValue.displayValue}" class="color-attribute swatch-attribute swatch-attribute-btn
+                                ${loopStatus.index > 4 ? 'd-none' : ''}
+                                ${loopStatus.index > 4 && loopStatus.index < 6 ? 'd-lg-inline-block' : ''}
+                                ${loopStatus.index === 4 && attr.values.length > 5 ? 'd-none d-lg-inline-block' : ''}
+                                ${loopStatus.index === 6 && attr.values.length >= 8 ? 'd-none' : 'd-lg-flex'}
+                                ${attrValue.selected ? 'events-none' : '' }"
+                                aria-label="${Resource.msg('label.select', 'common', null)} ${attr.displayName} ${attrValue.displayValue}"
+                                aria-describedby="${attrValue.id}"
+                                data-url="${attrValue.url}"
+                                ${ product.productType === "variant" && isBundle ? "" : "" }
+                        >
+                            <span data-attr-value="${attrValue.value}"
+                                class="
+                                    ${attr.id}-value
+                                    swatch-circle
+                                    swatch-value
+                                    ${attrValue.selected ? 'selected' : ''}
+                                    ${attrValue.selectable ? 'selectable' : ''}
+                                "
+                                style="background-image: url(${attrValue.images['swatch'].length > 0 ? attrValue.images['swatch'][0].url : ''})"
+                            >
+                            </span>
+                            <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                                ${attrValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                            </span>
+                        </button>
+                    </isif>
+                </isloop>
+                <isif condition="${attr.values.length > 5}">
+                    <isset name="mobileCount" value="${attr.values.length - 4}" scope="page" />
+                    <button class="color-attribute swatch-attribute view-more-button d-flex d-lg-none" data-toggle="modal" data-target="#more-swatch-modal">
+                        <span class="swatch-circle swatch-value view-more d-flex text-transform-capitalize align-items-center justify-content-center">
+                            ${mobileCount.toFixed(0)} ${Resource.msg('label.header.more', 'common', null)}
+                        </span>
+                    </button>
+                </isif>
+                <isif condition="${attr.values.length > 7}">
+                    <isset name="desktopCount" value="${attr.values.length - 6}" scope="page" />
+                    <button class="color-attribute swatch-attribute view-more-button d-none d-lg-flex" data-toggle="modal" data-target="#more-swatch-modal">
+                        <span class="swatch-circle swatch-value view-more d-flex text-transform-capitalize align-items-center justify-content-center">
+                            ${desktopCount.toFixed(0)} ${Resource.msg('label.header.more', 'common', null)}
+                        </span>
+                    </button>
+                </isif>
+            </div>
+        </div>
+    <iselse>
+        <!-- Attribute Values Drop Down Menu -->
+        <select class="custom-select form-control select-${attr.id} d-none" id="${attr.id}-${loopState && loopState.count ? loopState.count : '1' }" ${ product.productType === "variant" && isBundle ? "disabled" : "" }>
+            <option value="${attr.resetUrl}">
+                ${Resource.msg('label.select', 'common', null)} ${attr.displayName}
+            </option>
+            <isloop items="${attr.values}" var="attrValue">
+                <option value="${attrValue.url}" data-id="${attrValue.id}" data-attr-value="${attrValue.value}"
+                    ${!attrValue.selectable ? 'disabled' : ''}
+                    ${attrValue.selected ? 'selected' : ''}
+                >
+                    ${attrValue.displayValue}
+                </option>
+            </isloop>
+        </select>
+        <div class="custom-drop-down-section weight-drop-down">
+            <div class="custom-drop-down">
+                <isloop items="${attr.values}" var="attrValue">
+                    <isif condition="${attrValue.selected}">
+                        <isset name="displayName" value="${attrValue.displayValue}" scope="page" />
+                    </isif>
+                </isloop>
+                <span class="selected-value">
+                    ${displayName}
+                </span>
+                <svg class="down-arrow sort-down">
+                    <use xlink:href="#dropdown-arrow"></use>
+                </svg>
+            </div>
+            <div class="custom-option-values" style="display: none;">
+                <ul class="custom-options scroll-bar">
+                    <isloop items="${attr.values}" var="attrValue">
+                        <isif condition="${attrValue.selected}">
+                            <li class="custom-option-value variation-option-select selected" data-id="${attrValue.id}" data-url="${attrValue.url}">
+                                ${attrValue.displayValue}
+                            </li>
+                        <iselse>
+                            <li class="custom-option-value variation-option-select" data-id="${attrValue.id}" data-url="${attrValue.url}">
+                                ${attrValue.displayValue}
+                            </li>
+                        </isif>
+                    </isloop>
+                </ul>
+            </div>
+        </div>
+    </isif>
+</div>

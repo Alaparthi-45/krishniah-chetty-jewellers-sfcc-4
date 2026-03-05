@@ -1,0 +1,794 @@
+.dashboard-container {
+    @include media-breakpoint-up(lg) {
+        padding-right: rem(60);
+    }
+
+    .dashboard-left-section {
+        width: 100%;
+        margin-bottom: rem(18);
+        align-self: flex-start;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(16);
+            width: 70.5%;
+            margin: 0;
+            position: sticky;
+            top: rem(150);
+        }
+
+        .dashboard-banner-section {
+            position: relative;
+            background-image: url('../../images/dashboardBannerMob.jpg');
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+
+            @include media-breakpoint-up(lg) {
+                background-image: url('../../images/dashboardBannerDesk.png');
+            }
+
+            .content-section {
+                padding: rem(20) rem(8) rem(34);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(12);
+                }
+
+                .dashboard-header-banner {
+                    margin-bottom: rem(17);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(40);
+                        padding: rem(8) rem(8) 0;
+                    }
+
+                    .dashboard-title {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(24);
+                        line-height: rem(29);
+                        letter-spacing: rem(1.68);
+                        text-transform: uppercase;
+                        color: $ckc-white-1;
+                        margin-bottom: rem(8);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(34);
+                            line-height: rem(42);
+                            letter-spacing: rem(2.38);
+                        }
+                    }
+
+                    .subtitle {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        letter-spacing: 0;
+                        color: $ckc-white-1;
+                        margin-bottom: rem(20);
+
+                        @include media-breakpoint-up(lg) {
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(18);
+                            line-height: rem(23);
+                            margin-bottom: rem(24);
+                        }
+                    }
+
+                    .shop-now-cta {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(18);
+                        line-height: rem(23);
+                        letter-spacing: rem(3.2);
+                        text-transform: uppercase;
+                        height: rem(40);
+                        width: 100%;
+
+                        @include media-breakpoint-up(lg) {
+                            width: auto;
+                            padding: rem(8) rem(34);
+                        }
+                    }
+                }
+
+                .dashboard-details-section {
+                    gap: rem(8);
+                    margin-bottom: rem(16);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(8);
+                    }
+
+                    .dashboard-tile-section {
+                        width: calc(50% - rem(4));
+                        height: rem(178);
+                        background: $ckc-black-33;
+                        backdrop-filter: blur(rem(40));
+                        text-decoration: none;
+
+                        @include media-breakpoint-up(lg) {
+                            flex: 1;
+                        }
+                    }
+
+                    .dashboard-tile {
+                        padding: rem(12);
+                        justify-content: space-between;
+
+                        .heading {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(14);
+                            line-height: rem(17);
+                            letter-spacing: 0;
+                            color: $ckc-white-1;
+                            margin: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                width: rem(80);
+                            }
+                        }
+                    }
+
+                    .tile-content {
+                        padding: rem(12);
+                        gap: rem(14);
+
+                        .loyalty-entity {
+                            gap: rem(20);
+                        }
+
+                        .count {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(24);
+                            line-height: rem(24);
+                            letter-spacing: 0;
+                            text-transform: uppercase;
+                            color: $ckc-white-1;
+                            margin: 0;
+                        }
+
+                        .entity-name {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(10);
+                            line-height: rem(10);
+                            letter-spacing: 0;
+                            color: $ckc-light-1;
+                            margin: 0;
+                            white-space: nowrap;
+
+                            .tm {
+                                font-size: rem(4);
+                                line-height: rem(4);
+                                vertical-align: super;
+                            }
+                        }
+
+                        .entity-expire {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(8);
+                            line-height: rem(10);
+                            letter-spacing: 0;
+                            text-align: right;
+                            margin: 0;
+                            color: $ckc-grey-17;
+                        }
+
+                        .tile-text {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(10);
+                            line-height: rem(12);
+                            letter-spacing: 0;
+                            color: $ckc-grey-17;
+                            margin: 0;
+                        }
+                    }
+                }
+
+                .dashboard-rpp-section {
+                    .rate-protection-plans-wrapper {
+                        background-color: transparent;
+
+                        .plan-container {
+                            .plan-details-overview-section {
+                                .history-section {
+                                    .inner-container {
+                                        border-radius: 0;
+                                        position: relative;
+
+                                        .buttons-section {
+                                            padding: rem(21) rem(11) rem(18);
+
+                                            @include media-breakpoint-up(lg) {
+                                                padding: rem(12);
+                                            }
+                                        }
+
+                                        .total-stats {
+                                            padding: rem(0) rem(14) rem(18);
+
+                                            @include media-breakpoint-up(lg) {
+                                                padding: rem(12);
+                                            }
+
+                                            .stats {
+                                                padding-top: rem(70);
+
+                                                @include media-breakpoint-up(lg) {
+                                                    padding-top: 0;
+                                                }
+
+                                                .stat {
+                                                    width: rem(140);
+
+                                                    .price {
+                                                        font-family: $ckc-cinzel-font;
+                                                        font-weight: $ckc-mediumbold-font;
+                                                        font-size: rem(24);
+                                                        line-height: rem(24);
+                                                        letter-spacing: 0;
+                                                        text-transform: uppercase;
+                                                        color: $ckc-white-1;
+                                                        margin-bottom: rem(6);
+                                                    }
+
+                                                    .text {
+                                                        font-family: $ckc-quicksand-font;
+                                                        font-weight: $ckc-medium-font;
+                                                        font-size: rem(12);
+                                                        line-height: rem(12);
+                                                        letter-spacing: 0;
+                                                        color: $ckc-grey-17;
+                                                    }
+                                                }
+
+                                                .material-price-percent {
+                                                    position: absolute;
+                                                    left: 0;
+                                                    top: 0;
+                                                    right: unset;
+
+                                                    @include media-breakpoint-up(lg) {
+                                                        right: 0;
+                                                        left: unset;
+                                                        top: unset;
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        .saved-info {
+                                            padding: rem(18) rem(14) rem(10);
+                                            gap: rem(4);
+                                            text-align: left;
+
+                                            @include media-breakpoint-up(lg) {
+                                                padding: rem(0);
+                                                position: absolute;
+                                                right: rem(12);
+                                                bottom: rem(36);
+                                                gap: rem(8);
+                                                text-align: right;
+                                            }
+
+                                            .months {
+                                                order: 2;
+                                                font-family: $ckc-quicksand-font;
+                                                font-weight: $ckc-medium-font;
+                                                font-size: rem(8);
+                                                line-height: rem(10);
+                                                letter-spacing: 0;
+                                                color: $ckc-grey-17;
+
+                                                @include media-breakpoint-up(lg) {
+                                                    order: 0;
+                                                }
+
+                                                span {
+                                                    color: $ckc-white-1;
+                                                }
+                                            }
+
+                                            .saved-price {
+                                                order: 1;
+                                                font-family: $ckc-quicksand-font;
+                                                font-weight: $ckc-medium-font;
+                                                font-size: rem(18);
+                                                line-height: rem(18);
+                                                letter-spacing: 0;
+                                                color: $ckc-white-1;
+
+                                                @include media-breakpoint-up(lg) {
+                                                    order: 2;
+                                                    font-size: rem(24);
+                                                    line-height: rem(24);
+                                                }
+                                            }
+
+                                            .msg {
+                                                order: 3;
+                                                font-family: $ckc-quicksand-font;
+                                                font-weight: $ckc-medium-font;
+                                                font-size: rem(8);
+                                                line-height: rem(10);
+                                                letter-spacing: 0;
+                                                color: $ckc-grey-17;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .make-payment-section {
+                                    background-color: $ckc-black-1;
+                                    padding: rem(12);
+                                    gap: rem(14);
+
+                                    .stay-on-track {
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-normal-font;
+                                        font-size: rem(12);
+                                        line-height: rem(16);
+                                        letter-spacing: rem(0.14);
+                                        color: $ckc-grey-59;
+                                        margin: 0;
+                                        max-width: rem(290);
+                                    }
+
+                                    .rpp-view-all-plans-link {
+                                        height: rem(40);
+                                        width: 100%;
+                                        text-transform: uppercase;
+
+                                        @include media-breakpoint-up(lg) {
+                                            width: auto;
+                                            padding: rem(8) rem(25);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .no-active-plans-message {
+                        background-color: $ckc-black-1;
+                        padding: rem(12);
+
+                        .explore-plans-link {
+                            height: rem(40);
+                            width: 100%;
+
+                            @include media-breakpoint-up(lg) {
+                                width: auto;
+                                padding: rem(8) rem(25);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .dashboard-right-section {
+        width: 100%;
+        align-self: flex-start;
+
+        @include media-breakpoint-up(lg) {
+            flex: 1;
+            padding: rem(16) 0 rem(20) rem(4);
+            position: sticky;
+            top: rem(150);
+        }
+
+        .dashboard-loyalty-tier-card-wrapper {
+            margin-bottom: rem(16);
+
+            .dashboard-loyalty-tier-card,
+            .dashboard-loyalty-tier-empty {
+                padding: rem(20);
+                background-color: $ckc-black-1;
+                border-radius: rem(8);
+                min-height: rem(161);
+                border: rem(1) solid $ckc-black-1;
+
+                .loyalty-tier-uppercard {
+                    gap: rem(10);
+                    margin-bottom: rem(22);
+
+                    .tier-container {
+                        .current-tier {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(20);
+                            line-height: rem(20);
+                            letter-spacing: 0;
+                            text-transform: uppercase;
+                            color: $ckc-white-1;
+                            margin-bottom: rem(5);
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(21);
+                                line-height: rem(19);
+                                margin-bottom: rem(6);
+                            }
+                        }
+
+                        .tier-since-date {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(12);
+                            line-height: rem(12);
+                            letter-spacing: 0;
+                            color: $ckc-grey-59;
+                            margin: 0;
+                        }
+                    }
+                }
+
+                .loyalty-tier-lowercard {
+                    .available-card-content {
+                        margin-top: rem(10);
+
+                        .upgrade-text {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(16);
+                            line-height: rem(22);
+                            letter-spacing: 0;
+                            color: $ckc-white-1;
+                            margin: 0;
+                            max-width: rem(154);
+                        }
+                    }
+
+                    .progress-bar-wrapper {
+                        width: 100%;
+                        height: rem(12);
+                        background-color: $ckc-white-6;
+                        border-radius: rem(24);
+                        margin-top: rem(10);
+
+                        span {
+                            display: block;
+                            height: 100%;
+                            background-color: $ckc-white-1;
+                            border-radius: rem(24);
+                        }
+                    }
+                }
+            }
+
+            .loyalty-benefits-summary {
+                padding: rem(28) rem(20) rem(16);
+                margin-top: rem(-16);
+                border: rem(1) solid $ckc-grey-30;
+                border-top: none;
+                border-bottom-left-radius: rem(8);
+                border-bottom-right-radius: rem(8);
+
+                .benefit-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    letter-spacing: 0;
+                    color: $ckc-black-16;
+                    padding-left: rem(18);
+                    position: relative;
+                    margin: 0;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        width: rem(12);
+                        height: rem(12);
+                        background-color: $ckc-black-16;
+                        border-radius: 50%;
+                    }
+                }
+
+                .all-benefits-link {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    letter-spacing: 0;
+                    vertical-align: middle;
+                    text-decoration: underline;
+                    color: $ckc-black-16;
+                }
+            }
+
+            .title {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(20);
+                line-height: rem(20);
+                letter-spacing: 0;
+                text-transform: uppercase;
+                color: $ckc-white-1;
+                margin-bottom: rem(5);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(21);
+                    line-height: rem(19);
+                    margin-bottom: rem(6);
+                }
+            }
+        }
+
+        .dashboard-lifetime-benefit-card {
+            border: rem(1) solid $ckc-black-55;
+            border-radius: rem(8);
+            padding: rem(20) rem(20) rem(23) rem(9);
+            display: block;
+            text-decoration: none;
+            margin-bottom: rem(16);
+
+            .lifetime-benefit-header {
+                margin-bottom: rem(22);
+            }
+
+            .lifetime-benefit-title {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(16);
+                line-height: rem(19);
+                letter-spacing: 0;
+                text-transform: uppercase;
+                color: $ckc-black-1;
+                margin-bottom: rem(6);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(21);
+                    line-height: rem(19);
+                }
+            }
+
+            .lifetime-benefit-amount {
+                a {
+                    text-decoration: none;
+                }
+            }
+
+            .lifetime-benefit-subtitle {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(12);
+                line-height: rem(12);
+                letter-spacing: 0;
+                color: $ckc-black-1;
+                margin-bottom: rem(22);
+            }
+
+            .savings-label {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: rem(0.14);
+                color: $ckc-black-1;
+                margin: 0;
+                max-width: rem(154);
+
+                .bold-text {
+                    font-weight: $ckc-semibold-font;
+                }
+            }
+        }
+
+        .dashboard-open-appointments-cards-wrapper,
+        .dashboard-open-orders-cards-wrapper {
+            border: rem(1) solid $ckc-grey-30;
+            border-radius: rem(8);
+            margin-bottom: rem(16);
+
+            .section-title {
+                padding: rem(20) rem(20) rem(12);
+                border-bottom: rem(1) solid $ckc-black-6;
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(18);
+                line-height: rem(18);
+                letter-spacing: 0;
+                text-transform: uppercase;
+                color: $ckc-black-1;
+                margin: 0;
+            }
+
+            .appointments-wrapper {
+                max-height: rem(200);
+                overflow-y: auto;
+
+                .open-appointment-card {
+                    padding: rem(8) rem(17) rem(11) rem(20);
+                    border-bottom: rem(1) solid $ckc-black-6;
+                    text-decoration: none;
+                    display: block;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    .appointment-info {
+                        margin-bottom: rem(4);
+
+                        .service-name {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(16);
+                            line-height: rem(19);
+                            letter-spacing: 0;
+                            margin: 0;
+                            color: $ckc-black-1;
+                        }
+                    }
+
+                    .appointment-date-time-location {
+                        gap: rem(4) rem(11);
+
+                        .appointment-detail {
+                            gap: rem(4);
+                            position: relative;
+
+                            &::after {
+                                content: '';
+                                position: absolute;
+                                width: rem(0.8);
+                                height: rem(10);
+                                top: 50%;
+                                transform: translateY(-50%);
+                                right: rem(-5);
+                                background-color: $ckc-black-10;
+                            }
+
+                            &:last-child::after {
+                                content: none;
+                            }
+
+                            .info {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(10);
+                                line-height: rem(15);
+                                letter-spacing: 0;
+                                text-transform: capitalize;
+                                color: $ckc-black-10;
+                                margin: 0;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .empty-appointment-msg,
+            .empty-orders-msg {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(16);
+                letter-spacing: 0;
+                color: $ckc-black-9;
+                margin: 0;
+                padding: rem(8) rem(17) rem(11) rem(20);
+            }
+
+            .open-orders-container {
+                max-height: rem(200);
+                overflow-y: auto;
+
+                .order-item-card {
+                    padding: rem(4);
+                    gap: rem(8);
+                    border-top: rem(1) solid $ckc-grey-4;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    .img-container {
+                        width: auto;
+                        max-width: 40%;
+
+                        @include media-breakpoint-up(lg) {
+                            max-width: 30%;
+                        }
+
+                        .product-image {
+                            width: 100%;
+                            aspect-ratio: 1;
+                            object-fit: cover;
+                        }
+                    }
+
+                    .product-detail-wrapper {
+                        flex: 1;
+
+                        .product-name {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(12);
+                            line-height: rem(16);
+                            letter-spacing: 0;
+                            color: $ckc-black-1;
+                            margin-bottom: rem(8);
+                        }
+
+                        .product-price-quantity-wrapper {
+                            gap: rem(4) rem(13);
+                            margin-bottom: rem(8);
+
+                            .price {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(18);
+                                line-height: rem(18);
+                                letter-spacing: 0;
+                                text-transform: capitalize;
+                                color: $ckc-black-1;
+                            }
+
+                            .quantity-store-wrapper {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(12);
+                                line-height: rem(18);
+                                letter-spacing: 0;
+                                text-transform: capitalize;
+                                color: $ckc-black-9;
+                                gap: rem(13);
+
+                                .quantity {
+                                    position: relative;
+
+                                    &::after {
+                                        content: '|';
+                                        position: absolute;
+                                        right: rem(-8);
+                                        top: 50%;
+                                        transform: translateY(-50%);
+                                        line-height: 100%;
+                                        color: $ckc-black-9;
+                                    }
+                                }
+                            }
+                        }
+
+                        .order-status-and-track-order-cta-wrapper {
+                            gap: rem(4);
+
+                            .order-status {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-mediumbold-font;
+                                font-size: rem(12);
+                                line-height: rem(12);
+                                letter-spacing: 0;
+                                color: $ckc-green-6;
+                            }
+
+                            .track-order-cta {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(12);
+                                line-height: rem(12);
+                                letter-spacing: 0;
+                                text-decoration: underline;
+                                color: $ckc-black-16;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

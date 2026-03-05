@@ -1,0 +1,420 @@
+#cart-voucher-modal {
+    .modal-content {
+        background-color: $ckc-grey-30;
+        max-width: unset;
+        max-height: 83vh;
+        position: fixed;
+        bottom: 0;
+        top: unset;
+
+        @include media-breakpoint-up(lg) {
+            max-width: rem(502);
+            max-height: none;
+            top: 0;
+        }
+    }
+
+    .voucher-modal-header {
+        flex-direction: column;
+        gap: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(12) rem(18) rem(16) rem(26);
+        }
+    }
+
+    .voucher-modal-container {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        .modal-close {
+            padding: rem(4) rem(12);
+            margin: 0;
+
+            @include media-breakpoint-up(lg) {
+                align-items: center;
+                padding: rem(8);
+            }
+        }
+    }
+
+    .voucher-modal-body {
+        border-radius: rem(20) rem(20) 0 0;
+        padding: 0 rem(12);
+        background-color: $ckc-white-1;
+        overflow-y: auto;
+        flex: 1 1 auto;
+        margin-bottom: rem(120);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(24);
+            margin-bottom: 0;
+        }
+    }
+
+    .apply-voucher-terms {
+        display: flex;
+        justify-content: space-between;
+        margin: 0;
+        padding: rem(8);
+        background: $ckc-white-9;
+        border-radius: rem(4);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(24);
+            background: $ckc-grey-20;
+        }
+
+        .points-redeem-note {
+            font-weight: $ckc-semibold-font;
+            font-size: rem(12);
+            text-align: left;
+            margin: 0;
+            color: $ckc-black-9;
+            letter-spacing: 0;
+            line-height: rem(14);
+
+            @include media-breakpoint-up (lg) {
+                font-size: rem(14);
+                line-height: rem(16);
+                color: $ckc-black-10;
+                margin-bottom: rem(4);
+            }
+        }
+
+        .select-store-icon {
+            display: flex;
+            font-size: 0;
+            margin-left: rem(32);
+            padding: rem(6);
+            align-items: center;
+        }
+
+        .voucher-usage-rules {
+            font-weight: $ckc-medium-font;
+            font-size: rem(10);
+            line-height: rem(12);
+            letter-spacing: rem(0);
+            color: $ckc-black-17;
+            margin: 0;
+            text-align: left;
+        }
+    }
+
+    .voucher-container {
+        width: 100%;
+        border-bottom: rem(1) dashed $ckc-black-4;
+        padding-bottom: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(60);
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+    }
+
+    .voucher-form {
+        margin: 0;
+
+        .voucher-title {
+            margin: rem(12) 0 rem(4);
+
+            @include media-breakpoint-up(lg) {
+                margin: 0 0 rem(12);
+            }
+        }
+
+        .voucher-label {
+            color: $ckc-black-1;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(14);
+            line-height: rem(20);
+            letter-spacing: 0;
+            margin: 0;
+            padding: rem(8) 0;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(12);
+                padding: 0;
+            }
+        }
+
+        .discount-value {
+            background: $ckc-black-40;
+            padding: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(10);
+                padding: 0;
+                background: $ckc-white-1;
+            }
+
+            .discount-input {
+                background: $ckc-grey-48;
+                padding: 0;
+                border: none;
+                flex: 1;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(16);
+                line-height: rem(24);
+                letter-spacing: rem(0);
+                color: $ckc-black-1;
+                border-radius: 0;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(14);
+                    line-height: rem(22);
+                    padding: rem(8) rem(12);
+                }
+
+                &::placeholder {
+                    font-weight: $ckc-medium-font;
+                    color: $ckc-black-41;
+                }
+
+                &:-webkit-autofill {
+                    box-shadow: 0 0 0 rem(1000) $ckc-grey-48 inset;
+                }
+            }
+
+            .form-control {
+                height: auto;
+
+                &:focus {
+                    box-shadow: none;
+                }
+            }
+
+            .promo-code-btn {
+                color: $ckc-black-1;
+                padding: 0;
+                border: none;
+                font-weight: $ckc-semibold-font;
+                font-size: rem(14);
+                line-height: rem(20);
+                letter-spacing: rem(1.68);
+                text-transform: uppercase;
+                text-decoration: underline;
+                background: none;
+
+                &:active {
+                    box-shadow: none;
+                    background: none;
+                }
+
+
+                @include media-breakpoint-up(lg) {
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(18);
+                    line-height: rem(22);
+                    letter-spacing: rem(3.6);
+                    text-decoration: none;
+                    padding: rem(8) rem(26);
+                    border: rem(1) solid $ckc-black-7;
+
+                    &:active {
+                        color: $ckc-white-1;
+                        border-color: $ckc-red-3;
+                        background-color: $ckc-red-3;
+                    }
+
+                    &.my-day-remove-btn {
+                        padding: rem(8) rem(14);
+                    }
+                }
+
+                @include media-breakpoint-up(xl) {
+                    &:hover {
+                        color: $ckc-white-1;
+                        border-color: $ckc-red-3;
+                        background-color: $ckc-red-3;
+                    }
+                }
+            }
+        }
+    }
+
+    .discount-voucher-card { // Discount Voucher Tiles
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(to right, $ckc-white-1 0%, $ckc-red-7 100%);
+        border-radius: rem(14);
+        overflow: hidden;
+        box-shadow: 0 rem(2) rem(2) 0 $ckc-black-39;
+        padding: 0;
+        position: relative;
+        border: 0 solid $ckc-black-6;
+        margin-top: rem(12);
+
+        .voucher-left {
+            background-color: $ckc-red-3;
+            color: $ckc-white-1;
+            display: flex;
+            align-items: center;
+
+            .left-circle {
+                left: rem(-6);
+                border-radius: 50%;
+                background: $ckc-white-1;
+                width: rem(16);
+                height: rem(25);
+
+                @include media-breakpoint-up(lg) {
+                    left: rem(-10);
+                    width: rem(22);
+                    height: rem(30);
+                }
+            }
+
+            .voucher-icon {
+                padding: rem(20) rem(6) rem(20) rem(14);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(28) rem(12) rem(28) rem(20);
+                }
+            }
+        }
+
+        .voucher-middle {
+            flex: 1;
+            text-align: left;
+            padding-left: rem(12);
+            padding-right: rem(38);
+
+            @include media-breakpoint-up(lg) {
+                padding-left: rem(16);
+                padding-right: rem(50);
+            }
+
+            .voucher-code {
+                font-weight: $ckc-medium-font;
+                font-size: rem(8);
+                line-height: rem(12);
+                letter-spacing: 0;
+                color: $ckc-grey-46;
+                margin: 0;
+            }
+
+            .voucher-label {
+                font-size: rem(12);
+                line-height: rem(16);
+                letter-spacing: 0;
+                font-weight: $ckc-semibold-font;
+                margin: rem(2) 0 0;
+                color: $ckc-black-1;
+            }
+        }
+
+        .voucher-right {
+            border-left: rem(1) dashed $ckc-black-6;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            border-top-right-radius: rem(50);
+            border-bottom-right-radius: rem(50);
+            gap: rem(26);
+            padding: rem(14) 0 rem(14) rem(16);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(18) 0 rem(18) rem(20);
+                gap: rem(36);
+            }
+
+            .right-circle {
+                right: rem(-6);
+                border-radius: 50%;
+                background: $ckc-white-1;
+                width: rem(17);
+                height: rem(25);
+
+                @include media-breakpoint-up(lg) {
+                    right: rem(-4);
+                    width: rem(22);
+                    height: rem(30);
+                }
+            }
+
+            .voucher-value-label {
+                color: $ckc-black-17;
+                font-weight: $ckc-medium-font;
+                font-size: rem(8);
+                line-height: rem(12);
+                letter-spacing: 0;
+                margin: 0;
+            }
+
+            .voucher-value {
+                font-weight: $ckc-semibold-font;
+                font-size: rem(14);
+                line-height: rem(18);
+                letter-spacing: 0;
+                margin: 0;
+                margin-top: rem(2);
+                color: $ckc-black-1;
+            }
+
+            .voucher-remove {
+                background: none;
+                border: none;
+                font-size: rem(24);
+                line-height: 1;
+                cursor: pointer;
+                color: $ckc-black-1;
+                padding: 0 rem(30) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding-right: rem(38);
+                }
+            }
+        }
+    }
+
+    .discount-section-img-wrapper { // my day discount image
+        border-radius: 8px;
+        margin: rem(12) 0 0;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: 0;
+            margin: rem(18) 0 rem(8);
+        }
+
+        .discount-section-content {
+            padding: rem(14) rem(16);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(16) rem(68) rem(16) rem(16);
+            }
+
+            .discount-section-title {
+                color: $ckc-white-1;
+                font-size: 22px;
+                letter-spacing: 0;
+                line-height: 22px;
+                margin-bottom: 12px;
+            }
+
+            .discount-section-text {
+                color: $ckc-white-1;
+                font-weight: 500;
+                font-size: rem(14);
+                line-height: rem(16);
+                letter-spacing: 0;
+                margin: 0;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(16);
+                    line-height: rem(20);
+                    padding-right: rem(22);
+                }
+            }
+        }
+    }
+
+    .promo-code-form {
+        display: block;
+    }
+
+}

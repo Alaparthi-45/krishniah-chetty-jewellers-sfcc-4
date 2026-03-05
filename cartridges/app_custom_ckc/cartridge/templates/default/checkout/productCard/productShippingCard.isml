@@ -1,0 +1,58 @@
+<isset name="hasEmbeddedBonusProducts" value="${lineItem.bonusProductLineItemUUID === 'bonus'}" scope="page" />
+<isset name="bonusproductlineitem" value="${hasEmbeddedBonusProducts ? 'bonus-product-line-item' : ''}" scope="page" />
+<isset name="bonuslineitemrow" value="${hasEmbeddedBonusProducts ? 'bonus-line-item-row' : ''}" scope="page" />
+<isset name="StringUtils" value="${require('dw/util/StringUtils')}" scope="page" />
+
+<div class="d-flex cart-item-details flex-wrap ${bonuslineitemrow}">
+    <div class="item-image">
+        <a href="${URLUtils.url('Product-Show', 'pid', lineItem.id)}">
+            <isif condition="${lineItem.productImageUrl}">
+                <img class="product-image" src="${lineItem.productImageUrl}" alt="${lineItem.images.small[0].alt}"
+                    title="${lineItem.images.small[0].title}" />
+            <iselse/>
+                <img class="product-image" src="${lineItem.images.small[0].url}" alt="${lineItem.images.small[0].alt}"
+                    title="${lineItem.images.small[0].title}" />
+            </isif>
+        </a>
+    </div>
+    <div class="item-info">
+        <div class="d-flex line-item-header justify-content-between align-items-start">
+            <div class="line-item-name-and-price-section">
+                <p class="line-item-name d-block">${lineItem.productName}</p>
+                <isinclude template="cart/productCard/cartProductCardProductPrice" />
+            </div>
+
+            <p class="item-quantity d-none d-lg-block">${Resource.msg('label.item.quantity', 'cart', null)}:<span>
+                    <isprint value="${StringUtils.formatInteger(lineItem.quantity)}" style="INTEGER" encoding="on" /></span></p>
+        </div>
+
+        <div class="item-attributes-details d-flex flex-wrap justify-content-between">
+            <isset name="miniCart" value="${false}" scope="page" />
+            <isif condition="${lineItem.availabilityStatusValue != '0'}">
+                <isinclude template="cart/productCard/cartProductCardAttributes" sf-toolkit="on" />
+            </isif>
+        </div>
+
+        <isinclude template="cart/productCard/deliveryOrPickupLabel" sf-toolkit="on" />
+
+        <isif condition="${lineItem.availabilityStatusValue === '2' && !lineItem.customized}">
+            <div class="out-of-stock-section d-none d-lg-block p-0 m-0" style="color: black;">
+                <p class="heading">${Resource.msg('label.out.of.stock', 'cart', null)}</p>
+                <p class="description">${Resource.msg('label.out.of.stock.text', 'cart', null)}</p>
+            </div>
+        </isif>
+
+        <isif condition="${lineItem.availabilityStatusValue === '0' && !lineItem.customized}">
+            <div class="sold-out-text p-0 m-0">
+                <p class="heading">${Resource.msg('label.sold', 'cart', null)}</p>
+                <p class="description">${Resource.msg('label.sold.text', 'cart', null)}</p>
+            </div>
+        </isif>
+    </div>
+    <isif condition="${lineItem.availabilityStatusValue === '2' && !lineItem.customized}">
+        <div class="out-of-stock-section d-block d-lg-none p-0 m-0" style="color: black;">
+            <p class="heading">${Resource.msg('label.out.of.stock', 'cart', null)}</p>
+            <p class="description">${Resource.msg('label.out.of.stock.text', 'cart', null)}</p>
+        </div>
+    </isif>
+</div>

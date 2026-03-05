@@ -1,0 +1,13 @@
+<ul class="">
+    <isloop items="${pdict.productSearch.selectedFilters}" var="refinement">
+        <li class="filter-value">
+            <button data-href="${refinement.relaxedURL || refinement.url}" class="selected-filter">
+                <span class="filter-label" aria-hidden="true">${refinement.displayValue}</span>
+                <span class="sr-only">
+                    ${Resource.msgf('assistive.text.remove.filter.button', 'search', null, refinement.title)}
+                </span>
+                <img src="${URLUtils.staticURL('/images/svgIcons/close.svg')}" class="close-icon" alt="close-icon">
+            </button>
+        </li>
+    </isloop>
+</ul>

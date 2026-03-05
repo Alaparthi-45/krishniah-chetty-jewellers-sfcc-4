@@ -1,0 +1,92 @@
+<!--- Close button --->
+<div class="filter-header">
+    <div class="header-bar ">
+        <div class="filter-by-text">
+            <svg class="filter-icon">
+                <use xlink:href="#filter-icon"></use>
+            </svg>
+            <p class="filter-text">${Resource.msg('label.filters', 'search', null)}</p>
+            <isif condition="${pdict.productSearch.totalSelectedRefCount !== 0}">
+                <p class="selected-filter-count d-none d-lg-flex">
+                    <isprint value="${pdict.productSearch.totalSelectedRefCount}" style="INTEGER" encoding="on" />
+                </p>
+            </isif>
+        </div>
+        <isif condition="${pdict.productSearch.productIds.length > 0}">
+            <button class="reset ${pdict.productSearch.totalSelectedRefCount == 0 ? 'disabled' : ''}" data-href="${pdict.productSearch.resetLink}"
+                data-seo-href="${pdict.productSearch.resetLinkSeo || pdict.productSearch.resetLink}">
+                ${Resource.msg('link.reset', 'search', null)}
+            </button>
+        </isif>
+        <button class="pull-right close d-lg-none">
+            <svg class="filter-icon-close">
+                <use xlink:href="#sort-icon-close"></use>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<div class="refinements">
+    <isset name="isDiamondAirOrGemstone" value="${pdict.productSearch.isDiamondAirOrGemstone === true}" scope="page" />
+    <isloop items="${pdict.productSearch.refinements}" var="refinement" status="loopstatuscount2">
+        <isset name="refinementID" value="${refinement.displayName.toLowerCase().replace(/ |\//g, '-')}" scope="page" />
+        <isset name="tooltipMessage" value="${Resource.msg('filter.' + refinementID + '.description', 'search', '')}"
+            scope="page" />
+
+        <isif condition="${!(
+                         (refinement.attributeID && refinement.attributeID.toLowerCase() === 'shape') || (refinement.displayName &&
+                             refinement.displayName.toLowerCase() === 'shape')) || !isDiamondAirOrGemstone}">
+            <div id="refinement-${refinementID}" class="refinement" aria-labelledby="refine-${refinementID}">
+                <div id="refinement-heading-${refinementID}"
+                    class="refinement-header d-flex justify-content-between align-items-center w-100 text-left collapsed"
+                    data-toggle="collapse" data-target="${'#'}refinement-content-${refinementID}"
+                    aria-controls="refinement-content-${refinementID}" aria-expanded="false">
+                    <p class="refinement-heading">
+                        <span>
+                            <isprint value="${refinement.displayName}" />
+                            <span>${Resource.msgf('value.in.brackets', 'search', null, refinement.totalHitCount)}</span>
+                        </span>
+                        <isif condition="${refinement.selectedRefCount > 0}">
+                            <p class="refinement-select-count">
+                                <isprint value="${refinement.selectedRefCount}" style="INTEGER" encoding="on" />
+                            </p>
+                        </isif>
+                    </p>
+                    <svg class="down-arrow" height="16" width="16">
+                        <use xlink:href="#dropdown-arrow"></use>
+                    </svg>
+                </div>
+
+                <div id="refinement-content-${refinementID}" class="refinement-content collapse"
+                    aria-labelledby="refinement-heading-${refinementID}">
+                    <iscomment> ATTRIBUTE REFINEMENTS </iscomment>
+                    <isif condition="${!empty(tooltipMessage) && isDiamondAirOrGemstone}">
+                        <div class="refinement-attribute-message-wrapper d-flex flex-wrap">
+                            <svg width="20" height="20">
+                                <use xlink:href="#refinement-info"></use>
+                            </svg>
+                            <p class="refinement-attribute-message collapsed">
+                                ${tooltipMessage}
+                            </p>
+                            <p class="read-toggle">${Resource.msg('label.read.more', 'search', '')}</p>
+                        </div>
+                    </isif>
+                    <isif condition="${refinement.isAttributeRefinement || refinement.isPromotionRefinement}">
+                        <isinclude template="search/refinements/attributes" />
+                    </isif>
+
+                    <iscomment> PRICE REFINEMENTS </iscomment>
+                    <isif condition="${refinement.isPriceRefinement}">
+                        <isinclude template="search/refinements/prices" />
+                    </isif>
+
+                    <iscomment> CATEGORY REFINEMENTS </iscomment>
+                    <isif condition="${refinement.isCategoryRefinement}">
+                        <isset name="categories" value="${refinement.values}" scope="page" />
+                        <isinclude template="search/refinements/categories" />
+                    </isif>
+                </div>
+            </div>
+        </isif>
+    </isloop>
+</div>

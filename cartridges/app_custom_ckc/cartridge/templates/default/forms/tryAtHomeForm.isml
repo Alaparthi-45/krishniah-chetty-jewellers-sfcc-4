@@ -1,0 +1,356 @@
+<isinclude template="/components/modules" />
+<div class="try-at-home-modal modal overflow-hidden" id="tryAtHomeModal" tabindex="-1" aria-labelledby="TryAtHomeModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content overflow-hidden">
+        <div class="modal-header">
+            <span class="modal-title text-uppercase" id="TryAtHomeModalLabel">${Resource.msg('tryAtHome.label.title', 'tryAtHome', null )}</span>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <svg class="d-none d-lg-block" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <use xlink:href="#close-white"></use>
+                </svg>
+                <svg class="d-block d-lg-none" width="16" height="16">
+                    <use xlink:href="#modal-close-icon"></use>
+                </svg>
+            </button>
+        </div>
+        <isset name="customer" value="${pdict.customer}" scope="page" />
+        <form id="tryAtHomeForm" class="scroll-bar">
+            <div class="modal-body scroll-bar">
+                <div class="body-header">
+                    <div class="main-header">
+                        ${Resource.msgf('tryAtHome.label.body.title', 'tryAtHome', null, customer.firstName, customer.lastName)}
+                    </div>
+                    <div class="subheader">
+                        ${pdict.subHeaderText}
+                    </div>
+                </div>
+                <div class="date-wrapper">
+                    <div class="title">
+                        ${Resource.msg('tryAtHome.label.when', 'tryAtHome', null)}
+                    </div>
+                    <div class="inner-wrapper d-block d-lg-flex justify-content-lg-between">
+                        <div class="left">
+                            <div class="text">
+                                ${Resource.msg('tryAtHome.label.convienient', 'tryAtHome', null)}
+                            </div>
+                            <div class="form-group date-picker-wrapper d-flex ${pdict.form.thdate.mandatory === true ? 'required' : ''}">
+                                <svg width="24" height="24">
+                                    <use xlink:href="#calendar-icon"></use>
+                                </svg>
+                                <input type="text" class="bopis-form-date-input" class="form-control" id="thdate"  value=""
+                                    placeholder="${Resource.msg('tryAtHome.label.date', 'forms', null)}"
+                                    data-missing-error="${Resource.msg('tryAtHome.error.missing.date','forms',null)}"
+                                    <isprint value="${pdict.form.thdate.attributes}" encoding="off"/>>
+                                <div class="custom-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="right form-group">
+                            <div class="text">
+                                ${Resource.msg('tryAtHome.label.choose.slot', 'tryAtHome', null)}
+                            </div>
+                            <isset name="timeslots" value="${pdict.timeslots}" scope="page" />
+                            <div class="form-group ${pdict.form.thtimeslot.mandatory === true ? 'required' : ''}">
+                                <select id="thtimeslot" class="custom-select d-none" <isprint value="${pdict.form.thtimeslot.attributes}" encoding="off"/>>
+                                    <option id="timeslotValue" value="${timeslots[0].timeSlots[0].slot}" selected></option>
+                                </select>
+                            </div>
+                            <div class="custom-drop-down-section time-slot-dropdown" id="tryAtHomeTimeDropdown" data-url="${URLUtils.url('TryAtHome-GetTimeSlots')}">
+                                <div class="custom-drop-down">
+                                    <span class="selected-value" id="thTryAtSlot" data-altxt="${Resource.msg('label.tryAt.alttext', 'product', null)}" data-slot-not-available="${Resource.msg('tas.noavailable.tryAtSlot','product',null)}">${Resource.msg('label.tryAt.alttext', 'product', null)}</span>
+                                    <svg class="down-arrow">
+                                        <use xlink:href="#dropdown-arrow"></use>
+                                    </svg>
+                                </div>
+                                <iscomment> <isinclude template="/forms/tryAtHomeSlotsFragment" /> </iscomment>
+                                <div class="custom-option-values" style="display: none;">
+                                    <div class="pickup-slot-scroll scroll-bar">
+                                        <ul class="custom-options d-flex flex-column" id="tryAtHomeTimeSlots">
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom-feedback"></div>
+                            <!-- Hidden field that will hold the selected slot -->
+                            <input type="hidden" name="tryAtHomeSlot" id="selectedTryAtHomeSlot" value="" data-error="${Resource.msg('tas.error.missing.tryAtSlot','product',null)}" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-wrapper">
+                    <div class="title">
+                        ${Resource.msg('tryAtHome.label.title.detail', 'tryAtHome', null)}
+                    </div>
+                    <div class="group-wrapper d-flex justify-content-between flex-wrap">
+                        <div class="form-group d-flex try-at-home-fname-group ${pdict.form.thfirstName.mandatory === true ? 'required' : ''}">
+                            <isinclude url="${URLUtils.url('Account-CustomerTitle')}" sf-toolkit="off" />
+                            <input type="text" class="form-control" id="thfirstName"
+                                placeholder="${Resource.msg('tryAtHome.label.firstName', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.fname','forms',null)}"
+                                <isprint value="${pdict.form.thfirstName.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+
+                        <div class="form-group ${pdict.form.thlastName.mandatory === true ? 'required' : ''}">
+                            <input type="text" class="form-control" id="thlastName"
+                                placeholder="${Resource.msg('tryAtHome.label.lastName', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.lname','forms',null)}"
+                                <isprint value="${pdict.form.thlastName.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+
+                        <div class="form-group ${pdict.form.themail.mandatory === true ? 'required' : ''}">
+                            <input type="email" class="form-control" id="themail"
+                                placeholder="${Resource.msg('tryAtHome.label.email', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.email','forms',null)}"
+                                data-parse-error="${Resource.msg('tryAtHome.error.parse.email','forms',null)}"
+                                <isprint value="${pdict.form.themail.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+
+                        <div class="form-group d-flex try-at-home-phone-group ${pdict.form.thphone.mandatory === true ? 'required' : ''}">
+                            <isinclude url="${URLUtils.url('Account-CountryList')}" sf-toolkit="off" />
+                            <input type="tel" class="form-control" id="thphone"
+                                placeholder="${Resource.msg('tryAtHome.label.phone', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.phone','forms',null)}"
+                                data-parse-error="${Resource.msg('tryAtHome.error.parse.phone','forms',null)}"
+                                <isprint value="${pdict.form.thphone.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="address-wrapper">
+                    <div class="title">
+                        ${Resource.msg('tryAtHome.label.when', 'tryAtHome', null)}
+                    </div>
+                    <div class="location-button-wrapper d-flex align-items-center">
+                        <button id="btnLocateOnMap" type="button d-flex align-items-center" class="">
+                            <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <use xlink:href="#location-icon"></use>
+                            </svg>
+                            ${Resource.msg('tryAtHome.label.locate.map', 'tryAtHome', null)}</button>
+                        <span class="devider">|</span>
+                        <button id="btnCurrentLocation" type="button d-flex align-items-center" class="">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <use xlink:href="#current-location-icon"></use>
+                            </svg>
+                            ${Resource.msg('tryAtHome.label.locate.current', 'tryAtHome', null)}
+                        </button>
+                    </div>
+                    <div class="address-header">${Resource.msg('tryAtHome.label.more.detail', 'tryAtHome', null)}</div>
+                    <div class="group-wrapper d-flex justify-content-between flex-wrap">
+                        <div class="form-group ${pdict.form.thaddressOne.mandatory === true ? 'required' : ''}">
+                            <input type="text" class="form-control" id="thaddressOne"
+                                placeholder="${Resource.msg('tryAtHome.label.addressOne', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.addressOne','forms',null)}"
+                                <isprint value="${pdict.form.thaddressOne.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+                        <div class="form-group ${pdict.form.thaddressTwo.mandatory === true ? 'required' : ''}">
+                            <input type="text" class="form-control" id="thaddressTwo"
+                                placeholder="${Resource.msg('tryAtHome.label.addressTwo', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.addressTwo','forms',null)}"
+                                <isprint value="${pdict.form.thaddressTwo.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+                        <div class="form-group ${pdict.form.thpincode.mandatory === true ? 'required' : ''}">
+                            <input type="tel" class="form-control try-at-home-pincode" id="thpincode"
+                                placeholder="${Resource.msg('tryAtHome.label.pincode', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.pincode','forms',null)}"
+                                <isprint value="${pdict.form.thpincode.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+                        <div class="form-group ${pdict.form.thcity.mandatory === true ? 'required' : ''}">
+                            <input type="text" class="form-control" id="thcity"
+                                placeholder="${Resource.msg('tryAtHome.label.city', 'forms', null)}"
+                                data-missing-error="${Resource.msg('tryAtHome.error.missing.city','forms',null)}"
+                                <isprint value="${pdict.form.thcity.attributes}" encoding="off"/>>
+                            <div class="custom-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-check ckc-checkbox form-group terms-group ${pdict.form.tryAtHomeTerms.mandatory === true ? 'required' : ''}">
+                    <input class="form-check-input" type="checkbox" id="tryAtHomeTerms" data-missing-error="${Resource.msg('tryAtHome.error.missing.terms', 'forms', null)}" <isprint value="${pdict.form.tryAtHomeTerms.attributes}" encoding="off"/>/>
+                    <label class="form-check-label" for="tryAtHomeTerms">
+                        ${Resource.msg('tryAtHome.label.terms', 'forms', null)}
+                    </label>
+                    <span class="read-more">${Resource.msg('tryAtHome.label.read.more', 'tryAtHome', null)}</span>
+                    <div class="custom-feedback"></div>
+                </div>
+            </div>
+            <div class="try-at-home-inputs d-none">
+                <input type="hidden" id="tryAtHomeUrl" value="${URLUtils.url('TryAtHome-Submit')}" />
+                <input type="hidden" id="selectedLocation" value="">
+                <input type="hidden" id="resourceGeoNotSupported" value="${Resource.msg('tryAtHome.label.error.geolocationNotSupported', 'tryAtHome', null)}">
+                <input type="hidden" id="resourceGeoUnableToRetrive" value="${Resource.msg('tryAtHome.label.error.geolocationUnableToRetrieve', 'tryAtHome', null)}">
+                <input type="hidden" id="customerData" value="${JSON.stringify(pdict.customer)}">
+                <input type="hidden" id="productID" value="${pdict.product.ID}">
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <button type="button" id="tryAtHomeCancel" class="btn-close btn ckc-button ckc-button-secondary text-uppercase" data-dismiss="modal">${Resource.msg('tryAtHome.label.button.cancel', 'tryAtHome', null)}</button>
+                <button type="button" id="tryAtHomeSubmit" class="btn ckc-button ckc-button-primary-red text-uppercase">${Resource.msg('tryAtHome.label.button.book', 'tryAtHome', null)}</button>
+            </div>
+        </form>
+        </div>
+    </div>
+</div>
+
+<!-- Try At Home - Appointment Details -->
+<div class="modal appointment-details-modal-container tah-modal-container p-0" id="tryathomeconfirmationmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered tah-modal-dialog" role="document">
+        <div class="modal-content p-4 tah-modal-content">
+            <div class="tah-close-lg d-none d-lg-block">
+                <button type="button" class="close tah-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg class="close-model-tas" height="16" width="16">
+                        <use xlink:href="#tryAt-modal-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-header border-0 tah-modal-header">
+                <h5 class="modal-title tah-modal-title">
+                    ${Resource.msg('tryAtHome.label.title.appoint', 'tryAtHome', null)}</h5>
+                <button type="button" class="close tah-modal-close d-lg-none" data-dismiss="modal" aria-label="Close">
+                    <svg class="close-model-md-pis" height="10" width="10">
+                        <use xlink:href="#close-icon-white-md-pis"></use>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body text-center tah-modal-body scroll-bar"> <!-- Desktop View Scroll bar -->
+                <div class="d-flex justify-content-between align-items-center tah-modal-info scroll-bar"> <!-- Mobile View Scroll bar -->
+                    <div class="tah-modal-details d-flex flex-column">
+                        <p class="tah-modal-location d-flex">
+                            <span class="tah-location-label">${Resource.msg('tryAtHome.label.confirm.location', 'tryAtHome', null)}</span>
+                            <span class="tah-location-value location-value"></span>
+                        </p>
+                        <p class="tah-modal-date d-flex">
+                            <span class="tah-date-label">${Resource.msg('tryAtHome.label.confirm.date', 'tryAtHome', null)}</span>
+                            <span class="tah-date-value date-value"></span>
+                        </p>
+                        <p class="tah-modal-slot d-flex">
+                            <span class="tah-slot-label">${Resource.msg('tryAtHome.label.confirm.slot', 'tryAtHome', null)} </span>
+                            <span class="tah-slot-value slot-value"></span>
+                        </p>
+                    </div>
+                    <iscomment> <img src="" alt="Showroom Image" class="tah-modal-image"> </iscomment>
+                </div>
+
+                <p class="mt-3 tah-modal-message">${Resource.msg('tryAtHome.label.footer', 'tryAtHome', null)}</p>
+                <div class="modal-footer border-0 justify-content-center tah-modal-footer">
+                    <button type="button" class="btn ckc-button ckc-button-secondary btn-edit-tryAtHome text-uppercase w-100" data-dismiss="modal">${Resource.msg('tryAtHome.label.edit', 'tryAtHome', null)}</button>
+                    <button type="button" class="btn ckc-button ckc-button-primary-red btn-confirm-tryAtHome text-uppercase w-100">${Resource.msg('tryAtHome.label.confirm', 'tryAtHome', null)}</button>
+                    <input type="hidden" id="tryAtHomeConfirmUrl" value="${URLUtils.url('TryAtHome-ConfirmSelection')}" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Try At Home - Confirmation Details -->
+<div class="modal try-at-showroom-confirmation-modal p-0" id="tryathomesuccessmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered tah-modal-dialog" role="document">
+        <div class="modal-content p-4 tah-modal-content">
+            <div class="tah-close-lg d-none d-lg-block">
+                <button type="button" class="close tah-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg class="close-model-tas" height="16" width="16">
+                        <use xlink:href="#tryAt-modal-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-header border-0 tah-modal-header">
+                <h5 class="modal-title tah-modal-title">${Resource.msg('tryAtHome.label.confirm.title', 'tryAtHome', null)}</h5>
+                <button type="button" class="close tah-modal-close d-lg-none" data-dismiss="modal" aria-label="Close">
+                    <svg class="close-model-md-pis" height="10" width="10">
+                        <use xlink:href="#close-icon-white-md-pis"></use>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body text-center tah-modal-body scroll-bar"> <!-- Desktop View Scroll bar -->
+                <div class="d-flex justify-content-between align-items-center tah-modal-info scroll-bar"> <!-- Mobile View Scroll bar -->
+                    <div class="tah-modal-details d-flex flex-column">
+                        <p class="tah-modal-location d-flex">
+                            <span class="tah-location-label">${Resource.msg('tryAtHome.label.confirm.location', 'tryAtHome', null)}</span>
+                            <span class="tah-location-value location-value"></span>
+                        </p>
+                        <p class="tah-modal-date d-flex">
+                            <span class="tah-date-label">${Resource.msg('tryAtHome.label.confirm.date', 'tryAtHome', null)}</span>
+                            <span class="tah-date-value date-value"></span>
+                        </p>
+                        <p class="tah-modal-slot d-flex">
+                            <span class="tah-slot-label">${Resource.msg('tryAtHome.label.confirm.slot', 'tryAtHome', null)}</span>
+                            <span class="tah-slot-value slot-value"></span>
+                        </p>
+                    </div>
+                    <iscomment> <img src="" alt="Showroom Image" class="tah-modal-image"> </iscomment>
+                </div>
+                <p class="mt-3 tah-modal-message">${Resource.msg('label.tryAt.detail.message', 'product', null)}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="locate-on-map-modal modal overflow-hidden" id="locateOnMapModal" tabindex="-1" aria-labelledby="locateOnMapModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content overflow-hidden">
+            <div class="modal-header">
+                <span class="modal-title text-uppercase" id="locateOnMapModalLabel">${Resource.msg('tryAtHome.label.title', 'tryAtHome', null )}</span>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg class="d-none d-lg-block" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <use xlink:href="#close-white"></use>
+                    </svg>
+                    <svg class="d-block d-lg-none" width="16" height="16">
+                        <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <div class="body-title">
+                    ${Resource.msg('tryAtHome.label.location.title', 'tryAtHome', null )}
+                </div>
+                <div class="body-subtitle">
+                    ${Resource.msg('tryAtHome.label.location.subtitle', 'tryAtHome', null )}
+                </div>
+                <div class="pac-input-wrapper">
+                    <svg width="24" height="24">
+                        <use xlink:href="#search-glass"></use>
+                    </svg>
+                    <input
+                        id="pac-input"
+                        type="text"
+                        placeholder="Search for places"
+                        autocomplete="off" />
+                </div>
+                <div id="map"></div>
+                <div class="distance-display" id="distanceDisplay"></div>
+                <div class="pinned-wrapper d-flex">
+                    <svg width="24" height="24">
+                        <use xlink:href="#location-white"></use>
+                    </svg>
+                    <div class="location-from-map" id="locationFromMap"></div>
+                </div>
+            </div>
+            <input type="hidden" id="map-marker-url" value="${URLUtils.staticURL('/images/svgIcons/googleMapMarker.svg')}">
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn-cancel-location btn ckc-button ckc-button-secondary text-uppercase">${Resource.msg('tryAtHome.label.button.cancel', 'tryAtHome', null)}</button>
+                <button type="button" class="btn-confirm-location btn ckc-button ckc-button-primary-red text-uppercase">${Resource.msg('tryAtHome.label.confirm', 'tryAtHome', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="location-permission-error d-none">
+    <div class="error-popup">
+        <svg class="location-permission-close" width="20" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <use xlink:href="#close-icon-black-2"></use>
+        </svg>
+        <div class="title">
+            ${Resource.msg('tryAtHome.label.error.location', 'tryAtHome', null )}
+        </div>
+        <div class="subtitle">
+            ${Resource.msg('tryAtHome.label.error.suberror', 'tryAtHome', null )}
+        </div>
+    </div>
+</div>
+
+<iscontentasset aid="tryAtHomeTermsModal" />

@@ -1,0 +1,3 @@
+<div class="${pdict.containerClass}">
+    <isprint value="${pdict.regions.main.render()}" encoding="off" />
+</div>

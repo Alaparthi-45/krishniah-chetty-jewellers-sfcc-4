@@ -1,0 +1,190 @@
+.delivery-check-section {
+    .delivery-check-form {
+        gap: rem(8) rem(10);
+        @include media-breakpoint-up(lg) {
+            gap: rem(18) rem(10);
+            margin-bottom: rem(18);
+        }
+
+        .delivery-check-input {
+            width: calc(66.5% - rem(5));
+            font-size: rem(14);
+            padding: rem(9.5) rem(12);
+            border: rem(1) solid $ckc-black-4;
+            margin-right: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                width: 45%;
+                border: 0;
+                background: $ckc-grey-48;
+                margin-right: 0;
+            }
+
+            &:-webkit-autofill {
+                box-shadow: 0 0 0 rem(1000) $ckc-white-1 inset;
+                @include media-breakpoint-up(lg) {
+                    box-shadow: 0 0 0 rem(1000) $ckc-grey-48 inset;
+                }
+            }
+        }
+
+        .custom-drop-down-section {
+            width: calc(29.5% - rem(5));
+            padding-left: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                padding-left: 0;
+                width: 20%;
+            }
+
+            .custom-option-values {
+                top: rem(30);
+
+                @include media-breakpoint-up(lg) {
+                    top: rem(41);
+                }
+            }
+
+            .custom-options {
+                overflow-y: scroll;
+                max-height: rem(90);
+
+                @include media-breakpoint-up(lg) {
+                    max-height: rem(165);
+                }
+            }
+        }
+
+        .custom-drop-down {
+
+            @include media-breakpoint-up(lg) {
+                border: 0;
+                background: $ckc-grey-48;
+            }
+
+            .selected-value {
+                font-size: rem(14);
+                opacity: 0.6;
+            }
+
+            .down-arrow {
+                width: auto;
+                height: auto;
+                position: relative;
+                left: rem(-1);
+            }
+        }
+
+        .delivery-status {
+            font-size: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                order: 1;
+            }
+
+            .success-message {
+                color: $ckc-green-1;
+                font-weight: $ckc-mediumbold-font;
+            }
+
+            .invalid-response {
+                color: $ckc-red-1;
+            }
+
+            .normal-message {
+                color: $ckc-black-1;
+                font-weight: $ckc-semibold-font;
+            }
+        }
+
+        .btn-wrapper {
+            padding: rem(12);
+            width: 100%;
+            background: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                padding: 0;
+                width: auto;
+                background: $ckc-white-1;
+            }
+        }
+
+        .delivery-check-cta {
+            line-height: rem(23);
+            width: 100%;
+            letter-spacing: rem(3.6);
+
+            @include media-breakpoint-up(lg) {
+                width: auto;
+            }
+        }
+    }
+
+    #check-availability-btn {
+        font-size: rem(14);
+        font-weight: $ckc-mediumbold-font;
+        border-bottom: rem(1) solid $ckc-black-3;
+        width: calc(100% + rem(24));
+        margin-left: rem(-12);
+        padding: 0 rem(12) rem(12);
+
+        .icon-arrow-right {
+            position: absolute;
+            right: 0;
+        }
+
+    }
+
+    #availability-modal {
+        .modal-dialog {
+            position: fixed;
+            bottom: 0;
+            max-width: 100%;
+            margin: 0;
+            transition: none;
+            @include media-breakpoint-up(lg) {
+                position: static;
+            }
+
+            .modal-content {
+                border-radius: rem(30) rem(30) 0 0;
+                border: 0;
+
+                @include media-breakpoint-up(lg) {
+                    border: 0;
+                }
+
+                .modal-header {
+                    padding: rem(12);
+                    background: $ckc-grey-30;
+                    border-radius: rem(30) rem(30) 0 0;
+                    border: 0;
+
+                    .head-title {
+                        font-size: rem(16);
+                        font-weight: $ckc-mediumbold-font;
+                    }
+
+                    .close-btn {
+                        margin-right: rem(12);
+                    }
+                }
+
+                .modal-body {
+                    padding: 0;
+                }
+
+                .pin-code-text {
+                    font-size: rem(14);
+                    font-weight: $ckc-mediumbold-font;
+                    margin-bottom: rem(8);
+                    padding: rem(30) rem(12) 0;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: 0;
+                    }    
+                }
+            }
+        }
+    }
+}

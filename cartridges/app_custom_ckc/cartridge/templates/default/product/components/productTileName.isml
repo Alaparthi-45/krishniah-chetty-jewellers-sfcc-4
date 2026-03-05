@@ -1,0 +1,3 @@
+<div class="pdp-link overflow-hidden">
+    <p class="mb-0 link">${product.titleDescription}</p>
+</div>

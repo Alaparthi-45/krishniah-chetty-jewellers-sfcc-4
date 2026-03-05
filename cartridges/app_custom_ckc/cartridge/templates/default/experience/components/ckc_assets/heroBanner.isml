@@ -1,0 +1,171 @@
+<div class="pd-hero-banner">
+    <isif condition="${pdict.desktopImage && pdict.desktopImage.src && pdict.desktopImage.src.desktop}">
+        <isif condition="${pdict.pdfCheckBox && pdict.pdf}">
+            <a class="hero-carousel-image" href="${pdict.pdf}" target="_blank">
+                <figure class="mb-0 position-relative">
+                    <picture class="position-absolute w-100">
+                        <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                        <img class="hero-image w-100" loading="${pdict.imageLoad ? 'eager' : 'lazy'}"
+                            src="${pdict.mobileImage.src.mobile}"
+                            alt="${pdict.alt}" />
+                    </picture>
+                    <figcaption class="position-absolute ${pdict.enableGradientDesktop ? 'gradient-desktop' : ''} ${pdict.enableGradientMobile ? 'gradient-mobile' : ''}">
+                        <div class="description-wrapper container position-relative d-flex flex-column ${pdict.mobilePosition ? 'mobile-pos-' + pdict.mobilePosition : ''} ${pdict.desktopPosition ? 'desktop-pos-' + pdict.desktopPosition : ''} ${pdict.customSpacingEnabled ? 'custom-spacing' : ''}">
+                            <div class="description-section ${pdict.buttonAlignment === 'left' ? 'left-aligned d-flex flex-column align-items-lg-start' : 'd-flex flex-column flex-lg-row align-items-lg-end justify-content-between button-align-right-desktop'}">
+                                <div class="description-left ${!pdict.description ? 'no-description' : ''}">
+                                    <isif condition="${pdict.heading}">
+                                        <h3 class="hero-heading">${pdict.heading}</h3>
+                                    </isif>
+                                    <isif condition="${pdict.description}">
+                                        <p class="${pdict.showDescriptionMobile ? 'hero-description' : 'd-none d-lg-block hero-description'} ">${pdict.description}</p>
+                                    </isif>
+                                </div>
+                                <isif condition="${pdict.buttonName}">
+                                        <button class="hero-button text-center btn ckc-button ${pdict.buttonClass}">${pdict.buttonName}</button>
+                                </isif>
+                            </div>
+                        </div>
+                    </figcaption>
+                </figure>
+            </a>
+        <iselseif condition="${pdict.imageLink}">
+            <a class="hero-carousel-image" href="${pdict.imageLink}" target="_blank">
+                <figure class="mb-0 position-relative">
+                    <picture class="position-absolute w-100">
+                        <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                        <img class="hero-image w-100" loading="${pdict.imageLoad ? 'eager' : 'lazy'}"
+                            src="${pdict.mobileImage.src.mobile}"
+                            alt="${pdict.alt}" />
+                    </picture>
+                    <figcaption class="position-absolute ${pdict.enableGradientDesktop ? 'gradient-desktop' : ''} ${pdict.enableGradientMobile ? 'gradient-mobile' : ''}">
+                        <div class="description-wrapper container position-relative d-flex flex-column ${pdict.mobilePosition ? 'mobile-pos-' + pdict.mobilePosition : ''} ${pdict.desktopPosition ? 'desktop-pos-' + pdict.desktopPosition : ''} ${pdict.customSpacingEnabled ? 'custom-spacing' : ''}">
+                            <div class="description-section ${pdict.buttonAlignment === 'left' ? 'left-aligned d-flex flex-column align-items-lg-start' : 'd-flex flex-column flex-lg-row align-items-lg-end justify-content-between button-align-right-desktop'}">
+                                <div class="description-left ${!pdict.description ? 'no-description' : ''}">
+                                    <isif condition="${pdict.heading}">
+                                        <h3 class="hero-heading">${pdict.heading}</h3>
+                                    </isif>
+                                    <isif condition="${pdict.description}">
+                                        <p class="${pdict.showDescriptionMobile ? 'hero-description' : 'd-none d-lg-block hero-description'} ">${pdict.description}</p>
+                                    </isif>
+                                </div>
+                                <isif condition="${pdict.buttonName}">
+                                        <button class="hero-button text-center btn ckc-button ${pdict.buttonClass}">${pdict.buttonName}</button>
+                                </isif>
+                            </div>
+                        </div>
+                    </figcaption>
+                </figure>
+            </a>
+        <iselse/>
+            <div class="hero-carousel-image">
+                <figure class="mb-0 position-relative">
+                    <picture class="position-absolute w-100">
+                        <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                        <img class="hero-image w-100" loading="${pdict.imageLoad ? 'eager' : 'lazy'}"
+                            src="${pdict.mobileImage.src.mobile}"
+                            alt="${pdict.alt}" />
+                    </picture>
+                    <figcaption class="position-absolute ${pdict.enableGradientDesktop ? 'gradient-desktop' : ''} ${pdict.enableGradientMobile ? 'gradient-mobile' : ''}">
+                        <div class="description-wrapper container position-relative d-flex flex-column ${pdict.mobilePosition ? 'mobile-pos-' + pdict.mobilePosition : ''} ${pdict.desktopPosition ? 'desktop-pos-' + pdict.desktopPosition : ''} ${pdict.customSpacingEnabled ? 'custom-spacing' : ''}">
+                            <div class="description-section ${pdict.buttonAlignment === 'left' ? 'left-aligned d-flex flex-column align-items-lg-start' : 'd-flex flex-column flex-lg-row align-items-lg-end justify-content-between button-align-right-desktop'}">
+                                <div class="description-left ${!pdict.description ? 'no-description' : ''}">
+                                    <isif condition="${pdict.heading}">
+                                        <h3 class="hero-heading">${pdict.heading}</h3>
+                                    </isif>
+                                    <isif condition="${pdict.description}">
+                                        <p class="${pdict.showDescriptionMobile ? 'hero-description' : 'd-none d-lg-block hero-description'} ">${pdict.description}</p>
+                                    </isif>
+                                </div>
+                                <isif condition="${pdict.buttonName}">
+                                        <button class="hero-button text-center btn ckc-button ${pdict.buttonClass}">${pdict.buttonName}</button>
+                                </isif>
+                            </div>
+                        </div>
+                    </figcaption>
+                </figure>
+            </div>
+        </isif>
+    <iselse/>
+        <isinclude template="/common/layout/svgicons/videoSvgIcons" sf-toolkit="on" />
+        <div class="video-component text-center position-relative">
+            <div class="video-container d-flex justify-content-center align-items-center">
+                <div class="main-controls-wrapper align-items-center ${pdict.thirdPartyVideoCheckBox ? 'd-none' : 'd-flex'}">
+                    <button class="volume-button btn">
+                        <svg class="unmuteIcon d-none" width="50" height="50">
+                            <use xlink:href="#unmute-icon"></use>
+                        </svg>
+                        <svg class="muteIcon" width="50" height="50">
+                            <use xlink:href="#mute-icon"></use>
+                        </svg>
+                    </button>
+                    <button class="play-btn btn">
+                        <svg class="pauseIcon d-none" width="50" height="50">
+                            <use xlink:href="#pause-icon"></use>
+                        </svg>
+                        <svg class="playIcon" width="50" height="50">
+                            <use xlink:href="#play-icon"></use>
+                        </svg>
+                    </button>
+                </div>
+                <figure class="position-relative video-player-wrapper mb-0">
+                    <div class="${pdict.thirdPartyVideoCheckBox ? 'position-relative':'position-absolute'} w-100">
+                        <isif condition="${pdict.thirdPartyVideoCheckBox}">
+                            <isif condition="${pdict.customDesktopVideo}">
+                                <div class="video-wrapper d-none d-lg-block">
+                                    <iframe class="mix-video-cus video-frames bedar-video" src="${pdict.customDesktopVideo}" frameborder="0" allow="fullscreen" allowfullscreen></iframe>
+                                </div>
+                            </isif>
+                            <isif condition="${pdict.customMobileVideo}">
+                                <div class="video-wrapper d-block d-lg-none">
+                                    <iframe class="mix-video-cus video-frames bedar-video" src="${pdict.customMobileVideo}" frameborder="0" allow="fullscreen" allowfullscreen></iframe>
+                                </div>
+                            </isif>
+                        <iselse/>
+                            <video preload="metadata" playsinline="1" class="mix-video-cus video-frames bedar-video" ${pdict.loop === 1 ? 'loop' : ''} muted>
+                                <isif condition="${pdict.customDesktopVideo}">
+                                    <source src="${pdict.customDesktopVideo}" type="video/mp4" media="(min-width: 1024px)" />
+                                </isif>
+                                <isif condition="${pdict.customMobileVideo}">
+                                    <source src="${pdict.customMobileVideo}" type="video/mp4" />
+                                </isif>
+                            </video>
+                        </isif>
+                    </div>
+                    <figcaption class="position-absolute">
+                        <div class="description-wrapper container position-relative d-flex flex-column ${pdict.mobilePosition ? 'mobile-pos-' + pdict.mobilePosition : ''} ${pdict.desktopPosition ? 'desktop-pos-' + pdict.desktopPosition : ''} ${pdict.customSpacingEnabled ? 'custom-spacing' : ''}">
+                            <div class="description-section ${pdict.buttonAlignment === 'left' ? 'left-aligned d-flex flex-column align-items-lg-start' : 'd-flex flex-column flex-lg-row align-items-lg-end justify-content-between button-align-right-desktop'}">
+                                <div class="description-left">
+                                    <isif condition="${pdict.heading}">
+                                        <h3 class="hero-heading">${pdict.heading}</h3>
+                                    </isif>
+                                    <isif condition="${pdict.description}">
+                                        <p class="${pdict.showDescriptionMobile ? 'hero-description' : 'd-none d-lg-block hero-description'}">${pdict.description}</p>
+                                    </isif>
+                                </div>
+                                <isif condition="${pdict.pdfCheckBox && pdict.pdf}">
+                                    <a class="button-link text-decoration-none" href="${pdict.pdf}" target="_blank">
+                                        <isif condition="${pdict.buttonName}">
+                                            <button class="hero-button text-center btn ckc-button ${pdict.buttonClass}">${pdict.buttonName}</button>
+                                        </isif>
+                                    </a>
+                                <iselseif condition="${pdict.buttonLink}">
+                                    <a class="button-link text-decoration-none" href="${pdict.buttonLink}" target="_blank">
+                                        <isif condition="${pdict.buttonName}">
+                                            <button class="hero-button text-center btn ckc-button ${pdict.buttonClass}">${pdict.buttonName}</button>
+                                        </isif>
+                                    </a>
+                                <iselse/>
+                                    <div class="button-link text-decoration-none">
+                                        <isif condition="${pdict.buttonName}">
+                                            <button class="hero-button text-center btn ckc-button ${pdict.buttonClass}">${pdict.buttonName}</button>
+                                        </isif>
+                                    </div>
+                                </isif>
+                            </div>
+                        </div>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </isif>
+</div>

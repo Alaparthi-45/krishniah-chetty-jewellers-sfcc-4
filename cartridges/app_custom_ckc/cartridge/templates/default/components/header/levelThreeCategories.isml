@@ -1,0 +1,57 @@
+<isinclude template="/components/modules" />
+<div class="category-tabs-modal d-none" id="<isprint value="${'L3-category-modal-'+menuItemLevel3.id}" encoding="htmldoublequote"/>" tabindex="-1" role="dialog">
+    <isif condition="${menuItemLevel3.isCustomizationAllowed}">
+        <div class="d-none d-lg-block">
+            <iscontentasset aid="create-service" />
+        </div>
+    <iselse/>
+        <div class="modal-content-overlay">
+            <div class="modal-content-wrapper">
+                <div class="overlay-header d-flex align-items-center justify-content-between justify-content-lg-end">
+                <span class="d-lg-none">
+                    <button type="button" class="back-arrow">
+                        <svg width="26" height="26">
+                            <use xlink:href="#back-arrow"></use>
+                        </svg>
+                    </button>
+                    <span class="title">${menuItemLevel3.name}</span>
+                </span>
+                <a class="view-all d-xl-none" href="<isprint value="${category.url}" encoding="htmldoublequote"/>">${Resource.msg('label.view.all', 'common', null)}</a>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="l3-category-tabs nav nav-tabs justify-content-lg-center" role="tablist">
+                    <isloop items="${menuItemLevel3.subCategories}" var="menuItemLevel4" status="loopStatus">
+                        <li class="l3-category-tab-item nav-item">
+                            <a class="nav-link ${loopStatus.index == 0 ? 'active' : ''}" id="tab-${menuItemLevel4.id}-tab" data-toggle="tab" href="${'#tab-'+menuItemLevel4.id}" role="tab">
+                                ${menuItemLevel4.name}
+                            </a>
+                        </li>
+                    </isloop>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content l4-categories-container mt-3 scroll-bar track-transparent">
+                    <isloop items="${menuItemLevel3.subCategories}" var="menuItemLevel4" status="loopStatus">
+                        <div class="tab-pane fade ${loopStatus.index == 0 ? 'show active' : ''}" id="${'tab-' + menuItemLevel4.id}" role="tabpanel">
+                            <div class="row l4-categories-wrapper">
+                                <isloop items="${menuItemLevel4.subCategories}" var="productCategory">
+                                    <div class="l4-category col-6 col-lg-3">
+                                        <a href="${productCategory.url}" class="text-decoration-none d-block text-center  ">
+                                            <isif condition="${productCategory.thumbnail}">
+                                                <figure>
+                                                    <img src="${productCategory.thumbnail}" alt="${productCategory.name}" class="img-fluid ${loopStatus.index == 0 ? '' : 'm-0'}" />
+                                                    <figcaption class="l4-category-name ${loopStatus.index == 0 ? '' : 'd-none'} ">${productCategory.name}</figcaption>
+                                                </figure>
+                                            </isif>
+                                        </a>
+                                    </div>
+                                </isloop>
+                            </div>
+                        </div>
+                    </isloop>
+                </div>
+            </div>
+        </div>
+    </isif>
+</div>

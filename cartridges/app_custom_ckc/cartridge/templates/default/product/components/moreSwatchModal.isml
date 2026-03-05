@@ -1,0 +1,47 @@
+<isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+    <isif condition="${attr.swatchable}">
+        <div class="modal fade" tabindex="-1" id="more-swatch-modal">
+            <div class="modal-dialog position-absolute">
+                <div class="modal-content border-0">
+                    <div class="mobile-header d-lg-none d-flex align-items-center">
+                        <div class="modal-title">
+                            ${attr.displayName}
+                        </div>
+                    </div>
+                    <div class="modal-header border-0">
+                        <span class="modal-title w-100 text-center">${Resource.msg('label.more.swatch.title', 'common', null)}</span>
+                        <button type="button" class="close position-absolute" data-dismiss="modal" aria-label="Close">
+                            <svg width="16" height="16">
+                                <use xlink:href="#modal-close-x" class="d-lg-block"></use>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="modal-body d-flex flex-wrap justify-content-start scroll-bar">
+                        <isloop items="${attr.values}" var="attrValue">
+                            <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected) }">
+                                <div class="swatch-label-wrapper ${attrValue.selectable ? '' : 'unselectable'}">
+                                    <button class="color-attribute swatch-attribute modal-swatch-attribute ${attrValue.selected ? 'selected' : ''} ${attrValue.selectable ? '' : 'unselectable'}" data-url="${attrValue.url}">
+                                        <span data-attr-value="${attrValue.value}"
+                                            class="
+                                                ${attr.id}-value
+                                                swatch-circle
+                                                swatch-value
+                                                ${attrValue.selected ? 'selected' : ''}
+                                                ${attrValue.selectable ? 'selectable' : 'unselectable'}
+                                            "
+                                            style="background-image: url(${attrValue.images['swatch'].length > 0 ? attrValue.images['swatch'][0].url : ''})"
+                                        >
+                                        </span>
+                                    </button>
+                                    <div class="swatch-label text-center w-100 text-transform-capitalize">
+                                        <span class="swatch-label-text">${attrValue.displayValue}</span>
+                                    </div>
+                                </div>
+                            </isif>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isif>
+</isloop>

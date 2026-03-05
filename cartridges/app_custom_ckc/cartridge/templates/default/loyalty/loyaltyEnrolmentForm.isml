@@ -1,0 +1,78 @@
+<div class="container">
+    <div class="loyalty-enrolment-page-container">
+        <div class="loyalty-enrolment-form-container" id="loyaltyFormContainer">
+            <div class="page-heading">
+                <p class="m-0">${Resource.msg('loyalty.Welcome.label', 'loyalty', null)}</p>
+                <p class="m-0">${Resource.msg('loyalty.Program.label', 'loyalty', null)}</p>
+            </div>
+            <div class="form-wrapper-container">
+                <p class="form-heading">${Resource.msg('loyalty.form.heading', 'loyalty', null)}</p>
+
+                <div class="stages-container d-flex align-items-center justify-content-between">
+                    <p class="stage-label d-flex align-items-center justify-content-center" data-step="1">1</p>
+                    <p class="state-divider" data-divider="1"></p>
+                    <p class="stage-label d-flex align-items-center justify-content-center" data-step="2">2</p>
+                    <p class="state-divider" data-divider="2"></p>
+                    <p class="stage-label d-flex align-items-center justify-content-center" data-step="3">3</p>
+                </div>
+
+                <form class="form-container" id="loyalty-enrolment-form" method="post"
+                    action="${URLUtils.url('Loyalty-SubmitLoyaltyEnrolment')}">
+
+                    <div class="stage-1 form-stage active first-stage-container" data-stage="1">
+                        <isinclude template="loyalty/loyaltyEnrolmentFormStage1" />
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn-next ckc-button-primary">${Resource.msg('nextButton.label', 'loyalty', null)}</button>
+                        </div>
+                    </div>
+
+                    <div class="stage-2 form-stage" data-stage="2">
+                        <isinclude template="loyalty/loyaltyEnrolmentFormStage2" />
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn-back">${Resource.msg('backButton.label', 'loyalty', null)}</button>
+                            <button type="button" class="btn-next ckc-button-primary">${Resource.msg('nextButton.label', 'loyalty', null)}</button>
+                        </div>
+                    </div>
+
+                    <div class="stage-3 form-stage" data-stage="3">
+                        <isinclude template="loyalty/loyaltyEnrolmentFormStage3" />
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn-back">${Resource.msg('backButton.label', 'loyalty', null)}</button>
+                            <button type="submit"
+                                class="ckc-button-primary btn-submit">${Resource.msg('submitButton.label', 'loyalty', null)}</button>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+        <div class="loyalty-enrolment-success-container d-none" id="loyaltySuccessContainer">
+            <svg class="ckc-icon" width="45" height="49" viewBox="0 0 45 49" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M22.9336 31.4932C22.7768 31.5017 22.6198 31.501 22.4629 31.4912C22.6201 31.5002 22.7772 31.5009 22.9336 31.4932ZM22.5215 17.5049C22.6775 17.4974 22.8335 17.4991 22.9893 17.5098C22.8338 17.5001 22.6777 17.4981 22.5215 17.5049Z"
+                    stroke="black" />
+                <line x1="19.3809" y1="19" x2="19.3809" y2="30" stroke="black" />
+                <path
+                    d="M19.3809 24.5C19.3809 27.2614 20.0236 29.5 19.1031 29.5C18.1826 29.5 16.8809 27.2614 16.8809 24.5C16.8809 21.7386 18.1826 19.5 19.1031 19.5C20.0236 19.5 19.3809 21.7386 19.3809 24.5Z"
+                    fill="black" />
+                <path
+                    d="M22.5029 0.443359C25.1672 9.60168 33.8535 8.97458 38.4863 7.73926C36.3111 16.8587 41.7637 22.2063 44.7617 23.7402H39.625C39.6251 23.7422 39.6249 23.7441 39.625 23.7461H33.5869C33.2872 17.7584 28.3375 12.9954 22.2754 12.9951C16.2131 12.9951 11.2636 17.7582 10.9639 23.7461H4.9248C4.92487 23.7441 4.92474 23.7422 4.9248 23.7402H0C2.99803 22.2063 8.45057 16.8587 6.27539 7.73926C10.9817 8.99418 19.8709 9.62135 22.3809 0L22.5029 0.443359Z"
+                    fill="black" />
+                <path
+                    d="M22.5029 48.5566C25.1672 39.3983 33.8535 40.0254 38.4863 41.2607C36.3111 32.1413 41.7637 26.7937 44.7617 25.2598H39.625C39.6251 25.2578 39.6249 25.2559 39.625 25.2539H33.5869C33.2872 31.2416 28.3375 36.0046 22.2754 36.0049C16.2131 36.0049 11.2636 31.2418 10.9639 25.2539H4.9248C4.92487 25.2559 4.92474 25.2578 4.9248 25.2598H0C2.99803 26.7937 8.45057 32.1413 6.27539 41.2607C10.9817 40.0058 19.8709 39.3787 22.3809 49L22.5029 48.5566Z"
+                    fill="black" />
+            </svg>
+            <div class="confirmation-content">
+                <h5 class="heading">${Resource.msg('heading.CONFIRMATION', 'loyalty', null)}</h5>
+                <p class="desc">${Resource.msg('confirmation.page.desc', 'loyalty', null)}</p>
+            </div>
+            <button class="plan-type">${Resource.msg('confirmation.page.plan', 'loyalty', null)}
+                <span>${Resource.msg('label.plan.type', 'loyalty', null)}</span></button>
+        </div>
+    </div>
+
+    <input type="hidden" name="googleMapsAPIKey" value="${dw.system.Site.current.preferences.custom.googleMapsAPIKey}" id="google-maps-api-key" />
+
+</div>

@@ -1,0 +1,9 @@
+<isloop items="${pdict.orders}" var="order">
+    <isif condition="${order.productStatusList.length > 1}">
+        <ul class="bulk-order main-order-card list-unstyled order-list-container row mx-0">
+            <isinclude template="account/order/orderHistoryCard"/>
+        </ul>
+    <iselse/>
+        <isinclude template="account/order/orderHistoryCard"/>
+    </isif>
+</isloop>

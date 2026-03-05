@@ -1,0 +1,15 @@
+<div class="guest-welcome-section">
+    <p class="guest-welcome-title">${Resource.msg('account.nav.welcome', 'account', null)}</p>
+    <p class="guest-welcome-subtitle">${Resource.msg('account.nav.welcome.subtitle', 'account', null)}</p>
+    <button class="guest-auth-button btn ckc-button ckc-button-secondary-white loginModalTrigger" type="button" data-toggle="modal" data-target="#ckc-login-modal">${Resource.msg('account.nav.signin', 'account', null)}</button>
+    <iscomment>Requested change pls don't change ckc-button-secondary-white class</iscomment>
+</div>
+
+<ul class="guest-welcome-section list-unstyled">
+    <li class="additional-cta d-flex">
+        <a href="${URLUtils.url('Page-Show', 'cid', 'staticcontactuspage')}" class="main-texts d-inline-flex">${Resource.msg('account.nav.contactus', 'account', null)}</a>
+    </li>
+    <li class="additional-cta d-flex mb-0">
+        <a href="${URLUtils.url('Page-Show', 'cid', 'staticfaqpage')}" class="main-texts d-inline-flex mb-0">${Resource.msg('account.nav.faq', 'account', null)}</a>
+    </li>
+</ul>

@@ -1,0 +1,12 @@
+{
+  "name": "[CKC] Blog Page Tiles Layout",
+  "group": "ckc_layouts",
+  "attribute_definition_groups": [],
+  "region_definitions": [
+    {
+      "id": "main",
+      "name": "Main Region",
+      "component_type_exclusions": []
+    }
+  ]
+}

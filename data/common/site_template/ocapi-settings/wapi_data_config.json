@@ -1,0 +1,29 @@
+{
+    "_v": "21.3",
+    "clients": [
+        {
+            "allowed_origins": [
+                "https://your-instance.demandware.net"
+            ],
+            "client_id": "<your-client-id>",
+            "resources": [
+                {
+                    "resource_id": "/jobs/*/executions",
+                    "methods": [
+                        "post"
+                    ],
+                    "read_attributes": "(**)",
+                    "write_attributes": "(**)"
+                },
+                {
+                    "resource_id": "/jobs/*/executions/*",
+                    "methods": [
+                        "get"
+                    ],
+                    "read_attributes": "(**)",
+                    "write_attributes": "(**)"
+                }
+            ]
+        }
+    ]
+}

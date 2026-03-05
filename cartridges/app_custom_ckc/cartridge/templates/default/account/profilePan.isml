@@ -1,0 +1,107 @@
+<form action="${URLUtils.url('Checkout-SubmitPAN')}" method="POST" id="ckc-pancard-detail-form"
+    enctype="multipart/form-data"
+    data-file-size-exceeds="${Resource.msg('error.file.size.exceeds.limit', 'checkout', null)}"
+    data-mandatory-error="${Resource.msg('mandatory.error', 'checkout', null)}"
+    data-max-file-size="${pdict.maxPanNForm60FileSize || 5242880}">
+
+    <isscript>
+        var b64 = pdict.customer.profile.custom.panCardImageBase64;
+        var len = b64.length;
+        var padding = 0;
+
+        if (b64.charAt(len - 1) === '=') {
+            padding += 1;
+        }
+        if (b64.charAt(len - 2) === '=') {
+            padding += 1;
+        }
+
+        var sizeInBytes = (len * 3) / 4 - padding;
+
+        // MB = bytes / (1024 * 1024)
+        var sizeInMB = sizeInBytes / (1024 * 1024);
+
+        // keep 2 decimals
+        sizeInMBRounded = Math.round(sizeInMB * 100) / 100;
+    </isscript>
+
+    <div class="d-flex justify-content-between">
+        <p class="ckc-register-form-heading">${Resource.msg('label.profile.government.identification', 'login', null)}</p>
+        <div class="ckc-pan-profile-edit-btn">
+            <svg width="24" height="24" class="profile-edit-icon">
+                <use xlink:href="#iconamoon_edit-thin"></use>
+            </svg>
+        </div>
+    </div>
+
+    <input type="hidden" name="panFileBase64" id="panFileBase64"
+        value="${pdict.customer.profile.custom.panCardImageBase64 ? pdict.customer.profile.custom.panCardImageBase64 : ''}" />
+    <input type="hidden" name="panFileName" id="panFileName"
+        value="${pdict.customer.profile.custom.panCardImageFileName ? pdict.customer.profile.custom.panCardImageFileName : ''}" />
+
+    <div class="input-wrapper">
+        <div class="form-group">
+            <input type="text" class="form-control pan-name" id="panHolderName" readonly name="panHolderName"
+                placeholder="${Resource.msg('label.pan.card.holder.name', 'account', null)}"
+                value="${pdict.customer.profile.custom.panCardHolderName ? pdict.customer.profile.custom.panCardHolderName : ''}"
+                data-missing-error="${Resource.msg('label.profile.pan.holder.name.missing', 'login', null)}"
+                data-valid-error="${Resource.msg('pan.valid.error', 'checkout', null)}" />
+            <div class="invalid-feedback pan-name-error d-block"></div>
+        </div>
+
+        <div class="form-group">
+            <input type="text" class="form-control pan-number" id="panNumber" readonly name="panNumber"
+                placeholder="${Resource.msg('placeholder.pan.card.number', 'checkout', null)}"
+                value="${pdict.customer.profile.custom.panCardNumber ? pdict.customer.profile.custom.panCardNumber : ''}"
+                data-valid-error="${Resource.msg('label.profile.pan.number.invalid', 'login', null)}"
+                data-url="${URLUtils.url('Account-ServiceUpdate')}"
+                data-missing-error="${Resource.msg('label.profile.pan.number.missing', 'login', null)}" maxlength="10" />
+            <div class="invalid-feedback pan-number-error d-block"></div>
+        </div>
+    </div>
+
+    <div class="form-group ckc-pan-upload">
+        <div class="file-upload pan-file-upload ${pdict.customer.profile.custom.panCardImageBase64 ? 'd-none' : ''}">
+            <p class="label-file">${Resource.msg('label.pan.upload.instruction', 'checkout', null)}</p>
+            <input type="file" id="panFile" class="pan-file-input d-none"
+                data-missing-error="${Resource.msg('label.profile.upload.pancard.details', 'login', null)}"
+                data-allowed-types="image/jpeg,image/png" />
+            <button type="button" class="file-trigger-pan btn ckc-button ckc-button-secondary" disabled>
+                ${Resource.msg('button.choose.file', 'checkout', null)}
+            </button>
+            <div class="invalid-feedback pan-file-error d-flex justify-content-center"
+                data-invalid-error="${Resource.msg('pan.file.invalid.error', 'checkout', null)}"
+                data-missing-error="${Resource.msg('error.pan.file.missing', 'account', null)}"></div>
+        </div>
+
+        <div class="file-preview pan-file-preview ${pdict.customer.profile.custom.panCardImageBase64 ? '' : 'd-none'}">
+            <div class="prev-card d-flex align-items-center">
+                <img src="data:image/jpeg;base64,${pdict.customer.profile.custom.panCardImageBase64}" alt="PAN preview"
+                    class="pan-file-thumb file-thumb" />
+                <div class="prev-card-info">
+                    <div class="d-flex">
+                        <p class="pan-file-name mb-0">${pdict.customer.profile.custom.panCardImageFileName ? pdict.customer.profile.custom.panCardImageFileName : ''}</p>
+                        <p class="pan-file-size mb-0">${sizeInMBRounded} MB</p>
+                    </div>
+                    <p class="uploaded-msg m-0">${Resource.msg('msg.uploaded.successfully', 'account', null)}</p>
+                </div>
+                <button type="button" class="pan-image-close-button" disabled>
+                    <svg class="close pan-file-remove cursor-default" type="button" width="17" height="17">
+                        <use xlink:href="#close-icon-black"></use>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="ckc-profile-button-container">
+            <div class="ckc-pan-profile-edit-actions d-none">
+                <p class="ckc-pan-profile-back-a-btn" data-url="${URLUtils.url('Account-PanDetails')}">
+                    ${Resource.msg('button.profile.cancel', 'login', null)}</p>
+                <button type="submit"
+                    class="ckc-button ckc-button-primary ckc-pan-profile-save-btn">${Resource.msg('button.save', 'login', null)}</button>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" name="panOption" value="PAN" />
+    <input type="hidden" name="profile" value="true" />
+</form>

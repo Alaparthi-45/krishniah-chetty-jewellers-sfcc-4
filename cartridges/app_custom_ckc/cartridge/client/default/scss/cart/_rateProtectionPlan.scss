@@ -1,0 +1,378 @@
+.rate-protection-modal {
+    .modal-dialog {
+        max-width: 100%;
+        max-height: 100%;
+        height: 100%;
+
+        .modal-content {
+            max-height: calc(100% - rem(133));
+            top: rem(133);
+            border-top-left-radius: rem(12);
+            border-top-right-radius: rem(12);
+            @include media-breakpoint-up (lg) {
+                max-width: rem(503);
+                max-height: 100%;
+                top: 0;
+                border-radius: unset;
+            }
+
+            .modal-header {
+                padding: rem(12);
+                background-color: $ckc-grey-30;
+                border-top-left-radius: rem(12);
+                border-top-right-radius: rem(12);
+                @include media-breakpoint-up (lg) {
+                    padding: rem(12) rem(19) rem(17) rem(30);
+                    border-radius: unset;
+                }
+
+                .modal-heading {
+                    color: $ckc-black-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    @include media-breakpoint-up (lg) {
+                        font-size: rem(24);
+                        line-height: rem(34);
+                    }
+                }
+
+                .modal-close {
+                    opacity: unset;
+                }
+            }
+
+            .modal-body {
+                padding: rem(16) rem(12);
+                background-color: $ckc-white-1;
+                overflow-y: auto;
+                flex: 1 1 auto;
+                @include media-breakpoint-up (lg) {
+                    padding: rem(24);
+                }
+
+                .plans-tabs {
+                    max-width: rem(285);
+                    width: 100%;
+                    background-color: $ckc-grey-58;
+                    border-radius: rem(48);
+                    margin-bottom: rem(12);
+
+                    @include media-breakpoint-up (lg) {
+                        max-width: rem(391);
+                    }
+
+                    .tab-btn {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        background-color: $ckc-grey-58;
+                        font-size: rem(12);
+                        line-height: rem(24);
+                        padding: rem(6) rem(8);
+                        border: none;
+                        outline: none;
+                        border-radius: rem(20);
+                        margin: rem(2);
+                        color: $ckc-black-1;
+
+                        @include  media-breakpoint-up (lg) {
+                            font-size: rem(16);
+                        }
+
+                        &.active {
+                            background-color: $ckc-black-1;
+                            color: $ckc-white-1 !important;
+                        }
+                    }
+                }
+
+                .plans-container {
+                    .plans-info {
+                        background-color: $ckc-grey-20;
+                        padding: rem(8);
+                        margin-bottom: rem(24);
+                        border-radius: rem(4);
+
+                        .plans-heading {
+                            color: $ckc-black-10;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(12);
+                            line-height: rem(14);
+                            margin-bottom: rem(4);
+
+                            @include media-breakpoint-up (lg) {
+                                font-size: rem(14);
+                                line-height: rem(17);
+                            }
+                        }
+
+                        .plans-sub-heading {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(10);
+                            line-height: rem(12);
+                            color: $ckc-black-17;
+                            margin: 0;
+                        }
+                    }
+                }
+
+                .plans-section {
+                    .plans-list {
+                        .plan-card {
+                            margin-bottom: rem(24);
+
+                            .protection-plan {
+                                box-shadow: 0 rem(4) rem(4) $ckc-black-6;
+                                border-radius: rem(8);
+                            }
+
+                            .plan-header {
+                                padding: rem(8) rem(11) rem(8) rem(8);
+                                border-top-left-radius: rem(8);
+                                border-top-right-radius: rem(8);
+                                color: $ckc-light-1;
+                                background-color: $ckc-black-1;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(10);
+                                line-height: rem(15);
+
+                                @include media-breakpoint-up(lg) {
+                                    line-height: rem(18);
+                                    font-size: rem(12);
+                                }
+
+                                sup {
+                                    display: inline-block;
+                                    font-size: rem(5);
+                                    line-height: rem(4);
+                                    top: rem(-7);
+                                    @include media-breakpoint-up(lg) {
+                                        font-size: rem(6);
+                                        line-height: rem(5);
+                                        top: rem(-9);
+                                    }
+                                }
+                            }
+
+                            .protection-plan-details {
+                                background: linear-gradient(to right, $ckc-black-1 50%, $ckc-white-1 50%);
+
+                                .plan-details {
+                                    color: $ckc-black-1;
+                                    border: 1px solid $ckc-grey-52;
+                                    background: $ckc-white-1;
+                                    border-top-left-radius: rem(8);
+                                    border-top-right-radius: rem(8);
+                                    padding: rem(14) rem(15);
+                                    @include media-breakpoint-up (lg) {
+                                        padding: rem(19) rem(20);
+                                    }
+
+                                    .plan-detail-item {
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-medium-font;
+                                        font-size: rem(14);
+                                        line-height: rem(12);
+                                        color: $ckc-black-33;
+
+                                        .plan-detail-labels {
+                                            font-size: rem(8);
+                                            line-height: rem(12);
+                                            color: $ckc-black-35;
+                                            @include media-breakpoint-up (lg) {
+                                                font-size: rem(10);
+                                            }
+                                        }
+
+                                        .plan-price {
+                                            line-height: rem(10);
+                                            margin-bottom: rem(2);
+                                            @include media-breakpoint-up (lg) {
+                                                line-height: rem(12);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .benefits {
+                                padding: rem(13) 0;
+                                border-right: 1px solid $ckc-grey-52;
+                                border-left: 1px solid $ckc-grey-52;
+                                @include media-breakpoint-up (lg) {
+                                    padding: rem(20) 0;
+                                }
+
+                                .benefit-box {
+                                    box-shadow: 0 rem(3) rem(3) $ckc-black-6;
+                                    padding: rem(7) rem(12);
+                                    color: $ckc-black-1;
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-mediumbold-font;
+                                    font-size: rem(11);
+                                    line-height: rem(10);
+                                    border: 1px solid $ckc-black-4;
+                                    border-radius: rem(4);
+                                    margin: 0 rem(20);
+                                    width: fit-content;
+                                    cursor: pointer;
+                                    @include media-breakpoint-up (lg) {
+                                        font-size: rem(14);
+                                        line-height: rem(12);
+                                    }
+
+                                    &.selected {
+                                        border: 1px solid $ckc-black-16;
+                                    }
+
+                                    .benefit-label {
+                                        font-size: rem(8);
+                                        line-height: rem(10);
+                                        color: $ckc-black-35;
+                                        @include media-breakpoint-up (lg) {
+                                            font-size: rem(10);
+                                            line-height: rem(12);
+                                        }
+                                    }
+
+                                    &.btndisabled {
+                                        pointer-events: none;
+                                        opacity: 0.3;
+                                        cursor: not-allowed;
+                                    }
+                                }
+
+                                .redeemed {
+                                    border: 1px solid $ckc-black-1;
+                                }
+                            }
+
+                            .plan-footer {
+                                padding: rem(9) rem(20);
+                                border-bottom-right-radius: rem(8);
+                                border-bottom-left-radius: rem(8);
+                                border: 1px solid $ckc-grey-52;
+                                font-family: $ckc-quicksand-font;
+                                @include media-breakpoint-up (lg) {
+                                    padding: rem(13) rem(20);
+                                }
+
+                                &.close-benefits-section {
+                                    border-top: none;
+                                }
+
+                                .benefits-link {
+                                    color: $ckc-black-10;
+                                    font-weight: $ckc-mediumbold-font;
+                                    font-size: rem(10);
+                                    line-height: rem(15);
+                                    text-decoration: underline;
+                                    cursor: pointer;
+                                    @include media-breakpoint-up (lg) {
+                                        font-size: rem(12);
+                                        line-height: rem(18);
+                                    }
+                                }
+
+                                .redeem-btn,
+                                .open-status-redeem-btn,
+                                .redeemed-btn {
+                                    font-weight: $ckc-semibold-font;
+                                    font-size: rem(12);
+                                    line-height: rem(18);
+                                    letter-spacing: 0.12em;
+                                    text-decoration: underline;
+                                    color: $ckc-black-1;
+                                    background-color: transparent;
+                                    border: none;
+                                    cursor: pointer;
+                                    @include media-breakpoint-up (lg) {
+                                        font-size: rem(14);
+                                        line-height: rem(21);
+                                    }
+
+                                    &:disabled {
+                                        color: $ckc-black-35;
+                                        cursor: not-allowed;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.rate-protection-plan-section-wrapper {
+    @include media-breakpoint-up(lg) {
+        margin-top: rem(36);
+    }
+
+    .rate-protection-plan-heading {
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-mediumbold-font;
+        font-size: rem(20);
+        line-height: rem(24);
+        color: $ckc-black-1;
+    }
+
+    .rate-protection-plan-section {
+        padding: rem(4) rem(14) rem(4) 0;
+
+        @include media-breakpoint-up (lg) {
+            background: linear-gradient($ckc-white-17, $ckc-light-7);
+            border: 1px solid $ckc-black-4;
+            border-radius: rem(8);
+        }
+
+        .rate-protection-btn {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(18);
+            line-height: rem(27);
+            color: $ckc-black-1;
+            border: none;
+            letter-spacing: 0;
+            text-align: start;
+            padding: rem(8) rem(14);
+
+            sup {
+                line-height: rem(9);
+                top: rem(-8);
+                font-size: rem(6);
+            }
+        }
+
+        .discount-icon {
+            height: rem(12);
+            width: rem(12);
+            @include media-breakpoint-up (lg) {
+                height: rem(24);
+                width: rem(24);
+            }
+        }
+
+        img {
+            cursor: pointer;
+        }
+    }
+}
+
+.protection-plan-heading {
+    .rate-protection-plan-heading {
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-mediumbold-font;
+        font-size: rem(18);
+        line-height: rem(22);
+        letter-spacing: rem(0.36);
+        color: $ckc-black-1;
+        max-width: rem(207);
+        margin-bottom: rem(12);
+    }
+}

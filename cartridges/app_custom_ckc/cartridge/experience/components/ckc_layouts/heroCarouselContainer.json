@@ -1,0 +1,36 @@
+{
+    "name": "[CKC] Hero Carousel Container",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [
+      {
+        "id": "heading",
+        "name": "Hero Carousel Container",
+        "description": "In this container for the Hero Banner, use only an image do not include video",
+        "attribute_definitions": [
+            {
+                "id": "autoScroll",
+                "name": "Enable Auto Scroll",
+                "description": "It will enable the auto scroll for the slides.",
+                "type": "boolean",
+                "required": false
+            },
+            {
+                "id": "delayTimer",
+                "name": "Auto Scroll Timer",
+                "description": "Slides will be auto scrolled after the mentioned time (1s = 1000ms). Give time in milliseconds. Auto Scroll timer will work only if you enable/check the above autoscroll condition",
+                "type": "string",
+                "required": false
+            }
+        ]
+      }
+    ],
+    "region_definitions": [
+        {
+            "id":"slides",
+            "name":"Slides",
+            "component_type_inclusions": [
+                { "type_id": "ckc_assets.heroBanner" }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "[CKC] Image Tile",
+  "description": "Select a photo that you want to insert into your layout component",
+  "group": "ckc_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "photoTileImage",
+      "name": "Image Tile",
+      "description": "This is a simple Image Tile component where you drag and drop it into any layout component ",
+      "attribute_definitions": [
+        {
+          "id": "desktopImage",
+          "name": "Desktop Image",
+          "description": "Select a desktop image to be displayed",
+          "type": "image",
+          "required": true
+        },
+        {
+          "id": "mobileImage",
+          "name": "Mobile Image",
+          "description": "Select a mobile image to be displayed",
+          "type": "image",
+          "required": false
+        },
+        {
+          "id": "alt",
+          "name": "Alt Text",
+          "description": "Alt text for the image",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

@@ -1,0 +1,400 @@
+@import "../../variables";
+@import "../../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.testimonial-section {
+    margin-bottom: rem(24);
+    @include media-breakpoint-up(lg) {
+        margin-bottom: rem(120);
+    }
+
+    .ckc-slick-carousel {
+
+        @include media-breakpoint-up (lg) {
+            padding: 0 0 0 rem(32);
+            max-width: 100%;
+
+        }
+        @include media-breakpoint-up (xxl-custom) {
+            padding: 0 0 0 calc((100vw - rem(1334)) / 2);
+        }
+
+        .experience-slides {
+            @include media-breakpoint-up (xxxl-mid) {
+                max-width: rem(1380);
+            }
+
+            .slick-track {
+                display: flex;
+
+                @include media-breakpoint-up(lg) {
+                    margin-left: 27.54%; // Only suitable for 2.76 slides to show
+                }
+
+                .slick-slide {
+                    padding: rem(1);
+                    height: auto;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: 0;
+                        margin-right: rem(60);
+                    }
+
+                    &.slick-current,
+                    &:not(.slick-cloned) + .slick-slide.slick-cloned[aria-hidden="true"] {
+                        .experience-component {
+                            &::before,
+                            &::after {
+                                content: '';
+                                position: absolute;
+                                width: rem(30);
+                                aspect-ratio: 1;
+                                backface-visibility: hidden;
+                                transform: translateZ(0);
+                                @include media-breakpoint-up(lg) {
+                                    width: rem(36);
+                                }
+                            }
+
+                            $active-slide-border: rem(1) solid $ckc-black-3;
+
+
+                            &::before {
+                                top: 0;
+                                left: 0;
+                                border-top: $active-slide-border;
+                                border-left: $active-slide-border;
+                            }
+
+                            &::after {
+                                bottom: 0;
+                                right: 0;
+                                border-bottom: $active-slide-border;
+                                border-right: $active-slide-border;
+                            }
+                        }
+                    }
+
+                    > div {
+                        height: 100%;
+
+                        .experience-component {
+                            position: relative;
+                            height: 100%;
+
+                            .carousel-image,
+                            .video-layer {
+                                object-fit: cover;
+                                top: 0;
+                                left: 0;
+                            }
+
+                            .text-section {
+                                padding: 0 rem(8) rem(24) rem(34);
+                                color: $ckc-black-2;
+                                min-height: rem(322);
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: 0 rem(24) rem(20) rem(60);
+                                    min-height: rem(420);
+                                }
+
+                                &.non-img-n-video {
+                                    background: $ckc-grey-19;
+                                }
+
+                                &.img-n-video {
+                                    color: $ckc-white-1;
+                                    background: linear-gradient(180deg, $ckc-black-15 35.08%, $ckc-black-16 100%);
+                                    transform: translateZ(0);
+                                }
+
+                                .opening-double-quote {
+                                    margin: 0 0 rem(14) rem(-26);
+                                    width: rem(28);
+                                    height: rem(22);
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(34);
+                                        width: rem(36);
+                                        height: rem(28);
+                                    }
+                                }
+
+                                .testimonial-text {
+                                    font-size: rem(16);
+                                    line-height: rem(20);
+                                    margin-bottom: rem(18);
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(28);
+                                    }
+
+                                    &::before {
+                                        content: "";
+                                        position: absolute;
+                                        border-left: rem(1) solid currentcolor;
+                                        opacity: 0.56;
+                                        height: 90%;
+                                        top: 50%;
+                                        transform: translateY(-50%);
+                                        left: rem(-26);
+                                        @include media-breakpoint-up(lg) {
+                                            left: rem(-34);
+                                        }
+                                    }
+                                }
+
+                                .user-name {
+                                    font-weight: $ckc-semibold-font;
+                                    line-height: rem(24);
+                                    margin-bottom: 0;
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(7);
+                                    }
+                                }
+
+
+                                .rating-review {
+                                    gap: rem(6);
+
+                                    .rating-list {
+                                        gap: rem(4);
+                                    }
+
+                                    .review-timestamp {
+                                        font-size: rem(16);
+                                        line-height: rem(22);
+                                    }
+                                }
+
+                            }
+
+                        }
+
+                        .experience-component,
+                        .carousel-image,
+                        .video-layer {
+                            padding: rem(18);
+
+                            @include media-breakpoint-up(lg) {
+                                padding: rem(10);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+body {
+    &.floating-scrollbar {
+        .testimonial-section {
+            .ckc-slick-carousel {
+                @include media-breakpoint-up (xxl-custom) {
+                    padding: 0 0 0 calc((100vw - rem(1320)) / 2);
+                }
+            }
+        }
+    }
+}
+
+.testimonial-page-section {
+    margin-bottom: rem(24);
+    padding: rem(30) 0;
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: rem(148);
+        padding: rem(70) 0 rem(30);
+        background-color: $ckc-black-47;
+    }
+
+    .ckc-slick-carousel {
+
+        @include media-breakpoint-up (lg) {
+            padding: 0 0 0 rem(32);
+            max-width: 100%;
+
+        }
+        @include media-breakpoint-up (xxl-custom) {
+            padding: 0 0 0 calc((100vw - rem(1334)) / 2);
+        }
+
+        .experience-slides {
+            @include media-breakpoint-up (xxxl-mid) {
+                max-width: rem(1380);
+            }
+
+            .slick-track {
+                display: flex;
+
+                .slick-slide {
+                    padding: rem(1);
+                    height: auto;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: 0;
+                        margin-right: rem(60);
+                    }
+
+                    > div {
+                        height: 100%;
+
+                        .experience-component {
+                            position: relative;
+                            height: 100%;
+
+                            .carousel-image,
+                            .video-layer {
+                                object-fit: cover;
+                                top: 0;
+                                left: 0;
+
+                                &.static-img {
+                                    aspect-ratio: 1.754;
+
+                                    @include media-breakpoint-up(lg) {
+                                        aspect-ratio: 1.456;
+                                    }
+                                }
+                            }
+
+                            .text-section {
+                                padding: 0 rem(8) rem(24) rem(34);
+                                color: $ckc-black-2;
+                                min-height: rem(322);
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: 0 rem(24) rem(20) rem(60);
+                                    min-height: rem(420);
+                                }
+
+                                &.text-below-img {
+                                    background: transparent !important;
+                                    min-height: auto;
+                                    padding: rem(11) 0;
+                                    color: $ckc-black-2 !important;
+
+                                    @include media-breakpoint-up(lg) {
+                                        padding: rem(22) 0;
+                                    }
+
+                                    .testimonial-text {
+                                        &::before {
+                                            display: none;
+                                        }
+                                    }
+                                }
+
+                                &.non-img-n-video {
+                                    background: $ckc-grey-19;
+                                }
+
+                                &.img-n-video {
+                                    color: $ckc-white-1;
+                                    background: linear-gradient(180deg, $ckc-black-15 35.08%, $ckc-black-16 100%);
+                                    transform: translateZ(0);
+                                }
+
+                                .opening-double-quote {
+                                    margin: 0 0 rem(14) rem(-26);
+                                    width: rem(28);
+                                    height: rem(22);
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(34);
+                                        width: rem(36);
+                                        height: rem(28);
+                                    }
+                                }
+
+                                .testimonial-text {
+                                    font-size: rem(16);
+                                    line-height: rem(20);
+                                    margin-bottom: rem(18);
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(28);
+                                    }
+
+                                    &::before {
+                                        content: "";
+                                        position: absolute;
+                                        border-left: rem(1) solid currentcolor;
+                                        opacity: 0.56;
+                                        height: 90%;
+                                        top: 50%;
+                                        transform: translateY(-50%);
+                                        left: rem(-26);
+                                        @include media-breakpoint-up(lg) {
+                                            left: rem(-34);
+                                        }
+                                    }
+                                }
+
+                                .user-name {
+                                    font-weight: $ckc-semibold-font;
+                                    line-height: rem(24);
+                                    margin-bottom: 0;
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(7);
+                                    }
+                                }
+
+
+                                .rating-review {
+                                    gap: rem(6);
+
+                                    .rating-list {
+                                        gap: rem(4);
+                                    }
+
+                                    .review-timestamp {
+                                        font-size: rem(16);
+                                        line-height: rem(22);
+                                    }
+                                }
+
+                            }
+
+                        }
+
+                        .experience-component,
+                        .carousel-image,
+                        .video-layer {
+                            padding: rem(18);
+
+                            @include media-breakpoint-up(lg) {
+                                padding: rem(10);
+                            }
+
+                            &.static-img {
+                                padding: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .tm-video-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+
+        .video-controls-container {
+            display: inline-block !important;
+            position: absolute;
+            bottom: 0;
+            z-index: 1;
+
+            .tm-volume-button, .tm-play-btn {
+                padding: 0;
+            }
+        }
+    }
+}

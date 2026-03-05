@@ -1,0 +1,58 @@
+<div class="wedding-registry-full-details">
+    <div class="manage-registry-first-section">
+        <div class="manage-registry-first-heading d-flex justify-content-between">
+            <p class="bridal-heading">${Resource.msg('label.bridal.event', 'giftRegistry', null)}</p>
+            <div class="detail-wrapper-section">
+                <p class="dating-section">${Resource.msg('label.create.on', 'giftRegistry', null)}<span class="created-date-value">${pdict.createdOn}</span> <span class="slash-symbol">|</span>${Resource.msg('label.valid.till', 'giftRegistry', null)}<span class="valid-date-value">${pdict.validFinalDate}</span>
+                    <span class="slash-symbol">|</span>
+                    <img src="${URLUtils.staticURL('/images/svgIcons/active-tag.svg')}" alt="CKC Icon"
+                                    class="tag-icon" />
+                </p>
+            </div>
+        </div>
+        <p class="manage-registry-subheading-text">${Resource.msg('label.create.your.dream', 'giftRegistry', null)}</p>
+        <p class="manage-registry-date-section">${Resource.msg('label.occasion', 'giftRegistry', null)} <span class="ocassion-type">${pdict.registry.eventType}</span> <span class="slash-symbol">|</span> ${Resource.msg('label.eventdate', 'giftRegistry', null)} <span class="ocassion-type">${pdict.eventDate}</span></p>
+        <p class="total-count-registry-items">${pdict.products.length} ${Resource.msg('label.items.total', 'giftRegistry', null)}</p>
+    </div>
+    <div class="manage-registry-second-heading">
+        <isloop items="${pdict.products}" var="productDetail" status="loopstatus">
+            <div class="product-detail-section-wrapper d-flex">
+                <isif condition="${productDetail.images && productDetail.images.medium && productDetail.images.medium[0]}">
+                    <div class="product-image-wrapper">
+                        <img src="${productDetail.images.medium[0].url}" alt="${pdict.product.images.medium[0].alt}" title="${pdict.product.images.medium[0].title}" /> 
+                    </div>
+                </isif>
+                <div class="product-detail-section">
+                    <p class="product-name">${productDetail.name}</p>
+                    <isif condition="${!empty(productDetail) && !empty(productDetail.priceModel) && !empty(productDetail.priceModel.price)}">
+                        <p class="product-price-value">${productDetail.formattedPrice}</p>
+                    </isif>
+
+                    <div class="product-detail-attributes d-flex">
+                        <isif condition="${!empty(productDetail) && !empty(productDetail.custom) && !empty(productDetail.custom.size)}">
+                            <p class="product-size">${Resource.msg('label.size.or.length', 'giftRegistry', null)}<span class="display-value">${productDetail.custom.size}</span></p> <span class="slash-symbol">|</span>
+                        </isif>
+
+                        <isif condition="${!empty(productDetail.custom && productDetail.custom.metalPurity && productDetail.custom.metalPurity.displayValue)}">
+                            <p class="product-metal-purity">${Resource.msg('label.purity', 'giftRegistry', null)}<span class="display-value">${productDetail.custom.metalPurity.displayValue}</span></p> <span class="slash-symbol">|</span>
+                        </isif>
+
+                        <isif condition="${!empty(productDetail.custom)  && !empty(productDetail.custom.grossItemWeight)}">
+                            <p class="product-gross-item">${Resource.msg('label.gross.weight', 'giftRegistry', null)}<span class="display-value">${Number(productDetail.custom.grossItemWeight).toFixed(3)} ${productDetail.custom.grossItemWeightUnits}</span></p> <span class="slash-symbol">|</span>
+                        </isif>
+
+                        <isif condition="${!empty(productDetail.custom) && !empty(productDetail.custom.netMetalWeight)}">
+                            <p class="product-net-weight">${Resource.msg('label.net.weight', 'giftRegistry', null)}<span class="display-value">${Number(productDetail.custom.netMetalWeight).toFixed(3)} ${productDetail.custom.grossItemWeightUnits}</span></p> <span class="slash-symbol">|</span>
+                        </isif>
+
+                        <p class="product-sku-id">${Resource.msg('label.sku.id', 'giftRegistry', null)}<span class="display-value">${productDetail.ID.replace('CKCS_', '')}</span></p>
+
+                    </div>
+                </div>
+            </div>
+        </isloop>
+        <div class="product-item-details">
+            
+        </div>
+    </div>
+</div>

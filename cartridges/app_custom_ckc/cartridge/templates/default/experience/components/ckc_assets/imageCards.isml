@@ -1,0 +1,18 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/imageCards.css');
+</isscript>
+<isif condition="${pdict.imageLink !== '#'}">
+    <div class="ckc-neckware-wrapper">
+        <a href="${pdict.imageLink}" class="ckc-neckware-link" target="_blank">
+            <picture>
+                <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                <img class="carousel-image w-100" src="${pdict.mobileImage.src.mobile}" alt="${pdict.alt}" />
+            </picture>
+            <div class="text-section d-flex flex-column align-items-start justify-content-between">
+                <h2 class="image-heading">${pdict.heading}</h2>
+                <button class="btn ckc-button ckc-button-secondary button-link">${pdict.buttonText}</button>
+            </div>
+        </a>
+    </div>
+</isif>

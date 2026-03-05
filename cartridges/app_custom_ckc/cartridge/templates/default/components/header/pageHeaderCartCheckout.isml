@@ -1,0 +1,16 @@
+<isinclude template="/common/layout/svgicons/commonSvgIcon" sf-toolkit="on" />
+<header class="header w-100">
+    <div class="header-top">
+        <nav id="more-toggle-accordian" class="top-navbar position-relative container">
+            <div class="header-inner cart-header text-center">
+                <iscontentasset aid="header-brand-logo" />
+            </div>
+        </nav>
+    </div>
+    <input type="hidden" id="isAuthenticated" value="${customer.authenticated}"/>
+    <input type="hidden" class="isCustomerAuthenticated" value="${customer.getProfile()}"/>
+    <input type="hidden" id="ckcBrandKey" value="${dw.system.Site.current.preferences.custom.tryOnBrandKey}">
+    <input type="hidden" id="ckcMirrArCDNLink" value="${dw.system.Site.current.preferences.custom.tryOnMirrArCDNLink}">
+</header>
+<isinclude template="account/components/loginModal" sf-toolkit="on" />
+<isinclude template="product/components/buyNowModal" sf-toolkit="on" />

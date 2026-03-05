@@ -1,0 +1,103 @@
+.section-three {
+    display: flex;
+    flex-direction: column;
+    margin-top: rem(24);
+
+    @include media-breakpoint-up(lg) {
+        margin-top: rem(60);
+    }
+
+    .no-nominee-section {
+        @include rpp-empty-state;
+    }
+
+    .section-title {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-semibold-font;
+        font-size: rem(16);
+        line-height: rem(24);
+        letter-spacing: 0.32px;
+        margin-bottom: rem(40);
+    }
+
+    .nominee-card-wrapper {
+        flex-wrap: wrap;
+        gap: 0 rem(10);
+    }
+
+    .nominee-card {
+        padding: rem(12);
+        border-radius: rem(8);
+        margin-bottom: rem(18);
+        background: $ckc-white-1;
+        width: 100%;
+        border: 0;
+
+        @include media-breakpoint-up(lg) {
+            border: rem(1) solid $ckc-grey-4;
+            width: 32%;
+            padding: rem(16);
+            margin-bottom: rem(40);
+        }
+
+        .name-check-wrapper {
+            margin-bottom: rem(8);
+
+            .card-name {
+                @include rpp-card-name-typography;
+            }
+
+            .card-radio {
+                @include rpp-custom-radio;
+            }
+        }
+
+        .nominee-name,
+        .nominee-relationship,
+        .nominee-dob {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(16);
+            letter-spacing: 0;
+            color: $ckc-black-10;
+            margin-bottom: rem(8);
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(21);
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+.section-add-nominee {
+    .wrapper {
+        .custom-drop-down-section {
+            .custom-drop-down {
+                padding: 0 0 rem(14);
+                border: none;
+                border-bottom: rem(1) solid $ckc-black-5;
+
+                .selected-value {
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    letter-spacing: 0.24px;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(24);
+                        letter-spacing: 0.32px;
+                    }
+                }
+            }
+        }
+    }
+}

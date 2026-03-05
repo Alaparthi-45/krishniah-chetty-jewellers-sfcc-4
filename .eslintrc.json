@@ -1,0 +1,29 @@
+{
+    "root": true,
+    "extends": "airbnb-base",
+    "rules": {
+        "import/no-unresolved": "off",
+        "indent": ["error", 4, { "SwitchCase": 1, "VariableDeclarator": 1 }],
+        "func-names": "off",
+        "require-jsdoc": "warn",
+        "valid-jsdoc": ["error", { "preferType": { "Boolean": "boolean", "Number": "number", "object": "Object", "String": "string" }, "requireReturn": false}],
+        "vars-on-top": "off",
+        "global-require": "off",
+        "no-shadow": ["error", { "allow": ["err", "callback"]}],
+        "max-len": "off",
+        "linebreak-style" :0,
+        "operator-linebreak": "error",
+        "no-else-return": "error",
+        "no-param-reassign": ["error", { "props": false }],
+        "no-multiple-empty-lines": ["error", {"max": 1, "maxEOF": 1, "maxBOF": 1 } ],
+        "no-plusplus": "off"
+    },
+    "parserOptions": {
+        "sourceType": "module"
+    },
+    "env": {
+      "commonjs": true,
+      "es6": true,
+      "jquery": true
+    }
+}

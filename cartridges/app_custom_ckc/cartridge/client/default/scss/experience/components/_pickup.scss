@@ -1,0 +1,2236 @@
+.contentasset-component-container {
+    .storepick-page-container,
+    .storepick-appointment-form,
+    .storepick-address-page,
+    .storepick-updateaddress-page,
+    .storepick-confirmation-page,
+    .astral-page-container,
+    .astral-selectedpage-container,
+    .astral-detailspage-container,
+    .astral-form-details,
+    .astral-customer-details-container,
+    .astralstorepage-container,
+    .earpiercing-storepage,
+    .earpiercing-formdata,
+    .piercingpricepage,
+    .piercingcomfirmationpage,
+    .vintage-carpage,
+    .vintagecar-formdata,
+    .vintagecar-focus-page,
+    .vintage-comfirmationpage,
+    .showroom-page,
+    .customer-formdata,
+    .customerdetails-page,
+    .confirmation-page {
+        overflow: auto;
+        background-color: $ckc-white-2;
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: rem(900);
+            margin: 0 auto;
+            max-height: rem(960);
+        }
+
+        .storepickup-container {
+            padding: 0 rem(25);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(60) rem(120) rem(139) rem(120);
+            }
+
+            &.piercing-price-container {
+                @include media-breakpoint-up(lg) {
+                    padding-top: 0;
+                }
+            }
+
+            &.earpiercing-storepickup-container {
+                padding: 0 rem(18);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(45) rem(120) rem(139) rem(120);
+                }
+            }
+
+            .store-pickup-details {
+                background-color: $ckc-white-2;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+
+                &.confirmation {
+                    padding: rem(25) 0;
+                }
+
+                &.astral-service {
+                    align-items: flex-start;
+                }
+
+                .store-selection-section {
+                    padding: rem(12) rem(12) 0;
+                    border-radius: rem(8);
+                    background-color: $ckc-white-1;
+                    margin-bottom: rem(54);
+                    max-width: rem(348);
+                    width: rem(348);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: 0;
+                        background-color: $ckc-white-2;
+                        border-radius: 0;
+                        margin-bottom: 0;
+                        width: 73.1%;
+                        max-width: 73.1%;
+                    }
+
+                    &.astral-store-section {
+                        width: 100%;
+                        padding: 0;
+                        background-color: $ckc-white-2;
+
+                        @include media-breakpoint-up(lg) {
+                            max-height: rem(500);
+                            overflow: auto;
+                            margin-bottom: rem(58);
+                        }
+
+                        .storedata {
+                            max-width: rem(658);
+                        }
+                    }
+
+                    .storedata {
+                        width: 100%;
+
+                        .store-container {
+                            display: flex;
+                            align-items: center;
+                            justify-content: start;
+                            gap: rem(12);
+                            flex-direction: row-reverse;
+                            position: relative;
+                            padding: rem(4);
+                            border-radius: rem(8);
+                            border: rem(1) solid $ckc-grey-4;
+                            background-color: $ckc-white-1;
+                            margin-bottom: rem(12);
+                            cursor: pointer;
+
+                            @include media-breakpoint-up(lg) {
+                                padding: rem(28) rem(50.5);
+                                justify-content: space-between;
+                                flex-direction: row;
+                                margin-bottom: rem(40);
+                                border-radius: 0;
+                                border: 0;
+                                box-shadow: 0 rem(4) rem(4) 0 $ckc-black-36;
+                            }
+
+                            &.astral-store-container {
+                                flex-direction: row-reverse;
+                                justify-content: flex-end;
+                                gap: rem(8);
+                                padding: rem(4);
+                                border: rem(1) solid $ckc-grey-4;
+                                border-radius: rem(8);
+
+                                @include media-breakpoint-up(lg) {
+                                    margin-right: rem(22);
+                                    gap: rem(16);
+                                    padding: rem(4) rem(4) rem(15);
+                                }
+                            }
+
+                            .storeselect {
+                                position: absolute;
+                                top: 0;
+                                right: 0;
+                                height: rem(20);
+                                width: rem(20);
+                                cursor: pointer;
+                                color: $ckc-grey-78;
+                                margin: rem(12) rem(15) 0 0;
+                            }
+
+                            .store-item-container {
+                                .store-address {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(12);
+                                    line-height: rem(15.6);
+                                    letter-spacing: 0;
+                                    color: $ckc-black-9;
+
+                                    @include media-breakpoint-up(lg) {
+                                        color: $ckc-black-1;
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-normal-font;
+                                        font-size: rem(12);
+                                        line-height: rem(15);
+                                        letter-spacing: rem(0.24);
+                                        margin-bottom: rem(3);
+                                    }
+                                }
+
+                                .store-name {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-semibold-font;
+                                    font-size: rem(16);
+                                    line-height: rem(20.8);
+                                    letter-spacing: 0;
+                                    color: $ckc-black-1;
+
+                                    @include media-breakpoint-up(lg) {
+                                        font-family: $ckc-cinzel-font;
+                                        font-weight: $ckc-normal-font;
+                                        font-size: rem(18);
+                                        line-height: rem(24);
+                                        letter-spacing: rem(0.36);
+                                        margin-bottom: rem(3);
+                                    }
+                                }
+
+                                .store-phone {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(12);
+                                    line-height: rem(15.6);
+                                    letter-spacing: 0;
+                                    color: $ckc-black-9;
+
+                                    @include media-breakpoint-up(lg) {
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-normal-font;
+                                        font-size: rem(11.67);
+                                        line-height: rem(15);
+                                        letter-spacing: rem(0.24);
+                                        color: $ckc-black-1;
+                                    }
+                                }
+                            }
+
+                            .store-images-container {
+                                .store-image {
+                                    aspect-ratio: 1;
+                                    object-fit: cover;
+                                    max-width: rem(126);
+                                }
+                            }
+                        }
+                    }
+
+                    &.earpiercing-store-selection-section {
+                        padding: 0;
+                        background-color: $ckc-white-2;
+                    }
+
+                    .search-location-input-wrap {
+                        border-bottom: rem(1) solid $ckc-black-1;
+                        margin-bottom: rem(20);
+                        width: 100%;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(53);
+                        }
+
+                        .search-location-input {
+                            margin-left: rem(12);
+                            background-color: $ckc-white-1;
+
+                            &::placeholder {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(16);
+                                line-height: rem(13.81);
+                                letter-spacing: rem(0.32);
+                            }
+
+                            @include media-breakpoint-up(lg) {
+                                background-color: $ckc-white-2;
+                            }
+                        }
+                    }
+                }
+
+                .pickup-type-switch {
+                    color: $ckc-black-1;
+                    display: flex;
+                    justify-content: center;
+                    flex-direction: row;
+                    gap: rem(34);
+                    width: 100%;
+                    margin-bottom: rem(35);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(50);
+                    }
+
+                    &.astral-type-switch {
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(67);
+                        }
+                    }
+
+                    .pick-type-option,
+                    .drop-type-option,
+                    .both-type-option {
+                        height: rem(54);
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-bottom: rem(1) solid $ckc-black-5;
+                        background-color: $ckc-black-51;
+                        position: relative;
+                        cursor: pointer;
+                        margin-bottom: 0;
+
+
+                        @include media-breakpoint-up(lg) {
+                            height: rem(98);
+                        }
+
+                        .option-box {
+                            .label-text {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(18);
+                                letter-spacing: 0;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(20);
+                                    line-height: rem(25);
+                                    text-align: center;
+                                }
+                            }
+                        }
+                    }
+
+                    .checked {
+                        transition: all 0.3s ease-out;
+                        background-color: $ckc-light-12;
+                        border-bottom: rem(1) solid $ckc-black-1;
+
+                        .accounttype {
+                            border-color: $ckc-black-1;
+                        }
+                    }
+                }
+
+                .astral-area-of-interest {
+                    margin-bottom: rem(46);
+                    flex-wrap: wrap;
+
+                    @include media-breakpoint-up(lg) {
+                        flex-wrap: nowrap;
+                    }
+
+                    .selective-checkbox-group {
+                        .form-check-label {
+                            color: $ckc-black-2;
+                            cursor: pointer;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-style: normal;
+                            font-size: rem(16);
+                            line-height: rem(20);
+                            letter-spacing: 0;
+
+                            &::before {
+                                background-color: $ckc-white-1;
+                            }
+                        }
+
+                        input[type="checkbox"] {
+                            &:checked {
+                                ~.form-check-label {
+                                    &::before {
+                                        background-color: $ckc-grey-51;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .astrologer-details {
+                    .astro-card {
+                        cursor: pointer;
+                    }
+                }
+
+                .selected-tags-container {
+                    margin-bottom: rem(46);
+
+                    .selected-tag {
+                        display: inline-block;
+                        background-color: $ckc-white-14;
+                        padding: rem(10) rem(19);
+                        color: $ckc-black-2;
+                        margin: 0 rem(8) rem(8) 0;
+                        border-radius: rem(30);
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        letter-spacing: 0;
+                    }
+                }
+
+                .pickup-details {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(16);
+                    line-height: rem(20);
+                    letter-spacing: rem(0);
+                    color: $ckc-black-1;
+                    margin-bottom: rem(18);
+                    width: 100%;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(23);
+                        margin-bottom: rem(34);
+                    }
+
+                    &.astraldetail {
+                        margin-bottom: rem(18);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(34);
+                        }
+                    }
+
+                    &.astral-selective {
+                        font-size: rem(16);
+                        font-weight: $ckc-semibold-font;
+                        line-height: rem(20);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(20);
+                            line-height: rem(25);
+                        }
+                    }
+
+                    &.fontbold {
+                        font-weight: $ckc-semibold-font;
+                    }
+
+                    &.pickdetail {
+                        margin-bottom: rem(24);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(34);
+                        }
+                    }
+
+
+                    &.astral-details {
+                        margin-bottom: rem(29);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(58);
+                        }
+                    }
+
+                    &.astral-subheading-text {
+                        font-size: rem(14);
+                        line-height: rem(20);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(18);
+                            line-height: rem(23);
+                        }
+
+                        &.subtext {
+                            margin-top: rem(10);
+                        }
+                    }
+
+                    &.astralsection-details {
+                        margin-bottom: rem(24);
+                    }
+
+                    &.confirmation-title {
+                        margin-bottom: rem(33);
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(18);
+                        line-height: rem(23);
+
+                        @include media-breakpoint-up(lg) {
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(20);
+                            line-height: rem(25);
+                            margin-bottom: rem(35);
+                        }
+                    }
+                }
+
+                .title {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(16);
+                    line-height: rem(22.4);
+                    letter-spacing: rem(1.12);
+                    text-transform: uppercase;
+                    color: $ckc-black-1;
+                    margin-bottom: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(40);
+                        line-height: rem(56);
+                        letter-spacing: rem(2.8);
+                    }
+
+                    &.title-space {
+                        margin-bottom: rem(25);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(50);
+                        }
+                    }
+
+                    &.appointment-price-summary {
+                        margin-bottom: rem(46);
+                    }
+
+                    &.astral-title {
+                        margin-bottom: rem(25);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(50);
+                        }
+                    }
+
+                    &.comfirmationtitle {
+                        font-size: rem(20);
+                        line-height: rem(34);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(40);
+                            line-height: rem(56);
+                        }
+                    }
+                }
+
+                .astral-editbtn {
+                    margin-bottom: rem(46);
+                }
+
+                .termscondition-section {
+                    padding-left: rem(14);
+                    margin-bottom: rem(82);
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(10) 0 rem(68);
+                    }
+
+                    .termscondition {
+                        color: $ckc-black-1;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(12);
+                        line-height: rem(17);
+                        letter-spacing: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(14);
+                            line-height: rem(20);
+                        }
+
+                        .condition-check {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(12);
+                            line-height: rem(17);
+                            text-decoration-line: underline;
+                            text-decoration-style: solid;
+                            text-decoration-thickness: 1px;
+                            text-decoration-skip-ink: auto;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(14);
+                                line-height: rem(20);
+                            }
+                        }
+                    }
+                }
+
+                .pickup-progress-indicator {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin: rem(35) 0;
+                    width: 100%;
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(50) 0;
+                    }
+
+                    &.piercing-price-progress-indicator {
+                        margin-top: rem(45);
+                    }
+
+                    .line {
+                        border: rem(1) solid $ckc-black-6;
+                        flex: 1;
+                    }
+
+                    .fill-line {
+                        border: rem(1) solid $ckc-black-1;
+                        flex: 1;
+                    }
+                }
+
+                .piercing-editbtn,
+                .pickup-editbtn {
+                    cursor: pointer;
+                    width: rem(18);
+                    height: rem(17);
+
+                    @include media-breakpoint-up(lg) {
+                        width: rem(28);
+                        height: rem(27);
+                    }
+
+                    &.astral-editbtn {
+                        margin-bottom: rem(46);
+                    }
+                }
+
+                .bottom-content {
+                    display: flex;
+                    flex-direction: column;
+                    gap: rem(24);
+                    width: 100%;
+                    margin-bottom: rem(90);
+
+                    @include media-breakpoint-up(lg) {
+                        justify-content: space-between;
+                        flex-direction: row;
+                        margin-bottom: rem(46);
+                        gap: rem(34);
+                    }
+
+                    &.piercing-bottom-content {
+                        margin-bottom: rem(62);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(102);
+                        }
+                    }
+
+                    &.astral-bottom-content {
+                        margin-bottom: rem(90);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(75);
+                        }
+                    }
+
+                    .date-slot-select-group {
+                        flex: 1;
+
+                        .time-slot,
+                        .date-slot {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(16);
+                            line-height: rem(20);
+                            color: $ckc-black-1;
+                            margin-bottom: rem(34);
+
+                            @include media-breakpoint-up(lg) {
+                                line-height: rem(24);
+                            }
+                        }
+
+                        .date-picker-input {
+                            border-bottom: rem(1) solid $ckc-black-1;
+                            align-items: center;
+
+                            &.is-invalid {
+                                border-bottom: rem(1) solid $ckc-red-3;
+                            }
+
+                            .date-picker-icon {
+                                margin-bottom: rem(17);
+                            }
+
+                            .form-group {
+                                margin-bottom: rem(14);
+
+                                .ckc-pickup-appointment-date {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(18);
+                                    margin-bottom: rem(5);
+                                    padding-left: rem(10);
+                                    line-height: rem(23);
+                                    background: transparent;
+                                    border: none;
+                                    box-shadow: none;
+
+                                    &::placeholder {
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-medium-font;
+                                        font-size: rem(18);
+                                        line-height: rem(23);
+                                        letter-spacing: 0;
+                                        color: $ckc-black-4;
+                                    }
+                                }
+                            }
+                        }
+
+                        .custom-drop-down-section {
+                            border-bottom: rem(1) solid $ckc-black-1;
+
+                            &.is-invalid {
+                                border-bottom: rem(1) solid $ckc-red-3;
+                            }
+
+                            &.slot-dropdown-section {
+                                cursor: not-allowed !important;
+                            }
+
+                            .custom-drop-down {
+                                border: none;
+                                margin-bottom: rem(14);
+                                padding-left: 0;
+
+                                &.disabledstate {
+                                    pointer-events: none;
+                                }
+                            }
+
+                            .custom-option-values {
+                                margin-top: rem(20);
+                                background: $ckc-white-1;
+                                border: rem(1) solid $ckc-black-36;
+                                box-shadow: 0 rem(4) rem(4) 0 $ckc-black-6;
+                                cursor: default;
+
+                                .pickup-slot-scroll {
+                                    &.scroll-bar {
+                                        overflow-y: auto;
+                                        max-height: rem(252);
+
+                                        &::-webkit-scrollbar {
+                                            width: rem(2);
+                                        }
+
+                                        &::-webkit-scrollbar-thumb {
+                                            border-radius: rem(14);
+                                        }
+                                    }
+
+                                    .time-slot-session {
+                                        border-bottom: rem(1) solid $ckc-black-29;
+                                        padding-bottom: rem(30);
+                                        cursor: default;
+
+                                        &:last-of-type {
+                                            border: none;
+                                            padding-bottom: rem(18);
+                                        }
+                                    }
+
+                                    .session-name {
+                                        font-family: $ckc-quicksand-font;
+                                        color: $ckc-black-1;
+                                        font-weight: $ckc-mediumbold-font;
+                                        font-size: rem(16);
+                                        line-height: rem(24);
+                                        letter-spacing: rem(0.32);
+                                        padding-left: rem(8);
+                                        margin-bottom: rem(6);
+                                        cursor: default;
+                                        pointer-events: none;
+                                    }
+
+                                    .session-time-slots {
+                                        padding: 0;
+                                        padding-left: rem(8);
+                                        flex-direction: column;
+                                        gap: rem(4);
+                                        cursor: default;
+
+                                        .custom-option-value {
+                                            padding: 0;
+                                            margin: 0;
+                                            cursor: pointer;
+
+                                            &.time-slot-value-highlight {
+                                                font-weight: $ckc-mediumbold-font;
+                                            }
+                                        }
+
+                                        .strick-out {
+                                            color: $ckc-black-5;
+                                            font-weight: $ckc-medium-font;
+                                            cursor: not-allowed;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .time-slot-select {
+                        .custom-drop-down-section {
+                            .custom-drop-down {
+                                .selected-value {
+                                    color: $ckc-black-4;
+
+                                    &.timeslot-selected-value {
+                                        color: $ckc-black-1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .datepicker-container {
+                        .datepicker {
+                            top: rem(116) !important;
+                        }
+                    }
+                }
+
+                .submit-btn {
+                    &.pickupsubmit-btn {
+                        margin-bottom: rem(28);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: 0;
+                        }
+                    }
+
+                    &.astal {
+                        margin-top: rem(90);
+                        @include media-breakpoint-up(lg) {
+                            margin-top: rem(75);
+                        }
+                    }
+
+                    .pickup-section {
+                        display: flex;
+                        justify-content: end;
+                        align-items: center;
+                        width: 100%;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: 0;
+                        }
+
+                        &.formbtn {
+                            margin-top: rem(30);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-top: rem(60);
+                            }
+                        }
+
+                        &.default-buttons {
+                            @include media-breakpoint-up(lg) {
+                                margin-top: rem(22);
+                            }
+                        }
+
+                        .pickup-button {
+                            padding: rem(9) rem(71);
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(16);
+                            line-height: rem(22.4);
+                            letter-spacing: rem(1.12);
+                            text-align: center;
+                            text-transform: uppercase;
+                            background-color: $ckc-red-3;
+
+                            @include media-breakpoint-up(lg) {
+                                padding: rem(8.5) rem(126);
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(18);
+                                line-height: rem(23);
+                                letter-spacing: rem(1.44);
+                                text-align: center;
+                                background-color: $ckc-red-3;
+                            }
+
+                            &.astral-btn {
+                                background-color: $ckc-black-1;
+                                padding: rem(15) rem(54);
+                                font-weight: $ckc-medium-font;
+                                letter-spacing: 1.12px;
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: rem(15) rem(71);
+                                }
+
+                                &.booking-text {
+                                    padding: rem(8.5) rem(20);
+                                    background-color: $ckc-red-3;
+
+                                    @include media-breakpoint-up(lg) {
+                                        padding: rem(8) rem(71);
+                                    }
+                                }
+                            }
+                        }
+
+                        .confirmpage-button {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            flex: 1;
+                            font-size: rem(16);
+                            line-height: rem(22.4);
+                            letter-spacing: rem(1.12);
+                            text-align: center;
+                            text-transform: uppercase;
+                            white-space: nowrap;
+
+                            @include media-breakpoint-up(lg) {
+                                padding: rem(8.5) rem(59);
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(18);
+                                line-height: rem(23);
+                                letter-spacing: rem(1.44);
+                                text-align: center;
+                                flex: 1;
+                            }
+
+                            &.btn-spacing {
+                                padding: rem(8.5) rem(11);
+                                font-size: 14px;
+                                font-weight: $ckc-semibold-font;
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: rem(8.5) rem(59);
+                                    font-size: rem(16);
+                                }
+                            }
+                        }
+                    }
+
+                    .go-back,
+                    .style-go-back {
+                        white-space: nowrap;
+                        font-family: $ckc-quicksand-font;
+                        cursor: pointer;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(18);
+                        color: $ckc-black-1;
+                        line-height: rem(25.2);
+                        letter-spacing: rem(0);
+                        text-align: center;
+                        display: inline-block;
+                        padding: 0 0 rem(8);
+                        border-bottom: rem(1) solid $ckc-black-1;
+                        text-transform: capitalize;
+
+                        &:hover {
+                            text-decoration: none;
+                        }
+
+                        &.jewelry-go-back {
+                            @include media-breakpoint-up(lg) {
+                                margin-top: rem(26);
+                            }
+                        }
+                    }
+                }
+
+                .radio-check,
+                .astro-card {
+                    &.checked {
+                        .custom-checkbox {
+                            span {
+                                border: rem(2) solid $ckc-black-1;
+
+                                &::after {
+                                    content: '';
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 50%;
+                                    transform: translate(-50%, -50%);
+                                    width: rem(10);
+                                    height: rem(10);
+                                    background-color: $ckc-black-1;
+                                    border-radius: 50%;
+                                }
+                            }
+                        }
+                    }
+
+                    .custom-checkbox {
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        margin: rem(9) rem(12) 0 0;
+
+                        @include media-breakpoint-up(lg) {
+                            margin: rem(12) rem(16) 0 0;
+                        }
+
+                        &.astral-checkbox {
+                            margin-right: rem(15);
+                        }
+
+                        span {
+                            position: relative;
+                            width: rem(20);
+                            height: rem(20);
+                            border: rem(2) solid $ckc-grey-78;
+                            border-radius: 50%;
+                            display: inline-block;
+                        }
+                    }
+                }
+
+                .customer-details-section {
+                    margin-bottom: rem(10);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: 0;
+                        gap: rem(30);
+                    }
+
+                    &.customer-details {
+                        margin-bottom: rem(6);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(10);
+                        }
+                    }
+
+                    &.space-adjust {
+                        margin-bottom: rem(79);
+                    }
+
+                    &.service-base {
+                        gap: 0;
+                    }
+
+                    .form-group {
+                        flex: 1;
+
+                        &.form-group-inline {
+                            margin-bottom: rem(38);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-bottom: rem(16);
+                            }
+                        }
+
+                        .value-statement {
+                            color: $ckc-grey-80;
+                        }
+
+
+                        &.pickspace {
+                            margin-bottom: rem(10);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-bottom: rem(16);
+                            }
+                        }
+
+                        .firstname-input-field,
+                        .phone-input-field {
+                            display: flex;
+                            flex-wrap: wrap;
+
+                            .piercing-label {
+                                @include media-breakpoint-up(lg) {
+                                    margin-bottom: rem(34);
+                                }
+                            }
+
+                            .indian-number-code {
+                                max-width: rem(40);
+
+                                .mobile-border {
+                                    line-height: rem(22);
+                                    border-bottom: rem(1) solid $ckc-grey-78;
+                                    padding: 0 0 rem(15.5) 0;
+
+                                    @include media-breakpoint-up(lg) {
+                                        padding: 0 0 rem(15) 0;
+                                    }
+
+                                    &.jewelry-border {
+                                        padding: 0;
+                                        height: rem(42);
+
+                                        &.vinatge-border {
+                                            padding: 0 0 rem(15.5) 0;
+                                        }
+                                    }
+
+                                    .country-code-text {
+                                        color: $ckc-black-1;
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-medium-font;
+                                        font-size: rem(16);
+                                        line-height: rem(22);
+                                        border-right: rem(1) solid $ckc-grey-78;
+                                        margin-top: rem(4);
+                                        padding: rem(4) 0 rem(6);
+
+                                        &.error-valid {
+                                            border-bottom: rem(1) solid $ckc-red-3;
+                                        }
+                                    }
+                                }
+                            }
+
+                            .phone-input {
+                                padding-left: rem(30);
+                            }
+
+                            .form-firstname-dropdown {
+                                &::before {
+                                    content: "";
+                                    position: absolute;
+                                    right: 0;
+                                    top: rem(3);
+                                    width: rem(1);
+                                    height: calc(100% - rem(20));
+                                    background-color: $ckc-grey-78;
+                                }
+                            }
+
+                            .form-firstname-dropdown,
+                            .custom-drop-down-section {
+                                .custom-drop-down {
+                                    border: none;
+                                    border-bottom: 1px solid $ckc-black-5;
+                                    color: $ckc-black-1;
+                                    background: transparent !important;
+                                    caret-color: $ckc-black-1;
+                                    padding: rem(6) rem(10) rem(9) 0;
+                                    height: rem(46);
+
+                                    @include media-breakpoint-up(lg) {
+                                        padding: rem(6) rem(10) rem(15) 0;
+                                    }
+
+                                    &.custom-drop-down-pickup {
+                                        padding: rem(6) rem(30) rem(9.5) 0;
+                                        @include media-breakpoint-up(lg) {
+                                            padding: rem(6) rem(30) rem(14.5) 0;
+                                        }
+                                    }
+
+                                    &.error-valid {
+                                        border-bottom: rem(1) solid $ckc-red-3;
+                                    }
+
+                                    .selected-value {
+                                        width: 5ch;
+                                        overflow: hidden;
+                                        text-overflow: ellipsis;
+                                        white-space: nowrap;
+                                    }
+                                }
+
+                                .custom-option-values {
+                                    width: fit-content;
+
+                                    .custom-option-value {
+                                        padding: 0 rem(10);
+                                    }
+                                }
+                            }
+
+                            .firstname-input,
+                            .phone-input {
+                                flex: 1;
+                            }
+
+                            .firstname-input {
+                                padding-left: rem(10);
+                            }
+                        }
+
+                        .form-label {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            color: $ckc-black-1;
+                            font-size: rem(14);
+                            line-height: rem(18);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(16);
+                                line-height: rem(20);
+                                letter-spacing: 0;
+                            }
+                        }
+
+                        input {
+                            &.is-invalid {
+                                ~.invalid-feedback {
+                                    display: block !important;
+                                }
+                            }
+
+                            &:-webkit-autofill {
+                                box-shadow: 0 0 0 rem(1000) $ckc-white-2 inset !important;
+                            }
+
+                            &.custom-input {
+                                width: 100%;
+
+                                @include media-breakpoint-up(lg) {
+                                    width: calc(50% - rem(15));
+                                }
+                            }
+                        }
+
+                        .timeofbirth-input-wrapper,
+                        .upload-file-input-wrapper {
+                            .clock-icon,
+                            .upload-icon {
+                                left: 0;
+                                top: rem(8);
+                            }
+
+                            .timeofbirth-input {
+                                padding-left: rem(30);
+                            }
+
+                            .timeofbirth {
+                                cursor: pointer;
+                            }
+                        }
+
+                        .dob-input-wrapper {
+                            .calendar-icon {
+                                left: 0;
+                                margin-bottom: rem(15);
+                                z-index: 10;
+                            }
+
+                            .dob-input {
+                                padding-left: rem(30);
+                            }
+                        }
+                    }
+
+                    .time-of-birth-placeholder {
+                        cursor: pointer;
+                        margin-top: rem(8);
+                        padding-bottom: rem(6);
+
+                        &.timeofbirth-background {
+                            background: $ckc-white-2;
+                        }
+                    }
+
+                    .firstname-inputfield,
+                    .phone-input-fields {
+                        flex: 1;
+                    }
+
+                    .custom-form-group {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        color: $ckc-black-1;
+                        letter-spacing: 0;
+                    }
+                }
+
+                .location-button-wrapper {
+                    margin-bottom: rem(24);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(47);
+                    }
+
+                    .our-location-btn,
+                    .current-location-btn {
+                        background-color: transparent;
+                        border: none;
+                        padding: 0;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        color: $ckc-black-1;
+                        font-size: rem(12);
+                        line-height: rem(16);
+                        letter-spacing: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(20);
+                        }
+
+                        .pickup-icon {
+                            width: rem(21);
+                            height: rem(27);
+                            cursor: pointer;
+                        }
+                    }
+
+                    .divider {
+                        color: $ckc-black-1;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        padding: 0 rem(18);
+
+                        @include media-breakpoint-up(lg) {
+                            padding: 0 rem(36);
+                        }
+                    }
+                }
+
+                #pickupedit-btn {
+                    cursor: pointer;
+                }
+
+                .store-selected-map {
+                    margin-bottom: rem(23);
+                    padding: rem(10) rem(19);
+                    border-radius: rem(18);
+                    background-color: $ckc-white-14;
+                    width: fit-content;
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(46);
+                    }
+
+                    .storename {
+                        border: 0;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        margin-bottom: 0;
+                        color: $ckc-black-1;
+                    }
+
+                    .pickup-icon {
+                        height: rem(18.2);
+                        width: rem(14.2);
+                        margin-right: rem(10);
+                    }
+                }
+
+                .condition-details {
+                    .terms-condition,
+                    .same-pickup-address {
+                        margin-bottom: rem(36);
+
+                        .termandcondition {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(14);
+                            line-height: rem(20);
+                            color: $ckc-black-17;
+                            margin-bottom: rem(34);
+
+                            &.same-pickupaddress {
+                                color: $ckc-black-1;
+                            }
+                        }
+
+                        .action-link {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(14);
+                            line-height: rem(20);
+                            color: $ckc-black-1;
+                            text-decoration: underline;
+                            border: none;
+                            background-color: transparent;
+                        }
+
+                        .error-messages {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(14);
+                            line-height: rem(14);
+                            letter-spacing: 0;
+                            color: $ckc-red-1;
+                        }
+                    }
+                }
+
+                .astral-link {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    color: $ckc-black-1;
+                    text-decoration: underline;
+                    padding-bottom: rem(106);
+                }
+
+                .confirmation-methods {
+                    padding-bottom: rem(77);
+
+                    @include media-breakpoint-up(lg) {
+                        padding-bottom: rem(264);
+                    }
+
+                    &.pickup-confirmationmethods {
+                        padding-top: rem(57);
+                        @include media-breakpoint-up(lg) {
+                            padding-top: rem(34);
+                        }
+                    }
+
+                    &.astralconfirmation-btn {
+                        padding-bottom: rem(54);
+
+                        @include media-breakpoint-up(lg) {
+                            padding-bottom: rem(46);
+                        }
+                    }
+
+                    .confirmation-buttons {
+                        display: flex;
+                        gap: rem(21);
+                        flex-wrap: wrap;
+
+                        @include media-breakpoint-up(lg) {
+                            gap: rem(41);
+                        }
+
+                        .confirm-btn {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            color: $ckc-black-1;
+                            text-align: center;
+                            font-size: rem(14);
+                            line-height: rem(18);
+                            letter-spacing: rem(1.8);
+                            padding: rem(14) 0;
+                            border: rem(1) solid $ckc-grey-79;
+                            width: 80%;
+
+                            @include media-breakpoint-up(lg) {
+                                flex: 1;
+                                letter-spacing: rem(2.8);
+                                padding: rem(13) 0;
+                            }
+
+                            &:active,
+                            &.checked {
+                                border: rem(1) solid $ckc-black-1;
+                                background-color: $ckc-black-1;
+                                color: $ckc-white-1;
+                            }
+                        }
+                    }
+
+                    #emailoption,
+                    #textoption,
+                    #whatsappoption {
+                        +label {
+                            .astral-email-icon-wrapper,
+                            .astral-message-icon-wrapper,
+                            .astral-whatsapp-icon-wrapper {
+                                svg {
+                                    .astral-email,
+                                    .astral-message,
+                                    .astral-whatsapp {
+                                        display: block;
+                                    }
+
+                                    .astral-email-selected,
+                                    .astral-message-selected,
+                                    .astral-whatsapp-selected {
+                                        display: none;
+                                    }
+                                }
+                            }
+                        }
+
+                        &:checked {
+                            +label {
+                                .astral-email-icon-wrapper,
+                                .astral-message-icon-wrapper,
+                                .astral-whatsapp-icon-wrapper {
+                                    svg {
+                                        .astral-email-selected,
+                                        .astral-message-selected,
+                                        .astral-whatsapp-selected {
+                                            display: block;
+                                        }
+
+                                        .astral-email,
+                                        .astral-message,
+                                        .astral-whatsapp {
+                                            display: none;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .dynamic-price-items,
+                .price-sections {
+                    &.separator {
+                        border-bottom: rem(1) solid $ckc-grey-51;
+                        margin-bottom: rem(10);
+                    }
+
+                    .price-summary-section,
+                    .price-summary-sections {
+                        margin-bottom: rem(8);
+
+                        &.separator {
+                            border-bottom: rem(1) solid $ckc-grey-51;
+                        }
+
+                        &.astral-adjustment {
+                            display: inline-block;
+                            padding-bottom: rem(16);
+                            margin-bottom: rem(8);
+
+                            &:last-of-type {
+                                border-bottom: rem(1) solid $ckc-grey-51;
+                            }
+                        }
+
+                        .astralprice-charges {
+                            color: $ckc-grey-80;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(12);
+                            line-height: rem(18);
+                            letter-spacing: rem(0.32);
+                            text-transform: capitalize;
+
+                            &.astral-price {
+                                color: $ckc-black-1;
+                            }
+                        }
+
+                        .price {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(18);
+                            line-height: rem(27);
+                            letter-spacing: rem(0.36);
+                            text-transform: capitalize;
+                            color: $ckc-black-1;
+                        }
+
+                        .price-charges {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(16);
+                            line-height: rem(24);
+                            letter-spacing: rem(0.32);
+                            text-transform: uppercase;
+                            color: $ckc-grey-80;
+
+                            &.space-adjust {
+                                margin-bottom: rem(8);
+                            }
+                        }
+                    }
+                }
+
+                .comfirmbtn {
+                    margin-top: rem(38);
+                    width: 100%;
+                    gap: rem(11);
+                    display: flex;
+                    justify-content: space-between;
+                }
+
+                .confirmation-details {
+                    padding: rem(6);
+                    border: rem(1) solid $ckc-grey-81;
+                    width: 100%;
+
+                    @include media-breakpoint-up(lg) {
+                        width: 90.91%;
+                        padding: rem(30);
+                    }
+
+                    .detail-value,
+                    .detail-label {
+                        font-family: $ckc-quicksand-font;
+                        color: $ckc-black-1;
+                        font-size: rem(16);
+                        line-height: rem(27.2);
+                        letter-spacing: rem(0.2);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(20);
+                            line-height: rem(34);
+                            letter-spacing: rem(0.4);
+                        }
+                    }
+
+                    .detail-value {
+                        font-weight: $ckc-mediumbold-font;
+                    }
+
+                    .detail-label {
+                        font-weight: $ckc-medium-font;
+                    }
+                }
+
+                .title-description {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    color: $ckc-black-1;
+                    font-size: rem(12);
+                    line-height: rem(15);
+                    margin: rem(6) 0 rem(9) 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        line-height: rem(23);
+                        letter-spacing: 0;
+                        margin: rem(11) 0 rem(12) 0;
+                    }
+                }
+
+                .comfirmation-description {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    color: $ckc-black-1;
+                    font-size: rem(12);
+                    line-height: rem(15);
+                    margin: rem(6) 0 rem(9) 0;
+                    width: 90.31%;
+                    text-align: center;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        line-height: rem(23);
+                        letter-spacing: 0;
+                        margin: rem(11) 0 rem(12) 0;
+                        width: 100%;
+                    }
+                }
+
+                .astralproceed-section {
+                    margin-top: rem(64);
+
+                    .astral-btn {
+                        border: none;
+                        background-color: transparent;
+                        font-family: $ckc-quicksand-font;
+                        color: $ckc-black-1;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(18);
+                        line-height: rem(25.2);
+                        letter-spacing: rem(0);
+                        text-align: center;
+                        display: inline-block;
+                        padding: 0 0 rem(8) 0;
+                        border-bottom: rem(1) solid $ckc-black-1;
+
+                        &.astral-proceed-btn {
+                            margin-bottom: rem(47);
+                        }
+                    }
+                }
+
+                .astrologer-details {
+                    gap: rem(40) rem(40);
+                    margin-bottom: rem(114);
+
+                    .astro-card {
+                        max-width: 100% !important;
+                        background-color: $ckc-white-1;
+                        padding: 24px 19px 41px !important;
+                        box-shadow: 0 4px 4px 0 $ckc-grey-81;
+
+                        @include media-breakpoint-up(lg) {
+                            max-width: 46.9% !important;
+                        }
+
+                        .astro-card-header {
+                            .rating {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-normal-font;
+                                font-size: rem(16);
+                                line-height: rem(20);
+                                letter-spacing: rem(0.32);
+                                color: $ckc-black-1;
+                                margin-bottom: rem(17);
+
+                                .rating-star {
+                                    margin-bottom: rem(2);
+                                }
+                            }
+                        }
+
+                        .astro-card-body {
+                            .astro-name {
+                                font-family: $ckc-cinzel-font;
+                                font-weight: 400;
+                                font-size: 18px;
+                                line-height: 24px;
+                                letter-spacing: 0.36px;
+                                color: $ckc-black-1;
+                                margin-bottom: rem(3);
+                            }
+
+                            .astro-subtitle {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: 400;
+                                font-size: 11px;
+                                line-height: 14px;
+                                letter-spacing: 0.22px;
+                                margin-bottom: rem(3);
+                                color: $ckc-black-54;
+                            }
+
+                            .astro-subtitlelang {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-normal-font;
+                                font-size: rem(11);
+                                line-height: rem(14);
+                                letter-spacing: rem(0.22);
+                                color: $ckc-black-3;
+                            }
+
+                            .astro-lang {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-mediumbold-font;
+                                font-size: rem(11);
+                                line-height: rem(14);
+                                letter-spacing: rem(0.22);
+                                color: $ckc-grey-86;
+                                margin-bottom: rem(5);
+                            }
+
+                            .astro-experience {
+                                margin-bottom: rem(17);
+
+                                .exp-years {
+                                    font-family: $ckc-cinzel-font;
+                                    font-weight: $ckc-normal-font;
+                                    font-size: rem(18);
+                                    line-height: rem(24);
+                                    letter-spacing: rem(0.36);
+                                    color: $ckc-green-4;
+                                    margin-bottom: rem(6);
+                                }
+
+                                .weekly-consults {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(14);
+                                    line-height: rem(18);
+                                    letter-spacing: rem(0.28);
+                                    color: $ckc-black-10;
+                                }
+                            }
+
+                            .astro-review {
+                                margin-bottom: rem(24);
+
+                                .review-text {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(11);
+                                    line-height: rem(15.4);
+                                    letter-spacing: rem(0.22);
+                                    color: $ckc-black-28;
+                                    margin-bottom: rem(13);
+                                }
+
+                                .read-more {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-mediumbold-font;
+                                    font-size: rem(11);
+                                    line-height: rem(11);
+                                    letter-spacing: rem(0.22);
+                                    text-decoration: underline;
+                                    text-decoration-style: solid;
+                                    color: $ckc-black-1;
+                                }
+                            }
+
+                            .astro-location {
+                                font-family: $ckc-cinzel-font;
+                                font-weight: $ckc-normal-font;
+                                font-size: rem(13);
+                                line-height: rem(18);
+                                letter-spacing: rem(0.26);
+                                color: $ckc-black-1;
+
+                                .location-name {
+                                    padding-left: rem(4);
+                                    font-family: $ckc-cinzel-font;
+                                    font-weight: $ckc-mediumbold-font;
+                                    font-size: rem(13);
+                                    line-height: rem(18);
+                                    letter-spacing: rem(0.26);
+                                    color: $ckc-black-1;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .salutation-dropdown {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(16);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+                    margin: rem(8) 0;
+                    padding: 0 0 rem(14);
+                    border-bottom: 1px solid $ckc-black-5;
+                    background: transparent !important;
+                    caret-color: $ckc-black-4;
+
+                    .custom-drop-down {
+                        border: none;
+                        padding: 0;
+
+                        .selected-value {
+                            &.piercing-selected-value {
+                                color: $ckc-black-1;
+                            }
+
+                            &.appointment-dropdown-placeholder {
+                                color: $ckc-black-5 !important;
+                            }
+                        }
+                    }
+
+                    &.is-invalid {
+                        border-color: $ckc-red-1;
+                    }
+                }
+
+                .price-subtext {
+                    margin: rem(20) 0 rem(15);
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(46) 0 rem(24);
+                    }
+
+                    .piercing-pricing-subtext {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        color: $ckc-black-2;
+                        font-size: rem(12.18);
+                        line-height: rem(15);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(20);
+                            line-height: rem(25);
+                        }
+                    }
+                }
+
+                .invalid-feedback {
+                    .error-messages {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        letter-spacing: 0;
+                        color: $ckc-red-1;
+                    }
+                }
+
+                .consultation {
+                    margin: rem(35) 0 rem(20);
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(36) 0 rem(106) 0;
+                    }
+
+                    .online-consultation {
+                        border: none;
+                        background-color: transparent;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(16);
+                        line-height: rem(24);
+                        color: $ckc-black-1;
+                        letter-spacing: rem(0.32);
+                        text-align: center;
+                        display: inline-block;
+                        padding: 0 0 rem(8) 0;
+                        text-decoration-line: underline;
+                        text-decoration-style: solid;
+                        text-decoration-thickness: rem(1.04);
+                    }
+                }
+
+                input[type="checkbox"] {
+                    &:checked {
+                        ~.form-check-label {
+                            &::before {
+                                background-color: $ckc-grey-51;
+                            }
+                        }
+                    }
+                }
+
+                .meeting-type-options {
+                    gap: rem(12);
+                    flex-wrap: wrap;
+
+                    @include media-breakpoint-up(lg) {
+                        gap: 0;
+                    }
+                }
+            }
+        }
+
+        .title-caption {
+            padding-top: rem(70);
+            color: $ckc-black-1;
+            font-size: rem(26);
+            align-items: center;
+            margin: 0 rem(12) rem(37) 0;
+            @include media-breakpoint-up(lg) {
+                padding: rem(40) 0 0 rem(121);
+            }
+
+            .text {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(15);
+                letter-spacing: 0;
+                color: $ckc-black-1;
+                display: flex;
+                padding-left: rem(12);
+                justify-content: center;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    margin-bottom: 0;
+                    justify-content: start;
+                }
+            }
+
+            &.astral-caption {
+                display: flex;
+                justify-content: start;
+                margin-left: rem(25);
+
+                @include media-breakpoint-up(lg) {
+                    margin-left: 0;
+                }
+            }
+
+            &.piercingstore-caption {
+                margin: 0 rem(18) rem(36);
+
+                @include media-breakpoint-up(lg) {
+                    margin: 0;
+                }
+            }
+        }
+
+        .upload-file-upload {
+            .label-file-upload {
+                text-align: center;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(18);
+                color: $ckc-black-1;
+            }
+
+            .file-upload,
+            .file-preview {
+                border: rem(1) dashed $ckc-grey-70;
+                border-radius: rem(8);
+                padding: rem(24) rem(12);
+                margin-bottom: rem(27);
+                background-color: $ckc-white-1;
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(34);
+                }
+
+
+                .label-file {
+                    width: 52%;
+                    font-size: rem(12);
+                    margin: 0 auto rem(8);
+                    color: $ckc-black-3;
+
+                    @include media-breakpoint-up(lg) {
+                        width: 22%;
+                    }
+                }
+
+                .prev-astro {
+                    border: rem(1) solid $ckc-black-4;
+                    border-radius: rem(8);
+                    padding: rem(16);
+                    position: relative;
+
+                    .astro-image-close-button {
+                        all: unset;
+                    }
+
+                    .prev-astro-info {
+                        font-size: rem(12);
+                        margin-left: rem(10);
+                        color: $ckc-black-3;
+                        font-weight: $ckc-mediumbold-font;
+                        word-break: break-all;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-left: rem(17);
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            line-height: rem(18);
+                        }
+
+                        .pan-file-type {
+                            font-weight: $ckc-medium-font;
+                        }
+                    }
+
+                    .file-thumb {
+                        width: rem(90);
+                        height: rem(53);
+                    }
+
+                    .close {
+                        position: absolute;
+                        top: rem(9);
+                        right: rem(10);
+                        background: transparent;
+                        border: none;
+                    }
+                }
+            }
+
+            .file-upload {
+                text-align: center;
+            }
+
+            .upload-file-label {
+                font-size: rem(14);
+                margin-bottom: rem(6);
+                font-weight: $ckc-mediumbold-font;
+            }
+
+            .astro-file-preview {
+                img {
+                    width: 32%;
+                    height: rem(90);
+
+                    @include media-breakpoint-up(lg) {
+                        width: 54.17%;
+                        height: rem(136);
+                    }
+                }
+            }
+        }
+    }
+
+    .locate-on-map-modal.modal {
+        .modal-dialog {
+            margin: 0;
+            max-width: unset;
+            color: $ckc-black-1;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+
+            @include media-breakpoint-up(lg) {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                bottom: unset;
+                transform: translate(-50%, -50%);
+                width: rem(690);
+            }
+
+            .modal-content {
+                background: $ckc-grey-30;
+                border-top-left-radius: rem(12);
+                border-top-right-radius: rem(12);
+                border: 0;
+
+                @include media-breakpoint-up(lg) {
+                    background: $ckc-white-1;
+                    border-radius: 0;
+                }
+
+                .modal-header {
+                    height: rem(48);
+                    padding: rem(12);
+                    background: $ckc-grey-30;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(20);
+                        height: rem(64);
+                        background: $ckc-black-32;
+                    }
+
+                    .modal-title {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(16);
+                        line-height: rem(22);
+                        letter-spacing: 0;
+                        color: $ckc-black-1;
+
+                        @include media-breakpoint-up(lg) {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(20);
+                            color: $ckc-white-1;
+                        }
+                    }
+
+                    .close {
+                        opacity: 1;
+                    }
+                }
+
+                .modal-body {
+                    background-color: $ckc-white-2;
+                    overflow: auto;
+                    max-height: rem(500);
+
+                    .body-title {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(24);
+                        line-height: rem(29);
+                        letter-spacing: 0;
+                        margin-bottom: rem(4);
+                    }
+
+                    .body-subtitle {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(16);
+                        line-height: rem(16);
+                        letter-spacing: 0;
+                        margin-bottom: rem(20);
+                    }
+
+                    .pac-input-wrapper {
+                        position: relative;
+
+                        svg {
+                            position: absolute;
+                            top: rem(8);
+                            left: rem(8);
+                        }
+
+                        #pac-input {
+                            border-radius: rem(5);
+                            border: rem(1) solid $ckc-black-4;
+                            width: 100%;
+                            height: rem(40);
+                            color: $ckc-black-10;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(12);
+                            line-height: rem(12);
+                            letter-spacing: rem(0.24);
+                            margin-bottom: rem(20);
+                            padding-left: rem(40);
+                        }
+                    }
+
+                    .distance-display {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(12);
+                        line-height: rem(12);
+                        letter-spacing: 0;
+                        text-transform: capitalize;
+                        color: $ckc-green-1;
+                        margin: rem(20) 0;
+                    }
+
+                    .pinned-wrapper {
+                        .location-from-map {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(16);
+                            line-height: rem(16);
+                            letter-spacing: 0;
+                            color: $ckc-black-10;
+                            height: rem(60);
+                            margin: rem(4) 0 0 rem(12);
+                        }
+                    }
+
+                    #map {
+                        width: 100%;
+                        height: rem(445);
+                    }
+                }
+
+                .modal-footer {
+                    border: 0;
+                    padding: 0 rem(20) rem(20);
+
+                    button {
+                        width: calc(50% - 8px);
+                        height: rem(40);
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(18);
+                        line-height: rem(18);
+                        letter-spacing: rem(3.6);
+                        border-radius: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.appointment-confirmation-divider-image {
+    margin-top: rem(40);
+
+    @include media-breakpoint-up(lg) {
+        margin: rem(100) 0 rem(40);
+    }
+}
+
+.astral-formdata-details,
+.vintagecarformpage-formdata,
+.earpiercing-formdata {
+    .custom-drop-down-section.form-firstname-dropdown {
+        pointer-events: none;
+        cursor: auto;
+    }
+}
+
+.jewelry-formdata,
+.pickup-appoinment,
+.jewelry-formdata,
+.earpiercing-formdata {
+    .form-firstname-dropdown {
+        pointer-events: none;
+
+        .sort-down {
+            display: none;
+        }
+    }
+}

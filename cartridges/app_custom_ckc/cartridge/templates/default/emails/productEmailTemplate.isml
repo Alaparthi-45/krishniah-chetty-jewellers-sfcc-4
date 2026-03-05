@@ -1,0 +1,24 @@
+<isdecorate template="emails/common/globalEmailLayout">
+    <isreplace>
+        <p>Dear ${pdict.customerName},</p>
+        <p>${pdict.emailIntro}</p>
+        <table width="100%" style="border:1px solid #ccc;padding:15px">
+            <tbody>
+                <tr>
+                    <td align="center">
+                        <img style="height:100px;width:auto" src="${pdict.productImageUrl}" alt="Product">
+                    </td>
+                    <td>
+                        <p style="color:#777">Product Name:</p>
+                        <p style="font-weight:500;font-size:13px">${pdict.productName}</p>
+                        <p style="color:#777">SKU:</p>
+                        <p style="font-weight:500;font-size:13px">${pdict.productId}</p>
+                        <p style="color:#777">Price:</p>
+                        <p style="font-weight:500;font-size:13px">${pdict.productPrice.display}</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <isinclude template="emails/components/emailContactInfo" />
+    </isreplace>
+</isdecorate>

@@ -1,0 +1,10 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('isRazorPayEnabled')}">
+        <isif condition="${paymentOption.ID === 'RAZORPAY'}">
+            <isinclude template="checkout/billing/paymentOptions/razorpayCardContent" />
+        </isif>
+    </isif>
+    <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+        <isinclude template="checkout/billing/paymentOptions/creditCardContent" />
+    </isif>
+</isloop>

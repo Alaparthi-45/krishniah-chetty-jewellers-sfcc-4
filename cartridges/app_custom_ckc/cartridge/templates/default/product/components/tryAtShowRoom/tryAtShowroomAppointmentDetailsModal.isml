@@ -1,0 +1,61 @@
+<!-- Try At Showroom - Appointment Details -->
+<div class="modal appointment-details-modal-container tas-modal-container" id="appointment-details-modal" tabindex="-1"
+    role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered tas-modal-dialog" role="document">
+        <div class="modal-content p-4 tas-modal-content">
+            <div class="tas-close-lg d-none d-lg-block">
+                <button type="button" class="close tas-modal-close" data-dismiss="modal" aria-label="Close">
+                    <svg class="close-model-tas" height="16" width="16">
+                        <use xlink:href="#tryAt-modal-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-header border-0 tas-modal-header">
+                <h5 class="modal-title tas-modal-title">
+                    ${Resource.msg('label.tryAt.appointment.details', 'product', null)}</h5>
+                <button type="button" class="close tas-modal-close d-lg-none" data-dismiss="modal" aria-label="Close">
+                    <svg class="close-model-md-pis" height="10" width="10">
+                        <use xlink:href="#close-icon-white-md-pis"></use>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body text-center tas-modal-body scroll-bar"> <!-- Added scroll-bar for desktop view -->
+                <div class="d-flex justify-content-between align-items-center tas-modal-info scroll-bar"> <!-- Added scroll-bar for mobile view -->
+                    <div class="tas-modal-details d-flex flex-column">
+                        <p class="tas-modal-location d-flex">
+                            <span class="tas-location-label">${Resource.msg('label.tryAt.detail.location', 'product', null)}</span>
+                            <span class="tas-location-value">${pdict.selectedStore.location}</span>
+                        </p>
+                        <p class="tas-modal-date d-flex">
+                            <span class="tas-date-label">${Resource.msg('label.tryAt.detail.date', 'product', null)}</span>
+                            <span class="tas-date-value">${pdict.selectedStore.date}</span>
+                        </p>
+                        <p class="tas-modal-slot d-flex">
+                            <span class="tas-slot-label">${Resource.msg('label.tryAt.detail.slot', 'product', null)}</span>
+                            <span class="tas-slot-value">${pdict.selectedStore.slot}</span>
+                        </p>
+                    </div>
+
+                    <img src="${pdict.selectedStore.imgUrl}" alt="Showroom Image" class="tas-modal-image">
+                </div>
+
+                <p class="mt-3 tas-modal-message">
+                    ${Resource.msg('label.tryAt.detail.message', 'product', null)}
+                </p>
+                <div class="modal-footer border-0 justify-content-center tas-modal-footer">
+                    <button type="button" class="btn ckc-button ckc-button-secondary tas-edit-btn" data-dismiss="modal">${Resource.msg('label.tryAt.edit', 'product', null)}</button>
+                    <button type="button" class="btn ckc-button ckc-button-primary-red tas-confirm-btn"
+                        data-location="${pdict.selectedStore.location}" data-date="${pdict.selectedStore.date}"
+                        data-slot="${pdict.selectedStore.slot}" data-imgurl="${pdict.selectedStore.imgUrl}"
+                        data-storeid="${pdict.selectedStore.storeId}"
+                        data-pid="${pdict.selectedStore.productId}"
+                        data-uuid="${pdict.selectedStore.uuid}"
+                        data-isPickupatshowroom="${pdict.selectedStore.pickUpAtShowRoom}"
+                        data-url="${URLUtils.url('TryAtShowRoom-ConfirmSelection')}">
+                        ${Resource.msg('label.tryAt.confirm', 'product', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

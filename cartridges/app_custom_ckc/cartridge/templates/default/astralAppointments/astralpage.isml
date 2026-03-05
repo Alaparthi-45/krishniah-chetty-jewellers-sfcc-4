@@ -1,0 +1,54 @@
+<div class="astral-page-container scroll-bar" id="astralpagecontainer">
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('astral.appointment.subtitle', 'common', null)}</span>
+    </p>
+    <div class="storepickup-container">
+        <div class="store-pickup-details astral-service">
+            <p class="title astral-title">${Resource.msg('choose.preferred.connection', 'common', null)}</p>
+            <div class="pickup-subheading-text">
+                <p class="pickup-details astral-subheading-text">${Resource.msg('astral.choose.method.description', 'common', null)}</p>
+            </div>
+            <div class="pickup-type-switch astral-type-switch">
+                <label for="astraloffline" class="pick-type-option radio-check checked">
+                    <input type="radio" name="astrologer" class="accounttype d-none" id="astraloffline"
+                        value="offline" checked="checked" data-url="${URLUtils.url('AstralAppointment-AstralOfflinePage')}">
+                    <div class="custom-checkbox d-none d-lg-block"><span></span></div>
+                    <span class="option-box">
+                        <span class="label-text">${Resource.msg('label.offline', 'common', null)}</span>
+                    </span>
+                </label>
+                <label for="astralonline" class="drop-type-option radio-check">
+                    <input type="radio" name="astrologer" class="accounttype d-none" id="astralonline" value="online" data-url="${URLUtils.url('AstralAppointment-AstralOnlinePage')}">
+                    <div class="custom-checkbox d-none d-lg-block"><span></span></div>
+                    <span class="option-box">
+                        <span class="label-text">${Resource.msg('label.online', 'common', null)}</span>
+                    </span>
+                </label>
+                <label for="astrologer" class="both-type-option radio-check">
+                    <input type="radio" name="astrologer" class="accounttype d-none" id="astrologer" value="astrologer" data-url="${URLUtils.url('AstralAppointment-AstrologerDetailsPage')}">
+                    <div class="custom-checkbox d-none d-lg-block"><span></span></div>
+                    <span class="option-box">
+                        <span class="label-text">${Resource.msg('label.astrologer', 'common', null)}</span>
+                    </span>
+                </label>
+            </div>
+            <div class="invalid-feedback d-block">
+                <p class="astralService error-messages d-none">
+                    ${Resource.msg('label.error.missing.astralService', 'common', null)}
+                </p>
+            </div>
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                 <div class="pickup-section">
+                    <button class="pickup-button astral-proceed-btn ckc-button-primary-red ckc-button">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="astral-appointmentID" name="astral-appointmentID" value="">
+<div class="astral-selectedpage-container scroll-bar d-none" id="astral-selectedpage-container"></div>
+<div class="astral-detailspage-container scroll-bar d-none" id="astral-detailspage-container"></div>
+<div class="astral-form-details scroll-bar d-none" id="astral-form-details"></div>
+<div class="astral-customer-details-container scroll-bar d-none" id="astral-customer-details-container"></div>
+<div class="astralstorepage-container scroll-bar d-none" id="astralstorepage-container"></div>
+<iscomment> <isinclude template="astralAppointments/astralFormDetails" sf-toolkit="on" /> </iscomment>

@@ -1,0 +1,75 @@
+.timeline-asset-container {
+    .content-heading {
+        .year {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(12);
+            line-height: rem(16);
+            letter-spacing: 0;
+            color: $ckc-black-1;
+            margin-bottom: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(32);
+                line-height: rem(42);
+                margin-bottom: rem(43);
+            }
+        }
+
+        .title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(16);
+            line-height: rem(21);
+            letter-spacing: 0;
+            color: $ckc-black-1;
+            margin-bottom: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(32);
+                line-height: rem(42);
+                margin-bottom: rem(8);
+            }
+        }
+    }
+
+    .content-container {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: 38%;
+        }
+
+        .description {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(12);
+            line-height: rem(21);
+            letter-spacing: 0;
+            color: $ckc-black-9;
+            margin-bottom: rem(14);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(22);
+            }
+        }
+    }
+
+    .img-container {
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: 54%;
+        }
+
+        .image {
+            width: 100%;
+            aspect-ratio: 0.91;
+
+            @include media-breakpoint-up(lg) {
+                aspect-ratio: 1.01;
+            }
+        }
+    }
+}

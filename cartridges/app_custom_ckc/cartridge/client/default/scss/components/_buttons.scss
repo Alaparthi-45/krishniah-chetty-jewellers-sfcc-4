@@ -1,0 +1,101 @@
+.btn {
+    &:focus {
+        box-shadow: none;
+        outline: none;
+    }
+}
+
+.ckc-button {
+    font-size: rem(18);
+    font-family: $ckc-quicksand-font;
+    font-weight: $ckc-medium-font;
+    border-radius: 0;
+    padding: rem(8) rem(20);
+    letter-spacing: rem(3.6);
+
+    &-primary,
+    &-primary-red {
+        color: $ckc-white-1;
+        background-color: $ckc-black-1;
+        border: 1px solid $ckc-black-1;
+
+        &:hover,
+        &:focus,
+        &:active {
+            text-decoration: none;
+            box-shadow: 0 4px 8px 0 $ckc-grey-14;
+            color: $ckc-white-1;
+        }
+
+        &.disabled,
+        &:disabled,
+        &[disabled] {
+            cursor: not-allowed;
+            background-color: $ckc-grey-5;
+            color: $ckc-grey-6;
+            border: none;
+            pointer-events: none;
+        }
+    }
+
+    &-primary-red {
+        border: 1px solid $ckc-red-3;
+        background-color: $ckc-red-3;
+    }
+
+    &-secondary,
+    &-secondary-white {
+        background-color: transparent;
+        color: $ckc-black-1;
+        border: 1px solid $ckc-black-7;
+
+        &.disabled,
+        &:disabled,
+        &[disabled] {
+            cursor: not-allowed;
+            background-color: $ckc-grey-5 !important;
+            color: $ckc-grey-6;
+            border: none;
+            pointer-events: none;
+        }
+
+        &:active {
+            outline: none;
+            text-decoration: none;
+            box-shadow: 0 4px 8px 0 $ckc-grey-14;
+            color: $ckc-white-1;
+            background-color: $ckc-red-3;
+            border: 1px solid $ckc-red-3;
+        }
+
+
+        @include media-breakpoint-up(xl) {
+            &:hover,
+            &:active {
+                color: $ckc-white-1;
+                border: rem(1) solid transparent;
+                background-color: $ckc-red-3;
+                box-shadow: 0 4px 8px 0 $ckc-grey-14;
+            }
+        }
+    }
+
+    &-secondary-white {
+        color: $ckc-white-1;
+        border: 1px solid $ckc-white-3;
+
+        &:hover {
+            color: $ckc-white-1;
+        }
+    }
+}
+
+.ckc-link {
+    font-family: $ckc-quicksand-font;
+    font-weight: $ckc-medium-font;
+    font-size: rem(18);
+    color: $ckc-black-1;
+    padding: rem(8) 0;
+    background-color: transparent;
+    border-bottom: 1px solid $ckc-black-1;
+}

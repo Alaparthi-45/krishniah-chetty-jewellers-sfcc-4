@@ -1,0 +1,19 @@
+<div class="tab-grid-wrapper">
+    <div class="row">
+        <isprint value="${pdict.regions.column1.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column2.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column3.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column4.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column5.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column6.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column7.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+        <isprint value="${pdict.regions.column8.setClassName('regions grid-section col-6 col-lg-3').render()}" encoding="off"/>
+    </div>
+    <isif condition="${pdict.buttonName}">
+        <div class="pd-button text-center">
+            <a href="${pdict.buttonLink}" target="_blank">
+                <button class="btn button-text ckc-button ckc-button-secondary">${pdict.buttonName}</button>
+            </a>
+        </div>
+    </isif>
+</div>

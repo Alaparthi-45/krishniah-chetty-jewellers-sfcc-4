@@ -1,0 +1,40 @@
+<div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-button_last slds-is-closed" style="top: -1px;left: -5px;">
+    <button class="slds-button slds-button_icon slds-button_icon-border-filled js-toggle-style-menu" aria-haspopup="true" aria-expanded="false" title="${Resource.msg('button.translate.style', 'resource_manager', 'Writing Style & Tone')}" ${(pdict.selectedLocale === 'default' || pdict.selectedBundle === 'ALL' || !pdict.selectedBundle) ? 'disabled' : ''} >
+        <svg class="slds-button__icon" aria-hidden="true">
+            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#down"></use>
+        </svg>
+        <span class="slds-assistive-text">${Resource.msg('button.translate.style', 'resource_manager', 'Writing Style & Tone')}</span>
+    </button>
+    <div class="slds-dropdown slds-dropdown_right slds-dropdown_small">
+        <ul class="slds-dropdown__list js-style-menu" role="menu" aria-label="Show More">
+            <li class="slds-dropdown__header slds-truncate" title="${Resource.msg('menu.subheading.tone', 'resource_manager', 'Tone of Voice')}" role="separator">
+                <span>${Resource.msg('menu.subheading.tone', 'resource_manager', 'Tone of Voice')}</span>
+            </li>
+            <isloop items="${pdict.writingTones}" var="tone" status="status" >
+                <li class="slds-dropdown__item" role="presentation" data-style="${tone.value}">
+                    <a aria-checked="true" href="#" role="menuitemradio" tabindex="0">
+                    <span class="slds-truncate" title="Menu Item ${status.count}">
+                        <svg class="slds-icon slds-icon_selected slds-icon_x-small slds-icon-text-default slds-m-right_x-small" aria-hidden="true">
+                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#check"></use>
+                        </svg>${tone.displayValue}</span>
+                    </a>
+                </li>
+            </isloop>
+
+            <li class="slds-dropdown__header slds-truncate" title="${Resource.msg('menu.subheading.style', 'resource_manager', 'Writing Style')}" role="separator">
+                <span>${Resource.msg('menu.subheading.style', 'resource_manager', 'Writing Style')}</span>
+            </li>
+            <isloop items="${pdict.writingStyles}" var="style" status="status" >
+                <li class="slds-dropdown__item" role="presentation" data-style="${style.value}">
+                    <a aria-checked="true" href="#" role="menuitemradio" tabindex="0">
+                    <span class="slds-truncate" title="Menu Item ${status.count}">
+                        <svg class="slds-icon slds-icon_selected slds-icon_x-small slds-icon-text-default slds-m-right_x-small" aria-hidden="true">
+                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#check"></use>
+                        </svg>${style.displayValue}</span>
+                    </a>
+                </li>
+            </isloop>
+
+        </ul>
+    </div>
+</div>

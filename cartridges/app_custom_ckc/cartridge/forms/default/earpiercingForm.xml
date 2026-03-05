@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field  formid="firstName"
+            label="label.input.firstname.profile"
+            type="string"
+            binding="firstName"
+            max-length="50"
+            missing-error="error.firstName.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="lastName"
+            label="label.input.lastname.profile"
+            type="string"
+            binding="lastName"
+            max-length="50"
+            missing-error="error.lastName.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="email"
+            label="label.input.email.profile"
+            max-length="50"
+            missing-error="error.email.required"
+            parse-error="error.message.parse.email.profile.form"
+            range-error="error.message.50orless"
+            regexp="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+            value-error="ValueErrorText"
+            type="string"/>
+
+    <field formid="phone"
+            label="label.input.phonenumber"
+            description="address.phone.example"
+            type="string"
+            binding="phone"
+            max-length="10"
+            missing-error="error.phone.required"
+            range-error="error.message.between10and10"
+            parse-error="error.message.parse.phone"/>
+
+    <field  formid="ageofbirth"
+            label="label.input.ageofbirth"
+            type="string"
+            binding="ageofbirth"
+            missing-error="error.ageofbirth.required"/>
+
+    <field  formid="month"
+            label="label.input.month"
+            type="string"
+            binding="month"
+            max-length="100"
+            missing-error="error.month.required"/>
+
+    <field  formid="Piercingtype"
+            label="label.input.Piercingtype"
+            type="string"
+            binding="Piercingtype"/>
+
+</form>

@@ -1,0 +1,92 @@
+#ckc-login-modal {
+    .progress-indicator {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: rem(16) rem(20);
+
+        @include media-breakpoint-up(lg) {
+            width: 100%;
+            height: rem(24);
+            margin: rem(34) 0;
+            padding: rem(16) rem(0);
+        }
+
+        .register-icon{
+            overflow: inherit;
+        }
+
+        .line {
+            align-self: center;
+            height: rem(2);
+            background-color: $ckc-black-6;
+            width: clamp(rem(100), 50%, rem(600));
+
+            @include media-breakpoint-up(lg) {
+                width: rem(293);
+            }
+        }
+    }
+
+    .register-text-center {
+        height: rem(76);
+        max-width: rem(365);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            width: 100%;
+            height: rem(112);
+        }
+
+        .register-content-heading {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(32);
+            line-height: rem(38);
+            letter-spacing: rem(2.24);
+            text-align: left;
+            text-transform: uppercase;
+            color: $ckc-black-1 !important;
+            padding: 0 rem(20);
+            
+            @include media-breakpoint-up(lg) {
+                font-size: rem(40);
+                line-height: rem(56);
+                padding: 0;
+            }
+        }
+    }
+
+    .country-select-wrapper {
+        width: 28%;
+        height: rem(42);
+        border: none;
+        pointer-events: none;
+
+        @include media-breakpoint-up(lg) {
+            width: 30%;
+            height: rem(34);
+        }
+
+        .custom-drop-down-section {
+            .custom-drop-down {
+                border: none;
+                border-right: rem(1) solid $ckc-light-17;
+                padding: 0 rem(10) rem(10) 0;
+                @include media-breakpoint-up(lg){
+                    padding: 0 rem(10) rem(14) 0;
+                }
+            }
+        }
+    }
+
+    .fields-section{
+        input {
+            @include media-breakpoint-up(lg) {
+                width: rem(312);
+                height: rem(34);
+                background: $ckc-white-2;
+            }
+        }
+    }
+}

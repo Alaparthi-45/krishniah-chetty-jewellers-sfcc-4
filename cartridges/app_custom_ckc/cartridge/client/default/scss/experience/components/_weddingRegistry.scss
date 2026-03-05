@@ -1,0 +1,918 @@
+// Wedding Registry MiniCart Item Styles
+.wedding-registry-minicart-item {
+    flex-direction: column;
+    background: $ckc-black-12;
+
+    .wr-minicart-row {
+        align-items: flex-start;
+    }
+
+    .wr-minicart-image {
+        width: rem(88);
+        flex-shrink: 0;
+        background: $ckc-white-1;
+        border-radius: rem(4);
+        overflow: hidden;
+        align-items: center;
+        justify-content: center;
+        margin-right: rem(16);
+
+        img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: contain;
+            display: block;
+        }
+
+        .wr-image-placeholder {
+            width: rem(88);
+            height: rem(88);
+            background: $ckc-white-1;
+            border-radius: rem(4);
+        }
+    }
+
+    .wr-minicart-info {
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: rem(10) rem(16);
+    }
+
+    .wr-minicart-title {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-size: rem(16);
+        line-height: rem(20.8);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        overflow: hidden;
+        margin-bottom: rem(4);
+    }
+
+    .wr-minicart-attributes {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(14);
+        line-height: rem(18);
+        letter-spacing: 0%;
+        margin-bottom: rem(12);
+        color: $ckc-white-3;
+    }
+
+    .wr-minicart-price {
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-mediumbold-font;
+        font-size: rem(16);
+        line-height: rem(12);
+        vertical-align: middle;
+        text-transform: capitalize;
+        color: $ckc-white-1;
+    }
+}
+
+.file-name {
+    color: black;
+}
+
+.registry-message-modal {
+    .modal-body {
+        margin-top: rem(24);
+
+        .registry-modal-title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(26);
+            line-height: rem(37);
+            letter-spacing: rem(2);
+            text-align: center;
+            font-variant: small-caps;
+            color: $ckc-black-1;
+            margin-bottom: rem(12);
+        }
+
+        .registry-modal-message {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(16);
+            text-align: center;
+            color: $ckc-black-1;
+        }
+    }
+
+    .registry-close-icon {
+        position: absolute;
+        top: rem(16);
+        right: rem(12);
+        padding: 0;
+        cursor: pointer;
+    }
+}
+
+.registry-modal {
+    .modal-dialog {
+        position: fixed;
+        right: 0;
+        overflow: auto;
+        height: 100%;
+        margin: 0;
+        align-items: end;
+
+        @include media-breakpoint-up(lg) {
+            align-items: start;
+        }
+
+        .modal-content {
+            color: $ckc-white-1;
+            background: $ckc-black-12;
+            height: 80vh;
+
+            @include media-breakpoint-up(lg) {
+                height: 100vh;
+            }
+
+            .modal-footer {
+                flex-wrap: nowrap;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: $ckc-black-12;
+
+                .exit-from-registry-modal-btn {
+                    color: $ckc-white-1;
+                    border-color: $ckc-white-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(15);
+                    line-height: rem(15);
+                    letter-spacing: rem(3);
+                    text-align: center;
+                    text-transform: uppercase;
+                }
+
+                .save-from-registry-modal-btn {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(15);
+                    line-height: rem(15);
+                    letter-spacing: rem(3);
+                    text-align: center;
+                    text-transform: uppercase;
+                }
+            }
+
+            .modal-body {
+                padding: 0 rem(16);
+                height: 70%;
+                overflow: auto;
+
+                @include media-breakpoint-up(lg) {
+                    height: 75%;
+                }
+            }
+
+            .modal-footer {
+                border: none;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                border-bottom: none;
+
+                .registry-close-modal {
+                    position: absolute;
+                    top: rem(16);
+                    right: rem(12);
+                    padding: 0;
+                    cursor: pointer;
+                }
+
+                .registry-modal-heading {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(18);
+                    line-height: rem(21);
+                    letter-spacing: rem(0.36);
+                    margin-bottom: rem(20);
+                }
+
+                .registry-modal-sub-heading {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(10);
+                    line-height: rem(15);
+                    text-transform: capitalize;
+                    color: $ckc-white-1;
+                    padding: rem(16) rem(10);
+                    background: $ckc-black-1;
+                    margin-bottom: rem(8);
+                }
+            }
+
+        }
+
+    }
+}
+
+#exit-registry-confirm-modal {
+    padding: 0 !important;
+
+    .modal-dialog {
+        max-width: rem(890);
+
+        .modal-content {
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(80) rem(78);
+            }
+        }
+
+        .ckc-black-tier-icon {
+            margin: rem(16) 0;
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(34);
+                margin-top: 0;
+            }
+        }
+    
+        .subtitle-text {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(16);
+            line-height: rem(16);
+            text-align: center;
+            color: $ckc-black-2;
+            margin-top: 0;
+            margin-bottom: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(25);
+                margin-bottom: rem(38);
+            }
+        }
+    
+        #exit-registry-modal-label {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(20);
+            line-height: rem(28);
+            text-align: center;
+            text-transform: uppercase;
+            color: $ckc-black-1;
+            margin-bottom: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                text-align: right;
+                font-size: rem(40);
+                line-height: rem(56);
+                margin-bottom: rem(4);
+            }
+        }
+
+        .button-wrapper {
+            width: 100%;
+            padding: 0 rem(12);
+            margin-bottom: rem(16);
+            gap: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(16);
+                margin-bottom: 0;
+                padding: 0;
+            }
+
+            .exit-registry-modal-btn,
+            .save-registry-modal-btn {
+                width: 100%;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(10);
+                line-height: rem(10);
+                letter-spacing: rem(2);
+                text-align: center;
+                text-transform: uppercase;
+                color: $ckc-black-1;
+                height: rem(40);
+
+                @include media-breakpoint-up(lg) {
+                    margin-left: rem(30);
+                    font-size: rem(18);
+                    line-height: rem(18);
+                    letter-spacing: rem(3.6);
+                    padding: 0;
+                }
+            }
+
+            .save-registry-modal-btn {
+                color: $ckc-white-1;
+                letter-spacing: 0;
+            }
+        }
+    }
+
+}
+
+#ready-to-share-modal {
+    padding: 0 !important;
+
+    .modal-dialog {
+        max-width: rem(890);
+
+        .modal-content {
+            justify-content: center;
+            align-items: center;
+            padding: rem(46) rem(12) rem(26);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(14) rem(78) rem(96) rem(78);
+            }
+        }
+    }
+
+    .modal-title {
+        padding-top: rem(24);
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(20);
+        line-height: rem(26);
+        text-align: center;
+        text-transform: uppercase;
+        color: $ckc-black-1;
+        margin-bottom: rem(2);
+
+        @include media-breakpoint-up(lg) {
+            padding-top: 0;
+            font-size: rem(40);
+            line-height: rem(56);
+            margin-bottom: rem(4);
+        }
+    }
+
+    .modal-subtitle {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-semibold-font;
+        text-align: center;
+        font-size: rem(14);
+        line-height: rem(19.6);
+        color: $ckc-black-2;
+        margin-bottom: rem(20);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(18);
+            line-height: rem(25);
+            margin-bottom: rem(38);
+            color: $ckc-black-61;
+        }
+    }
+
+    .modal-subtext {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-size: rem(16);
+        line-height: rem(24);
+        letter-spacing: rem(0.32);
+        text-align: center;
+        color: $ckc-black-1;
+        margin-bottom: rem(38);
+    }
+
+    .share-section {
+        margin-bottom: rem(18);
+
+        .share-icon-buttons {
+            gap: rem(16);
+        }
+
+        .share-label {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(18);
+            line-height: rem(23.4);
+            text-align: center;
+            color: $ckc-black-1;
+            margin-bottom: rem(18);
+        }
+    }
+
+    .copy-url-section {
+        gap: rem(12);
+
+        .registry-share-url {
+            flex: 1;
+            background: transparent;
+            border-radius: 0;
+        }
+
+        .share-wedding-registry-url {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(18);
+            line-height: rem(18);
+            letter-spacing: rem(1.4);
+            text-align: center;
+            text-transform: uppercase;
+        }
+    }
+}
+
+.ckc-wedding-registry {
+    padding: 0;
+
+    .custom-drop-down {
+        .selected-value {
+            color: $ckc-black-4;
+        }
+
+        .active {
+            color: $ckc-black-1;
+        }
+    }
+
+    .modal-dialog {
+        min-height: 100%;
+        margin: 0 auto;
+        align-items: end;
+        width: 100%;
+        max-width: 100%;
+
+        .modal-content {
+            border-radius: rem(12) rem(12) 0 0;
+
+            @include media-breakpoint-up(lg) {
+                border-radius: 0;
+                border: none;
+            }
+
+            .wedding-registry-wrapper {
+                padding: 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(29) rem(49) rem(29) rem(84);
+                }
+
+                .form-row {
+
+                    @include media-breakpoint-up(lg) {
+                        flex-wrap: nowrap;
+                        gap: rem(82);
+                    }
+
+                    .event-date-registry {
+                        margin-bottom: rem(4) !important;
+                    }
+
+                    .form-group {
+                        width: 100%;
+                        margin-bottom: rem(16);
+                        padding: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(32);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.hero-banner-image {
+    width: 100%;
+    position: relative;
+
+    .content-details {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 0 rem(16);
+        left: 0;
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            top: 0;
+            transform: unset;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .content-text {
+        margin: auto;
+        text-align: center;
+        max-width: rem(856);
+        margin-top: rem(85);
+        margin-bottom: rem(112);
+
+        .title-section {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(44);
+            line-height: rem(57);
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: rem(8);
+        }
+
+        .sub-title-section {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(25);
+            letter-spacing: 0%;
+        }
+    }
+
+    .content-boxes {
+        display: flex;
+        gap: rem(30);
+        margin: 0;
+        flex-direction: column;
+        
+        @include media-breakpoint-up(lg) {
+            margin: 0 rem(61);
+            flex-direction: row;
+        }
+
+        .slick-slide {
+            width: 100%;
+        }
+
+        .find-registry-box {
+            width: 50%;
+            backdrop-filter: blur(rem(15));
+            padding: 0 rem(10);
+            padding-top: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem(36);
+                padding-top: rem(28);
+            }
+
+            .find-registry-text {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(26);
+                line-height: rem(34);
+                text-transform: uppercase;
+                color: $ckc-white-1;
+            }
+
+            .find-registry-sub-text {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(18);
+                line-height: rem(25);
+                margin-bottom: rem(8);
+            }
+
+            .find-registry-btn {
+                color: $ckc-white-1;
+                margin-bottom: rem(17);
+                border: rem(1) solid $ckc-white-3;
+            }
+        }
+
+        .create-registry-box {
+            width: 50%;
+            backdrop-filter: blur(rem(15));
+            padding: 0 rem(10);
+            padding-top: rem(16);
+            
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem(36);
+                padding-top: rem(28);
+            }
+
+            .create-registry-text {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(26);
+                line-height: rem(34);
+                text-transform: uppercase;
+                color: $ckc-white-1;
+            }
+
+            .create-registry-sub-text {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(18);
+                line-height: rem(25);
+                margin-bottom: rem(8);
+            }
+            
+            .create-btn {
+                margin-bottom: rem(17);
+            }
+        }
+    }
+}
+
+.show-all-registry-btn {
+    position: fixed;
+    top: rem(236);
+    right: 0;
+    width: rem(47) !important;
+    height: rem(153);
+    z-index: 2;
+    background: none;
+    border: 0;
+    padding: 0;
+
+    @include media-breakpoint-up(lg) {
+        top: rem(215);
+    }
+}
+
+.wedding-registry-banner {
+    width: 100%;
+    position: relative;
+
+    .registry-notice {
+        position: absolute;
+        bottom: 0;
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(16);
+        line-height: rem(21);
+        color: $ckc-white-1;
+        padding: 0 rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(60);
+            padding-top: rem(51);
+        }
+    }
+
+    img {
+        width: 100%;
+        aspect-ratio: 0.7;
+
+        @include media-breakpoint-up(lg) {
+            aspect-ratio: 2.6;
+        }
+    }
+
+    .content-section {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        color: $ckc-white-1;
+        padding: 0 rem(12);
+        padding-top: rem(55);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(60);
+            padding-top: rem(106);
+        }
+
+        .customer-detail-content {
+            @include media-breakpoint-up(lg) {
+                max-width: rem(620);
+            }
+
+            .customer-name-heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(24);
+                line-height: rem(32);
+                margin-bottom: rem(12);
+                letter-spacing: rem(1.68);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(40);
+                    line-height: rem(48);
+                    letter-spacing: rem(2.8);
+                    margin-bottom: rem(4);
+                }
+            }
+
+            .customer-subheading {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(12);
+                line-height: rem(17);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(18);
+                    line-height: rem(23);
+                }
+            }
+        }
+
+        .registry-details {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(14);
+            line-height: rem(18.2);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(22);
+                line-height: rem(29);
+            }
+
+            p {
+                margin-bottom: rem(8);
+            }
+        }
+    }
+}
+
+.wedding-registry-product-grid {
+    padding: 0 rem(12);
+    gap: rem(6);
+
+    @include media-breakpoint-up(lg) {
+        margin: 0 rem(207);
+        padding: 0;
+        gap: rem(12);
+    }
+
+    .registry-item {
+        max-width: calc(50% - rem(4));
+
+        @include media-breakpoint-up(lg) {
+            max-width: calc(33.3% - rem(8));
+        }
+    }
+}
+
+.public-registry-content-section {
+    flex-direction: column;
+    max-width: rem(820);
+    margin: auto;
+    margin-top: rem(32);
+    padding: 0 rem(12);
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+        margin-top: rem(36);
+        margin-bottom: rem(43);
+    }
+
+    .ckc-black-tier-icon {
+        padding-top: rem(18);
+        margin-bottom: rem(16);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            margin-bottom: rem(31);
+        }
+    }
+
+    .public-registry-content {
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(16);
+        line-height: rem(22);
+        letter-spacing: rem(0.32);
+        text-transform: uppercase;
+        color: $ckc-black-1;
+        margin-bottom: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(40);
+            line-height: rem(56);
+            letter-spacing: rem(2.8);
+        }
+    }
+
+    .public-registry-sub-content {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-size: rem(12);
+        line-height: rem(17);
+        letter-spacing: rem(0.24);
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(18);
+            line-height: rem(29);
+            letter-spacing: 0;
+        }
+    }
+}
+
+.wedding-registry-carousel {
+    .slick-prev {
+        display: none !important;
+        left: 0;
+        @include media-breakpoint-up(lg) {
+            display: block !important;
+        }
+    }
+
+    .slick-next {
+        display: none !important;
+        right: 0;
+        @include media-breakpoint-up(lg) {
+            display: block !important;
+        }
+    }
+}
+
+.remove-registry-wrapper {
+    .remove-to-registry-btn {
+        letter-spacing: 0;
+    }
+}
+
+.registry-location-modal {
+    padding: 0 !important;
+
+    .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        align-items: end;
+        min-height: 100%;
+
+        @include media-breakpoint-up(lg) {
+            margin: auto;
+            align-items: center;
+            max-width: rem(600);
+            top: 0 !important;
+            left: calc(50% - rem(300)) !important;
+        }
+
+        .modal-content {
+            .modal-header {
+                border-radius: rem(8) rem(8) 0 0;
+                background: $ckc-grey-30;
+                padding: rem(12);
+
+                @include media-breakpoint-up(lg) {
+                    border-radius: 0;
+                    background: transparent;
+                }
+            }
+        }
+
+        .modal-body {
+            max-height: calc(80vh - rem(140));
+            overflow: auto;
+
+            .distance-display {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-semibold-font;
+                font-size: rem(12);
+                line-height: rem(12);
+                letter-spacing: 0;
+                text-transform: capitalize;
+                color: $ckc-green-1;
+                margin: rem(20) 0;
+            }
+
+            .form-group {
+                position: relative;
+
+                svg {
+                    position: absolute;
+                    top: rem(16);
+                    left: rem(8);
+                }
+
+                .pac-target-input {
+                    border-radius: rem(5);
+                    border: rem(1) solid $ckc-black-4;
+                    width: 100%;
+                    height: rem(40);
+                    color: $ckc-black-10;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(12);
+                    letter-spacing: rem(0.24);
+                    margin-bottom: rem(20);
+                    padding-left: rem(40);
+                    padding-bottom: 0;
+                }
+            }
+        }
+
+        .modal-footer {
+            justify-content: space-between;
+            background: $ckc-black-1;
+            flex-wrap: nowrap;
+
+            .ckc-button-secondary {
+                color: $ckc-white-1;
+                background-color: $ckc-white-6;
+                width: 100%;
+            }
+
+            .ckc-button-primary-red {
+                width: 100%;
+            }
+        }
+    }
+}

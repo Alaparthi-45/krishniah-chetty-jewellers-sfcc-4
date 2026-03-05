@@ -1,0 +1,255 @@
+#view-details-modal {
+    .modal-dialog {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        max-height: 83%;
+        margin: 0;
+        max-width: unset;
+
+        @include media-breakpoint-up(lg) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: rem(718);
+        }
+
+        .modal-content {
+            background: $ckc-black-1;
+            border-radius: rem(14) rem(14) 0 0;
+
+            @include media-breakpoint-up(lg) {
+                background: $ckc-white-1;
+                border-radius: 0;
+                padding: rem(55) rem(30) rem(35);
+            }
+
+            .modal-header {
+                border: 0;
+                padding: rem(12);
+                background: $ckc-black-1;
+                color: $ckc-white-1;
+                border-radius: rem(12) rem(12) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                    margin-bottom: rem(30);
+                    background: $ckc-white-1;
+                    color: $ckc-black-1;
+                }
+
+                .modal-title {
+                    align-items: center;
+                    gap: rem(6);
+                }
+
+                .reciept-no,
+                .modal-title {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-bold-font;
+                    font-size: rem(16);
+                    line-height: rem(20);
+                    letter-spacing: 0;
+                    margin-bottom: 4px;
+                    color: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(20);
+                        line-height: rem(28);
+                        color: $ckc-black-1;
+                    }
+
+                    .badge {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        letter-spacing: 0;
+                        width: rem(80);
+                        height: rem(24);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: $ckc-green-7;
+                        border-radius: rem(24);
+                        color: $ckc-green-8;
+                        margin-left: rem(14);
+
+                        @include media-breakpoint-up(lg) {
+                            color: $ckc-black-1;
+                            margin-left: rem(4);
+                        }
+                    }
+                }
+
+                .reciept-no {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    margin-bottom: 0;
+                    font-size: rem(12);
+                    color: $ckc-grey-6;
+
+                    @include media-breakpoint-up(lg) {
+                        color: $ckc-black-9;
+                        font-size: rem(20);
+                    }
+                }
+
+                .close {
+                    position: absolute;
+                    top: rem(24);
+                    right: rem(22);
+                    opacity: 1;
+                    padding: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        top: rem(22);
+                        right: rem(30);
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: 0;
+
+                .details {
+                    padding: rem(16) rem(12);
+                    background: $ckc-white-1;
+                    border-radius: rem(20) rem(20) 0 0;
+                    color: $ckc-black-33;
+
+                    @include media-breakpoint-up(lg) {
+                        background: $ckc-black-47;
+                        padding: rem(16) rem(18);
+                        color: $ckc-black-9;
+                        border-radius: 0;
+                    }
+
+                    .due-date,
+                    .paid-date,
+                    .min-amount,
+                    .paid-amount {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(20);
+                        letter-spacing: 0;
+                        margin-bottom: rem(14);
+                        display: flex;
+                        color: $ckc-black-33;
+                        justify-content: space-between;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(19);
+                            justify-content: flex-start;
+                            gap: rem(4);
+                        }
+                    }
+
+                    .values {
+                        font-weight: $ckc-semibold-font;
+                        color: $ckc-black-33;
+
+                        @include media-breakpoint-up(lg) {
+                            font-weight: $ckc-mediumbold-font;
+                        }   
+                    }
+
+                    .paid-amount {
+                        margin-bottom: 0;
+                    }
+                }
+
+                .footer-note {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+                    padding: 0 rem(12) rem(12);
+                    color: $ckc-black-9;
+                    background: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(12) 0;
+                        font-size: rem(14);
+                        line-height: rem(19);
+                        color: $ckc-black-9;
+                    }
+                }
+
+                .benefits-container {
+                    background: $ckc-white-1;
+
+                    .benefits-wrapper {
+                        border-top: 2px dotted $ckc-grey-23;
+                        padding: rem(12);
+                        gap: rem(4);
+
+                        @include media-breakpoint-up(lg) {
+                            gap: rem(8);
+                            padding: rem(20) 0;
+                        }
+
+                        .benefit-item {
+                            padding: rem(6) rem(8);
+                            border-radius: rem(10);
+                            flex: 1;
+                            background: $ckc-black-1;
+
+                            @include media-breakpoint-up(lg) {
+                                padding: rem(12);
+                            }
+
+                            .metal-type {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(10);
+                                line-height: rem(13);
+                                letter-spacing: 0.14px;
+                                margin-bottom: rem(6);
+                                color: $ckc-white-8;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(18);
+                                    line-height: rem(18);
+                                }
+                            }
+
+                            .metal-weight,
+                            .metal-rate {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-normal-font;
+                                font-size: rem(12);
+                                line-height: rem(16);
+                                letter-spacing: 0;
+                                color: $ckc-white-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                    line-height: rem(21);
+                                }
+                            }
+
+                            .metal-rate {
+                                pointer-events: none;
+                            }
+
+                            .metal-weight {
+                                @include media-breakpoint-up(lg) {
+                                    margin-bottom: rem(6);
+                                }
+
+                                .values {
+                                    margin-right: rem(4);
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+}

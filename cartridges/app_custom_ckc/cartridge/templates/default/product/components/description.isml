@@ -1,0 +1,102 @@
+<isif condition="${product.productHighlights}">
+    <div class="policy-section features">
+        <p class="section-title">${Resource.msg('label.features', 'product', null)}</p>
+        <p class="section-description">
+            <isprint value="${product.productHighlights}" encoding="off" />
+        </p>
+    </div>
+</isif>
+    <div class="policy-section product-details">
+        <p class="section-title">${Resource.msg('label.product.details', 'product', null)}</p>
+
+        <div class="section-description d-flex">
+            <div class="product-attribute d-flex">
+                <p class="product-attribute-label">${Resource.msg('label.sku.code', 'product', null)}</p>
+                <span class="product-attribute-value product-id">
+                    <isprint value="${product.id}" />
+                </span>
+            </div>
+            <isif condition="${!pdict.product.giftVoucher && !pdict.product.paperGold && !pdict.product.paperSilver}">
+                <div class="product-attribute d-flex">
+                    <p class="product-attribute-label">${Resource.msg('label.gross.weight', 'product', null)}</p>
+                    <div class="gross-item-weight d-flex">
+                        <span class="product-attribute-value"> <isprint value="${product.grossItemWeight}" /> <isprint value="${product.grossItemWeightUnit}" /></span>
+                    </div>
+                </div>
+            </isif>
+            <div class="product-attribute d-flex">
+                <p class="product-attribute-label">${Resource.msg('label.approx.net.weight', 'product', null)}</p>
+                <div class="net-metal-weight d-flex">
+                    <span class="product-attribute-value"><isprint value="${product.netMetalWeight}" /> <isprint value="${product.netMetalWeightUnit}" /></span>
+                </div>
+            </div>
+            <isif condition="${!pdict.product.giftVoucher && !pdict.product.paperGold && !pdict.product.paperSilver}">
+                <div class="product-attribute d-flex">
+                    <p class="product-attribute-label">${Resource.msg('label.size.length', 'product', null)}</p>
+                    <span class="product-attribute-value product-size"><isprint value="${product.size || product.length}" /></span>
+                </div>
+            </isif>
+        </div>
+    </div>
+
+    <isif condition="${!empty(product.stoneData) && JSON.parse(product.stoneData).length > 0}">
+        <div class="policy-section product-stone-data ${pdict.isCustomizable ? 'd-none' : ''}">
+            <p class="section-title">${Resource.msg('label.stone.data', 'product', null)}</p>
+            <div class="section-description stone-data scroll-bar track-transparent collapsed ps-scroll" id="stoneDataList">
+                <isloop items="${JSON.parse(product.stoneData)}" var="stone">
+                    <div class="stone-row">
+                         <p class="stone-title"><isprint value="${stone.productName}" encoding="off" /></p>
+                        <div class="stone-attributes">
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.no.of.pieces', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneNoOfPieces}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.origin', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneOrigin}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.appearance', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneAppearance}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.shape', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneShape}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.weight', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneWeight}" encoding="off" /> <isprint value="${stone.stoneUnits}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.cut', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneCut}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.clarity', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneClarity}" encoding="off" /></span>
+                            </span>
+
+                            <span class="stone-attribute">
+                                <span class="stone-label">${Resource.msg('label.stone.color', 'product', null)}: </span>
+                                <span class="stone-value"><isprint value="${stone.stoneColor}" encoding="off" /></span>
+                            </span>
+
+                             <!-- Add more stone attributes as needed -->
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+
+            <div class="show-toggle" id="stoneToggle">Show More</div>
+        </div>
+    </isif>
+<isif condition="${pdict.priceRequestThreshold > 0 && pdict.product.price.sales.value < pdict.priceRequestThreshold}">
+    <isinclude template="product/components/priceBreakup" />
+</isif>

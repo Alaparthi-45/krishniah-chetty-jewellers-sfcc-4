@@ -1,0 +1,51 @@
+@charset "UTF-8";
+
+// 1. Crash Club variables (pull in CKC base variables first)
+
+@import "./variables";
+
+// 2. Base & shared foundations
+
+@import "~base/skin/skinVariables";
+@import "~app_custom_ckc/mixins/typographyMixin";
+@import "~base/bootstrap-custom-import";
+@import "~base/bootstrapOverrides";
+@import "~base/utilities/responsiveUtils";
+@import "~app_custom_ckc/components/fontAwesome";
+@import "flag-icons/sass/flag-icons";
+
+// 3. CKC structural/components (order preserves dependency layering)
+
+@import "~app_custom_ckc/components/common";
+@import "~app_custom_ckc/components/header";
+@import "./components/footer";
+@import "~base/components/hero";
+@import "~base/components/headers";
+@import "~app_custom_ckc/components/customScrollBar";
+@import "~base/components/notification";
+@import "~base/components/pricing";
+@import "~base/components/productTiles";
+@import "~base/components/tabs";
+@import "~app_custom_ckc/search/breadcrumb";
+@import "~app_custom_ckc/components/spinner";
+@import "~app_custom_ckc/miniCart";
+@import "~base/components/tooltip";
+@import "~app_custom_ckc/components/headerSearch";
+@import "./search/productTile";
+@import "~app_custom_ckc/components/toastMessage";
+@import "./common/typography";
+@import "~app_custom_ckc/ckcBootstrapOverrides";
+@import "~app_custom_ckc/experience/components/findUsSection";
+@import "~app_custom_ckc/experience/components/ourLocations";
+@import "~app_custom_ckc/experience/components/whyCkcSection";
+@import "~app_custom_ckc/components/requestPriceModal";
+@import "./components/formElements";
+@import "~app_custom_ckc/product/components/datepicker";
+@import "~app_custom_ckc/components/cartPageFooter";
+@import "~app_custom_ckc/components/recommendationsCarousel";
+@import "~app_custom_ckc/cart/cartModals";
+@import "./components/buttons";
+@import "slick-carousel/slick/slick";
+@import "~app_custom_ckc/thirdParty/slick-theme";
+@import "~app_custom_ckc/experience/components/slickCarousel";
+@import "~app_custom_ckc/customDropDown/customDropDown";

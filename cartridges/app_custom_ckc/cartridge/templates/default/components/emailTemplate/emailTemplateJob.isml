@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>New Resume Submitted</title>
+</head>
+
+<body>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" role="presentation">
+                    <!-- Header -->
+                    <tr>
+                        <td>
+                            <h1>New Resume Submitted</h1>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td>
+                            <p>Hello Team,</p>
+                            <p>
+                                A new resume has been submitted through the <strong>Career Page</strong>.
+                            </p>
+
+                            <table cellpadding="0" cellspacing="0" role="presentation">
+                                <tr>
+                                    <td>Candidate Name:</td>
+                                    <td>${pdict.userFormData.customerTitle} ${pdict.userFormData.firstName}</td>
+                                </tr>
+                                <tr>
+                                    <td>Email:</td>
+                                    <td>${pdict.userFormData.email}</td>
+                                </tr>
+                                <tr>
+                                    <td>Phone:</td>
+                                    <td>${pdict.userFormData.mobileDiaCode} ${pdict.userFormData.phone}</td>
+                                </tr>
+                                <tr>
+                                    <td>Position:</td>
+                                    <td>${pdict.userFormData.jobId}</td>
+                                </tr>
+                                <tr>
+                                    <td>Submission Date:</td>
+                                    <td>${pdict.userFormData.submittedDate}</td>
+                                </tr>
+                                <tr>
+                                    <td>Resume:</td>
+                                    <td>
+                                        <a href="${pdict.userFormData.resumeUrl}">Download Resume</a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p>
+                                Please review the resume and proceed with the next steps.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td>
+                            <div>
+                                <div>
+                                    Regards,<br>
+                                    <strong>CKC – Careers</strong>
+                                </div>
+                                <div>
+                                    companyAddres<br>
+                                    companyPhone
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

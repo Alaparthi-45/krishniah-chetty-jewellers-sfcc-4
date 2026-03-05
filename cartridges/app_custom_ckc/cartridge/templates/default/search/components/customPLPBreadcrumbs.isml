@@ -1,0 +1,14 @@
+<nav aria-label="breadcrumb" class="breadcrumb-main plp-breadcrumb-main d-flex align-items-center">
+    <ol class="breadcrumb border-0">
+        <li class="bread-styling beard-style-1" aria-current="page">
+            <a class="style-1 text-decoration-none shadow-none" title="home" href="${URLUtils.url('Home-Show')}">
+                ${Resource.msg('label.home', 'search', null)}
+            </a>
+        </li>
+        <li class="bread-styling active beard-style" aria-current="page">
+            <span class="style text-decoration-none shadow-none" title="Diamond Feed">
+                ${Resource.msg('label.diamond.feed', 'search', null)}
+            </span>
+        </li>
+    </ol>
+</nav>

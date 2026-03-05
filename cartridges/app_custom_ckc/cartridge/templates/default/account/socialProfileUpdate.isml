@@ -1,0 +1,72 @@
+<form action="${URLUtils.url('Account-UpdateSocialProfiles')}" method="post" id="ckc-customer-social-profile-form">
+    <div class="ckc-social-profile-details">
+        <div class="edit-customer-profile-wrapper d-flex justify-content-between">
+            <p class="ckc-register-form-heading">${Resource.msg('label.profile.social.media.details','login',null)}</p>
+            <div class="erp-customer-social-profiles">
+                <svg width="24" height="24" class="profile-edit-icon">
+                    <use xlink:href="#iconamoon_edit-thin"></use>
+                </svg> 
+            </div>
+        </div>
+
+        <div class="input-wrapper">
+            <div class="form-group">
+                <div class="field-value">
+                    <input type="text"
+                        value="${pdict.customer.profile.custom.facebookProfile ? pdict.customer.profile.custom.facebookProfile : ''}"
+                        id="erp-profile-facebook"
+                        name="facebook"
+                        readonly
+                        placeholder="${Resource.msg('label.profile.facebook','login',null)}"
+                        class="form-control"/>
+                    <iscomment> ${pdict.customer.profile.custom.facebookProfile ? pdict.customer.profile.custom.facebookProfile : ''} </iscomment>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="field-value">
+                    <input type="text"
+                        value="${pdict.customer.profile.custom.instagramProfile ? pdict.customer.profile.custom.instagramProfile : ''}"
+                        id="erp-profile-instagram"
+                        readonly
+                        placeholder="${Resource.msg('label.profile.instagram','login',null)}"
+                        name="instagram"
+                        class="form-control"/>
+                    <iscomment> ${pdict.customer.profile.custom.instagramProfile ? pdict.customer.profile.custom.instagramProfile : ''} </iscomment>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-wrapper">
+            <div class="form-group">
+                <div class="field-value">
+                    <input type="text"
+                        value="${pdict.customer.profile.custom.twitterProfile ? pdict.customer.profile.custom.twitterProfile : ''}"
+                        id="erp-profile-twitter"
+                        readonly
+                        placeholder="${Resource.msg('label.profile.twitter','login',null)}"
+                        name="twitter"
+                        class="form-control"/>
+                    <iscomment> ${pdict.customer.profile.custom.twitterProfile ? pdict.customer.profile.custom.twitterProfile : ''} </iscomment>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="field-value">
+                    <input type="text"
+                        value="${pdict.customer.profile.custom.linkedinProfile ? pdict.customer.profile.custom.linkedinProfile : ''}"
+                        id="erp-profile-linkedin"
+                        readonly
+                        placeholder="${Resource.msg('label.profile.linkedin','login',null)}"
+                        name="linkedin"
+                        class="form-control"/>
+                    <iscomment> ${pdict.customer.profile.custom.linkedinProfile ? pdict.customer.profile.custom.linkedinProfile : ''} </iscomment>
+                </div>
+            </div>
+        </div>
+        <div class="erp-socialprofile-sumbit-btns d-none">
+            <p class="ckc-erp-socialprofile-back-btn" data-url="${URLUtils.url('Account-SocialProfileDetails')}">${Resource.msg('button.profile.cancel','login',null)}</p>
+            <button type="sumbit" class="ckc-button ckc-button-primary ckc-erp-socialprofile-save-btn">${Resource.msg('button.save','login',null)}</button>
+        </div>
+    </div>
+    <iscomment> <button type="submit" class="ckc-button ckc-button-primary erp-social-profile-save-btn d-none">${Resource.msg('button.save', 'login', null)}</button> </iscomment>
+</form>

@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field formid="addressId"
+        label="label.input.addressid"
+        type="string"
+        mandatory="false"
+        max-length="20"
+        missing-error="error.message.required"
+        range-error="error.message.20orless"/>
+
+    <field formid="customerTitle"
+        label="label.input.title.profile"
+        type="string"
+        mandatory="false"
+        binding="customerTitle"
+        max-length="10"
+        range-error="error.message.10orless"/>
+
+    <field formid="firstName"
+        label="label.input.firstname.profile"
+        type="string"
+        mandatory="false"
+        binding="firstName"
+        max-length="50"
+        missing-error="error.message.required"
+        range-error="error.message.50orless"/>
+
+    <field formid="lastName"
+        label="label.input.lastname.profile"
+        type="string"
+        mandatory="false"
+        binding="lastName"
+        max-length="50"
+        missing-error="error.message.required"
+        range-error="error.message.50orless"/>
+
+    <field
+        formid="email"
+        label="label.input.email.profile"
+        mandatory="false"
+        max-length="50"
+        missing-error="error.message.required"
+        parse-error="error.message.parse.email.profile.form"
+        range-error="error.message.50orless"
+        regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+        value-error="ValueErrorText"
+        type="string"/>
+
+    <field formid="address1"
+        label="label.input.address1"
+        type="string"
+        mandatory="false"
+        binding="address1"
+        max-length="50"
+        missing-error="error.message.required"
+        range-error="error.message.50orless"/>
+
+    <field formid="address2"
+        label="label.input.address2"
+        type="string"
+        mandatory="false"
+        binding="address2"
+        max-length="50"
+        range-error="error.message.50orless"/>
+
+    <field formid="city"
+        label="label.input.city"
+        type="string"
+        mandatory="false"
+        binding="city"
+        missing-error="error.message.required"
+        range-error="error.message.between2and50"/>
+
+    <!--  postal code -->
+    <field formid="postalCode"
+        label="label.input.zipcode"
+        type="string"
+        mandatory="false"
+        binding="postalCode"
+        range-error="error.message.between5and10"
+        missing-error="error.message.required"
+        parse-error="error.message.parse.zip"/>
+
+    <!-- use set of supported countries -->
+    <field formid="country"
+        label="label.input.country"
+        type="string"
+        mandatory="false"
+        binding="countryCode"
+        missing-error="error.message.required">
+    </field>
+
+    <!-- use global state list -->
+    <field formid="stateCode"
+        label="label.input.state"
+        type="string"
+        binding="stateCode"
+        mandatory="false">
+    </field>
+
+    <!-- phone is mandatory for addresses -->
+    <field formid="phone"
+        label="label.input.phonenumber"
+        description="address.phone.example"
+        type="string"
+        mandatory="false"
+        binding="phone"
+        missing-error="error.message.required"
+        range-error="error.message.between10and20"
+        parse-error="error.message.parse.phone"/>
+
+    <!-- phone dialing is mandatory for addresses -->
+    <field formid="mobileDialingCode"
+        type="string"
+        mandatory="false"
+        binding="mobileDialingCode"
+        missing-error="error.message.required"
+        range-error="error.message.between10and20"
+        parse-error="error.message.parse.phone"/>
+
+</form>

@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="pd-heading" id="${pdict.customId}">
+        <isif condition="${pdict.heading !== ''}">
+            <isif condition="${pdict.tag == 'h2'}">
+                <h2 class="main-heading ${pdict.leftAlignMobile ? 'text-aligned-mobile' : 'text-center'} text-uppercase">${pdict.heading}</h2>
+            <iselseif condition="${pdict.tag == 'h3'}" />
+                <h3 class="main-heading ${pdict.leftAlignMobile ? 'text-aligned-mobile' : 'text-center'} text-uppercase">${pdict.heading}</h3>
+            <iselseif condition="${pdict.tag == 'h4'}" />
+                <h4 class="main-heading ${pdict.leftAlignMobile ? 'text-aligned-mobile' : 'text-center'} text-uppercase">${pdict.heading}</h4>
+            <iselseif condition="${pdict.tag == 'h5'}" />
+                <h5 class="main-heading ${pdict.leftAlignMobile ? 'text-aligned-mobile' : 'text-center'} text-uppercase">${pdict.heading}</h5>
+            <iselseif condition="${pdict.tag == 'h6'}" />
+                <h6 class="main-heading ${pdict.leftAlignMobile ? 'text-aligned-mobile' : 'text-center'} text-uppercase">${pdict.heading}</h6>
+            </isif>
+        </isif>
+        <isif condition="${pdict.description !== ''}">
+            <p class="heading-description">${pdict.description}</p>
+        </isif>
+    </div>
+</div>

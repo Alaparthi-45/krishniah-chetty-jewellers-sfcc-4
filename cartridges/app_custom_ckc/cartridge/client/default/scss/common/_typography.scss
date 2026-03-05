@@ -1,0 +1,80 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: $ckc-normal-font;
+    font-family: $ckc-cinzel-font;
+
+    &.quicksand-font {
+        font-family: $ckc-quicksand-font;
+    }
+}
+
+h1 {
+    font-size: rem(96);
+    line-height: rem(134);
+}
+
+h2 {
+    font-size: rem(40);
+    line-height: rem(56);
+
+    @include media-breakpoint-up(lg) {
+        font-size: rem(96);
+        line-height: rem(134);
+    }
+}
+
+h3 {
+    font-size: rem(28);
+    line-height: rem(39);
+
+    @include media-breakpoint-up(lg) {
+        font-size: rem(40);
+        line-height: rem(56);
+    }
+}
+
+h4 {
+    font-size: rem(34);
+    line-height: rem(48);
+}
+
+h5 {
+    font-size: rem(28);
+    line-height: rem(39);
+}
+
+h6 {
+    font-size: rem(24);
+    line-height: rem(34);
+}
+
+body,
+.card,
+.card-header,
+.hero {
+    font-size: rem(20);
+    font-family: $ckc-quicksand-font;
+    color: $ckc-white-1;
+    background: $ckc-white-1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+button,
+input,
+textarea,
+select,
+label {
+    outline: none;
+}

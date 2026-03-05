@@ -1,0 +1,143 @@
+<!-- Modal -->
+<isinclude template="/common/layout/svgicons/commonCartIcons" sf-toolkit="on" />
+
+<div class="modal-container">
+<div class="modal gift-wrap-modal p-0" id="${pdict.modalid}" data-keyboard="false" tabindex="-1"
+  aria-labelledby="staticBackdropLabel">
+  <div class="modal-dialog giftwrap-content d-flex justify-content-lg-center align-items-lg-center justify-content-end align-items-end">
+    <div class="modal-content content-modal">
+      <div class="modal-header giftheader d-flex align-items-center justify-content-between">
+        <p class="modal-title gift-title" id="staticBackdropLabel">${Resource.msg('giftwrap.label', 'cart', null)}</p>
+        <button type="button" class="closewrap" data-dismiss="modal" aria-label="Close">
+          <svg class="closesymbol d-lg-block d-none" width="12" height="12">
+            <use xlink:href="#closesymbol"></use>
+          </svg>
+          <svg class="mob-closewrap d-lg-none" width="16" height="16">
+            <use xlink:href="#mob-closewrap"></use>
+          </svg>
+        </button>
+      </div>
+      <div class="giftwrap-modal scroll-bar">
+        <div class="modal-body-1">
+          <div class="giftwrap-contents">
+            <div class="content-modal">
+              <div class="title d-flex justify-content-between align-items-center">
+                <p class="title-message">${pdict.giftwrapSuggestions.Title}</p>
+              </div>
+              <p class="para-message d-lg-block d-none">${pdict.splitDescription[0]}</p>
+              <p class="para-message d-lg-block d-none">${pdict.splitDescription[1]}</p>
+              <p class="para-message d-lg-none">${pdict.giftwrapSuggestions.mobdescribtion}</p>
+            </div>
+          </div>
+          <div class="giftwrap-main">
+            <div class="giftwrap-left-section">
+              <div class="giftwrap-image">
+                <p class="image-title m-0">${Resource.msg('giftwrap.preview.title', 'cart', 'Preview of your gift wrap')}</p>
+                <img src="${pdict.giftwrapSuggestions.previewImage1Path}" class="gift-image" alt="image">
+              </div>
+              <div class="gift-wrap-message-section">
+                <div class="message-header">
+                  <p class="add-message">${Resource.msg('giftwrap.addmessage', 'cart', 'Add your message here')}</p>
+                  <p class="messages">${Resource.msg('giftwrap.including', 'cart', '(20 words - including To & From)')}
+                  </p>
+                </div>
+                <form class="">
+                  <div class="form-group m-0">
+                    <div class="d-flex input-field-group align-items-baseline">
+                      <label for="from" class="form-label fromlabel">${Resource.msg('giftwrap.from.label', 'cart', 'From: ')}</label>
+                      <input type="text" value="<isprint value=" ${pdict.lineItem.custom.giftWrapFrom}" encoding="on" />" id="from"
+                      class="form-input input-field" name="from" placeholder="${Resource.msg('giftwrap.placeholder.name', 'cart', null)}" data-missing="${Resource.msg('giftwrap.from.required', 'cart', 'Please Enter The From Field.')}" required>
+                    </div>
+                    <div class="error-message d-none invalid-feedback"></div>
+                    <div class="d-flex input-field-group align-items-baseline">
+                      <label for="to" class="form-label tolabel">${Resource.msg('giftwrap.to.label', 'cart', 'To: ')}</label>
+                      <input type="text" value="<isprint value=" ${pdict.lineItem.custom.giftWrapTo}" encoding="on" />" id="to"
+                      class="form-input input-field" name="to" placeholder="${Resource.msg('giftwrap.placeholder.name', 'cart', null)}" data-missing="${Resource.msg('giftwrap.to.required', 'cart', 'Please Enter The To Field.')}" required>
+                    </div>
+                    <div class="error-message d-none invalid-feedback"></div>
+                    <label for="message" class="sub-message d-lg-block d-none">${Resource.msg('giftwrap.preview.label', 'cart', 'Preview of your message')}</label>
+                    <label for="message" class="sub-message d-lg-none">${Resource.msg('giftwrap.message.label', 'cart', 'Message :')}</label>
+                    <div class="description-message">
+                      <textarea id="paramessage" class="input-message input-field paramessage form-input" name="message" rows="1"
+                      placeholder="${Resource.msg('giftwrap.placeholder.message', 'cart', null)}" data-missing="${Resource.msg('giftwrap.message.required', 'cart', 'Please Add Your Gift Message.')}">${!empty(pdict.lineItem.custom.giftWrapMessage) ? pdict.lineItem.custom.giftWrapMessage : ''}</textarea>
+                    </div>
+                    <div class="error-message d-none invalid-feedback"></div>
+                  </div>
+                </form>
+              </div>
+              <div class="gift-preview">
+                <p class="gift-card">${Resource.msg('giftwrap.preview.giftcard', 'cart', 'Preview of your gift card')}
+                </p>
+                <div class="giftwrap-image-2">
+                    <img src="${pdict.giftwrapSuggestions.previewImage2Path}" class="d-lg-block d-none w-100" alt="image">
+                    <img src="${pdict.giftwrapSuggestions.previewstaticImagemobpath}" class="d-lg-none w-100" alt="image">
+                </div>
+              </div>
+            </div>
+            <div class="giftwrap-right-section">
+              <div class="right-section">
+                <div class="title text-uppercase">${pdict.Suggestionsmsg.Title}<span
+                    class="d-inline-block d-lg-none">:</span></div>
+                <div class="suggestions-wrapper scroll-bar" id="${'staticBackdrop-' + pdict.uuid}">
+                  <isset name="suggestions" value="${pdict.Suggestionsmsg}" scope="page" />
+                  <div class="accordion giftwrapaccordion" id="${'accordionFlushExample-' + pdict.uuid}">
+                    <isloop items="${suggestions.accordions}" var="accordion" status="loopStatus">
+                      <div class="accordion-item">
+                        <p class="accordion-header d-flex align-items-center" id="${'flush-heading-' + pdict.uuid + loopStatus.index}">
+                          <button class="accordion-button w-100 collapsed text-left" type="button"
+                            data-toggle="collapse"
+                            data-target="${'#flush-collapse-' + pdict.uuid + loopStatus.index}" aria-expanded="false"
+                            aria-controls="flush-collapse-${pdict.uuid + loopStatus.index}">
+                              <div class="giftwrap-accordion d-flex justify-content-between">
+                                  <div class="accordion-title">
+                                      ${accordion.title}
+                                  </div>
+                                  <div class="accordion-icon">
+                                    <svg width="16" height="16">
+                                        <use xlink:href="#dropdown-arrow"></use>
+                                    </svg>
+                                  </div>
+                              </div>
+                          </button>
+                        </p>
+                        <div id="${'flush-collapse-' + pdict.uuid + loopStatus.index}"
+                          class="accordion-collapse collapse clicked" aria-labelledby="${'flush-heading-' + pdict.uuid + loopStatus.index}"
+                          data-parent="${'#accordionFlushExample-' + pdict.uuid}">
+                          <div class="accordion-body suggestionlist">
+                            <ul>
+                              <isloop items="${accordion.messages}" var="suggestion">
+                                <li>${suggestion}</li>
+                              </isloop>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </isloop>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <input type="hidden" id="giftWrap-id" value="${pdict.pid}">
+          <input type="hidden" id="url" value="${URLUtils.url('Giftwrapper-Savefrom')}">
+          <input type="hidden" id="uuid" value="${pdict.uuid}">
+          <input type="hidden" id="giftWraped" value="${pdict.lineItem.custom.giftWraped}">
+          <input type="hidden" id="warning-msg" value="${Resource.msg('giftwrap.warning.msg', 'cart', null)}">
+          <input type="hidden" id="missingerror" value="${Resource.msg('giftwrap.error.missing.fromname', 'cart', null)}">
+          <input type="hidden" id="charaterlimit" value="${pdict.giftwrapSuggestions.messageCharLimit}">
+          <input type="hidden" id="maxlimit" value="${Resource.msg('giftwrap.wordlimit.message', 'cart', 'You can enter a maximum of 20 words only.')}">
+          <input type="hidden" id="giftwrap-from-msg" value="${Resource.msg('giftwrap.from.required', 'cart', 'Please Enter The From Field.')}" />
+          <input type="hidden" id="giftwrap-to-msg" value="${Resource.msg('giftwrap.to.required', 'cart', 'Please Enter The To Field.')}" />
+          <input type="hidden" id="giftwrap-message-msg" value="${Resource.msg('giftwrap.message.required', 'cart', 'Please Add Your Gift Message.')}" />
+        </div>
+      </div>
+      <div class="modal-footer gift-wrap-footer">
+          <button class="gift-wrap-delete ckc-button-secondary ckc-button button-space" id="giftWrapDelete"
+            data-lineitemid="${'#item-' + pdict.uuid}">${Resource.msg('giftwrap.deletebtn', 'cart', null)}</button>
+          <button class="gift-wrap-save ckc-button-primary-red btn ckc-button button-space ${pdict.lineItem.custom.giftWraped ? 'giftsaved' : ''}" id="giftWrapSave"
+            data-lineitemid="${'#item-' + pdict.uuid}">${Resource.msg('giftwrap.Savebtn', 'cart', null)}</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

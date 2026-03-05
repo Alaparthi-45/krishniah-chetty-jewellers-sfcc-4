@@ -1,0 +1,45 @@
+<isinclude template="/components/modules" />
+<li class="product-line-items d-flex align-items-center" data-product-line-item="${lineItem.UUID}">
+    <isif condition="${lineItem.giftWraped}">
+        <img class="image-bow" src="${URLUtils.staticURL('/images/svgIcons/gift-wrapped.svg')}" alt="image">    
+    </isif>
+
+    <isif condition="${lineItem.productType === 'bundle'}">
+        <div class="bundle-includes">${Resource.msg('msg.bundle.includes','cart',null)}</div>
+        <!--- individual bundled line items --->
+        <isinclude template="cart/productCard/cartProductCardBundledItems" />
+    <iselse/>
+        <img class="product-image"
+            src="${lineItem.images.small[0].url}"
+            alt="${lineItem.images.small[0].alt}"
+            title="${lineItem.images.small[0].title}">
+        <div class="item-attributes">
+            <isif condition=${miniCart}>
+                <isinclude template="checkout/productCard/productCardProductNameAndRemove" />
+            <iselse>
+                <isinclude template="checkout/productCard/productCardProductName" />
+            </isif>
+            <isset name="miniCart" value="${true}" scope="page" />
+            <isinclude template="cart/productCard/cartProductCardProductPrice" />
+            <isremove name="miniCart" scope="page" />
+
+            <isinclude template="cart/productCard/deliveryOrPickupLabel" sf-toolkit="on" />
+
+            <div class="item-options">
+                <isloop items="${lineItem.options}" var="option">
+                    <div class="line-item-option">${option.displayName}</div>
+                </isloop>
+            </div>
+        </div>
+    </isif>
+
+    
+    <isif condition="${lineItem.productType === 'bundle' && ((pdict.order && !pdict.order.orderStatus) || miniCart)}">
+        <isinclude template="cart/productCard/cartProductCardAvailability" />
+    </isif>
+    <isif condition=${miniCart}>
+        <div class="line-item-promo item-${lineItem.UUID}">
+            <isinclude template="checkout/productCard/productCardProductPromotions" />
+        </div>
+    </isif>
+</li>

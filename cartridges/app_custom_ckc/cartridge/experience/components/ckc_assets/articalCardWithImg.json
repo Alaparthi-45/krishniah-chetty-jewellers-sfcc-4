@@ -1,0 +1,111 @@
+{
+    "name": "[CKC] Article Card With Image",
+    "description": "This is a component combined image with heading and description",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "articalCardDescription",
+            "name": "Heading Text",
+            "description": "Specify the heading to be displayed above the category images",
+            "attribute_definitions": [
+                {
+                    "id": "container",
+                    "name": "Container-wrap",
+                    "description": "Wrap the component inside a container",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "desktopImg",
+                    "name": "Card Image - desktop",
+                    "description": "Item Image for Desktop.",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "mobileImg",
+                    "name": "Card Image - mobile",
+                    "description": "Item Image for Mobile.",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageLoad",
+                    "name": "Check if the image wants to be loaded eagerly",
+                    "type": "boolean",
+                    "description": "If you check the box, the image won't be loaded lazily and will be loaded right away with high priority."
+                },
+                {
+                    "id": "altText",
+                    "name": "Alt Text",
+                    "description": "The image alt text shown by the component.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "secondImage",
+                    "name": "Check if want image instead of article description",
+                    "type": "boolean",
+                    "description": "If you check both the sides images will come instead of the description"
+                },
+                {
+                    "id": "desktopImg2",
+                    "name": "Card Image 2 - desktop",
+                    "description": "Second Item Image for Desktop.",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "mobileImg2",
+                    "name": "Card Image 2 - mobile",
+                    "description": "Second Item Image for Mobile.",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageLoad2",
+                    "name": "Check if the second image wants to be loaded eagerly",
+                    "type": "boolean",
+                    "description": "If you check the box, the image won't be loaded lazily and will be loaded right away with high priority."
+                },
+                {
+                    "id": "altText2",
+                    "name": "Alt Text for second image",
+                    "description": "The image alt text shown by the component.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "articleHeading",
+                    "name": "Article Heading Text",
+                    "description": "Specify the heading to be displayed above the category images",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "articleDescription",
+                    "name": "Article Description Text",
+                    "description": "Specify the description to be displayed below the category images",
+                    "type": "text",
+                    "required": false
+                },
+                {
+                    "id": "reverseArticleCard",
+                    "name": "Article Card Reverse Layout",
+                    "description": "Enable this option to display the product image on the right and the content on the left, providing layout variation for visual balance.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "applyBorders",
+                    "name": "Apply Borders at 4 Sides",
+                    "description": "Enable this option to apply borders to the article card, enhancing its visual separation from the background.",
+                    "type": "boolean",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}
+ 

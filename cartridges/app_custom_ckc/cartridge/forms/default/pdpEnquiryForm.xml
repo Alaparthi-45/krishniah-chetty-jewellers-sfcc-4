@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+    <field formid="customerTitle"
+        label="req.label.customerTitle"
+        type="string"/>
+
+    <field formid="firstName"
+        label="enquire.customer.firstname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="enquire.customer.missing.firstname"/>
+
+    <field formid="lastName"
+        label="enquire.customer.lastname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="enquire.customer.missing.lastname"/>
+
+    <field formid="phone"
+        label="enquire.customer.phone"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="10"
+        missing-error="enquire.customer.missing.phone"
+        parse-error="enquire.customer.invalid.phonenumber"
+        />
+
+    <field formid="message"
+        label="enquire.customer.message"
+        type="string"
+        mandatory="true"
+        missing-error="enquire.customer.missing.message"/>
+
+</form>

@@ -1,0 +1,97 @@
+{
+  "name": "[CKC] Testimonial Asset",
+  "group": "ckc_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "ITCImage",
+      "name": "Necessary Configurations",
+      "attribute_definitions": [
+        {
+          "id": "userName",
+          "name": "User Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "userReview",
+          "name": "User Review",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "reviewTimestamp",
+          "name": "Review Timestamp",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "stars",
+          "name": "Star Rating (1-5)",
+          "type": "integer",
+          "required": false,
+          "default_value": 5
+        }
+      ]
+    },
+    {
+      "id": "imgConfig",
+      "name": "Image Configurations",
+      "attribute_definitions": [
+        {
+          "id": "image",
+          "name": "Image",
+          "type": "image",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "videoConfig",
+      "name": "Video Configurations",
+      "attribute_definitions": [
+        {
+          "id": "videoId",
+          "name": "Enter Video ID/URL",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "customVideoUploader",
+          "name": "Custom Video Uploader",
+          "type": "file",
+          "required": false
+        },
+        {
+          "id": "muteEnabled",
+          "name": "Mute Video",
+          "type": "boolean"
+        },
+        {
+          "id": "loopEnabled",
+          "name": "Loop Video",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "alignmentConfig",
+      "name": "Alignment Configurations",
+      "attribute_definitions": [
+        {
+          "id": "displayReverse",
+          "name": "Display Content in Reverse Order",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "separateImageAndContent",
+          "name": "Display Image and Content Separately",
+          "type": "boolean",
+          "required": false
+        }
+
+      ]
+    }
+  ],
+  "region_definitions": []
+}

@@ -1,0 +1,27 @@
+{
+    "name": "[CKC] Logo Heading and Description",
+    "description": "Logo with Heading and Description component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "headerImage",
+            "name": "Header Image Configurations",
+            "description": "Header Image Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "description",
+                    "name": "Description",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

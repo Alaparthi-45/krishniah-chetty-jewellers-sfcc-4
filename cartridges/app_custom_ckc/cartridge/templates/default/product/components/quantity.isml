@@ -1,0 +1,22 @@
+<isset name="ATS" value="${pdict.productAvailabilityDetails.availableToSell}" scope="page" />
+<isset name="minQty" value="${product.minOrderQuantity}" scope="page"/>
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="maxQty" value="${product.maxOrderQuantity}" scope="page"/>
+<isset name="pliATS" value="${pdict.productAvailabilityDetails.pliProductATS}" scope="page"/>
+<isset name="isProductPerpetual" value="${pdict.productAvailabilityDetails.isProductPerpetual}" scope="page"/>
+<isset name="productPerpetualMaxPurchaseQty" value="${pdict.productAvailabilityDetails.productPerpetualMaxPurchaseQty}" scope="page"/>
+<isif condition="${((pdict.productAvailabilityDetails.productAvailabilityMessage === 'Available') && (product.availability.ATS > 1)) || (isProductPerpetual)}">
+    <div class="ckc-quantity-selector c-qty-section event-qty" data-pid="${product.id}">
+        <button type="button" class="ckc-qty-btn mini-click d-flex justify-content-center align-items-center ckc-qty-minus c-min-btn-${product.id} ${pdict.productAvailabilityDetails.seeBagButton ? 'remove-from-bag-decrement' : ''}" data-action="${pdict.updateQuantityUrl}" data-uuid="${pdict.productAvailabilityDetails.UUID}" data-removeproduct="${pdict.removeProductLineItem}" data-pid="${product.id}" data-pre-select-qty="${product.minOrderQuantity}" data-qty-min="${minQty}" aria-label="${Resource.msg('label.decrease', 'common', null)}" ${empty(pliATS) ? 'disabled' : (pliATS === minQty ? 'disabled' : '')}><svg width="8" height="2"><use id="minus-id" xlink:href='#minus-symbol-decre'></use></svg></button>
+        <input type="tel" oninput="this.value = this.value.replace(/[^0-9+]/g, '')" data-pre-select-qty="${product.minOrderQuantity}" data-uuid="${pdict.productAvailabilityDetails.UUID}" data-action="${pdict.updateQuantityUrl}" name="quantity" class="c-qty-input ckc-qty-input" data-pid="${product.id}" min="1" value="${StringUtils.formatInteger(pliATS ? pliATS : 1)}" data-qty-min="${minQty}" data-qty-max="${(isProductPerpetual || product.availability.ATS > productPerpetualMaxPurchaseQty ? productPerpetualMaxPurchaseQty : product.availability.ATS)}" maxlength="3" ${pliATS ? 'disabled="disabled"' : ''} data-quantity-count="quantity-count-${product.id}"/>        <button type="button" class="ckc-qty-btn max-click d-flex justify-content-center align-items-center ckc-qty-plus ${minQty === ATS ? 'max-disabled' : ''} ${pdict.productAvailabilityDetails.seeBagButton ? 'add-to-bag-increment' : ''}" data-pre-select-qty="${product.minOrderQuantity}" data-uuid="${pdict.productAvailabilityDetails.UUID}" data-action="${pdict.updateQuantityUrl}" data-pid="${product.id}" data-qty-min="${minQty}" aria-label="${Resource.msg('label.increase', 'common', null)}" ><svg width="8" height="8"><use xlink:href="#plus-symbol"></use></svg></button>
+    </div>
+</isif>
+<input type="hidden" class="productATSValue" value="${(isProductPerpetual || ATS > productPerpetualMaxPurchaseQty ? productPerpetualMaxPurchaseQty : ATS)}">
+<input type="hidden" class="productATSValue" value="${(isProductPerpetual || product.availability.ATS > productPerpetualMaxPurchaseQty ? productPerpetualMaxPurchaseQty : product.availability.ATS)}"><input type="hidden" class="productMaxOrderQty" value="${(isProductPerpetual || product.availability.ATS > productPerpetualMaxPurchaseQty ? productPerpetualMaxPurchaseQty : product.availability.ATS)}">
+<input type="hidden" class="cartaddedtitle" value="${Resource.msg('cart.added.title', 'common', null)}">
+<input type="hidden" class="cartremovedtitle" value="${Resource.msg('cart.removed.title', 'common', null)}">
+<input type="hidden" class="cartaddmessage" value="${Resource.msg('Cart.message', 'common', null)}">
+<input type="hidden" class="cartremovedmessage" value="${Resource.msg('wishlist.remove', 'common', null)}">
+<input type="hidden" class="coinProduct" value="${product.coinOrBar}">
+<input type="hidden" class="cartrevtitle" value="${Resource.msg('cart.remove.title', 'common', null)}">
+<input type="hidden" class="pliATS" value="${pdict.productAvailabilityDetails.pliProductATS ? pdict.productAvailabilityDetails.pliProductATS : 1 }">

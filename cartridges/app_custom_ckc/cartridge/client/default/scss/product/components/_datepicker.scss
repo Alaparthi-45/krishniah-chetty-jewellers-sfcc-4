@@ -1,0 +1,240 @@
+/* Custom styles for Datepicker color change */
+
+$carousel-next: url('data:image/svg+xml;utf8,%3Csvg%20width%3D%2225%22%20height%3D%2225%22%20viewBox%3D%220%200%2025%2025%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3CforeignObject%20x%3D%22-5.7%22%20y%3D%22-5.7%22%20width%3D%2236.4%22%20height%3D%2236.4%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22backdrop-filter%3Ablur(2.85px)%3Bclip-path%3Aurl(%23bgblur_0_1576_234_clip_path)%3Bheight%3A100%25%3Bwidth%3A100%25%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3Cg%20data-figma-bg-blur-radius%3D%225.7%22%3E%3Crect%20width%3D%2225%22%20height%3D%2225%22%20rx%3D%2212.5%22%20fill%3D%22black%22%20fill-opacity%3D%220.2%22%2F%3E%3Cpath%20d%3D%22M10.1589%208.2087L10.9989%207.36953L15.5739%2011.943C15.6477%2012.0163%2015.7062%2012.1034%2015.7461%2012.1994C15.7861%2012.2954%2015.8066%2012.3983%2015.8066%2012.5023C15.8066%2012.6063%2015.7861%2012.7092%2015.7461%2012.8052C15.7062%2012.9012%2015.6477%2012.9883%2015.5739%2013.0616L10.9989%2017.6375L10.1597%2016.7983L14.4537%2012.5035L10.1589%208.2087Z%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3CclipPath%20id%3D%22bgblur_0_1576_234_clip_path%22%20transform%3D%22translate(5.7%205.7)%22%3E%3Crect%20width%3D%2225%22%20height%3D%2225%22%20rx%3D%2212.5%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
+$carousel-pre: url('data:image/svg+xml;utf8,%3Csvg%20width%3D%2225%22%20height%3D%2225%22%20viewBox%3D%220%200%2025%2025%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3CforeignObject%20x%3D%22-5.7%22%20y%3D%22-5.7%22%20width%3D%2236.4%22%20height%3D%2236.4%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22backdrop-filter%3Ablur(2.85px)%3Bclip-path%3Aurl(%23bgblur_0_1576_230_clip_path)%3Bheight%3A100%25%3Bwidth%3A100%25%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3Cg%20data-figma-bg-blur-radius%3D%225.7%22%3E%3Crect%20width%3D%2225%22%20height%3D%2225%22%20rx%3D%2212.5%22%20transform%3D%22matrix(-1%200%200%201%2025%200)%22%20fill%3D%22black%22%20fill-opacity%3D%220.2%22%2F%3E%3Cpath%20d%3D%22M14.8411%208.2087L14.0011%207.36953L9.42607%2011.943C9.35232%2012.0163%209.2938%2012.1034%209.25386%2012.1994C9.21392%2012.2954%209.19336%2012.3983%209.19336%2012.5023C9.19336%2012.6063%209.21392%2012.7092%209.25386%2012.8052C9.2938%2012.9012%209.35232%2012.9883%209.42607%2013.0616L14.0011%2017.6375L14.8403%2016.7983L10.5463%2012.5035L14.8411%208.2087Z%22%20fill%3D%22white%22%2F%3E%3C%2Fg%3E%3Cdefs%3E%3CclipPath%20id%3D%22bgblur_0_1576_230_clip_path%22%20transform%3D%22translate(5.7%205.7)%22%3E%3Crect%20width%3D%2225%22%20height%3D%2225%22%20rx%3D%2212.5%22%20transform%3D%22matrix(-1%200%200%201%2025%200)%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3C%2Fsvg%3E');
+
+.datepicker {
+    border-radius: rem(5);
+    padding: rem(12) 0 rem(16) 0;
+
+    .table-condensed {
+        width: rem(280);
+    }
+}
+
+.datepicker table tr td.today:hover,
+.datepicker table tr td.today:hover:hover,
+.datepicker table tr td.today.disabled:hover,
+.datepicker table tr td.today.disabled:hover:hover,
+.datepicker table tr td.today:active,
+.datepicker table tr td.today:hover:active,
+.datepicker table tr td.today.disabled:active,
+.datepicker table tr td.today.disabled:hover:active,
+.datepicker table tr td.today.active,
+.datepicker table tr td.today:hover.active,
+.datepicker table tr td.today.disabled.active,
+.datepicker table tr td.today.disabled:hover.active,
+.datepicker table tr td.today.disabled,
+.datepicker table tr td.today:hover.disabled,
+.datepicker table tr td.today.disabled.disabled,
+.datepicker table tr td.today.disabled:hover.disabled,
+.datepicker table tr td.today[disabled],
+.datepicker table tr td.today:hover[disabled],
+.datepicker table tr td.today.disabled[disabled],
+.datepicker table tr td.today.disabled:hover[disabled] {
+    background-color: $ckc-white-13;
+    border-radius: rem(32);
+    text-align: center;
+}
+
+.datepicker table tr td.today,
+.datepicker table tr td.today:hover,
+.datepicker table tr td.today.disabled,
+.datepicker table tr td.today.disabled:hover {
+    background-image: none;
+    color: $ckc-black-2;
+    border-radius: rem(32);
+}
+
+.datepicker table tr td.active,
+.datepicker table tr td.active:hover,
+.datepicker table tr td.active.disabled,
+.datepicker table tr td.active.disabled:hover,
+.datepicker .datepicker-months table tr td span.disabled,
+.datepicker .datepicker-years table tr td span.disabled,
+.datepicker .datepicker-decades table tr td span.disabled,
+.datepicker .datepicker-centuries table tr td span.disabled {
+    border-radius: rem(32);
+    color: $ckc-black-2;
+}
+
+.datepicker table tr td.day.disabled,
+.datepicker table tr td.old,
+.datepicker table tr td.new {
+    color: $ckc-black-17 !important;
+}
+
+.datepicker table tr td:hover {
+    cursor: pointer;
+    border-radius: rem(32);
+
+}
+
+.datepicker table tr td.active:hover,
+.datepicker table tr td.active:hover:hover,
+.datepicker table tr td.active.disabled:hover,
+.datepicker table tr td.active.disabled:hover:hover,
+.datepicker table tr td.active:active,
+.datepicker table tr td.active:hover:active,
+.datepicker table tr td.active.disabled:active,
+.datepicker table tr td.active.disabled:hover:active,
+.datepicker table tr td.active.active,
+.datepicker table tr td.active:hover.active,
+.datepicker table tr td.active.disabled.active,
+.datepicker table tr td.active.disabled:hover.active,
+.datepicker table tr td.active.disabled,
+.datepicker table tr td.active:hover.disabled,
+.datepicker table tr td.active.disabled.disabled,
+.datepicker table tr td.active.disabled:hover.disabled,
+.datepicker table tr td.active[disabled],
+.datepicker table tr td.active:hover[disabled],
+.datepicker table tr td.active.disabled[disabled],
+.datepicker table tr td.active.disabled:hover[disabled] {
+    align-items:center;
+    margin: 0 rem(5);
+    background-color: $ckc-black-1;
+    text-align: center;
+    border-radius: rem(32);
+    color: $ckc-white-1 !important;
+}
+
+
+// .datepicker table tr td.day:hover,// on hover
+// .datepicker table tr td.day.focused {
+// }
+
+.ui-timepicker-wrapper {
+    .ui-timepicker-list li:hover,
+    .ui-timepicker-list .ui-timepicker-selected:hover {
+        background-color: $ckc-white-13;
+        color: $ckc-black-2;
+        text-align: center;
+        border-radius: 0;
+    }
+
+    li.ui-timepicker-selected {
+        background-color: $ckc-white-13;
+        color: $ckc-black-2;
+    }
+}
+
+.datepicker.dropdown-menu th,
+.datepicker.datepicker-inline th,
+.datepicker.dropdown-menu td,
+.datepicker.datepicker-inline td {
+    font-weight: $ckc-medium-font;
+    line-height: rem(21);
+    text-align: center;
+    cursor: pointer;
+    border-radius: rem(32);
+    color: $ckc-black-1;
+    font-family: $ckc-quicksand-font;
+    font-size: rem(14);
+}
+
+.datepicker .datepicker-months table tr th,
+.datepicker .datepicker-years table tr th,
+.datepicker .datepicker-decades table tr th,
+.datepicker .datepicker-centuries table tr th {
+    text-align: center;
+}
+
+.datepicker .datepicker-months table tr td span,
+.datepicker .datepicker-years table tr td span,
+.datepicker .datepicker-decades table tr td span,
+.datepicker .datepicker-centuries table tr td span {
+    display: inline-flex;
+    width: 25%;
+    height: rem(30);
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.datepicker .datepicker-months table tr td span:hover,
+.datepicker .datepicker-months table tr td span:focus,
+.datepicker .datepicker-years table tr td span:hover,
+.datepicker .datepicker-years table tr td span:focus,
+.datepicker .datepicker-decades table tr td span:hover,
+.datepicker .datepicker-decades table tr td span:focus,
+.datepicker .ddatepicker-centuries table tr td span:hover,
+.datepicker .ddatepicker-centuries table tr td span:focus {
+    background-color: $ckc-white-13;
+    text-align: center;
+}
+
+.datepicker{
+    .datepicker-days,
+    .datepicker-months,
+    .datepicker-years {
+        .table-condensed thead {
+            tr {
+                .prev{
+                    padding: 0 0 rem(12) rem(16);
+                    top: rem(-5);
+
+                    &::before{
+                        content: "";
+                        background-image: $carousel-pre;
+                        display: block;
+                        width: rem(25);
+                        height: rem(25);
+                    }
+                }
+
+                .datepicker-switch{
+                    color: $ckc-black-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(14);
+                    line-height: rem(14);
+                    padding: 0 0 rem(15.5) 0;
+                }
+
+                .next{
+                    padding: 0 rem(16) rem(12) 0;
+                    display: flex;
+                    justify-content: end;
+                    top: rem(-5);
+
+                    &::before{
+                        content: "";
+                        background-image: $carousel-next;
+                        display: block;
+                        width: rem(25);
+                        height: rem(25);
+                    }
+                }
+
+                .dow{
+                    width: 14%;
+                    padding: rem(16) 0 rem(16) 0;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(12);
+                    color: $ckc-black-17;
+                }
+            }
+
+            tr:nth-child(2) {
+                border-bottom: 2px solid $ckc-black-4;
+            }
+        }
+
+        .table-condensed tbody{
+            tr {
+                td.day {
+                    width: 14%;
+                    color: $ckc-black-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(21);
+                    border-radius: rem(32);
+                    padding: rem(8) 0 rem(8) 0;
+                }
+            }
+        }
+    }
+}

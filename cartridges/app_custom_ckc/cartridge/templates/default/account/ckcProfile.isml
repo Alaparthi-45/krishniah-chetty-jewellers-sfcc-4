@@ -1,0 +1,33 @@
+<isif condition="${pdict.customer.profile.custom.erpCustomerId}">
+    <isinclude template="account/erpCustomerProfile" sf-toolkit="on" />
+<iselse/>
+    <isinclude template="account/ckcProfileUpdate" sf-toolkit="on" />
+    <isinclude template="account/profilePan" sf-toolkit="on" />
+    <isinclude template="account/gstUpdate" sf-toolkit="on" />
+    <div class="ckc-customer-social-profiles">
+        <isinclude template="account/socialProfileUpdate" sf-toolkit="on" />
+    </div>
+    <input type="hidden" class="otpVerifiedToastMsg" value="${Resource.msg('profile.otp.verified.message', 'login', null)}" />
+</isif>
+
+<div class="modal fade" id="verification-profile-otp-modal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header border-0">
+        <button type="button" class="modal-close-icon" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="profile-single-otp-screen d-none">
+          <isinclude template="account/ckcProfileSingleOtp" sf-toolkit="on" />
+        </div>
+        <div class="profile-otp-screens d-none">
+          <isinclude template="account/ckcProfileCombinedOtp" sf-toolkit="on" /> 
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/slickBanner.css');
+    assets.addJs('/js/experience/components/clientSlickBanner.js');
+</isscript>
+
+
+<div class="main-contant" style="background-image: url('${pdict.backgroundimage.src.desktop}');">
+    <div class="container content-wrapper row flex-column flex-lg-row align-items-lg-center">
+
+        <a class="redirect-btn col-lg-6" href="${pdict.redirectLnk}" target="_blank">
+            <div class="info-section d-flex flex-column">
+                <h3 class="info-text-primary">${pdict.primarycontent}</h3>
+                <p class="info-text-secondary">${pdict.secondarycontent}</p>
+            </div>
+                <isif condition="${pdict.primarybtn}">
+                    <button type="button" class="ckc-button ckc-button-secondary-white primary-btn">
+                        ${pdict.primarybtn}
+                    </button>
+                </isif>
+        </a>
+
+        <div class="action-section col-lg-6">
+            <div class="slick-content d-flex justify-content-lg-center align-items-lg-center">
+                <isprint value="${pdict.regions.slickImagetxt.render()}" encoding="off" />
+            </div>
+
+            <isif condition="${pdict.secondarybtn}">
+                <a class="redirect-btn" href="${pdict.redirectLnk}" target="_blank">
+                    <button type="button" class="ckc-button ckc-button-secondary-white secondary-btn">
+                        ${pdict.secondarybtn}
+                    </button>
+                </a>
+            </isif>
+        </div>
+
+    </div>
+</div>

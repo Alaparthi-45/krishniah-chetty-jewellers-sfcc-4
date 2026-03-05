@@ -1,0 +1,64 @@
+<isscript>
+    var mediaRenderIndex = 0;
+</isscript>
+
+<isset name="totalProductImagesCount" value="${!empty(product.images['large']) ? product.images['large'].length : 0}" scope="page"/>
+
+<ul class="product-media list-unstyled d-lg-flex flex-lg-wrap align-self-lg-start mobile-hidden">
+
+    <isloop items="${product.images['large']}" var="image" status="loopStatus">
+
+        <isscript>
+            mediaRenderIndex++;
+        </isscript>
+
+        <!-- Insert video at 4th slot -->
+        <isif condition="${!empty(product.productVideoId) && loopStatus.count >= 4 && mediaRenderIndex == 4}">
+            <isinclude template="product/components/videoMedia"/>
+            <isscript>
+                mediaRenderIndex++;  // count video as one slot
+            </isscript>
+        </isif>
+
+        <isif condition="${mediaRenderIndex % 3 == 1}">
+            <!-- Full-width image -->
+            <li class="product-media-items d-flex position-relative">
+                <img src="${image.url}" class="media-img w-100" alt="${image.alt}" hi-res-url="${image.hiresUrl}" />
+                <isif condition="${loopStatus.first}">
+                    <svg class="enable-zoom position-absolute d-none" type="button" width="32" height="32">
+                        <use xlink:href="#enable-zoom-desk"></use>
+                    </svg>
+                    <svg class="disable-zoom position-absolute d-none" type="button" width="32" height="32">
+                        <use xlink:href="#disable-zoom-desk"></use>
+                    </svg>
+
+                    <isif condition="${!product.giftVoucher && !product.paperGold && !product.paperSilver && !product.raw}">
+                        <button id="pair-it-up-cta" class="d-none d-lg-flex align-items-center position-absolute border-0">
+                            ${Resource.msg('label.pair.heading', 'common', null)}
+                            <svg width="10" height="10">
+                                <use xlink:href="#angle-down"></use>
+                            </svg>
+                        </button>
+                    </isif>
+                </isif>
+                <div class="img-zoom-lens position-absolute d-none"></div>
+            </li>
+        <iselse/>
+            <!-- Half-width image -->
+            <li class="product-media-items d-flex position-relative">
+                <img src="${product.images['x-medium'][loopStatus.index].url}" class="media-img w-100" alt="${image.alt}" hi-res-url="${image.hiresUrl}" />
+                <div class="img-zoom-lens position-absolute d-none"></div>
+            </li>
+        </isif>
+    </isloop>
+    <!-- If fewer than 4 images, insert video after loop ends -->
+    <isif condition="${!empty(product.productVideoId) && totalProductImagesCount < 4}">
+        <isinclude template="product/components/videoMedia"/>
+    </isif>
+</ul>
+
+<span id="hover-result-container" class="d-none">
+    <div id="hover-result" class="img-zoom-result"></div>
+</span>
+
+<isinclude template="product/components/imagePopup" />

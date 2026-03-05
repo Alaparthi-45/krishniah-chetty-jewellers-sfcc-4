@@ -1,0 +1,109 @@
+.btn {
+    &:focus {
+        box-shadow: none;
+        outline: none;
+    }
+}
+
+.crash-button {
+    font-size: rem(14);
+    font-family: $crash-club-font;
+    font-weight: $crash-medium-font;
+    border-radius: 0;
+    padding: rem(8) rem(20);
+    letter-spacing: rem(2.8);
+
+    &-primary,
+    &-primary-green {
+        color: $crash-white-1;
+        background-color: $crash-black-1;
+        border: 1px solid $crash-black-1;
+
+        &:focus,
+        &:active {
+            text-decoration: none;
+            box-shadow: 0 4px 8px 0 $crash-grey-6;
+            color: $crash-white-1;
+        }
+
+        @include media-breakpoint-up(xl) {
+            &:hover {
+                text-decoration: none;
+                box-shadow: 0 4px 8px 0 $crash-grey-6;
+                color: $crash-white-1;
+            }
+        }
+
+        &.disabled,
+        &:disabled,
+        &[disabled] {
+            cursor: not-allowed;
+            background-color: $crash-grey-7;
+            color: $crash-grey-8;
+            border: none;
+            pointer-events: none;
+        }
+    }
+
+    &-primary-green {
+        border: 1px solid $crash-green-1;
+        background-color: $crash-green-1;
+    }
+
+    &-secondary,
+    &-secondary-white {
+        background-color: transparent;
+        color: $crash-black-1;
+        border: 1px solid $crash-black-2;
+
+        &.disabled,
+        &:disabled,
+        &[disabled] {
+            cursor: not-allowed;
+            background-color: $crash-grey-7;
+            color: $crash-grey-8;
+            border: none;
+            pointer-events: none;
+        }
+
+        &:active {
+            outline: none;
+            text-decoration: none;
+            box-shadow: 0 4px 8px 0 $crash-grey-6;
+            color: $crash-white-1;
+            background-color: $crash-green-1;
+            border: 1px solid $crash-green-1;
+        }
+
+
+        @include media-breakpoint-up(xl) {
+            &:hover,
+            &:active {
+                color: $crash-white-1;
+                border: 1px solid $crash-green-1;
+                background-color: $crash-green-1;
+                box-shadow: 0 4px 8px 0 $crash-grey-6;
+            }
+        }
+    }
+
+    &-secondary-white {
+        color: $crash-white-1;
+        border: 1px solid $crash-grey-3;
+
+        &:hover {
+            color: $crash-white-1;
+        }
+    }
+}
+
+.ckc-link {
+    font-family: $crash-club-font;
+    font-weight: $crash-medium-font;
+    font-size: rem(18);
+    color: $crash-black-1;
+    padding: rem(8) 0;
+    background-color: transparent;
+    border-bottom: 1px solid $crash-black-1;
+}
+ 

@@ -1,0 +1,24 @@
+<div class="modal fade overflow-hidden" id="ckc-guest-login-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog scroll-bar-hide d-flex " role="document">
+        <div class="guest-login-modal-panel modal-content scroll-bar">
+
+            <!-- Close Button -->
+            <div id="guestLoginModalClose" class="guest-login-close" data-dismiss="modal" aria-label="label.close">
+                <svg width="24" height="24">
+                    <use xlink:href="#close-icon-black"></use>
+                </svg>
+            </div>
+
+            <!-- Continue as Guest (or) Login Modal Content -->
+            <div class="login-or-guest-container">
+                <isinclude template="account/ckcGuestLoginForm" sf-toolkit="on" /> 
+            </div>
+
+            <!-- Guest checkout Address section -->
+            <div class="guest-checkout-address-container scroll-bar d-none">
+                <isinclude template="account/ckcGuestAddressForm" sf-toolkit="on" />
+            </div>
+
+        </div>
+    </div>
+</div>

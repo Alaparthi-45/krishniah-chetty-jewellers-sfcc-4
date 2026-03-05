@@ -1,0 +1,55 @@
+<span class="product-attributes">
+    <isif condition="${!empty(product.size) || !empty(product.bangleSize) || !empty(product.length) || !empty(product.itemDiameter)}">
+        <isif condition="${!empty(product.size) || !empty(product.bangleSize) || !empty(product.length)}">
+            <span class="attr-size-length">${Resource.msg('label.size.length', 'product', null)}
+                <isif condition="${!empty(product.size)}">
+                    ${product.size.toFixed(0)} ${product.sizeUnits}
+                <iselseif condition="${!empty(product.bangleSize)}"/>
+                    ${product.bangleSize}
+                <iselse/>
+                    ${product.length.toFixed(0)} ${product.lengthUnits}
+                </isif>
+            </span>
+        </isif>
+    </isif>
+
+    <isif condition="${!empty(product.articleType) && (product.articleType == 'ZRDS' || product.articleType == 'ZROS')}">
+        <isif condition="${product.articleType == 'ZROS'}">
+            <!-- Gemstone: Shape | Weight | Cut -->
+            <span class="attr-stone-inline d-inline-flex">
+                <isif condition="${!empty(product.stoneShape)}"><span>${product.stoneShape}</span></isif>
+                <isif condition="${!empty(product.stoneWeight)}">
+                    <isif condition="${!empty(product.stoneShape)}"><span>${Resource.msg('label.product.attributes.divider', 'cart', null)}</span></isif>
+                    <span>${product.stoneWeight}</span>
+                </isif>
+                <isif condition="${!empty(product.stoneCut)}">
+                    <isif condition="${!empty(product.stoneShape) || !empty(product.stoneWeight)}"><span>${Resource.msg('label.product.attributes.divider', 'cart', null)}</span></isif>
+                    <span>${product.stoneCut}</span>
+                </isif>
+            </span>
+        <iselse/>
+            <!-- Diamond: Display Title and attributes (inline, same pattern as gemstones) -->
+            <span class="attr-diamond-inline d-inline-flex">
+                <isif condition="${!empty(product.colorScale1)}">
+                    <isif condition="${!empty(product.titleDescription)}">
+                    </isif>
+                    <span>${product.colorScale1}</span>
+                </isif>
+           
+                <isif condition="${!empty(product.clarity)}">
+                    <isif condition="${!empty(product.titleDescription) || !empty(product.colorScale1)}">
+                        <span>${Resource.msg('label.product.attributes.divider', 'cart', null)}</span>
+                    </isif>
+                    <span>${product.clarity}</span>
+                </isif>
+           
+                <isif condition="${!empty(product.cutGrade)}">
+                    <isif condition="${!empty(product.titleDescription) || !empty(product.cutGrade) || !empty(product.clarity)}">
+                        <span>${Resource.msg('label.product.attributes.divider', 'cart', null)}</span>
+                    </isif>
+                    <span>${product.cutGrade}</span>
+                </isif>
+            </span>
+        </isif>
+    </isif>
+</span>

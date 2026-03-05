@@ -1,0 +1,17 @@
+<div class="category-links">
+    <div class="category-links-div">
+        <isloop items="${pdict.categoryIdList}" var="cat">
+            <p>${cat}</p>
+        </isloop>
+    </div>
+</div>
+<isloop items="${pdict.registry.getProductItems()}" var="product" status="loopstatus">
+    <div class="registry-item d-flex flex-column">
+        <div class="mb-2">
+            <isinclude url="${URLUtils.url('GiftRegistry-ProductDetails', 'pid', product.productID, 'swatches', false, 'ratings', false)}" />
+        </div>
+        <iscomment> <button class="btn btn-primary js-add-to-registry" data-pid="${product.productID}" data-qty="1">
+            ${Resource.msg('button.add.to.registry', 'giftRegistry', null)}
+        </button> </iscomment>
+    </div>
+</isloop>

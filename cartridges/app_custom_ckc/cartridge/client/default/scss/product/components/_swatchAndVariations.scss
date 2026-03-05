@@ -1,0 +1,162 @@
+.attributes {
+    .attribute-wrapper {
+        gap: 0 rem(12);
+        margin: 0;
+        border-bottom: 0;
+        margin-bottom: 0;
+
+        @include media-breakpoint-up(lg) {
+            gap: 0 rem(18);
+            border-bottom: rem(1) solid $ckc-grey-41;
+            margin-bottom: rem(18);
+        }
+
+        .wrapper {
+            width: 50%;
+            max-width: calc(50% - rem(6));
+
+            @include media-breakpoint-up(lg) {
+                max-width: calc(50% - rem(9));
+            }
+
+            &.swatchable-atrribute-wrapper {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .attribute {
+                margin-top: rem(16);
+
+                @include media-breakpoint-up(lg) {
+                    margin-top: rem(18);
+                }
+
+                .non-input-label {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(22);
+                    letter-spacing: 0;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(12);
+
+                    .label {
+                        opacity: 0.5;
+                    }
+                }
+
+                .swatch-wrapper {
+                    margin: 0;
+                    gap: 0 rem(2);
+
+                    @include media-breakpoint-up(lg) {
+                        gap: 0 rem(8);
+                    }
+
+                    .swatch-attribute {
+                        width: calc(20% - 2px);
+                        height: 100%;
+                        aspect-ratio: 1;
+
+                        @include media-breakpoint-up(lg) {
+                            width: calc(14% - 6px);
+                        }
+
+                        &.view-more-button {
+                            .view-more {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(14);
+                                line-height: rem(22);
+                                letter-spacing: 0;
+                                color: $ckc-black-17;
+                                background: $ckc-white-12;
+                            }
+                        }
+
+                        &.events-none {
+                            pointer-events: none;
+                        }
+                    }
+
+                    .swatch-value {
+                        width: 100%;
+                        height: 100%;
+                        margin: 0;
+                        border-radius: 0;
+                        background-size: contain;
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        border: 0;
+
+                        &.selected {
+                            border: rem(1) solid $ckc-black-1;
+                        }
+                    }
+                }
+
+                .custom-drop-down-section {
+                    margin-bottom: rem(12);
+
+                    @include media-breakpoint-up (lg) {
+                        margin-bottom: rem(16);
+                    }
+
+                    .custom-drop-down {
+                        border-color: $ckc-red-6;
+                        padding: rem(10) rem(12);
+
+                        .selected-value {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(14);
+                            line-height: rem(18);
+                            letter-spacing: rem(0.56);
+                        }
+                    }
+                }
+
+                .custom-option-values {
+                    top: rem(48);
+                    box-shadow: 0 1px 6px 0 $ckc-black-6;
+
+                    .custom-options {
+                        .custom-option-value {
+                            &.unselectable {
+                                pointer-events: none;
+                            }
+                        }
+                    }
+
+                }
+            }
+        }
+
+        .weight-drop-down {
+            margin-bottom: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(28);
+            }
+        }
+    }
+}
+
+.paper-gold-n-paper-silver-product {
+    .attributes {
+        .attribute-wrapper {
+            @include media-breakpoint-up (lg) {
+                border-bottom: none;
+            }
+
+            .wrapper {
+                width: 100%;
+                max-width: 100%;
+
+                @include media-breakpoint-up(lg) {
+                    max-width: calc(50% - rem(65));
+                }
+            }
+        }
+    }
+}

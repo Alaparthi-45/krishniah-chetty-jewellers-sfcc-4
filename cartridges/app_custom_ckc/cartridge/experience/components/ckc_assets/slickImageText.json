@@ -1,0 +1,39 @@
+{
+    "name": "[CKC] Slick Images",
+    "description": "First Task from CKC.",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "slickImageText",
+            "name": "Slick Image Text",
+            "description": "First Task from CKC",
+            "attribute_definitions": [
+                {
+                    "id": "imgdesktop",
+                    "name": "Image Desktop",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imgmobile",
+                    "name": "Image Mobile",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "textslick",
+                    "name": "Text Slick",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "redirectLnk",
+                    "name": "Redirect Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

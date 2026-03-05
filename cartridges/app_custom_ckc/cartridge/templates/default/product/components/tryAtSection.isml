@@ -1,0 +1,22 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('css/product/tryAtHome.css');
+    assets.addJs('/js/components/tryAtHome.js');
+    assets.addJs('/js/components/googleMapsLocation.js');
+</isscript>
+
+<div class="d-flex justify-content-between try-at-wrapper">
+    <isif condition="${product.tryAtStore && pdict.currentLocale.country === 'IN'}">
+        <button href="#" class="try-at-showroom-btn try-at-section ${pdict.isCustomizable || product.availability.ATS === 0 || product.availabilityStatusValue == 2 ? 'd-none' : ''}" id="openTryAtShowroomBtn" data-pid="${product.id}" data-url="${URLUtils.url('TryAtShowRoom-Show')}">
+            ${Resource.msg('label.try.showroom', 'product', null)}
+        </button>
+    </isif>
+    <isif condition="${product.tryAtHome && pdict.currentLocale.country === 'IN'}">
+        <span class="try-at-section try-at-home-btn ${pdict.isCustomizable || product.availability.ATS === 0 || product.availabilityStatusValue == 2 ? 'd-none' : ''}">
+            ${Resource.msg('label.try.home', 'product', null)}
+        </span>
+    </isif>
+</div>
+<div class="d-flex justify-content-center divider-image-section">
+    <img src="${URLUtils.staticURL('/images/divider.png')}" class="divider-icon" alt="divider icon" />
+</div>

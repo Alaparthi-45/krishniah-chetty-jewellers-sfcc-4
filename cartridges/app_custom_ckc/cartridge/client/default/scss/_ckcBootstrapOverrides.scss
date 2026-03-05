@@ -1,0 +1,26 @@
+.container {
+    @each $breakpoint, $container-margin in $container-margins {
+        @include media-breakpoint-up($breakpoint) {
+            padding-right: $container-margin;
+            padding-left: $container-margin;
+        }
+    }
+}
+
+.row {
+    @each $breakpoint, $grid-gutter in $grid-gutters {
+        @include media-breakpoint-up($breakpoint) {
+            margin-right: -$grid-gutter;
+            margin-left: -$grid-gutter;
+        }
+    }
+}
+
+%grid-column {
+    @each $breakpoint, $grid-gutter in $grid-gutters {
+        @include media-breakpoint-up($breakpoint) {
+            padding-right: $grid-gutter;
+            padding-left: $grid-gutter;
+        }
+    }
+}

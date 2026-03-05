@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <custom-object-type type-id="MyCustomObject">
+        <label xml:lang="x-default">My Custom Object</label>
+
+        <attribute-definitions>
+            <attribute-definition attribute-id="status">
+                <type>string</type>
+                <mandatory>false</mandatory>
+            </attribute-definition>
+        </attribute-definitions>
+    </custom-object-type>
+</metadata>

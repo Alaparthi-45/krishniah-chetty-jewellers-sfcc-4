@@ -1,0 +1,326 @@
+<iscomment> Unmarried Children Details </iscomment>
+<div class="form-group-wrapper-container" id="unmarriedChildrenContainer" data-group="unMarriedChildren">
+    <p class="form-group-label">${Resource.msg('loyalty.section.unmarriedChildren.Details.label', 'loyalty', null)}</p>
+
+    <isinclude url="${URLUtils.url('Loyalty-LoyaltyChildGroup', 'groupType', 'unMarriedChildren')}" sf-toolkit="off" />
+
+    <button type="button" class="btn add-child-btn add-more-btn" data-target="unMarriedChildren"
+        data-action-url="${URLUtils.url('Loyalty-LoyaltyChildGroup', 'groupType', 'unMarriedChildren')}">
+        ${Resource.msg('loyalty.button.addMoreChild', 'loyalty', null)}
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.625 8.8125C17.625 8.96168 17.5657 9.10476 17.4602 9.21025C17.3548 9.31574 17.2117 9.375 17.0625 9.375H9.375V17.0625C9.375 17.2117 9.31574 17.3548 9.21025 17.4602C9.10476 17.5657 8.96168 17.625 8.8125 17.625C8.66332 17.625 8.52024 17.5657 8.41475 17.4602C8.30926 17.3548 8.25 17.2117 8.25 17.0625V9.375H0.5625C0.413316 9.375 0.270242 9.31574 0.164752 9.21025C0.0592632 9.10476 0 8.96168 0 8.8125C0 8.66332 0.0592632 8.52024 0.164752 8.41475C0.270242 8.30926 0.413316 8.25 0.5625 8.25H8.25V0.5625C8.25 0.413316 8.30926 0.270242 8.41475 0.164752C8.52024 0.0592632 8.66332 0 8.8125 0C8.96168 0 9.10476 0.0592632 9.21025 0.164752C9.31574 0.270242 9.375 0.413316 9.375 0.5625V8.25H17.0625C17.2117 8.25 17.3548 8.30926 17.4602 8.41475C17.5657 8.52024 17.625 8.66332 17.625 8.8125Z"
+                fill="black" />
+        </svg>
+    </button>
+</div>
+
+<iscomment> Professional Details </iscomment>
+<div class="form-group-wrapper-container">
+    <p class="form-group-label">${Resource.msg('loyalty.section.professional.Details.label', 'loyalty', null)}</p>
+    <div class="form-group-wrapper row-container row">
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control" id="loyaltyProfession" name="loyaltyProfession"
+                placeholder="${Resource.msg('loyalty.label.profession', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('priceRequest.error.missing.profession', 'forms', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+        <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+            <input type="text" class="form-control" id="loyaltyDesignation" name="loyaltyDesignation"
+                placeholder="${Resource.msg('loyalty.label.designation', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('priceRequest.error.missing.designation', 'forms', null)}" />
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+    <div class="checkbox-wrapper-container">
+        <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.giftPurchase', 'loyalty', null)}</p>
+        <div class="checkbox-options row row-container">
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="radio" name="buyGiftForBusiness" id="buyGiftForBusinessYes"
+                    value="yes" />
+                <label class="form-check-label" for="buyGiftForBusinessYes">
+                    ${Resource.msg('loyalty.label.yes', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="radio" name="buyGiftForBusiness" id="buyGiftForBusinessNo"
+                    value="no" />
+                <label class="form-check-label" for="buyGiftForBusinessNo">
+                    ${Resource.msg('loyalty.label.no', 'loyalty', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscomment> Personal Interests </iscomment>
+<div class="form-group-wrapper-container">
+    <p class="form-group-label">${Resource.msg('loyalty.section.personalInterests.label', 'loyalty', null)}</p>
+
+    <iscomment> Teetotaller </iscomment>
+    <div class="checkbox-wrapper-container">
+        <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.teetotaller', 'loyalty', null)}</p>
+        <div class="checkbox-options row row-container">
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="radio" name="teetotaller" id="teetotallerYes" value="yes" />
+                <label class="form-check-label" for="teetotallerYes">
+                    ${Resource.msg('loyalty.label.yes', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="radio" name="teetotaller" id="teetotallerNo" value="no" />
+                <label class="form-check-label" for="teetotallerNo">
+                    ${Resource.msg('loyalty.label.no', 'loyalty', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Music preference </iscomment>
+    <div class="checkbox-wrapper-container">
+        <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.musicPreference', 'loyalty', null)}</p>
+        <div class="checkbox-options row row-container">
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="musicPreference" id="musicPreferenceIndian"
+                    value="Indian" />
+                <label class="form-check-label" for="musicPreferenceIndian">
+                    ${Resource.msg('option.music.preference.label.Indian', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="musicPreference" id="musicPreferenceClassical"
+                    value="Classical" />
+                <label class="form-check-label" for="musicPreferenceClassical">
+                    ${Resource.msg('option.music.preference.label.Classical', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="musicPreference"
+                    id="musicPreferenceWesternClassical" value="WesternClassical" />
+                <label class="form-check-label" for="musicPreferenceWesternClassical">
+                    ${Resource.msg('option.music.preference.label.WesternClassical', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="musicPreference" id="musicPreferenceOther"
+                    value="Other" />
+                <label class="form-check-label" for="musicPreferenceOther">
+                    ${Resource.msg('option.label.other', 'loyalty', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Preferred Credit Cards </iscomment>
+    <div class="checkbox-wrapper-container">
+        <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.preferredCreditCards', 'loyalty', null)}</p>
+        <div class="checkbox-options row row-container">
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="preferredCard" id="preferredCardVisa"
+                    value="Visa" />
+                <label class="form-check-label" for="preferredCardVisa">
+                    ${Resource.msg('option.preferred.card.label.Visa', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="preferredCard" id="preferredCardMasterCard"
+                    value="MasterCard" />
+                <label class="form-check-label" for="preferredCardMasterCard">
+                    ${Resource.msg('option.preferred.card.label.MasterCard', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="preferredCard" id="preferredCardAmericanExpress"
+                    value="AmericanExpress" />
+                <label class="form-check-label" for="preferredCardAmericanExpress">
+                    ${Resource.msg('option.preferred.card.label.AmericanExpress', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="preferredCard" id="preferredCardOther"
+                    value="Other" />
+                <label class="form-check-label" for="preferredCardOther">
+                    ${Resource.msg('option.label.other', 'loyalty', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Additional Personal Interests Dropdowns </iscomment>
+    <div class="drop-down-container">
+        <div class="form-group-wrapper row-container row">
+
+            <iscomment> Newspaper Read </iscomment>
+            <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+                <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.newspapersRead', 'loyalty', null)}</p>
+                <div class="custom-drop-down-section custom-loyalty-dropdown">
+                    <input type="hidden" name="newspapersRead" value="" class="dropdown-selected-value" />
+
+                    <div class="custom-drop-down d-flex">
+                        <span class="selected-value">${Resource.msg('loyalty.select.label', 'loyalty', null)}</span>
+                        <svg class="down-arrow sort-down">
+                            <use xlink:href="#dropdown-arrow-login"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.newsPaperOptions}" var="newsPaperOption" status="loopstatus">
+                                <li class="custom-option-value child-title-code-option" data-value="${newsPaperOption}">
+                                    ${newsPaperOption}
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <iscomment> Members of Clubs </iscomment>
+            <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+                <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.membersOfClubs', 'loyalty', null)}</p>
+                <div class="custom-drop-down-section custom-loyalty-dropdown">
+                    <input type="hidden" name="membersOfClubs" value="" class="dropdown-selected-value" />
+
+                    <div class="custom-drop-down d-flex">
+                        <span class="selected-value">${Resource.msg('loyalty.select.label', 'loyalty', null)}</span>
+                        <svg class="down-arrow sort-down">
+                            <use xlink:href="#dropdown-arrow-login"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.membersOfClubOptions}" var="membersOfClubOption" status="loopstatus">
+                                <li class="custom-option-value child-title-code-option" data-value="${membersOfClubOption}">
+                                    ${membersOfClubOption}
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <iscomment> Languages Spoken at Home </iscomment>
+            <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+                <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.languagesSpokenAtHome', 'loyalty', null)}</p>
+                <div class="custom-drop-down-section custom-loyalty-dropdown">
+                    <input type="hidden" name="languagesSpokenAtHome" value="" class="dropdown-selected-value" />
+
+                    <div class="custom-drop-down d-flex">
+                        <span class="selected-value">${Resource.msg('loyalty.select.label', 'loyalty', null)}</span>
+                        <svg class="down-arrow sort-down">
+                            <use xlink:href="#dropdown-arrow-login"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.languageSpokenAtHomeOptions}" var="languageSpokenAtHomeOption"
+                                status="loopstatus">
+                                <li class="custom-option-value child-title-code-option" data-value="${languageSpokenAtHomeOption}">
+                                    ${languageSpokenAtHomeOption}
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <iscomment> Community </iscomment>
+            <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+                <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.community', 'loyalty', null)}</p>
+                <div class="custom-drop-down-section custom-loyalty-dropdown">
+                    <input type="hidden" name="community" value="" class="dropdown-selected-value" />
+
+                    <div class="custom-drop-down d-flex">
+                        <span class="selected-value">${Resource.msg('loyalty.select.label', 'loyalty', null)}</span>
+                        <svg class="down-arrow sort-down">
+                            <use xlink:href="#dropdown-arrow-login"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.communityOptions}" var="communityOption" status="loopstatus">
+                                <li class="custom-option-value child-title-code-option" data-value="${communityOption}">
+                                    ${communityOption}
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <iscomment> Social Networking </iscomment>
+    <div class="checkbox-wrapper-container">
+        <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.socialNetworking', 'loyalty', null)}</p>
+        <div class="checkbox-options row row-container">
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="radio" name="socialNetworking" id="socialNetworkingYes"
+                    value="yes" />
+                <label class="form-check-label" for="socialNetworkingYes">
+                    ${Resource.msg('loyalty.label.yes', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="radio" name="socialNetworking" id="socialNetworkingNo"
+                    value="no" />
+                <label class="form-check-label" for="socialNetworkingNo">
+                    ${Resource.msg('loyalty.label.no', 'loyalty', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Jewellery Design Preferences </iscomment>
+    <div class="checkbox-wrapper-container">
+        <p class="checkbox-wrapper-label">${Resource.msg('loyalty.label.jewelleryDesignPreferences', 'loyalty', null)}
+        </p>
+        <div class="checkbox-options row row-container">
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="jewelleryDesignPreferences"
+                    id="jewelleryDesignPreferencesTraditional" value="Traditional" />
+                <label class="form-check-label" for="jewelleryDesignPreferencesTraditional">
+                    ${Resource.msg('option.jewellery.design.preference.label.Traditional', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="jewelleryDesignPreferences"
+                    id="jewelleryDesignPreferencesModernContemporary" value="ModernContemporary" />
+                <label class="form-check-label" for="jewelleryDesignPreferencesModernContemporary">
+                    ${Resource.msg('option.jewellery.design.preference.label.ModernContemporary', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="jewelleryDesignPreferences"
+                    id="jewelleryDesignPreferencesUniqueOneOfAKind" value="UniqueOneOfAKind" />
+                <label class="form-check-label" for="jewelleryDesignPreferencesUniqueOneOfAKind">
+                    ${Resource.msg('option.jewellery.design.preference.label.UniqueOneOfAKind', 'loyalty', null)}
+                </label>
+            </div>
+            <div class="ckc-custom-radio">
+                <input class="form-check-input" type="checkbox" name="jewelleryDesignPreferences"
+                    id="jewelleryDesignPreferencesOther" value="Other" />
+                <label class="form-check-label" for="jewelleryDesignPreferencesOther">
+                    ${Resource.msg('option.label.other', 'loyalty', null)}
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscomment> Married Children Details </iscomment>
+<div class="form-group-wrapper-container" id="marriedChildrenContainer" data-group="marriedChildren">
+    <p class="form-group-label">${Resource.msg('loyalty.section.marriedChildren.Details.label', 'loyalty', null)}</p>
+
+    <isinclude url="${URLUtils.url('Loyalty-LoyaltyChildGroup', 'groupType', 'marriedChildren')}" sf-toolkit="off" />
+
+    <button type="button" class="btn add-child-btn add-more-btn" data-target="marriedChildren"
+        data-action-url="${URLUtils.url('Loyalty-LoyaltyChildGroup', 'groupType', 'marriedChildren')}">
+        ${Resource.msg('loyalty.button.addMoreChild', 'loyalty', null)}
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.625 8.8125C17.625 8.96168 17.5657 9.10476 17.4602 9.21025C17.3548 9.31574 17.2117 9.375 17.0625 9.375H9.375V17.0625C9.375 17.2117 9.31574 17.3548 9.21025 17.4602C9.10476 17.5657 8.96168 17.625 8.8125 17.625C8.66332 17.625 8.52024 17.5657 8.41475 17.4602C8.30926 17.3548 8.25 17.2117 8.25 17.0625V9.375H0.5625C0.413316 9.375 0.270242 9.31574 0.164752 9.21025C0.0592632 9.10476 0 8.96168 0 8.8125C0 8.66332 0.0592632 8.52024 0.164752 8.41475C0.270242 8.30926 0.413316 8.25 0.5625 8.25H8.25V0.5625C8.25 0.413316 8.30926 0.270242 8.41475 0.164752C8.52024 0.0592632 8.66332 0 8.8125 0C8.96168 0 9.10476 0.0592632 9.21025 0.164752C9.31574 0.270242 9.375 0.413316 9.375 0.5625V8.25H17.0625C17.2117 8.25 17.3548 8.30926 17.4602 8.41475C17.5657 8.52024 17.625 8.66332 17.625 8.8125Z"
+                fill="black" />
+        </svg>
+    </button>
+</div>

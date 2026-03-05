@@ -1,0 +1,10 @@
+<a class="redirect-btn d-flex flex-column" href="${pdict.redirectLnk}" target="_blank">
+    <picture>
+        <source media="(min-width:1024px)" srcset="${pdict.imgdesktop.src.desktop}" />
+        <img class="slick-images" src="${pdict.imgmobile.src.mobile}" alt="Img" />
+    </picture>
+    <isif condition="${pdict.textslick}">
+        <p class="slick-text">${pdict.textslick}</p>
+    </isif>
+ </a>
+

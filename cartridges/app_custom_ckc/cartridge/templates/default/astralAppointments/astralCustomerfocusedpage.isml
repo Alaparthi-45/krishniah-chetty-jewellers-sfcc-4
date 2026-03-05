@@ -1,0 +1,126 @@
+<div class="astral-customer-details-container scroll-bar" id="astral-customer-details-container">
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('astral.appointment.subtitle', 'common', null)}</span>
+    </p>
+    <div class="storepickup-container">
+        <div class="store-pickup-details">
+            <p class="title">${Resource.msg('choose.key.area', 'common', null)}</p>
+            <div class="pickup-progress-indicator">
+                <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+                <div class="fill-line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+                <div class="fill-line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+            </div>
+            <div class="pickup-subheading-text w-100">
+                <p class="pickup-details astral-selective">${Resource.msg('select.areas.importance', 'common', null)}</p>
+            </div>
+            <form class="w-100 d-flex flex-row justify-content-between astral-area-of-interest" id="astral-area-of-interest">
+                <div class="selective-checkbox-group row">
+                    <isloop items="${pdict.sessionAreaOfInterests}" var="areaOfInterest" status="loopstatus">
+                        <label class="form-check ckc-checkbox col-6 col-md-3">
+                            <input type="hidden" name="basePrice" id="basePrice" value="${pdict.basePrice}">
+                            <input class="form-check-input area-option" type="checkbox" id="${areaOfInterest.name}" value="${areaOfInterest.amount}">
+                            <span class="form-check-label">${areaOfInterest.name}</span>
+                        </label>
+                    </isloop>
+                </div>
+            </form>
+            <div class="invalid-feedback d-block w-100">
+                <p class="astralService-error error-messages d-none">
+                    ${Resource.msg('error.pickupconfirmation.required', 'common', null)}
+                </p>
+            </div>
+            <p class="pickup-details astral-selective">${Resource.msg('area.of.importance', 'common', null)}</p>
+            <div class="selected-tags-container w-100">
+                <div id="selectedTags" class="selected-tags w-100"></div>
+            </div>
+            <p class="pickup-details">${Resource.msg('receive.confirmation.by', 'common', null)}</p>
+            <div class="confirmation-methods astralconfirmation-btn w-100">
+                <div class="confirmation-buttons w-100">
+                    <input class="form-check-input d-none" type="checkbox" value="" id="emailoption">
+                    <label class="form-check-label d-flex align-items-center justify-content-center form-check-option confirm-btn checked" for="emailoption">
+                        <div class="astral-email-icon-wrapper">
+                            <svg width="28" height="28">
+                                <use xlink:href="#astral-email-selected" class="astral-email"></use>
+                                <use xlink:href="#astral-email" class="astral-email-selected"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            ${Resource.msg('label-email', 'common', null)}
+                        </div>
+                    </label>
+
+                    <input class="form-check-input d-none" type="checkbox" value="" id="textoption">
+                    <label class="form-check-label d-flex align-items-center justify-content-center form-check-option checkbox-checked confirm-btn" for="textoption" data-icon="textmessage" data-icon-checked="textmessagefilled">
+                        <div class="astral-message-icon-wrapper">
+                            <svg width="28" height="28">
+                                <use xlink:href="#astral-message" class="astral-message"></use>
+                                <use xlink:href="#astral-message-selected" class="astral-message-selected"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            ${Resource.msg('label-text-message', 'common', null)}
+                        </div>
+                    </label>
+    
+                    <input class="form-check-input d-none" type="checkbox" value="" id="whatsappoption">
+                    <label class="form-check-label d-flex align-items-center justify-content-center form-check-option checkbox-checked confirm-btn" for="whatsappoption"  data-icon="textmessage" data-icon-checked="textmessagefilled">
+                        <div class="astral-whatsapp-icon-wrapper">
+                            <svg width="28" height="28">
+                                <use xlink:href="#astral-whatsapp" class="astral-whatsapp"></use>
+                                <use xlink:href="#astral-whatsapp-selected" class="astral-whatsapp-selected"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            ${Resource.msg('label-whatsapp', 'common', null)}
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <div>
+                    <p class="title appointment-price-summary">${Resource.msg('label-appointment-summary', 'common', null)}</p>
+                </div>
+                <div>
+                    <img src="${URLUtils.staticURL('/images/svgIcons/editable-icon.svg')}" class="pickup-editbtn astral-editbtn" id="astraledit-btn" alt="">
+                </div>
+            </div>
+            <p class="pickup-details astralsection-details">${Resource.msg('astral.section.details', 'common', null)}</p>
+            <div id="dynamic-price-items" class="dynamic-price-items separator w-100" data-url="${URLUtils.url('AstralAppointment-Payment')}">
+                <!-- Dynamic price items will be appended here -->
+            </div>
+            <div id="dynamic-base-price" class="dynamic-price-items w-100">
+                <!-- Dynamic Base price will be appended here -->
+            </div>
+            <div class="price-sections w-100">
+                <div class="price-summary-sections d-flex flex-row justify-content-between w-100">
+                        <span class="price-charges col-8 p-0">${Resource.msg('total.charges', 'common', null)}</span>
+                        <span class="price col-4 text-right p-0" id="netAmount">₹0.00</span>
+                </div>
+                <div class="price-summary-sections separator d-flex flex-row justify-content-between w-100">
+                    <span class="price-charges space-adjust col-8 p-0">${Resource.msg('gst.charges', 'common', null)}</span>
+                    <span class="price col-4 text-right p-0" id="gstAmount">₹0.00</span>
+                </div>
+                <div class="price-summary-sections d-flex flex-row justify-content-between w-100 m-0">
+                    <span class="price-charges col-8 p-0">${Resource.msg('amount.payable', 'common', null)}</span>
+                    <span class="price col-4 text-right p-0" id="payableAmount">₹0.00</span>
+                </div>
+            </div>
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <div class="pickup-section comfirmbtn">
+                    <button class="confirmpage-button btn-spacing ckc-button-secondary astralcancelbook-btn ckc-button">${Resource.msg('label-cancel-booking', 'common', null)}</button>
+                    <button class="confirmpage-button astral-datasave-btn ckc-button-primary-red ckc-button" data-save-url="${URLUtils.url('AstralAppointment-ServicePayment')}">${Resource.msg('label-proceed', 'common', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack', 'isAstraloger', 'true')}" class="handlecallback" value="" />
+<input type="hidden" data-url="${URLUtils.url('RazorPay-InitiatePayment')}" class="razorpayservicecall" value="" />
+<input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+<input type="hidden" name="appointmentID" id="appointmentID" value="${pdict.appointmentID}">
+<input type="hidden" id="cancelBookingUrl" value="${URLUtils.url('AstralAppointment-CancelAppointment')}" />
+<input type="hidden" id="filteredAreaOfInterests" value="${session.custom.filteredAreaOfInterests}">
+<input type="hidden" id="filteredBasePrice" value="${session.custom.filteredbasePrice}">

@@ -1,0 +1,72 @@
+<div class="loyalty-redeem-modal-test">
+    <div class="modal reward-points-modal" id="rewardPointsModal" tabindex="-1" role="dialog" aria-labelledby="rewardPointsModalLabel" aria-hidden="true">
+        <div class="modal-dialog h-100 w-100 d-flex align-items-end align-items-lg-center justify-content-center" role="document">
+            <div class="modal-content">
+                <div class="modal-header d-flex align-items-center justify-content-between justify-content-lg-end border-0">
+                    <p class="modal-title d-lg-none" id="rewardPointsModalLabel">
+                        ${Resource.msg('reward.modal.title', 'common', null)}
+                    </p>
+                    <button type="button" class="close ms-auto d-flex justify-content-end" data-dismiss="modal" aria-label="${Resource.msg('reward.modal.close', 'common', null)}">
+                        <svg width="16" height="16" class="d-none d-lg-block">
+                            <use xlink:href="#close-icon-black"></use>
+                        </svg>
+                        <svg width="13" height="14" class="d-lg-none">
+                            <use xlink:href="#modal-close-icon"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-main-section">
+                    <div class="modal-heading-section d-flex flex-column align-items-center border-0">
+                      <p class="modal-title d-none d-lg-block" id="rewardPointsModalLabel">
+                        ${Resource.msg('reward.modal.title', 'common', null)}
+                    </p>
+                    <span class="modal-subtitle text-center">${Resource.msg('reward.modal.subhead', 'common', null)}</span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="loyalty-redeem">
+                            <isif condition="${pdict.loyaltyPointMesages.isAuthenticated}">
+                                <!-- Authenticated users -->
+                                <isif condition="${pdict.loyaltyPointMesages.isLoyaltyProgramEnrolled}">
+                                    <!-- Enrolled in loyalty program -->
+                                    <isif condition="${pdict.loyaltyPointMesages.customerPoints > 0}">
+                                        <div class="loyalty-enrolled has-points">
+                                            <div class="loyalty-heading">${(Resource.msg('label.loyalty.heading', 'common', null))}</div>
+                                            <div class="reward-message d-flex">${(Resource.msg('reward.modal.customer.earned.label', 'common', null))}
+                                               <div class="earned-points">
+                                                    ${(Resource.msgf('reward.modal.customer.earned.points', 'common', null, pdict.loyaltyPointMesages.rewardPoints))}
+                                               </div>
+                                            </div>
+                                            <div class="reward-message d-flex">${(Resource.msg('reward.modal.customer.next.label', 'common', null))}
+                                                <div class="next-purchase-points">
+                                                    ${(Resource.msgf('reward.modal.customer.next.point', 'common', null, pdict.loyaltyPointMesages.currencySymbol, pdict.loyaltyPointMesages.rewardPoints))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </isif>
+                                <iselse/>
+                                    <div class="reward-message">
+                                        <!-- Authenticated but not enrolled -->
+                                        <div class="d-flex flex-column">
+                                            <div class="guest-user-label">${(Resource.msgf('reward.modal.registered-non-enrolled', 'common', null, pdict.loyaltyPointMesages.rewardPoints))}</div>
+                                            <div class="guest-user-text text-capitalize">${(Resource.msg('reward.modal.registered-non-enroll', 'common', null))}</div>
+                                        </div>
+                                        <div class="reward-terms">${(Resource.msg('reward.modal.terms', 'common', null))}</div>
+                                    </div>
+                                </isif>
+                            <iselse/>
+                                <div class="reward-message">
+                                    <!-- Guest users -->
+                                    <div class="d-flex flex-column">
+                                        <div class="guest-user-label">${(Resource.msgf('reward.modal.calculating-guest', 'common', null, pdict.loyaltyPointMesages.rewardPoints))}</div>
+                                        <div class="guest-user-text text-capitalize">${(Resource.msg('reward.modal.calculating-guest-text', 'common', null))}</div>
+                                    </div>
+                                    <div class="reward-terms">${(Resource.msg('reward.modal.terms', 'common', null))}</div>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

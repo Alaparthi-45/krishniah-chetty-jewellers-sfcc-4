@@ -1,0 +1,608 @@
+$checkbox-checked: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2.75%208.75L6.25%2012.25L13.25%204.75%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E');
+
+#already-enrolled-modal {
+    .modal-dialog {
+        margin: 0 auto;
+        width: rem(335);
+
+        @include media-breakpoint-up(lg) {
+            width: rem(600);
+        }
+
+        .modal-content {
+            border: none;
+            background-color: $ckc-white-2;
+
+            .header-container {
+                padding: rem(13) rem(15) rem(4);
+                border: none;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(24) rem(32) rem(12);
+                }
+
+                button {
+                    border: none;
+                    outline: none;
+                    background-color: transparent;
+                    font-size: 0;
+                    padding: 0;
+                }
+            }
+
+            .modal-body {
+                padding: rem(21) rem(21) rem(52);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(12) rem(32) rem(46);
+                }
+
+                .thank-you-text {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(18);
+                    line-height: rem(23);
+                    letter-spacing: 0;
+                    text-align: center;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(16);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(26);
+                        line-height: rem(36);
+                    }
+                }
+
+                .message-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                    letter-spacing: 0;
+                    text-align: center;
+                    color: $ckc-grey-3;
+
+                    @include media-breakpoint-up(lg) {
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#ckcstaticloyalityrewardenrolmentform {
+    &.success-submission {
+        .pd-divider-banner,
+        .pd-services-section,
+        .popular-search {
+            display: block;
+        }
+    }
+
+    .pd-divider-banner,
+    .pd-services-section,
+    .popular-search {
+        display: none;
+    }
+}
+
+.loyalty-enrolment-page-container {
+    margin: rem(16) 0;
+
+    @include media-breakpoint-up(lg) {
+        margin: rem(32) 0;
+    }
+
+    .loyalty-enrolment-form-container {
+        .page-heading {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(20);
+            line-height: rem(26);
+            letter-spacing: rem(0.6);
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: rem(24);
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(40);
+                line-height: rem(50);
+                margin-bottom: rem(32);
+            }
+        }
+
+        .form-wrapper-container {
+            background-color: $ckc-white-2;
+            padding: rem(30) rem(24);
+
+            @include media-breakpoint-up(lg) {
+                margin: rem(0) rem(49);
+                padding: rem(42);
+            }
+
+            .form-heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(20);
+                line-height: rem(28);
+                letter-spacing: rem(0.6);
+                text-transform: uppercase;
+                color: $ckc-black-1;
+                margin-bottom: rem(36);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(34);
+                    letter-spacing: rem(0.72);
+                    text-align: center;
+                    margin-bottom: rem(32);
+                }
+            }
+
+            .stages-container {
+                gap: rem(3);
+                padding-bottom: rem(36);
+                margin-bottom: rem(36);
+                border-bottom: rem(1) solid $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding-bottom: rem(32);
+                    margin-bottom: rem(32);
+                }
+
+                .stage-label {
+                    width: rem(24);
+                    height: rem(24);
+                    border-radius: 50%;
+                    background-color: $ckc-black-1;
+                    color: $ckc-white-1;
+                    margin: 0;
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(12);
+                    line-height: rem(17);
+
+                    &.completed {
+                        background-color: $ckc-red-1;
+                    }
+                }
+
+                .state-divider {
+                    flex: 1;
+                    height: rem(2);
+                    background-color: $ckc-black-1;
+                    margin: 0;
+
+                    &.completed {
+                        background-color: $ckc-red-1;
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        background-color: $ckc-black-53;
+                    }
+                }
+            }
+
+            .form-container {
+                .form-stage {
+                    display: none;
+
+                    &.active {
+                        display: block;
+                    }
+
+                    .form-group-wrapper-container {
+                        margin-bottom: rem(24);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(30);
+                        }
+
+                        .form-group-label {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(18);
+                            line-height: rem(24);
+                            letter-spacing: 0;
+                            color: $ckc-black-2;
+                            padding: rem(8) 0;
+                            margin-bottom: rem(16);
+                            border-bottom: rem(1) solid $ckc-grey-41;
+                            text-transform: uppercase;
+
+                            @include media-breakpoint-up(lg) {
+                                letter-spacing: rem(0.72);
+                                padding: rem(8) 0 rem(8) rem(10);
+                            }
+                        }
+
+                        .form-group-wrapper {
+                            gap: rem(24);
+                            margin-bottom: rem(24) !important;
+                        }
+
+                        .form-group {
+                            margin: 0;
+
+                            @include media-breakpoint-up(md) {
+                                width: calc(50% - 12px);
+                                max-width: calc(50% - 12px);
+                            }
+
+                            @include media-breakpoint-up(lg) {
+                                width: calc(33.3333% - 16px);
+                                max-width: calc(33.3333% - 16px);
+                            }
+
+                            &.is-invalid {
+                                .invalid-feedback {
+                                    display: block;
+                                }
+                            }
+                        }
+
+                        input {
+                            &:focus {
+                                border-color: $ckc-black-42;
+                            }
+
+                            &:-webkit-autofill {
+                                box-shadow: 0 0 0 rem(1000) $ckc-white-2 inset !important;
+                            }
+
+                        }
+
+                        .fields-wrapper {
+                            margin-top: rem(8);
+                            border-bottom: rem(1) solid $ckc-grey-41;
+
+                            input {
+                                border: none;
+                                margin: 0;
+                            }
+                        }
+
+                        .date-picker-wrapper {
+                            padding-bottom: rem(14);
+                            gap: rem(8);
+                            position: relative;
+
+                            .datepicker-dropdown {
+                                margin-top: rem(20);
+                                left: 0 !important;
+                            }
+
+                            input {
+                                padding: 0;
+                            }
+                        }
+
+                        .ckc-custom-loyalty-dropdown {
+                            .custom-drop-down {
+                                padding: 0 rem(54) rem(14) 0;
+                                border: none;
+                                position: relative;
+
+                                &::after {
+                                    content: '|';
+                                    position: absolute;
+                                    right: rem(34);
+                                    top: 0;
+                                    height: 70%;
+                                    width: rem(0.8);
+                                    background-color: $ckc-grey-51;
+                                }
+
+                                .selected-value {
+                                    width: 5ch;
+                                    white-space: nowrap;
+                                    overflow: hidden;
+                                    text-overflow: ellipsis;
+                                }
+                            }
+
+                            .custom-option-values {
+                                width: fit-content;
+
+                                .custom-options {
+                                    padding-right: rem(10);
+                                }
+                            }
+                        }
+
+                        .terms-conditions-wrapper {
+                            &.is-invalid {
+                                .invalid-feedback {
+                                    display: block;
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(14);
+                                    line-height: rem(14);
+                                    letter-spacing: 0;
+                                    color: $ckc-red-1;
+                                    margin: rem(8) 0 0;
+                                }
+                            }
+
+                            label {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(16);
+                                line-height: rem(22);
+                                letter-spacing: 0;
+                                text-transform: capitalize;
+                                color: $ckc-black-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(18);
+                                    line-height: rem(24);
+                                }
+                            }
+                        }
+
+                        .row-container {
+                            margin: 0;
+
+                            .loyalty-residential-mobile-dropdown,
+                            .loyalty-office-mobile-dropdown {
+                                max-height: rem(154);
+
+                                @include media-breakpoint-up(lg) {
+                                    max-height: rem(100);
+                                }
+                            }
+                        }
+
+                        .col-container {
+                            padding: 0;
+
+                            &.is-invalid {
+                                input,
+                                .first-name-title-wrapper,
+                                .mobile-dial-code-phone-wrapper,
+                                .marital-status-dd {
+                                    border-color: $ckc-red-1;
+                                }
+                            }
+                        }
+
+                        .checkbox-wrapper-container,
+                        .drop-down-container {
+                            margin-bottom: rem(24);
+
+                            .checkbox-wrapper-label {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(18);
+                                letter-spacing: 0;
+                                color: $ckc-black-2;
+                                margin-bottom: rem(18);
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                    line-height: rem(20);
+                                    margin-bottom: rem(24);
+                                }
+                            }
+
+                            .checkbox-options {
+                                gap: rem(24);
+
+                                .ckc-custom-radio {
+                                    padding-left: rem(32);
+
+                                    input[type="radio"],
+                                    input[type="checkbox"] {
+                                        opacity: 0;
+                                        z-index: -1;
+
+                                        ~.form-check-label {
+                                            cursor: pointer;
+                                            position: relative;
+                                            font-family: $ckc-quicksand-font;
+                                            font-weight: $ckc-medium-font;
+                                            font-size: rem(14);
+                                            line-height: rem(18);
+                                            letter-spacing: 0;
+                                            color: $ckc-black-2;
+
+                                            @include media-breakpoint-up(lg) {
+                                                font-size: rem(16);
+                                                line-height: rem(20);
+                                            }
+
+                                            &::before {
+                                                content: "";
+                                                display: block;
+                                                width: rem(24);
+                                                height: rem(24);
+                                                position: absolute;
+                                                border: rem(1) solid $ckc-black-3;
+                                                border-radius: rem(4);
+                                                left: -(rem(32));
+                                                transition: all ease 0.3s;
+                                                background-repeat: no-repeat;
+                                                background-size: 75% auto;
+                                                background-position: center center;
+                                                top: 57%;
+                                                transform: translateY(-50%);
+                                            }
+                                        }
+
+                                        &:checked {
+                                            ~.form-check-label {
+                                                &::before {
+                                                    background-color: $ckc-black-1;
+                                                    content: "";
+                                                    position: absolute;
+                                                    border-color: $ckc-grey-44;
+                                                    border-radius: rem(4);
+                                                    top: 57%;
+                                                    right: 0;
+                                                    width: rem(24);
+                                                    height: rem(24);
+                                                    left: -(rem(32));
+                                                    background-image: $checkbox-checked;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        .add-more-btn {
+                            padding: rem(8) 0;
+                            border-bottom: rem(1) solid $ckc-black-1;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(18);
+                            line-height: rem(25);
+                            letter-spacing: 0;
+                            text-align: center;
+                            text-transform: capitalize;
+
+                            svg {
+                                margin: 0 0 rem(3) rem(12);
+                            }
+                        }
+                    }
+
+                    .btn-next,
+                    .btn-submit {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(22);
+                        letter-spacing: rem(1.12);
+                        text-align: center;
+                        text-transform: uppercase;
+                        padding: rem(0) rem(71);
+                        height: rem(40);
+                    }
+
+                    .btn-back {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(18);
+                        line-height: rem(24);
+                        letter-spacing: 0;
+                        text-align: center;
+                        text-transform: capitalize;
+                        padding: rem(8) 0;
+                        outline: none;
+                        border: none;
+                        background-color: transparent;
+                        border-bottom: rem(1) solid $ckc-black-1;
+                        color: $ckc-black-1;
+                    }
+
+                    .custom-loyalty-dropdown {
+                        margin-top: rem(10);
+
+                        .custom-drop-down {
+                            padding: 0 0 rem(14) 0;
+                            border: none;
+                            border-bottom: rem(1) solid $ckc-grey-41;
+
+                            .selected-value {
+                                color: $ckc-black-4;
+
+                                &.active {
+                                    color: $ckc-black-1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .loyalty-enrolment-success-container {
+        padding: rem(46) rem(0) rem(64);
+        background-color: $ckc-white-2;
+        text-align: center;
+
+        @include media-breakpoint-up(lg) {
+            background-color: transparent;
+        }
+
+        .confirmation-content {
+            max-width: rem(287);
+            margin: rem(24) auto;
+
+            @include media-breakpoint-up(lg) {
+                max-width: unset;
+                margin: rem(40) auto rem(12);
+            }
+
+            .heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(24);
+                line-height: rem(34);
+                letter-spacing: rem(1.68);
+                text-align: center;
+                margin-bottom: rem(16);
+                color: $ckc-black-1;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(40);
+                    line-height: rem(56);
+                    letter-spacing: rem(2.8);
+                }
+            }
+
+            .desc {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(21);
+                letter-spacing: rem(0.28);
+                text-align: center;
+                margin: 0;
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(18);
+                    line-height: rem(23);
+                    letter-spacing: 0;
+                }
+            }
+        }
+
+        .plan-type {
+            width: 100%;
+            border: 1px solid $ckc-grey-81;
+            background-color: transparent;
+            padding: rem(38) rem(0);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(27);
+            letter-spacing: rem(0.32);
+            color: $ckc-black-1;
+            cursor: auto;
+
+            span {
+                font-weight: $ckc-mediumbold-font;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(21) rem(0);
+                max-width: rem(509);
+                font-size: rem(20);
+                line-height: rem(34);
+                letter-spacing: rem(0.40);
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+node_modules/
+/cartridges/*/cartridge/static/*/css/*
+/cartridges/*/cartridge/static/*/js/*
+int_voice_search
+sfra-webpack-builder
+storefront-reference-architecture
+webpack.config.js
+sfraBuilderConfig.js
+coverage/
+doc/
+bin/
+codecept.conf.js
+bm_tools
+/cartridges/bc_job_components/
+/cartridges/bm_resource_manager/
+cartridges/app_custom_ckc/cartridge/controllers/DevTools.js
+cartridges/app_custom_ckc/cartridge/scripts/helpers/RPPHelper.js

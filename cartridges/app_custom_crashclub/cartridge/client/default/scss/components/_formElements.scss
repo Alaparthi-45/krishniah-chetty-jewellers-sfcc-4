@@ -1,0 +1,211 @@
+$checkbox-checked: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M2.75%208.75L6.25%2012.25L13.25%204.75%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E');
+
+form {
+    .carsh-form-group {
+        position: relative;
+
+        input {
+            position: relative;
+            font-family: $crash-club-font;
+            font-weight: $crash-medium-font;
+            font-size: rem(16);
+            line-height: rem(16);
+            letter-spacing: 0;
+            margin: rem(8) 0;
+            padding: rem(16) 0 rem(14) rem(26);
+            border-radius: 0;
+            border: 1px solid $crash-light-7;
+            color: $crash-black-1;
+            background: transparent !important;
+            height: rem(50);
+
+            &::placeholder {
+                color: transparent;
+            }
+
+            &.is-invalid {
+                border-color: $crash-red-1;
+            }
+
+            &:focus {
+                outline: none !important;
+                box-shadow: none !important;
+                border: 1px solid $crash-black-2;
+                background: $crash-white-2;
+                color: $crash-black-1;
+            }
+
+            &:-webkit-autofill,
+            &:-internal-autofill-selected {
+                -webkit-text-fill-color: $crash-black-1 !important;
+                transition: background-color 5000s ease-in-out 0s;
+                caret-color: $crash-black-1 !important;
+                background-color: transparent !important;
+                appearance: unset;
+                color: $crash-black-1 !important;
+
+                + .placeholder {
+                    display: none;
+                }
+            }
+        }
+
+        .placeholder {
+            position: absolute;
+            top: 50%;
+            left: rem(26);
+            transform: translateY(-50%);
+            font-family: $crash-club-font;
+            font-weight: $crash-medium-font;
+            font-size: rem(16);
+            line-height: rem(16);
+            letter-spacing: 0;
+            color: $crash-black-5;
+
+            .required {
+                color: $crash-black-6;
+            }
+        }
+
+        .custom-feedback,
+        .invalid-feedback {
+            font-family: $crash-club-font;
+            font-weight: $crash-medium-font;
+            font-size: rem(14);
+            line-height: rem(14);
+            letter-spacing: 0;
+            color: $crash-red-1;
+            margin: rem(8) 0 0;
+        }
+    }
+}
+
+.ckc {
+    // Check Box CSS
+    &-checkbox {
+        padding-left: rem(32);
+
+        input[type="checkbox"] {
+            opacity: 0;
+            z-index: -1;
+
+            ~.form-check-label {
+                cursor: pointer;
+                position: relative;
+                line-height: rem(24);
+
+                &::before {
+                    content: "";
+                    display: block;
+                    width: rem(24);
+                    height: rem(24);
+                    position: absolute;
+                    border: 1px solid $crash-black-5;
+                    border-radius: rem(4);
+                    left: -(rem(32));
+                    transition: all ease 0.3s;
+                    background-repeat: no-repeat;
+                    background-size: 75% auto;
+                    background-position: center center;
+                    top: 0;
+                }
+            }
+
+            &:disabled,
+            &[disabled] {
+                ~.form-check-label {
+                    cursor: not-allowed;
+
+                    &::before {
+                        background-color: $crash-white-1;
+                        border-color: $crash-grey-44;
+                    }
+                }
+            }
+
+            &:checked {
+                ~.form-check-label {
+                    &::before {
+                        background-color: $crash-black-1;
+                        content: "";
+                        position: absolute;
+                        border-color: $crash-grey-44;
+                        border-radius: rem(4);
+                        top: 0;
+                        right: 0;
+                        width: rem(24);
+                        height: rem(24);
+                        left: -(rem(32));
+                        background-image: $checkbox-checked;
+                    }
+                }
+            }
+        }
+    }
+
+    // Radio Button CSS
+    &-radio {
+        padding-left: rem(32);
+
+        input[type="radio"] {
+            opacity: 0;
+            z-index: -1;
+
+            ~ .form-check-label {
+                position: relative;
+                line-height: rem(24);
+                cursor: pointer;
+
+                .custom-radio {
+                    left: -(rem(32));
+                    width: rem(20);
+                    height: rem(20);
+                    display: inline-block;
+                    position: absolute;
+
+                    &::before {
+                        content: "";
+                        width: rem(20);
+                        height: rem(20);
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        border: 2px solid $crash-grey-45;
+                        border-radius: 50%;
+                        background-color: $crash-white-1;
+                        opacity: 0.5;
+                        transition: all ease 0.3s;
+                    }
+
+                    &::after {
+                        content: "";
+                        width: rem(10);
+                        height: rem(10);
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        border-radius: 50%;
+                        background-color: $crash-grey-45;
+                        opacity: 0;
+                        transition: opacity 0.3s ease;
+                    }
+                }
+            }
+
+            &:checked {
+                ~ .form-check-label {
+                    .custom-radio {
+                        &::before {
+                            opacity: 1;
+                        }
+
+                        &::after {
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

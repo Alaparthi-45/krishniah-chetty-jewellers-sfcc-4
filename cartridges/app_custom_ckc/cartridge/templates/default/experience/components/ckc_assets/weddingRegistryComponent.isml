@@ -1,0 +1,310 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/components/weddingRegistry.js');
+    assets.addJs('/js/components/registryLocation.js');
+    assets.addCss('/css/experience/components/weddingRegistryComponent.css');
+</isscript>
+
+<isset name="Site" value="${dw.system.Site}" scope="page" />
+
+<isif condition="${'googleMapsAPIKey' in Site.current.preferences.custom && Site.current.preferences.custom.googleMapsAPIKey != ''}">
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=${Site.current.preferences.custom.googleMapsAPIKey}&libraries=places,geometry&callback=initMap"></script>
+</isif>
+
+<isinclude template="/common/layout/svgicons/commonPDPIcon" sf-toolkit="on" />
+<div class="container wedding-registry-component">
+    
+    <div class="row justify-content-between">
+        <!-- Left Side: Images -->
+        <div class="col-12 col-lg-5">
+            <div class="ckc-image-component">
+                <a href="${pdict.imageLink}">
+                    <picture>
+                        <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                        <img id="registryMainImage" class="image w-100" src="${pdict.mobileImage.src.mobile}" alt="${pdict.alt}" 
+                             data-img1="${pdict.mobileImage.src.mobile}" 
+                             data-img2="${pdict.image2 || pdict.mobileImage.src.mobile}" 
+                             data-img3="${pdict.image3 || pdict.mobileImage.src.mobile}" 
+                             data-img4="${pdict.image4 || pdict.mobileImage.src.mobile}" />
+                    </picture>
+                </a>
+            </div>
+        </div>
+
+        <div class="d-lg-none mobile-wedding-registry-btn">
+            <div class="mobile-text-design">CREATE REGISTRY</div>
+            <div class="mobile-sub-text">Let’s Set Up Your Wedding Registry</div>
+            <button type="button" class="btn ckc-button ckc-button-primary-red mobile-create-registry">CREATE REGISTRY</button>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="modal fade ckc-wedding-registry overflow-hidden col-lg-7" id="ckc-wedding-registry" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog d-flex d-lg-block" role="document">
+                <div class="modal-content">
+                     <div class="wedding-registry-modal-body">
+                        <div class="wedding-registry-wrapper">
+                            <div class="wedding-registry-header-section d-flex">
+                                <p class="find-registry d-flex align-items-center">${Resource.msg('weddingRegistry.create', 'giftRegistry', null)}</p>
+                                <svg width="14" height="16" class="registry-modal-close d-lg-none"  data-dismiss="modal" aria-label="Close">
+                                    <use xlink:href="#basil-cross-solid"></use>
+                                </svg>
+                            </div>
+
+                            <p class="registry-heading">${Resource.msg('weddingRegistry.heading', 'giftRegistry', null)}</p>
+
+                            <!-- STEP 1: Basic Info -->
+                            <form action="${URLUtils.url('Account-Show')}" id="weddingRegistryForm" class="h-100 wedding-registry-form registry-step" role="region" aria-label="Registry main">
+                                <p class="registry-sub-heading">${Resource.msg('weddingRegistry.subheading','giftRegistry',null)}</p>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" id="registryFirstName" name="firstName" class="form-control wedding-registry-form-input w-100" placeholder=" ${Resource.msg('registry.label.firstname','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorFirstNameMissing">${Resource.msg('registry.error.firstname.missing','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-firstName d-none" id="msgErrorFirstNameInvalid">${Resource.msg('registry.error.firstname.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="registryLastName" name="lastName" class="form-control wedding-registry-form-input w-100" placeholder=" ${Resource.msg('registry.label.lastname','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorLastNameMissing">${Resource.msg('registry.error.lastname.missing','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-lastName d-none" id="msgErrorLastNameInvalid">${Resource.msg('registry.error.lastname.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <!-- Custom Dropdown: Occasion -->
+                                        <div class="custom-drop-down-section" data-input-id="registryOccasionInput">
+                                            <div class="custom-drop-down" role="button" aria-haspopup="listbox">
+                                                <span class="selected-value" id="selectedOccasionDisplay">${Resource.msg('registry.placeholder.occasion','giftRegistry',null)}</span>
+                                                <svg class="down-arrow"><use xlink:href="#dropdown-arrow"></use></svg>
+                                            </div>
+                                            <div class="custom-option-values" style="display:none;">
+                                                <ul class="custom-options" role="listbox">
+                                                    <isif condition="${!empty(Site.current.preferences.custom.registryOccasion)}">
+                                                        <isloop items="${Site.current.preferences.custom.registryOccasion}" var="occasion">
+                                                            <li class="custom-option-value" data-value="${occasion}">${occasion}</li>
+                                                        </isloop>
+                                                    </isif>
+                                                </ul>
+                                            </div>
+                                            <input type="hidden" id="registryOccasionInput" name="occasion" value="" />
+                                            <div class="invalid-feedback input-error-message d-none" id="msgErrorSelectOccasion">${Resource.msg('registry.error.occasion.missing','giftRegistry',null)}</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group event-date-registry">
+                                        <input type="text" id="eventDate" name="eventDate" class="wedding-registry-form-date-input form-control wedding-registry-form-input w-100" value="${pdict.currentDate}" placeholder=" ${Resource.msg('registry.placeholder.eventdate','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEventDateMissing">${Resource.msg('error.enter.eventdate','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-eventDate d-none" id="msgErrorEventDateInvalid">${Resource.msg('registry.error.eventdate.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+
+                                <p class="wedding-subtext">${Resource.msg('weddingRegistry.text.message','giftRegistry',null)}</p>
+
+                                <div class="wedding-registry-button-wrapper d-flex">
+                                    <button type="button" class="ckc-button ckc-button-primary-red wedding-registry-details-button w-100">${Resource.msg('registry.button.next','giftRegistry',null)}</button>
+                                </div>
+                            </form>
+
+                            <!-- STEP 2: Address (Non-Wedding) -->
+                            <form id="weddingRegistryAddressForm" class="wedding-registry-address-section registry-step d-none">
+                                <p class="registry-sub-heading">${Resource.msg('address.title.shipgifts','giftRegistry',null)}</p>
+                                <isinclude template="/product/giftRegistry/registryLocation" sf-toolkit="on" />
+                                
+                                <!-- Inline Address Fields -->
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" name="houseFlat" class="form-control registry-address-one wedding-registry-form-input w-100" placeholder="${Resource.msg('address.label.houseflat','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterHouseFlat">${Resource.msg('error.enter.houseflat','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-houseFlat d-none" id="msgErrorHouseFlatInvalid">${Resource.msg('registry.error.houseflat.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" name="apartmentRoadArea" class="form-control registry-address-two wedding-registry-form-input w-100" placeholder="${Resource.msg('address.label.roadarea','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterApartmentRoadArea">${Resource.msg('error.enter.apartmentroadarea','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-apartmentRoadArea d-none" id="msgErrorApartmentRoadAreaInvalid">${Resource.msg('registry.error.apartmentroadarea.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" name="pinCode" class="form-control registry-address-pincode wedding-registry-form-input w-100" placeholder="${Resource.msg('address.label.pincode','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterPincode">${Resource.msg('error.enter.pincode','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-pinCode d-none" id="msgErrorPincodeInvalid">${Resource.msg('registry.error.pincode.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" name="city" class="form-control registry-address-city wedding-registry-form-input w-100" placeholder="${Resource.msg('address.label.city','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterCity">${Resource.msg('error.enter.city','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-city d-none" id="msgErrorCityInvalid">${Resource.msg('registry.error.city.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+
+                                <div class="registry-next-button-wrapper d-flex flex-row-reverse">
+                                    <button type="button" class="btn ckc-button ckc-button-primary-red w-100 registry-address-next" data-create-url="${URLUtils.url('GiftRegistry-CreateRegistry')}">${Resource.msg('label.button.next','giftRegistry',null)}</button>
+                                    <button class="registry-address-button btn ckc-button cursor-pointer btn-prev-step" data-prev="weddingRegistryForm">${Resource.msg('registry.link.goback','giftRegistry',null)}</button>
+                                </div>
+                            </form>
+
+                            <!-- STEP 2: Wedding Specifics -->
+                            <form id="registeryOccasion" class="registry-occasion-wrapper registry-step scroll-bar d-none">
+                                <isinclude template="/product/giftRegistry/registryLocation" sf-toolkit="on" />
+                                <div class="registry-name-wrapper form-row">
+                                    <div class="form-group">
+                                        <input type="text" id="brideName" name="brideName" class="form-control wedding-registry-form-input w-100" placeholder="${Resource.msg('label.brideName', 'giftRegistry', null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorBrideNameMissing">${Resource.msg('error.enter','giftRegistry',null)} ${Resource.msg('label.brideName','giftRegistry',null)}.</div>
+                                        <div class="invalid-error-message invalid-brideName d-none" id="msgErrorBrideNameInvalid">${Resource.msg('registry.error.brideName.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="groomName" name="groomName" class="form-control wedding-registry-form-input w-100" placeholder="${Resource.msg('label.groomName', 'giftRegistry', null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorGroomNameMissing">${Resource.msg('error.enter','giftRegistry',null)} ${Resource.msg('label.groomName','giftRegistry',null)}.</div>
+                                        <div class="invalid-error-message invalid-groomName d-none" id="msgErrorGroomNameInvalid">${Resource.msg('registry.error.groomName.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+
+                                <div class="registry-familyname-wrapper form-group">
+                                    <input type="text" id="familyName" name="familyName" class="form-control wedding-registry-form-input w-100" placeholder="${Resource.msg('label.familyName', 'giftRegistry', null)}"/>
+                                    <div class="invalid-feedback input-error-message d-none" id="msgErrorFamilyNameMissing">${Resource.msg('error.enter','giftRegistry',null)} ${Resource.msg('label.familyName','giftRegistry',null)}.</div>
+                                    <div class="invalid-error-message invalid-familyName d-none" id="msgErrorFamilyNameInvalid">${Resource.msg('registry.error.familyName.invalid','giftRegistry',null)}</div>
+                                </div>
+
+                                <div class="registry-upload-wrapper form-group d-flex flex-column align-items-center">
+                                    <div class="small text-muted text-center">${Resource.msg('label.uploadFormatInfo','giftRegistry',null)}</div>
+                                    <button class="ckc-button ckc-button-secondary mt-2 choose-file-btn">${Resource.msg('label.chooseFile','giftRegistry',null)}</button>
+                                    <input type="file" id="photoUpload" class="uploadInput d-none" name="photo" multiple />
+                                    <div class="registry-uploaded-files d-none"></div>
+                                </div>
+                                <h6 class="mt-4 mb-3">${Resource.msg('label.shippingAddress','giftRegistry',null)}</h6>
+                                <input type="hidden" name="uploadedFileNames" id="uploadedFileNames" value=""/>
+
+                                <!-- Inline Address Fields (Repeated for Wedding Section) -->
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" name="houseFlat" class="form-control registry-address-one" placeholder="${Resource.msg('address.label.houseflat','giftRegistry',null)}" />
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterHouseFlat">${Resource.msg('error.enter.houseflat','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-houseFlat d-none" id="msgErrorHouseFlatInvalid">${Resource.msg('registry.error.houseflat.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" name="apartmentRoadArea" class="form-control registry-address-two" placeholder="${Resource.msg('address.label.roadarea','giftRegistry',null)}" />
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterApartmentRoadArea">${Resource.msg('error.enter.apartmentroadarea','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-apartmentRoadArea d-none" id="msgErrorApartmentRoadAreaInvalid">${Resource.msg('registry.error.apartmentroadarea.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <input type="text" name="pinCode" class="form-control registry-address-pincode" placeholder="${Resource.msg('address.label.pincode','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterPincode">${Resource.msg('error.enter.pincode','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-pinCode d-none" id="msgErrorPincodeInvalid">${Resource.msg('registry.error.pincode.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" name="city" class="form-control registry-address-city" placeholder="${Resource.msg('address.label.city','giftRegistry',null)}"/>
+                                        <div class="invalid-feedback input-error-message d-none" id="msgErrorEnterCity">${Resource.msg('error.enter.city','giftRegistry',null)}</div>
+                                        <div class="invalid-error-message invalid-city d-none" id="msgErrorCityInvalid">${Resource.msg('registry.error.city.invalid','giftRegistry',null)}</div>
+                                    </div>
+                                </div>
+
+                                <div class="registry-next-wrapper mt-3 mb-3">
+                                    <button class="btn btn-danger w-100 registry-address-next" data-create-url="${URLUtils.url('GiftRegistry-CreateRegistry')}">${Resource.msg('label.button.next','giftRegistry',null)}</button>
+                                </div>
+                                <p type="button" class="registry-settings-button d-block mt-2 btn-prev-step" data-prev="weddingRegistryForm">${Resource.msg('registry.link.goback','giftRegistry',null)}</p>
+                            </form>
+
+                            <!-- STEP 3: Settings -->
+                            <form id="registerySeetingSection" class="registry-settings-section registry-step d-none">
+                                <p class="registry-sub-heading">${Resource.msg('registry.settings.title', 'giftRegistry', null)}</p>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-input-label">${Resource.msg('registry.settings.visibility.label', 'giftRegistry', null)}</label>
+                                        <!-- Custom Dropdown: Visibility -->
+                                        <div class="custom-drop-down-section registry-visibility" data-input-id="registryVisibilityInput">
+                                            <div class="custom-drop-down" role="button" aria-haspopup="listbox">
+                                                <span class="selected-value active">${Site.current.preferences.custom.registryVisibility[0]}</span>
+                                                <svg class="down-arrow"><use xlink:href="#dropdown-arrow"></use></svg>
+                                            </div>
+                                            <div class="custom-option-values" style="display:none;">
+                                                <ul class="custom-options" role="listbox">
+                                                    <isif condition="${!empty(Site.current.preferences.custom.registryVisibility)}">
+                                                        <isloop items="${Site.current.preferences.custom.registryVisibility}" var="vis" status="loopstatus">
+                                                            <li class="custom-option-value ${loopstatus.count == 1 ? 'selected' : ''}" data-value="${vis}">${vis}</li>
+                                                        </isloop>
+                                                    </isif>
+                                                </ul>
+                                            </div>
+                                            <input type="hidden" id="registryVisibilityInput" name="visibility" value="${Site.current.preferences.custom.registryVisibility[0]}"/>
+                                        </div>
+
+                                        <!-- Invite Section (Hidden by default) -->
+                                        <div id="registryInviteSection" class="d-none mt-3">
+                                            <label class="form-input-label">${Resource.msg('registry.invite.label', 'giftRegistry', 'Add an Email ID/Mobile Number to Invite')}</label>
+                                            <div class="form-group">
+                                                <input type="text" id="inviteInput" class="form-control" placeholder="${Resource.msg('registry.invite.placeholder', 'giftRegistry', 'Enter Email or Mobile Number')}" />
+                                                <small class="form-text text-muted">*You can invite upto 10 invitees</small>
+                                            </div>
+                                            <button type="button" id="btnAddInvite" class="btn btn-outline-dark w-100 mb-2">INVITE</button>
+                                            
+                                            <div id="invitedListContainer" class="mt-2">
+                                                <!-- Added invites will appear here -->
+                                            </div>
+                                            <input type="hidden" id="invitedList" name="invitedList" value="[]" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="know-more-about-registry">
+                                    <p class="know-more-setting-registry">registry-settings-section registry-step</p>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="creatingForSomeoneElse" />
+                                    <label class="form-check-label" for="creatingForSomeoneElse">${Resource.msg('registry.optional.creating.for', 'giftRegistry', null)}</label>
+                                </div>
+
+                                <div id="someoneElseFields" class="d-none">
+                                    <div class="form-row">
+                                        <div class="form-group col-md-6">
+                                            <label>${Resource.msg('registry.optional.enter.name', 'giftRegistry', null)}</label>
+                                            <input type="text" id="creatorName" class="form-control">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label>${Resource.msg('registry.optional.relationship', 'giftRegistry', null)}</label>
+                                            <!-- Custom Dropdown: Relationship -->
+                                            <div class="custom-drop-down-section" data-input-id="registryRelationshipInput">
+                                                <div class="custom-drop-down" role="button" aria-haspopup="listbox">
+                                                    <span class="selected-value">${Resource.msg('registry.optional.relationship', 'giftRegistry', null)}</span>
+                                                    <svg class="down-arrow"><use xlink:href="#dropdown-arrow"></use></svg>
+                                                </div>
+                                                <div class="custom-option-values" style="display:none;">
+                                                    <ul class="custom-options" role="listbox">
+                                                        <isif condition="${!empty(Site.current.preferences.custom.registryRelationship)}">
+                                                            <isloop items="${Site.current.preferences.custom.registryRelationship}" var="rel">
+                                                                <li class="custom-option-value" data-value="${rel}">${rel}</li>
+                                                            </isloop>
+                                                        </isif>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" id="registryRelationshipInput" name="relationship" value=""/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-check mb-4 mt-3">
+                                    <input class="form-check-input" type="checkbox" id="optInUpdates" />
+                                    <label class="form-check-label" for="optInUpdates">${Resource.msg('registry.settings.optin', 'giftRegistry', null)}</label>
+                                </div>
+
+                                <div class="wedding-registry-button-wrapper flex-row-reverse d-flex">
+                                    <button type="button" class="btn ckc-button ckc-button-primary-red w-100 registry-settings-submit" data-url="${URLUtils.https('GiftRegistry-Save')}">ADD PRODUCTS</button>
+                                    <button class="registry-settings-back-button cursor-pointer btn-prev-step" data-prev="weddingRegistryForm">${Resource.msg('registry.link.goback', 'giftRegistry', null)}</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="selectedLocation" value=""/>
+    <isinclude template="/forms/tryAtHomeForm" sf-toolkit="on" />
+    <isinclude template="/product/giftRegistry/registryMapModal" sf-toolkit="on" />
+</div>
+<div class="modal address-modal-container p-0" id="addressModal" data-backdrop="true" data-keyboard="true"
+        aria-modal="true">
+</div>
+<isinclude template="/common/layout/svgicons/commonCheckoutIcons" sf-toolkit="on" />

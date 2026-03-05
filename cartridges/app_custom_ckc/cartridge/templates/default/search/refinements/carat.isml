@@ -1,0 +1,27 @@
+<div id="carat-slider" class="carat-slider w-100">
+    <div class="carat-filter-container d-flex align-items-center justify-content-between">
+
+        <div class="carat-min-container">
+            <div class="carat-input-fields d-flex align-items-center">
+                <input type="text" class="carat-input carat-input-min w-100"
+                    value="${pdict.params.cmin ? pdict.params.cmin : '0.00'}" />
+            </div>
+        </div>
+
+        <span class="text-label">${Resource.msg('text.to', 'search', null)}</span>
+
+        <div class="carat-max-container">
+            <div class="carat-input-fields d-flex align-items-center">
+                <input type="text" class="carat-input carat-input-max w-100"
+                    value="${pdict.params.cmax ? pdict.params.cmax : '10.00'}" />
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carat-filter-btn d-none"></button>
+
+    <input type="text" class="carat-range-slider js-carat-range-slider d-none" name="carat-range"
+        data-from="${pdict.params.cmin ? pdict.params.cmin : 0}" data-to="${pdict.params.cmax ? pdict.params.cmax : 10}"
+        data-min="0" data-max="10" />
+</div>

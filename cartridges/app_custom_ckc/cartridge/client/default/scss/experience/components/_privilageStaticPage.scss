@@ -1,0 +1,249 @@
+.privilage-below-banner-section {
+    background-color: $ckc-grey-48;
+
+    @include media-breakpoint-up(lg) {
+        width: 100%;
+        padding: rem(60) rem(62);
+        gap: rem(72);
+    }
+
+    .privilage-text-block {
+        width: rem(362);
+        margin-top: rem(16);
+
+        @include media-breakpoint-up(lg) {
+            width: rem(956);
+            margin-top: rem(60);
+        }
+
+        .heading {
+            font-size: rem(16);
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            line-height: rem(22);
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(44);
+                line-height: rem(62);
+            }
+        }
+
+        .description {
+            color: $ckc-black-1;
+            font-size: rem(12);
+            line-height: rem(16.8);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            padding: rem(0) rem(8);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(28);
+            }
+        }
+    }
+
+    .privilage-image-block {
+        picture,
+        img {
+            width: rem(375);
+            height: rem(300);
+
+            @include media-breakpoint-up(lg) {
+                width: rem(1320);
+                height: rem(620);
+            }
+        }
+    }
+
+    .privilage-items-container {
+        width: 100%;
+        height: rem(194);
+
+        @include media-breakpoint-up(lg) {
+            width: rem(1298);
+            height: rem(376);
+            gap: rem(146);
+        }
+
+        .item-container {
+            width: rem(212);
+            height: rem(194);
+            gap: rem(84);
+            padding: rem(20) rem(0);
+
+            @include media-breakpoint-up(lg) {
+                width: rem(336);
+                height: rem(370);
+                padding: rem(20) rem(0);
+            }
+
+            .item {
+                width: rem(126);
+                height: rem(136);
+                gap: rem(30);
+                background-color: transparent;
+
+                @include media-breakpoint-up(lg) {
+                    width: rem(335);
+                    height: rem(370);
+                    padding-top: rem(20);
+                    padding-bottom: rem(20);
+                    gap: rem(84);
+                }
+
+                picture,
+                img {
+                    width: rem(64);
+                    height: rem(76);
+                    object-fit: contain;
+                    background-color: transparent;
+
+                    @include media-breakpoint-up(lg) {
+                        width: rem(184);
+                        height: rem(220);
+                        object-fit: contain;
+                    }
+                }
+
+                .privilage-view-button {
+                    border: 1px solid #000;
+                    background: transparent;
+                    text-transform: uppercase;
+                    font-size: rem(12);
+                    letter-spacing: rem(2);
+                    transition: all 0.3s ease;
+                    width: rem(126);
+                    height: rem(34);
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+
+                    @include media-breakpoint-up(lg) {
+                        width: rem(262);
+                        height: rem(46);
+                        font-size: rem(18);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.privilage-bottom-section {
+    width: 100%;
+    height: rem(492);
+    padding: rem(50) rem(18);
+    gap: rem(2);
+    background-color: $ckc-black-1;
+
+    @include media-breakpoint-up(lg) {
+        width: 100%;
+        height: rem(942);
+        gap: rem(72);
+        padding: rem(60) rem(60) rem(80) rem(60);
+    }
+
+    .privilage-bottom-text-block {
+        width: rem(340);
+        gap: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            width: rem(956);
+            gap: rem(18);
+        }
+
+        .heading {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(26);
+            text-transform: uppercase;
+            color: $ckc-white-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(44);
+                line-height: rem(70);
+            }
+        }
+
+        .description {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            color: $ckc-white-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(28);
+            }
+        }
+    }
+
+    .privilage-bottom-image-block {
+        picture,
+        img {
+            width: rem(264);
+            height: rem(210);
+
+            @include media-breakpoint-up(lg) {
+                width: rem(736);
+                height: rem(586);
+            }
+        }
+    }
+}
+
+.privilage-slick-carousel-container {
+    width: 100%;
+    height: rem(346);
+    margin: 0;
+
+    @include media-breakpoint-up(lg) {
+        width: rem(1380);
+        height: rem(624);
+        margin: rem(72) rem(34);
+    }
+
+    .privilage-slick {
+        .item {
+            width: rem(324);
+            height: rem(346);
+            padding-right: rem(20);
+            gap: rem(20);
+
+            @include media-breakpoint-up(lg) {
+                width: rem(520);
+                height: rem(624);
+                padding-right: rem(20);
+                gap: rem(20);
+            }
+
+            picture,
+            img {
+                width: 100%;
+                height: rem(300);
+
+                @include media-breakpoint-up(lg) {
+                    width: 100%;
+                    height: rem(566);
+                }
+            }
+
+            .item-text {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                text-transform: uppercase;
+                font-size: rem(16);
+                line-height: rem(25.5);
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(38);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,601 @@
+<div class="title-sectionappoinments">
+    <p class="title-message m-0">${Resource.msg('label-my-open-appointments', 'common', null)}</p>
+    <p class="subtitle-message m-0">${Resource.msg('label-my-open-appointments-subtitle', 'common', null)}</p>
+</div>
+
+<input type="hidden" class="js-appointment-filter-url" value="${URLUtils.url('Account-FilterAppointmentsByService')}" />
+
+<div class="myapponintment-parent">
+    <div class="appointment-filter-page justify-content-end w-100 ${pdict.appointments && pdict.appointments.length > 0 ? 'd-flex' : 'd-none'}">
+        <div class="custom-drop-down-section">
+            <div class="custom-drop-down">
+                <span class="selected-value pick-selected-value" id="appointmentslots"
+                    data-alttext="${Resource.msg('label-appointment-choose', 'common', null)}">
+                    ${Resource.msg('label-appointment-choose', 'common', null)}
+                </span>
+
+                <svg class="down-arrow">
+                    <use xlink:href="#dropdown-arrow"></use>
+                </svg>
+            </div>
+
+            <div class="custom-option-values " style="display: none;">
+                <div class="pickup-slot-scroll scroll-bar">
+                    <ul class="custom-options d-flex flex-column" id="appointment-slot-values">
+                        <isif condition="${pdict.uniqueServiceNames && pdict.uniqueServiceNames.length > 0}">
+                            <li class="custom-option-value" data-value="">${Resource.msg('label-appointment-choose', 'common', null)}</li>
+
+                            <isloop items="${pdict.uniqueServiceNames}" var="serviceName" status="serviceStatus">
+                                <li class="custom-option-value" data-value="${serviceName}">
+                                    ${serviceName}
+                                </li>
+                            </isloop>
+                        </isif>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <isif condition="${pdict.appointments && pdict.appointments.length > 0}">
+        <div class="appointment-list">
+            <div class="my-appointments-page">
+                <isloop items="${pdict.appointments}" var="appointment" status="loopStatus">
+                    <isif condition="${appointment.paymentStatus === null}">
+                        <div class="appointment-card">
+                            <div class="appointment-header align-items-lg-center">
+                                <p class="appointment-title"><isprint value="${appointment.serviceName}" encoding="on" /></p>
+                                <div class="appointment-meta d-flex flex-wrap">
+                                    <span class="appointment-date">
+                                        <img src="${URLUtils.staticURL('/images/svgIcons/calendar.svg')}"
+                                            class="calendar-icon" alt=""><isprint value="${appointment.formattedAppointmentDate}" encoding="on" />
+                                    </span>
+                                    <span class="appointment-divider">|</span>
+                                    <span class="appointment-time">
+                                        <img src="${URLUtils.staticURL('/images/svgIcons/time-outlined.svg')}"
+                                            class="clock-icon" alt=""><isprint value="${appointment.appointmentStartTime}" encoding="on" /> -
+                                        <isprint value="${appointment.appointmentEndTime}" encoding="on" />
+                                    </span>
+                                    <isif condition="${!empty(appointment.showroomName)}">
+                                        <span class="appointment-divider">|</span>
+                                        <span class="appointment-location">
+                                            <img src="${URLUtils.staticURL('/images/svgIcons/geo-location-outline.svg')}"
+                                                class="location-icon" alt=""> <isprint value="${appointment.showroomName}" encoding="on" />
+                                        </span>
+                                    </isif>
+                                    
+                                </div>
+                            </div>
+                            <input type="hidden" name="selectedstore" id="selectedstore"
+                                value="${appointment.storeId}" data-storename="${appointment.storeName}" />
+
+                            <div class="appointment-details">
+                                <div class="customer-details">
+                                    <div class="detail-section">
+                                        <p class="detail-title">${Resource.msg('label-customer-details', 'common', null)}</p>
+                                        <p class="detail-name"><isprint value="${appointment.title}" encoding="off" /> <isprint value="${appointment.customerName}" encoding="on" /></p>
+                                        <p class="detail-contact m-0"><isprint value="${appointment.customerPhone}" encoding="on" /></p>
+                                        <p class="detail-name"><isprint value="${appointment.emailId}" encoding="on" /></p>
+                                    </div>
+                                </div>
+                                <isif condition="${appointment.customServiceName === (pdict.ServiceNameConfig && pdict.ServiceNameConfig.pickupServiceName ? pdict.ServiceNameConfig.pickupServiceName :'PickandDrop')}">
+                                    <isif condition="${appointment.pickupstreet}">
+                                        <div class="picklocation-details">
+                                            <p class="detail-title">${Resource.msg('label-pickup-location-title', 'common', null)}</p>
+                                            <p class="detail-address m-0">
+                                                <isprint value="${appointment.pickupstreet}" encoding="on" /><isif condition="${appointment.pickupcity}">,
+                                                    <isprint value="${appointment.pickupcity}" encoding="on" /></isif>
+                                                <isif condition="${appointment.pickupstate}">
+                                                    <br/><isprint value="${appointment.pickupstate}" encoding="on" /></isif>
+                                                <isif condition="${appointment.pickuppinCode}"> -
+                                                    <isprint value="${appointment.pickuppinCode}" encoding="on" /></isif>
+                                            </p>
+                                            <isif condition="${appointment.dropstreet}">
+                                                <p class="detail-title drop-space">${Resource.msg('label-drop-location-title', 'common', null)}</p>
+                                                <p class="detail-address m-0"><isprint value="${appointment.dropstreet}" encoding="on" /></p>
+                                            </isif>
+                                        </div>
+                                    </isif>
+                                </isif>
+                                <isif condition="${appointment.customServiceName === (pdict.ServiceNameConfig && pdict.ServiceNameConfig.vintageServiceName ? pdict.ServiceNameConfig.vintageServiceName : 'VintageCar')}">
+                                <div class="picklocation-details">
+                                        <p class="detail-title">${Resource.msg('label-pickup-location-title', 'common', null)}</p>
+                                        <p class="detail-address m-0">
+                                            <isprint value="${appointment.homeStreet}" encoding="on" /><isif condition="${appointment.homeCity}">,
+                                                <isprint value="${appointment.homeCity}" encoding="on" /></isif>
+                                            <isif condition="${appointment.homeState}">
+                                                <br/><isprint value="${appointment.homeState}" encoding="on" /></isif>
+                                            <isif condition="${appointment.homePostalCode}"> -
+                                                <isprint value="${appointment.homePostalCode}" encoding="on" /></isif>
+                                        </p>
+                                    </div>
+                                </isif>
+                                <isif condition="${appointment.customServiceName === (pdict.ServiceNameConfig && pdict.ServiceNameConfig.JewelleryValuation ? pdict.ServiceNameConfig.JewelleryValuation :'JewelleryValuation')}">
+                                    <div class="picklocation-details">
+                                        <span class="detail-title">${Resource.msg('label-valuation-purpose', 'common', null)}</span><span class="detail-address"><isprint value="${appointment.valuationPurpose}" encoding="on" /></span>
+                                    </div>
+                                </isif>
+                            </div>
+
+                            <div class="appointment-infodetails">
+                                <div class="appointment-info d-flex flex-wrap">
+                                    <isif condition="${appointment.name}">
+                                        <div class="info-appionitem">
+                                            <span class="info-label">${Resource.msg('label-appointment-id', 'common', null)}</span>
+                                            <span class="info-value appointment-id"><isprint value="${appointment.name}" encoding="on" /></span>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${appointment.status}">
+                                        <div class="info-statusitem">
+                                            <span class="info-label">${Resource.msg('label-appointment-status', 'common', null)}</span>
+                                        <isif condition="${appointment.status === 'Cancelled'}">
+                                            <span class="info-value cancelled">
+                                                <img src="${URLUtils.staticURL('/images/svgIcons/cancel-circle-outline.svg')}"
+                                                    class="close-icon" alt=""> <isprint value="${appointment.status}" encoding="on" />
+                                            </span>
+                                        <iselse/>
+                                            <span class="info-value status-confirmed">
+                                                <img src="${URLUtils.staticURL('/images/svgIcons/tick-circle-outline.svg')}"
+                                                    class="check-icon" alt=""> <isprint value="${appointment.status}" encoding="on" />
+                                            </span>
+                                        </isif>
+                                        </div>
+                                    </isif>
+                                        <div class="info-paymentitem">
+                                            <span class="info-label">${Resource.msg('label-appointment-payment', 'common', null)}</span>
+                                        <isif
+                                            condition="${appointment.paymentStatus && appointment.paymentStatus === 'paid'}">
+                                            <span class="info-value payment-paid">
+                                                ${Resource.msg('label.payment.status.paid', 'common', null)}<isif condition="${appointment.paymentAmount}">: ₹
+                                                    <isprint value="${appointment.paymentAmount}" encoding="on" /></isif>
+                                            </span>
+                                        <iselse/>
+                                            <span class="info-value payment-unpaid">${Resource.msg('label.offline', 'common', null)}</span>
+                                        </isif>
+                                        </div>
+                                    <isif condition="${appointment.appointmentMode}">
+                                        <div class="info-typeitem">
+                                            <span class="info-label">${Resource.msg('label-appointment-type', 'common', null)}</span>
+                                            <span class="info-value">
+                                                <isprint value="${appointment.appointmentMode}" encoding="on" /></span>
+                                        </div>
+                                    </isif>
+                                </div>
+                            </div>
+
+                            <div class="appointment-footer">
+                                <isif condition="${appointment.serviceName === 'Astro' && empty(appointment.showroomName)}">
+                                    <div class="footer-info">
+                                        <p class="footer-text">${Resource.msg('label-session-link-info', 'common', null)}</p>
+                                    </div>
+                                </isif>
+                                <div class="footer-actions ${!appointment.isActionEnabled && appointment.isActionEnabled === false ? 'd-none' : ''}">
+                                    <isif condition="${appointment.status != 'Cancelled' && !appointment.isPastAppointment}">
+                                        <button class="btn-edit btn-edit-appointment"
+                                            data-appointmentid="${appointment.name}"
+                                            data-appointment-name="${appointment.serviceName}"
+                                            data-appointment-date="${appointment.formattedAppointmentDate}"
+                                            data-appointment-start="${appointment.appointmentStartTime}"
+                                            data-appointment-end="${appointment.appointmentEndTime}"
+                                            data-location="${appointment.showroomName}" \
+                                            data-customer-phone="${appointment.customerPhone}"
+                                            data-customer-email="${pdict.customerEmail}"
+                                            data-servicetype="${appointment.astroType}"
+                                            data-customservice="${appointment.customServiceName}"
+                                            data-astro-online-url="${URLUtils.url('TryAtShowRoom-AstroOnlineTimeSlots')}"
+                                            data-vintage-url="${URLUtils.url('TryAtShowRoom-GetAvailableSlots')}">
+                                            <img src="${URLUtils.staticURL('/images/svgIcons/edit.svg')}" class="edit-icon"
+                                                alt=""> ${Resource.msg('button.edit', 'common', null)}
+                                        </button>
+                                        <button class="btn-cancel cancel btn-cancel-appointment"
+                                            data-appointmentid="${appointment.name}" id="btn-cancelappointment"
+                                            data-servicetype="${appointment.astroType}"
+                                            data-customservice="${appointment.customServiceName}">
+                                            <img src="${URLUtils.staticURL('/images/svgIcons/tash.svg')}"
+                                                class="cancel-icon" alt=""> ${Resource.msg('button.cancel', 'common', null)}
+                                        </button>
+                                    <iselse/>
+                                    </isif>
+                                </div>
+                            </div>
+                        </div>
+                    <iselse/>
+                        <div class="my-appointments-paymentpage">
+                            <div class="appointment-card">
+                                <div class="appointment-header align-items-lg-center">
+                                    <p class="appointment-title"><isprint value="${appointment.serviceName}" encoding="on" /></p>
+                                    <div class="appointment-meta d-flex flex-wrap">
+                                        <span class="appointment-date">
+                                            <img src="${URLUtils.staticURL('/images/svgIcons/calendar.svg')}"
+                                                class="calendar-icon" alt=""><isprint value="${appointment.formattedAppointmentDate}" encoding="on" />
+                                        </span>
+                                        <span class="appointment-divider">|</span>
+                                        <span class="appointment-time">
+                                            <img src="${URLUtils.staticURL('/images/svgIcons/time-outlined.svg')}"
+                                                class="clock-icon" alt=""><isprint value="${appointment.appointmentStartTime}" encoding="on" /> -
+                                            <isprint value="${appointment.appointmentEndTime}" encoding="on" />
+                                        </span>
+                                        <isif condition="${!empty(appointment.showroomName)}">
+                                            <span class="appointment-divider">|</span>
+                                            <span class="appointment-location">
+                                                <img src="${URLUtils.staticURL('/images/svgIcons/geo-location-outline.svg')}"
+                                                    class="location-icon" alt=""> <isprint value="${appointment.showroomName}" encoding="on" />
+                                            </span>
+                                        </isif>
+                                    </div>
+                                </div>
+
+                                <div class="appointmentpaid-details">
+                                    <div class="appointment-details w-100 ${appointment.customServiceName === 'AstralAppointment' ? 'astro-appointment-details' : ''}">
+                                        <div class="customer-details astro-customer-details">
+                                            <div class="detail-section astro-detail-section d-flex">
+                                                <div class="astro-detail-section-wrapper">
+                                                    <p class="paid-title"><isprint value="${appointment.title}" encoding="off" /> <isprint value="${appointment.customerName}" encoding="on" /></p>
+                                                    <p class="paid-title"><isprint value="${appointment.emailId}" encoding="on" /></p>
+                                                </div>
+                                                <isif condition="${appointment.areaofintrest}">
+                                                    <div class="paidlocation-details">
+                                                        <p class="area-title">
+                                                            ${Resource.msg('label-area-of-interests', 'common', null)}
+                                                        </p>
+                                                        <div class="category-list d-flex astro-category-list flex-wrap">
+                                                            <isloop items="${appointment.areaofintrest.split(',')}" var="item" status="interestStatus">
+                                                                <span class="category-item">
+                                                                    ${item}
+                                                                </span>
+                                                            </isloop>
+                                                        </div>
+                                                    </div>
+                                                </isif>
+                                            </div>
+                                        </div>
+                                        <isif condition="${appointment.customServiceName === 'EarPiercing&NosePiercing'}">
+                                         <isif condition="${appointment.piercingType || appointment.age}">
+                                                <div class="customer-details">
+                                                    <div class="detail-section">
+                                                        <p class="info-label label-space">${Resource.msg('label.piercing.type', 'common', null)}<span class="info-value"><isprint value="${appointment.piercingType}" encoding="on" /></span></p>
+                                                        <p class="info-label m-0">${Resource.msg('label.age', 'common', null)}<span class="info-value"><isprint value="${appointment.age}" encoding="on" /></span></p>
+                                                    </div>
+                                                </div>
+                                            </isif>
+                                        </isif>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="appointment-infodetails d-flex justify-content-lg-between flex-lg-row flex-column align-items-lg-center">
+                                    <div class="appointment-info d-flex flex-wrap w-100">
+                                        <isif condition="${appointment.name}">
+                                            <div class="info-appionitem">
+                                                <span class="info-label">${Resource.msg('label-appointment-id', 'common', null)}</span>
+                                                <span class="info-value appointment-id">
+                                                    <isprint value="${appointment.name}" encoding="on" /></span>
+                                            </div>
+                                        </isif>
+                                        <isif condition="${appointment.status}">
+                                            <div class="info-statusitem">
+                                                <span class="info-label">${Resource.msg('label-appointment-status', 'common', null)}</span>
+                                            <isif condition="${appointment.status === 'Cancelled'}">
+                                                <span class="info-value cancelled">
+                                                    <img src="${URLUtils.staticURL('/images/svgIcons/cancel-circle-outline.svg')}"
+                                                        class="close-icon" alt=""> <isprint value="${appointment.status}" encoding="on" />
+                                                </span>
+                                            <iselse/>
+                                                <span class="info-value status-confirmed">
+                                                    <img src="${URLUtils.staticURL('/images/svgIcons/tick-circle-outline.svg')}"
+                                                        class="check-icon" alt=""> <isprint value="${appointment.status}" encoding="on" />
+                                                </span>
+                                            </isif>
+                                            </div>
+                                        </isif>
+                                        <isif condition="${appointment.paymentStatus}">
+                                            <div class="info-paymentitem">
+                                                <span class="info-label">${Resource.msg('label-appointment-payment', 'common', null)}</span>
+                                            <isif
+                                                condition="${appointment.paymentStatus && appointment.paymentStatus.toLowerCase() === 'paid'}">
+                                                <span class="info-value payment-paid">
+                                                    ${Resource.msg('label.payment.status.paid', 'common', null)}<isif condition="${appointment.AmountPaid}">${Resource.msg('label-currency-symbol', 'common', null)}<isprint value="${appointment.AmountPaid}" encoding="on" /></isif>
+                                                </span>
+                                            <iselse/>
+                                                <span class="info-value payment-unpaid">
+                                                    <img src="${URLUtils.staticURL('/images/svgIcons/cancel-circle-outline.svg')}"
+                                                        class="close-icon" alt="">${Resource.msg('label.payment.status.unpaid', 'common', null)}
+                                                </span>
+                                            </isif>
+                                            </div>
+                                        </isif>
+                                        <isif condition="${appointment.astroType}">
+                                            <div class="info-typeitem">
+                                                <span class="info-label">${Resource.msg('label.mode', 'common', 'Mode')}:</span>
+                                                <span class="info-value astro-type">
+                                                    <isprint value="${appointment.astroType}" encoding="on" /></span>
+                                            </div>
+                                        </isif>
+                                         <isif condition="${appointment.paymentStatus && appointment.paymentStatus.toLowerCase() === 'paid'}">
+                                            <div class="in-voice d-flex align-items-center order-invoice-link justify-content-end">
+                                                <button type="button" class="order-invoice-link past-txn-bill-download-btn btn invoice-dw-btn ckc-button download-inline"
+                                                    data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                                                    data-ordersummary-id="${order.id}"
+                                                    data-order-number="${appointment.orderId}"
+                                                    data-bill-id="${appointment.invoiceNumber}"
+                                                    data-product-id="${invoiceOption.sfccProductId}">
+                                                    ${Resource.msg('label.download.invoice', 'account', null)}
+                                                </button>
+                                            </div>
+                                        </isif>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="selectedstore" id="selectedstore"
+                                    value="${appointment.storeId}" data-storename="${appointment.storeName}" />
+
+                                <div class="appointment-footer">
+                                    <isif condition="${appointment.astroType === 'Online'}">
+                                        <div class="footer-info">
+                                            <div class="session-link-wrapper">${Resource.msg('label.session.link', 'common', null)} <a class="session-link-url" href="www.astralappointment.zoom.com">${Resource.msg('label.session.link.url', 'common', null)}</a></div>
+                                            <p class="footer-text">${Resource.msg('label-session-link-info', 'common', null)}</p>
+                                        </div>
+                                    <iselseif condition="${appointment.astroType === 'Offline' || appointment.astroType === 'Astrologer'}">
+                                        <div class="footer-info">
+                                            <div class="session-link-wrapper">${Resource.msg('label.note', 'common', null)}</div>
+                                            <p class="footer-text">${Resource.msg('label.horoscope.required', 'common', null)}</p>
+                                        </div>
+                                    </isif>
+                                    <div class="footer-actions ${!appointment.isActionEnabled && appointment.isActionEnabled === false ? 'd-none' : ''}">
+                                        <isif condition="${appointment.status != 'Cancelled' && !appointment.isPastAppointment}">
+                                            <button class="btn-edit btn-edit-appointment"
+                                                data-appointment-id="${appointment.name}"
+                                                data-appointment-name="${appointment.serviceName}"
+                                                data-appointment-date="${appointment.formattedAppointmentDate}"
+                                                data-appointment-start="${appointment.appointmentStartTime}"
+                                                data-appointment-end="${appointment.appointmentEndTime}"
+                                                data-location="${appointment.showroomName}"
+                                                data-customer-phone="${appointment.customerPhone}"
+                                                data-customer-email="${pdict.customerEmail}"
+                                                data-servicetype="${appointment.astroType}"
+                                                data-customservice="${appointment.customServiceName}"
+                                                data-astro-online-url="${URLUtils.url('TryAtShowRoom-AstroOnlineTimeSlots')}"
+                                                data-vintage-url="${URLUtils.url('TryAtShowRoom-GetAvailableSlots')}">
+                                                <img src="${URLUtils.staticURL('/images/svgIcons/edit.svg')}"
+                                                    class="edit-icon" alt="">${Resource.msg('button.edit', 'common', null)}
+                                            </button>
+                                            <button class="btn-cancel cancel btn-cancel-paymentappointment"
+                                                data-appointmentid="${appointment.name}"
+                                                data-orderId="${appointment.orderId}"
+                                                data-servicetype="${appointment.astroType}"
+                                                data-customservice="${appointment.customServiceName}">
+                                                <img src="${URLUtils.staticURL('/images/svgIcons/tash.svg')}"
+                                                    class="cancel-icon" alt=""> ${Resource.msg('button.cancel', 'common', null)}
+                                            </button>
+                                        </isif>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+        </div>
+    <iselse/>
+        <isif condition="${!pdict.appointmentsError}">
+            <p class="no-appointments-found">${Resource.msg('label.no.appointments.found', 'common', null)}</p>
+        </isif>
+    </isif>
+</div>
+
+<!-- Edit Appointment Modal -->
+<div class="modal fade appointment-modal" id="editAppointmentModal" tabindex="-1" role="dialog"
+    aria-labelledby="editAppointmentTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="modal-title d-lg-none" id="editAppointmentTitle">${Resource.msg('label-edit-appointment', 'common', null)}</p>
+                </div>
+                <div>
+                    <img class="close-icon" src="${URLUtils.staticURL('/images/svgIcons/close.svg')}" alt="Close">
+                </div>
+            </div>
+            <div class="modal-body scroll-bar">
+                <p class="modal-title d-lg-block d-none" id="editAppointmentTitle">${Resource.msg('label-edit-appointment', 'common', null)}</p>
+                <p class="modal-subtitle">${Resource.msg('label-edit-appointment-subtitle', 'common', null)}</p>
+                <input type="hidden" name="rescheduleroute" id="rescheduleroute"
+                    value="${URLUtils.url('AppointmentAPI-Reschedule')}">
+                <form class="w-10">
+                    <div class="form-group  appointment-details">
+                        <label class="appointment-name m-0" id="edit-appointment-title">${Resource.msg('label-appointment-name', 'common', null)}</label>
+                    </div>
+                    <div class="form-group store-section m-0">
+                        <div class="custom-drop-down-section w-100">
+                            <div class="custom-drop-down d-flex">
+                                <span class="selected-value store-selected-value" id="appointmentslotid"></span>
+                                <svg class="down-arrow sort-down">
+                                    <use xlink:href="#dropdown-arrow-login"></use>
+                                </svg>
+                            </div>
+
+                            <div class="custom-option-values m-0">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.sortedStores}" var="store" status="loopstatus">
+                                        <li class="custom-option-value selected-store-option"
+                                            data-code="${store.storeData.ID}" data-name="${store.storeData.name}" >${store.storeData.name}</li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="invalid-feedback"></div>
+                    </div>
+
+                    <div class="customer-details-section appointment-form">
+                        <div class="form-group datepicker-container position-relative d-flex flex-wrap">
+                            <div class="datepicker-container-wrapper d-flex w-100">
+                                <input type="text" class="form-control appointment-date-input" id="ckc-appointment-date"
+                                    data-miss="${Resource.msg('label.error.missing.date', 'common', null)}"
+                                    placeholder="DD/MM/YYYY">
+                                <div class="input-icon position-absolute">
+                                    <img class="calendar-icon" src="${URLUtils.staticURL('/images/svgIcons/calendar.svg')}"
+                                        alt="Calendar">
+                                </div>
+                            </div>
+                            <div class="invalid-feedback invalid-appointment-date d-block m-0"></div>
+                        </div>
+
+                        <div class="form-group position-relative d-flex">
+                            <div class="custom-drop-down-section w-100 slot-time-dropdown">
+                                <div class="custom-drop-down d-flex m-0" id="edit-appointment-time"
+                                    data-url="${URLUtils.url('TryAtShowRoom-GetTimeSlots')}">
+                                    <span class="selected-value slot-selected-value appointment-time-input timeslot-selected-value" data-slot="" data-alttext="${Resource.msg('label-pickup-choose', 'common', null)}"></span>
+                                    <svg class="down-arrow sort-down">
+                                        <use xlink:href="#dropdown-arrow-login"></use>
+                                    </svg>
+                                </div>
+
+                                <div class="custom-option-values m-0">
+                                    <ul class="custom-options scroll-bar pickup-slot-scroll"
+                                        id="editAppointmentTimeSlots">
+                                        <!-- Dynamic Slot Values -->
+                                    </ul>
+                                </div>
+                                <div class="invalid-feedback d-block">
+                                    <p class="select-date-picker error-messages d-none">
+                                        ${Resource.msg('label.error.missing.datepicker', 'common', null)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn custombtn ckc-button-secondary ckc-button btn-go-back m-0">${Resource.msg('label-go-back', 'common', null)}</button>
+                <button type="button" class="btn custombtn ckc-button-primary-red ckc-button m-0"
+                    id="confirm-appointment">${Resource.msg('button-confirm', 'common', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Appointment Modal -->
+<div class="modal fade appointment-modal" id="cancelAppointmentModal" tabindex="-1" role="dialog"
+    aria-labelledby="cancelAppointmentTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="modal-title d-lg-none" id="cancelAppointmentTitle">${Resource.msg('label-cancel-appointment', 'common', null)}</p>
+                </div>
+                <div>
+                    <img class="close-icon" src="${URLUtils.staticURL('/images/svgIcons/close.svg')}" alt="Close">
+                </div>
+            </div>
+            <div class="modal-body scroll-bar">
+                <p class="modal-title d-lg-block d-none" id="cancelAppointmentTitle">${Resource.msg('label-cancel-appointment', 'common', null)}</p>
+                <p class="modal-subtitle">${Resource.msg('label-cancel-appointment-subtitle', 'common', null)}</p>
+
+                <div class="appointment-summary">
+                    <div class="summary-item">
+                        <label class="appointment-name summary-label m-0" id="cancel-appointment-title">${Resource.msg('label-appointment-name', 'common', null)}</label>
+                    </div>
+
+                    <div class="summary-item d-flex align-items-center">
+                        <img class="summary-icon" src="${URLUtils.staticURL('/images/svgIcons/calendar.svg')}"
+                            alt="Calendar">
+                        <div class="summary-text" id="cancel-appointment-date"></div>
+                    </div>
+
+                    <div class="summary-item d-flex align-items-center">
+                        <img class="summary-icon" src="${URLUtils.staticURL('/images/svgIcons/time-outlined.svg')}"
+                            alt="Time">
+                        <div class="summary-text" id="cancel-appointment-time"></div>
+                    </div>
+
+                    <div class="summary-item d-flex align-items-center m-0" id="location-default">
+                        <img class="summary-icon"
+                            src="${URLUtils.staticURL('/images/svgIcons/geo-location-outline.svg')}" alt="Location">
+                        <div class="summary-text" id="cancel-appointment-location"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn custombtn ckc-button-secondary ckc-button btn-go-back-cancel">${Resource.msg('label-go-back', 'common', null)}</button>
+                <button type="button"
+                    class="btn custombtn ckc-button-primary-red ckc-button btn-confirm-cancel">${Resource.msg('button.cancel', 'common', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- payment cancel modal -->
+<div class="modal fade appointment-modal" id="paymentcancelAppointmentModal" tabindex="-1" role="dialog"
+    aria-labelledby="cancelAppointmentTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center justify-content-between">
+                <div>
+                    <p class="modal-title d-lg-none" id="cancelAppointmentTitle">${Resource.msg('label-cancel-appointment', 'common', null)}</p>
+                </div>
+                <div>
+                    <img class="close-icon" src="${URLUtils.staticURL('/images/svgIcons/close.svg')}" alt="Close">
+                </div>
+            </div>
+            <div class="modal-body scroll-bar">
+                <p class="modal-title d-lg-block d-none" id="cancelAppointmentTitle">${Resource.msg('label-cancel-appointment', 'common', null)}</p>
+                <p class="modal-subtitle">${Resource.msg('label-cancel-appointment-subtitle', 'common', null)}</p>
+
+                <div class="appointment-summary">
+                    <div class="summary-item">
+                        <label class="appointment-name summary-label m-0" id="cancel-appointment-title">${Resource.msg('label-appointment-name', 'common', null)}</label>
+                    </div>
+
+                    <div class="summary-item d-flex align-items-center">
+                        <img class="summary-icon" src="${URLUtils.staticURL('/images/svgIcons/calendar.svg')}"
+                            alt="Calendar">
+                        <div class="summary-text" id="cancel-appointment-date"></div>
+                    </div>
+
+                    <div class="summary-item d-flex align-items-center">
+                        <img class="summary-icon" src="${URLUtils.staticURL('/images/svgIcons/time-outlined.svg')}"
+                            alt="Time">
+                        <div class="summary-text" id="cancel-appointment-time"></div>
+                    </div>
+
+                    <div class="summary-item d-flex align-items-center m-0">
+                        <img class="summary-icon"
+                            src="${URLUtils.staticURL('/images/svgIcons/geo-location-outline.svg')}" alt="Location">
+                        <div class="summary-text" id="cancel-appointment-location"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn custombtn ckc-button-secondary ckc-button btn-go-back-cancel">${Resource.msg('button.go.back', 'common', null)}</button>
+                <button type="button"
+                    class="btn custombtn ckc-button-primary-red ckc-button payment-cancelbtn">${Resource.msg('button.cancel', 'common', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Appointment Status Modal -->
+<div class="modal fade appointment-status-modal p-0" id="appointmentStatusModal" tabindex="-1" role="dialog"
+    aria-labelledby="appointmentStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <button type="button" class="close-icon" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="modal-body text-center p-0">
+                <p class="status-title"></p>
+                <p class="status-message m-0"></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="paymentcancelmodel" id="paymentCancelModel"></div>
+<input type="hidden" name="cancelmodalurl" value="${URLUtils.url('Account-Cancelappointment')}" id="cancelmodalurl" />
+<isinclude template="account/appointmentcancelappointment" sf-toolkit="on" />
+<input type="hidden" name="cancelappointment" id="cancelroute" value="${URLUtils.url('AppointmentAPI-Cancel')}" />
+<input type="hidden" name="holidays" value="${pdict.holidays}" id="commonandstoreHolidays" />
+<input type="hidden" name="appointmentcancel" id="appointmentcancel" value="${Resource.msg('label.appointment.title', 'common', null)}">
+<input type="hidden" name="appointmentRescheduledError" id="appointmentRescheduledError" value="${Resource.msg('label.appointment.error', 'common', null)}">
+<input type="hidden" name="appointmentrescheduled" id="appointmentrescheduled" value="${Resource.msg('label.appointment.rescheduled', 'common', null)}">
+<input type="hidden" name="appointmentreschedulefailed" id="appointmentreschedulefailed" value="${Resource.msg('label.appointment.reschedule.failed', 'common', null)}">
+<input type="hidden" name="appointmentCancelError" id="appointmentCancelError" value="${Resource.msg('label.appointment.cancel.error', 'common', null)}">
+<input type="hidden" name="cancelOrderConfirmation" id="cancelOrderConfirmation" value="${Resource.msg('label.cancel.order.success.msg', 'common', null)}">
+<input type="hidden" name="CancelOrderTitle" id="CancelOrderTitle" value="${Resource.msg('label.Cancel.Order.title', 'common', null)}">
+<input type="hidden" name="cancelOrderFailedMessage" id="cancelOrderFailedMessage" value="${Resource.msg('label.cancel.order.error.msg', 'common', null)}">
+<input type="hidden" name="cancelorderfailedtitle" id="cancelorderfailedtitle" value="${Resource.msg('label.cancel.order.failed', 'common', null)}">

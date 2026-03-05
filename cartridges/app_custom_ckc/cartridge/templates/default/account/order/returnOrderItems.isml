@@ -1,0 +1,244 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/somInvoiceDownload.js');
+</isscript>
+
+<isloop items="${orderItems}" var="orderItem" status="itemsLoopState">
+    <isif condition="${!empty(orderItem.productCode) && orderItem.productDisplay === true}">
+        <isif condition="${pdict.orderCardContext === 'account' && itemsLoopState.count > 5}">
+            <isbreak/>
+        </isif>
+
+        <isset name="quantity" value="${orderItem.Qty}" scope="page"/>
+        <isif condition="${groupedItem.status === somPreferences.statusReturnInitiated}">
+            <isset name="quantity" value="${orderItem.quantityReturnInitiated}" scope="page"/>
+        <iselseif condition="${groupedItem.status === somPreferences.statusReturned}">
+            <isset name="quantity" value="${orderItem.quantityReturned}" scope="page"/>
+        <iselseif condition="${groupedItem.status === somPreferences.statusCancelled}">
+            <isset name="quantity" value="${orderItem.quantityCancelled}" scope="page"/>
+        </isif>
+        <isset name="totalPrice" value="${new dw.value.Money(quantity * orderItem.price, orderItem.currencyCode).toFormattedString()}" scope="page"/>
+    <div class="main-order-card w-100">
+        <isif condition="${order.sfccOrderNumber && pdict.action == 'Order-History'}">
+            <p class="order-id mb-0">${Resource.msg('label.details.order.id','account',null)} <isprint value="${order.sfccOrderNumber}" encoding="on" /></p>
+        </isif>
+
+        <li class="bill-card w-100 ${pdict.action === 'Order-History' ? 'track-order-card' : ''}"
+            <isif condition="${pdict.action === 'Order-History'}">
+                data-href="${URLUtils.https('Order-Details', 'orderSummaryId', order.id, 'orderID', order.sfccOrderNumber)}"
+            </isif>
+        >
+        <isif condition="${pdict.action !== 'Order-History' && groupedItem.statusDisplayLabel === 'Returned'}">
+            <div class="order-tracking-timeline">
+                <isset name="returnOrderStatus" value="${!empty(groupedItem.orderItems.status) ? groupedItem.orderItems.status : pdict.returnItemOrderStatus}" scope="page"/>
+                    <ul class="order-status-timeline list-unstyled row mx-0 justify-content-between">
+                        <isloop items="${returnOrderStatus}" var="orderstatus" status="loopstatus">
+                            <li class="order-status-item d-flex flex-column align-items-center px-0">
+                                <span class="d-flex ${orderstatus.completed ? 'success' : 'to-be-executed'} ${orderstatus.active ? 'inprogress' : ''}">
+                                    <isif condition="${orderstatus.id === 'Return Initiated'}">
+                                    
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-confirmed"></use>
+                                        </svg>
+                                    <iselseif condition="${orderstatus.id === 'Return Completed'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-picked"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Refund Initiated'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#in-transit"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Refund Done'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#out-of-delivery"></use>
+                                        </svg>
+                                        
+                                    </isif>
+
+                                </span>
+
+                                <p class="order-status-label"><isprint value="${orderstatus.id}"/></p>
+                            </li>
+                        </isloop>
+                    </ul>
+            </div>
+        </isif>
+
+        <div class="row order-history-card-details bill-product mx-0 align-items-center">
+            <img class="bill-product-image img-fluid" src="${orderItem.images.small[0].url}"
+                    alt="${orderItem.images.small[0].alt}"
+                    title="${orderItem.images.small[0].title}">
+            <div class="col item-details bill-product-details">
+
+                <p class="bill-title"><isprint value="${orderItem.productName}"/></p>
+
+                <isif condition="${orderItem.totalPrice.toString()}">
+                    <p class="bill-value d-flex mb-0">
+                        <span class="bill-amount"><isprint value="${orderItem.totalPrice.toString()}" formatter="dd MMM yyyy"/></span>
+                    </p>
+                </isif>
+
+                <div class="bill-weight d-flex flex-wrap ">
+                    <isif condition="${quantity > 0 || orderItem.Qty} ">
+                        <p class="bill-weight-item position-relative">
+                            <span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+                            <span class="bill-weight-value"><isprint value="${quantity || orderItem.Qty}" formatter="#"/></span>
+                        </p>
+                    </isif>
+
+                    <isif condition="${!empty(orderItem.Size)}">
+                        <p class="bill-weight-item position-relative">
+                            <span class="bill-weight-label">${Resource.msg('label.order.size','orderReturn',null)}:</span>
+                            <span class="bill-weight-value"><isprint value="${orderItem.Size}"/></span>
+                            <span class="bill-weight-value">${Resource.msg('label.order.size.milimeter','orderReturn',null)}</span>
+                        </p>
+                    </isif>
+
+                    <isif condition="${!empty(orderItem.Purity)}">
+                        <p class="bill-weight-item position-relative">
+                            <span class="bill-weight-label">${Resource.msg('label.order.purity','orderReturn',null)}:</span>
+                            <span class="bill-weight-value"><isprint value="${orderItem.Purity}"/></span>
+                        </p>
+                    </isif>
+
+                    <isif condition="${!empty(orderItem.grossWeight)}">
+                        <p class="bill-weight-item position-relative">
+                            <span class="bill-weight-label">${Resource.msg('label.order.gross.weight','orderReturn',null)}:</span>
+                            <span class="bill-weight-value"><isprint value="${Number(orderItem.grossWeight).toFixed(3)}"/></span>
+                            <span class="bill-weight-value"> ${Resource.msg('label.grams','orderReturn',null)}</span>
+                        </p>
+                    </isif>
+
+                    <isif condition="${!empty(orderItem.netWeight)}">
+                        <p class="bill-weight-item position-relative">
+                            <span class="bill-weight-label">${Resource.msg('label.order.net.weight','orderReturn',null)}:</span>
+                            <span class="bill-weight-value"><isprint value="${Number(orderItem.netWeight).toFixed(3)}"/></span>
+                            <span class="bill-weight-value"> ${Resource.msg('label.grams','orderReturn',null)}</span>
+                        </p>
+                    </isif>
+
+
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="row bill-meta-info mx-0">
+
+            <isif condition="${orderItem.billID}">
+                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                    <span class="bill-meta-label">${Resource.msg('label.order.number','orderReturn',null)}:</span>
+                    <span class="bill-meta-value"><isprint value="${orderItem.billID}"/></span>
+                </div>
+            </isif>
+
+
+            <isif condition="${orderItem.orderSerialNumber}">
+                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                    <span class="bill-meta-label">${Resource.msg('label.order.serial.number','orderReturn',null)}:</span>
+                    <span class="bill-meta-value"><isprint value="${orderItem.orderSerialNumber}"/></span>
+                </div>
+            </isif>
+
+            <isif condition="${orderItem.showroomName}">
+                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-3">
+                    <span class="bill-meta-label">${Resource.msg('label.order.showroom.name','orderReturn',null)}:</span>
+                    <span class="bill-meta-value"><isprint value="${orderItem.showroomName}"/></span>
+                </div>
+            </isif>
+        </div>
+
+        <div class="item-details">
+            <isset name="matchedProductStatus" value="" scope="page"/>
+            <isif condition="${!empty(order.productStatusList)}">
+                <isif condition="${!empty(orderItem.productCode)}">
+                    <isloop items="${order.productStatusList}" var="productStatus" status="psLoop">
+                        <isif condition="${productStatus.product == orderItem.productCode}">
+                            <isset name="matchedProductStatus" value="${productStatus.status}" scope="page"/>
+                            <isbreak/>
+                        </isif>
+                    </isloop>
+                </isif>
+            </isif>
+            <iscomment>
+            <isloop items="${shipmentStatus}" var="" status="loopstatus">
+                <isinclude template="account/order/shippementstatus"/>
+            </isloop>
+            </iscomment>
+        </div>
+
+        <div class="row bill-meta-info mx-0 align-items-center">
+
+            <isif condition="${pdict.action === 'Order-History'}">
+                <isif condition="${!empty(matchedProductStatus)}">
+                    <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                        <span class="bill-meta-label">${Resource.msg('label.order.status','orderReturn',null)}:</span>
+                        <span class="bill-meta-value"><isprint value="${matchedProductStatus}"/></span>
+                    </div>
+                </isif>
+            </isif>
+
+
+            <isif condition="${order.orderedDate}">
+                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                    <span class="bill-meta-label">${Resource.msg('label.order.date','orderReturn',null)}:</span>
+                    <span class="bill-meta-value"><isprint value="${order.orderedDate}" formatter="dd MMM yyyy"/></span>
+                </div>
+            </isif> 
+
+            <div class="bill-meta-actions d-flex ml-auto">
+
+                <isif condition="${orderItem.billID}">
+                    <div class="order-invoice-icon">
+                        <button type="button" class="order-invoice-link btn ckc-button"
+                            data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                            data-ordersummary-id="${order.id}"
+                            data-order-number="${orderItem.orderSummary.OrderNumber}"
+                            data-order-filter="${pdict.orderFilter}"
+                            data-bill-id="${orderItem.billID}"
+                            data-product-id="${order.productCode}">
+                            ${Resource.msg('label.download.invoice','account',null)}
+                        </button>
+                    </div>
+                </isif>
+
+                <isif condition="${pdict.action === 'Order-History'}">
+                    <a class="track-order" href="${URLUtils.https('Order-Details', 'orderSummaryId', order.id,
+                            'orderID', orderItem.orderSummary.OrderNumber)}">
+                            ${Resource.msg('label.orderhistory.track.orders','account',null)}
+                    </a>
+                </isif>
+
+            </div>
+        </div>
+        <div class="row order-history-card-details">
+            <iscomment>
+                The following section is only displayed in the return flow.
+            </iscomment>
+            <isif condition="${orderItemsOptions}">
+                <div class="col-12">
+                    <div class="return-quantity"><span>${Resource.msg('label.order.return.number','orderReturn',null)}:</span> ${orderItem.quantity} of ${orderItem.qMax}</div>
+                    <div class="return-reason"><span>${Resource.msg('label.order.return.reason','orderReturn',null)}:</span> ${orderItem.reason} </div>
+                    <div class="return-amount"><span>${Resource.msg('label.order.return.amount','orderReturn',null)}:</span> ${orderItem.totalPrice}</div>
+                </div>
+            </isif>
+        </div>
+        <!-- Cancel Order Modal -->
+        <isif condition="${pdict.action == 'Order-Details'}">
+            <ul class="order-address-payment row mx-0 list-unstyled">
+
+                <isset name="billing" value="${pdict.order.billing}" scope="page" />
+                <isinclude template="account/order/billingAddress"/>
+
+                <isinclude template="account/order/orderStatusGroupedItemsAddress" scope="page" />
+
+                <isset name="payment" value="${billing.payment}" scope="page" />
+                <isinclude template="account/order/paymentSummary"/>
+            </ul>
+        </isif>
+        </li>
+        </div>
+    </isif>
+</isloop>

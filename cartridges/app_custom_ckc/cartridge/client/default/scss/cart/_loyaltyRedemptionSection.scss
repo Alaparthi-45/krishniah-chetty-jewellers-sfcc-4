@@ -1,0 +1,121 @@
+.loyalty-section {
+    background: $ckc-light-7;
+    border: rem(1) solid $ckc-light-8;
+    color: $ckc-black-1;
+    padding: rem(8.5) rem(10);
+    border-radius: rem(4);
+
+    @include media-breakpoint-up(lg) {
+        padding: rem(8) rem(10);
+        margin-top: rem(16);
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: rem(1);
+            background-color: $ckc-grey-52;
+            top: rem(-16);
+            left: 0;
+        }
+    }
+
+    &.applied {
+        background: $ckc-light-green-3;
+        border-color: $ckc-green-2;
+    }
+
+    .lp-item {
+        position: relative;
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: auto;
+        }
+
+        .acc-arrow-icon {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        &.collapsed {
+            .acc-arrow-icon {
+                transform: translateY(-50%) rotate(180deg);
+            }
+        }
+    }
+
+    .lp-title {
+        font-size: rem(14);
+        font-weight: $ckc-semibold-font;
+        margin-left: rem(8);
+
+        sup {
+            font-size: 43%;
+            top: rem(-5);
+            font-weight: $ckc-medium-font;
+            margin-left: rem(-2);
+        }
+    }
+
+    .lp-meta {
+        font-size: rem(10);
+        font-weight: $ckc-medium-font;
+    }
+
+    .lp-controls {
+        width: 100%;
+        @include media-breakpoint-up(lg) {
+            width: rem(292);
+        }
+
+        @include media-breakpoint-up(lg) {
+            height: auto !important;
+            overflow: visible;
+        }
+
+        .lp-input-group {
+            position: relative;
+            margin-top: rem(12);
+            @include media-breakpoint-up(lg) {
+                margin-top: 0;
+            }
+        }
+
+    }
+
+    .lp-input {
+        width: 100%;;
+        border: 0;
+        padding: rem(8) rem(82) rem(8) rem(12);
+        font-size: rem(16);
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            appearance: none;
+        }
+
+        &[type="number"] {
+            appearance: textfield;
+        }
+    }
+
+    .btn-redeem {
+        position: absolute;
+        right: rem(12);
+        letter-spacing: 0.12em;
+        text-decoration: underline;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: rem(14);
+        font-weight: $ckc-semibold-font;
+        opacity: 1;
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+}

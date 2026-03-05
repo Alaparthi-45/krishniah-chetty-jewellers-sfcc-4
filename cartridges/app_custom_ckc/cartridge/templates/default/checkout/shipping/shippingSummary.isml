@@ -1,0 +1,50 @@
+<!--- Shipping Address --->
+<isloop var="shippingModel" items="${pdict.order.shipping}" status="shippingLoop">
+    <isif condition="${shippingLoop.first}">
+        <div class="single-shipping" data-shipment-summary="${shippingModel.UUID}">
+            <isset name="address" value="${shippingModel.shippingAddress}" scope="page" />
+            <div class="single-shipping-address address-container ${pdict.order.usingMultiShipping ? 'd-none' : ''}">
+                <button class="d-lg-none toggle-btn d-flex justify-content-between align-items-center" type="button"
+                    data-toggle="collapse" data-target="#collapseShipping" aria-expanded="false"
+                    aria-controls="collapseShipping">
+                    <span>${Resource.msg('label.checkout.shipping.address', 'checkout', null)}</span>
+                    <svg class="down-arrow" height="16" width="16">
+                        <use xlink:href="#cart-dropdown-arrow"></use>
+                    </svg>
+                </button>
+                <div class="collapse d-lg-block address-details shipping-address-section shipping"
+                    id="collapseShipping">
+                    <div class="co-shipping-address d-flex justify-content-between">
+                        <div class="address-block">
+                            <p class="shipping-heading heading d-none d-lg-block">
+                                ${Resource.msg('label.checkout.shipping.address', 'checkout', null)}</p>
+                            <isinclude template="checkout/addressSummary" />
+                        </div>
+                        <isif condition="${!pdict.order.bopisOnlySingleShipping}">
+                            <p data-address-form-url="${URLUtils.url('CheckoutAddressServices-GetShippingAddress')}"
+                                data-shipment-uuid="${shippingModel.UUID}"
+                                class="add-address-link add-single-shipping-address empty-single-shipping-address-link ${address ? 'd-none' : ''}">
+                                ${Resource.msg('label.checkout.add.address', 'checkout', null)}</p>
+                            <div class="edit-section ${address ? '' : 'd-none'}" id="edit-single-shipping-add"
+                                data-shipment-uuid="${shippingModel.UUID}"
+                                data-url="${URLUtils.url('CheckoutAddressServices-EditShippingAddress')}">
+                                <svg class="down-arrow" height="32" width="32">
+                                    <use xlink:href="#address-edit-icon"></use>
+                                </svg>
+                            </div>
+                        </isif>
+                    </div>
+                    <isif condition="${!pdict.order.bopisOnlySingleShipping}">
+                        <div class="text-right add-new-single-shipping-address-link ${address ? '' : 'd-none'}">
+                            <p data-address-form-url="${URLUtils.url('CheckoutAddressServices-GetShippingAddress')}"
+                                data-shipment-uuid="${shippingModel.UUID}" class="add-address-link add-single-shipping-address">
+                                ${Resource.msg('label.checkout.add.address', 'checkout', null)}
+                            </p>
+                        </div>
+                    </isif>
+                </div>
+            </div>
+        </div>
+    </isif>
+</isloop>
+<!--- End Shipping Address --->

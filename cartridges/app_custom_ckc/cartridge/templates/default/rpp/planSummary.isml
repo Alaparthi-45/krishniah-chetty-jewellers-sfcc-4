@@ -1,0 +1,16 @@
+<isif condition="${pdict.openPlans > 0 || pdict.maturedPlans > 0}">
+    <div class="existing-plans">
+        <div class="title">
+            ${Resource.msg('rpp.right.planSummary.title','rpp',null)}
+        </div>
+        <div class="count-wrapper d-flex justify-content-between">
+            <div class="active-count">
+                ${Resource.msg('rpp.right.planSummary.active','rpp',null)} <span id="rpp-open-count">${pdict.openPlans ? pdict.openPlans.toFixed(0) : 0}</span>
+            </div>
+            <div class="matured-count">
+                ${Resource.msg('rpp.right.planSummary.matured','rpp',null)} <span id="rpp-matured-count">${pdict.maturedPlans ? pdict.maturedPlans.toFixed(0) : 0}</span>
+            </div>
+        </div>
+        <button type="button" class="btn-view-plans btn ckc-button ckc-button-secondary" data-url="${URLUtils.url('Account-Show', 'page', 'protectionplans')}">${Resource.msg('rpp.right.planSummary.view','rpp',null)}</button>
+    </div>
+</isif>

@@ -1,0 +1,71 @@
+<div class="product-line-item" data-product-line-item="${lineItem.UUID}">
+    <isset name="ATS" value="${lineItem.availability.ATS}" scope="page" />
+    <isset name="minPurchaseQty" value="${lineItem.minPurchaseQty ? lineItem.minPurchaseQty : 1}" scope="page" />
+    <isset name="maxPurchaseQty" value="${lineItem.maxPurchaseQty}" scope="page" />
+    <isset name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" scope="page" />
+
+    <div class="product-line-item-details d-flex align-items-center product-info">
+        <div class="item-image">
+                        <isif condition="${lineItem.productImageUrl}">
+                <img class="product-image" src="${lineItem.productImageUrl}" alt="${lineItem.images.small[0].alt}"
+                    title="${lineItem.images.small[0].title}" />
+            <iselse/>
+                <img class="product-image" src="${lineItem.images.small[0].url}" alt="${lineItem.images.small[0].alt}"
+                    title="${lineItem.images.small[0].title}" />
+            </isif>
+        </div>
+        <div class="item-info">
+            <p class="item-name">${lineItem.productName}</p>
+            <div class="item-attributes d-flex">
+                <isinclude template="cart/productCard/cartProductCardAttributes" sf-toolkit="on" />
+            </div>
+            <div class="price-quantity-selector-section d-flex justify-content-between">
+                <isinclude template="cart/productCard/cartProductCardProductPrice" />
+                <isif condition="${!lineItem.isBonusProductLineItem}">
+                    <isif
+                        condition="${(ATS) && ((ATS > maxPurchaseQty ? maxPurchaseQty : ATS) > 1)}">
+                        <div class="ckc-quantity-selector c-qty-section quantity-form d-flex" data-pid="${lineItem.id}">
+                            <button type="button"
+                                class="ckc-qty-btn mini-click d-flex justify-content-center align-items-center ckc-qty-minus"
+                                data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}" data-qty-min="${minPurchaseQty}"
+                                data-qty="${quantity}" aria-label="${Resource.msg('label.decrease', 'common', null)}"
+                                ${quantity == minPurchaseQty ? "disabled" : ""}>
+                                <svg width="8" height="2">
+                                    <use id="minus-id" xlink:href='#minus-symbol-incre'></use>
+                                </svg>
+                            </button>
+
+                            <input type="tel" value="${quantity}" class="quantity ckc-qty-input"
+                                data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}"
+                                data-action="${pdict.actionUrls.updateQuantityUrl}" data-qty-min="${minPurchaseQty}"
+                                data-qty-max="${ATS > maxPurchaseQty ? maxPurchaseQty : ATS}"
+                                data-pre-select-qty="${quantity}" id="quantity-${lineItem.UUID}"
+                                name="quantity-${lineItem.UUID}" aria-label="quantity: ${quantity}" />
+
+                            <button type="button"
+                                class="ckc-qty-btn max-click d-flex justify-content-center align-items-center ckc-qty-plus"
+                                data-pid="${lineItem.id}" data-qty-min="${minPurchaseQty}"
+                                data-qty-max="${ATS > maxPurchaseQty ? maxPurchaseQty : ATS}"
+                                aria-label="${Resource.msg('label.increase', 'common', null)}"
+                                ${quantity == maxPurchaseQty ? "disabled" : ""}>
+                                <svg width="8" height="8">
+                                    <use xlink:href="#plus-symbol"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </isif>
+                </isif>
+            </div>
+            <p class="max-limit-error d-none">${Resource.msg('error.msg.max-quantity', 'cart', null)}</p>
+        </div>
+        <div class="remove-line-item">
+            <button type="button" class="remove-btn remove-product btn btn-light" data-toggle="modal"
+                data-target="#removeProductModal" data-pid="${lineItem.id}" data-name="${lineItem.productName}"
+                data-action="${pdict.actionUrls.removeProductLineItemUrl}" data-uuid="${lineItem.UUID}"
+                aria-label="${Resource.msgf('text.remove.line.item', 'cart', null, lineItem.productName)}">
+                <img src="${URLUtils.staticURL('/images/svgIcons/minicart-remove-item-icon.svg')}"
+                    alt="Remove item icon" />
+            </button>
+        </div>
+    </div>
+</div>

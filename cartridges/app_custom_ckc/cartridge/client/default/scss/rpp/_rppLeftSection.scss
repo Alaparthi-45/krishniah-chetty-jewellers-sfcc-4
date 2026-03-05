@@ -1,0 +1,170 @@
+.left-section {
+    width: 100%;
+    background: $ckc-white-2;
+    padding: rem(12);
+    margin-bottom: rem(16);
+
+    @include media-breakpoint-up(lg) {
+        width: 62%;
+        padding: rem(30) rem(40);
+        margin-bottom: 0;
+    }
+
+    .section-label {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-size: rem(14);
+        line-height: rem(14);
+        letter-spacing: 0;
+        color: $ckc-black-2;
+        border-left: rem(1) solid $ckc-black-1;
+        padding-left: rem(12);
+        margin-bottom: rem(20);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(16);
+            line-height: rem(16);
+            margin-bottom: rem(60);
+        }
+    }
+
+    .section-header {
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(20);
+        line-height: rem(24);
+        letter-spacing: 0;
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(36);
+            line-height: rem(50);
+            letter-spacing: 2.5px;
+            margin-bottom: rem(48);
+        }
+    }
+
+    .progress-container {
+        padding: 0 rem(36) rem(14);
+        overflow: auto hidden;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(26);
+            overflow: visible;
+        }
+
+        .rpp-plan-progress {
+            width: 150%;
+            height: rem(46);
+            margin-bottom: rem(3);
+
+            @include media-breakpoint-up(lg) {
+                width: 100%;
+            }
+
+            .step-line {
+                width: 25%;
+                height: rem(1);
+                background: $ckc-black-4;
+
+                &.activated {
+                    background: $ckc-black-1;
+                }
+            }
+
+            .icon {
+                position: absolute;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-top: rem(18);
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(18);
+                letter-spacing: 0.24px;
+
+                &.one {
+                    left: 0;
+                }
+
+                &.two {
+                    left: 33.33%;
+                }
+
+                &.three {
+                    left: 66.66%;
+                }
+
+                &.four {
+                    right: 0;
+                    transform: translateX(50%)
+                }
+
+                .active {
+                    display: none;
+                }
+
+                &.activated {
+                    .inactive {
+                        display: none;
+                    }
+
+                    .active {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+
+    .button-wrapper {
+        position: fixed;
+        bottom: rem(60);
+        left: 0;
+        padding: rem(12) rem(24);
+        width: 100%;
+        background: $ckc-white-2;
+        z-index: 1;
+
+        @include media-breakpoint-up(lg) {
+            position: static;
+            width: auto;
+            padding: 0;
+            margin-top: rem(20);
+        }
+
+        .ckc-link {
+            color: $ckc-black-1 !important;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .add-nominee {
+            height: rem(52);
+            margin-right: rem(28);
+        }
+
+        .ckc-button-black {
+            width: rem(148);
+            height: rem(40);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(20);
+            letter-spacing: 1.2px;
+            background: $ckc-black-1;
+            color: $ckc-white-1;
+            border-radius: 0;
+
+            &:hover {
+                box-shadow: 0 4px 8px 0 $ckc-grey-14;
+            }
+
+            @include media-breakpoint-up(lg) {
+                width: rem(186);
+                height: rem(52);
+            }
+        }
+    }
+}

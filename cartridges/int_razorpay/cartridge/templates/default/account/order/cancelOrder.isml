@@ -1,0 +1,35 @@
+<iscomment>
+	Template to provide the option or order cancel
+</iscomment>
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="cancel-order-section-timer timer" order-place-time="${}" order-cancel-buffer="20"
+	order-no="${pdict.order.orderNumber}">
+	<iscontentasset aid="cancel_order" />
+</div>
+
+<div class="modal fade cancel-order-modal-main confirmCancelOrderModal" data-cancel-url="" orderNo=""
+	id="confirmCancelOrderModal" tabindex="-1" role="dialog" aria-labelledby="confirmCancelOrderModal">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header cancel-order-modal-header">
+				<h4 class="modal-title cancel-order-title">${Resource.msg('order.history.cancel.order', 'order', null)}
+				</h4>
+				<h4 class="modal-title cancel-order-confirm-title d-none">
+					${Resource.msg('order.history.cancelled.order', 'order', null)}</h4>
+				<button type="button" class="close svg-svg-22-cross svg-svg-22-cross-dims" data-dismiss="modal"
+					aria-label="Close"></button>
+			</div>
+			<div class="modal-body cancel-order-modal-body">
+				<iscontentasset aid="cancel_order_confirm" />
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-outline-primary btn-block btn-secondary cancel-order-modal-no"
+					data-dismiss="modal">${Resource.msg('order.history.cancel.no', 'order', null)}</button>
+				<button type="button"
+					class="btn btn-primary btn-block cancel-order-modal-yes">${Resource.msg('order.history.cancel.yes', 'order', null)}</button>
+				<button type="button" class="btn btn-primary btn-block cancel-order-modal-ok d-none"
+					data-dismiss="modal">${Resource.msg('order.history.cancel.ok', 'order', null)}</button>
+			</div>
+		</div>
+	</div>
+</div>

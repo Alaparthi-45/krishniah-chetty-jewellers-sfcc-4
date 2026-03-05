@@ -1,0 +1,172 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/experience/components/franchiseFileUpload.js');
+</isscript>
+
+<div class="container franchise-page-form-section">
+    <h3 class="franchise-page-form-title"><isprint value="${Resource.msg('franchisepage.form.title', 'forms', null)}" encoding="off" /></h3>
+    <div class="franchise-page-form-wrapper">
+        <form class="form-fields-franchisepage-form" id="franchisepage-form"
+            data-url="${URLUtils.url('FranchisePage-Submit')}" enctype="multipart/form-data">
+            <div class="franchisepage-form-row-wrapper">
+                <p class="franchisepage-form-personal-details section-title">${Resource.msg('franchisepage.form.personal.details', 'forms', null)}</p>
+                <div class="contact-section d-flex">
+                    <div class="franchisepage-form-name-section d-flex form-group">
+                        <div class="custom-drop-down-section">
+                                    <div class="custom-drop-down d-flex">
+                                        <span class="selected-value">${pdict.salutationOptions[0].title}</span>
+                                        <svg class="down-arrow sort-down">
+                                            <use xlink:href="#dropdown-arrow-login"></use>
+                                        </svg>
+                                    </div>
+                                    <div class="custom-option-values">
+                                        <ul class="custom-options scroll-bar">
+                                            <isloop items="${pdict.salutationOptions}" var="customerTitle"
+                                                status="loopstatus">
+                                                <li class="custom-option-value title-code-option ${(loopstatus.count == 1 ? 'selected' : '')}"
+                                                    data-code="${customerTitle.code}"
+                                                    data-title="${customerTitle.title}">${customerTitle.title}</li>
+                                            </isloop>
+                                        </ul>
+                                    </div>
+                                </div>
+                        <input type="text" id="first-name"
+                            class="form-control first-name-input franchisepage-form-input ${pdict.form.franchisepagefirstName.valid ? '' : 'is-invalid'}"
+                            name="firstName" placeholder="${Resource.msg('franchisepage.label.fname', 'forms', null)}"
+                            data-missing-error="${Resource.msg('franchisepage.error.missing.fname', 'forms', null)}"
+                            value="" encoding="off"/>
+                        <div class="invalid-feedback">${Resource.msg('franchisepage.error.missing.fname', 'forms', null)}</div>
+                    </div>
+
+                    <div
+                        class="form-group franchisepage-customer-lastname ${pdict.form.franchisepagelastName.mandatory === true ? 'required' : ''}">
+                        <input type="text" id="last-name"
+                            class="form-control last-name-input franchisepage-form-input ${pdict.form.franchisepagelastName.valid ? '' : 'is-invalid'}"
+                            name="lastName" placeholder="${Resource.msg('franchisepage.label.lname', 'forms', null)}"
+                            data-missing-error="${Resource.msg('franchisepage.error.missing.lname', 'forms', null)}"
+                            value="" encoding="off" />
+                        <div class="invalid-feedback">${Resource.msg('franchisepage.error.missing.lname', 'forms', null)}</div>
+                    </div>
+
+                    <div
+                        class="form-group franchisepage-customer-city ${pdict.form.franchisepagecityName.mandatory === true ? 'required' : ''}">
+                        <input type="text" id="city"
+                            class="form-control city-input franchisepage-form-input ${pdict.form.franchisepagecityName.valid ? '' : 'is-invalid'}"
+                            name="${pdict.form.franchisepagecityName.htmlName}"
+                            placeholder="${Resource.msg('franchisepage.label.city', 'forms', null)}"
+                            data-missing-error="${Resource.msg('franchisepage.error.missing.city', 'forms', null)}"
+                            value=""  encoding="off" />
+                        <div class="invalid-feedback">${Resource.msg('franchisepage.error.missing.city', 'forms', null)}
+                        </div>
+                    </div>
+
+                </div>
+                <p class="franchisepage-form-contact-details section-title">${Resource.msg('franchisepage.form.contact.details', 'forms', null)}</p>
+                <div class="franchisepage-form-contact-section d-flex flex-column">
+                    <div
+                        class="form-group franchisepage-customer-email ${pdict.form.franchisepageemail.mandatory === true ? 'required' : ''}">
+                        <input type="email" id="email"
+                            class="form-control email-input franchisepage-form-input ${pdict.form.franchisepageemail.valid ? '' : 'is-invalid'}"
+                            name="${pdict.form.franchisepageemail.htmlName}"
+                            placeholder="${Resource.msg('franchisepage.label.email', 'forms', null)}"
+                            data-missing-error="${Resource.msg('franchisepage.error.missing.email', 'forms', null)}"
+                            data-parse-error="${Resource.msg('franchisepage.error.parse.email', 'forms', null)}"
+                            value="" encoding="off"/>
+                        <div class="invalid-feedback email-missing-error">${Resource.msg('franchisepage.error.missing.email', 'forms', null)}</div>
+                        <div class="custom-feedback d-none">${Resource.msg('franchisepage.error.parse.email', 'forms', null)}</div>
+                    </div>
+
+                    <div
+                        class="form-group franchisepage-customer-landline ${pdict.form.franchisepageLandlineNumber.mandatory === true ? 'required' : ''}">
+                        <input type="text" id="landlinenumber"
+                            class="form-control landline-input franchisepage-form-input ${pdict.form.franchisepageLandlineNumber.valid ? '' : 'is-invalid'}"
+                            name="${pdict.form.franchisepageLandlineNumber.htmlName}"
+                            placeholder="${Resource.msg('franchisepage.label.landlineNumber', 'forms', null)}"
+                            data-missing-error="${Resource.msg('franchisepage.error.missing.landlineNumber', 'forms', null)}"
+                            data-parse-error="${Resource.msg('franchisepage.error.parse.landlineNumber', 'forms', null)}"
+                            value="" encoding="off"/>
+                        <div class="invalid-feedback landline-missing-error">${Resource.msg('franchisepage.error.missing.landlineNumber', 'forms', null)}</div>
+                        <div class="custom-feedback d-none">${Resource.msg('franchisepage.error.parse.landlineNumber', 'forms', null)}</div>
+                    </div>
+
+                    <div
+                        class="form-group franchisepage-customer-phone ${pdict.pdpEnquiryForm.phone.mandatory === true ? 'required' : ''}">
+                        <div class="d-flex">
+                        <isinclude url="${URLUtils.url('Account-CountryList')}" sf-toolkit="off" />
+                        <input type="text" id="mobile-number"
+                            class="form-control franchisepage-form-input input-mobile ${pdict.pdpEnquiryForm.phone.valid ? '' : 'is-invalid'}"
+                            name="phone" placeholder="${Resource.msg('franchisepage.label.phone', 'forms', null)}"
+                            data-missing-error="${Resource.msg('franchisepage.error.missing.phone', 'forms', null)}"
+                            data-parse-error="${Resource.msg('franchisepage.error.parse.phone', 'forms', null)}"
+                            value="" maxlength="10" encoding="off"/>
+                        </div>
+                        <div class="invalid-feedback phone-missing-error">${Resource.msg('franchisepage.error.missing.phone', 'forms', null)}</div>
+                        <div class="custom-feedback phone-custom-error d-none">${Resource.msg('franchisepage.error.parse.phone', 'forms', null)}</div>
+                    </div>
+
+                </div>
+                <div class="career-job-form-upload-section">
+                    <p class="upload-title section-title">${Resource.msg('franchisepage.form.attach.profile', 'forms', null)}</p>
+                </div>
+                <p class="upload-title-m d-lg-none">${Resource.msg('franchisepage.form.upload.file', 'forms', null)}</p>
+            </div>
+            <div class="file-upload-container">
+                <!-- resume upload input -->
+                <div class="franchisepage-file-upload container">
+                    <div class="franchisepage-file-upload-inner text-center position-relative">
+                        <!-- Upload area -->
+                        <div class="ckc-upload-area" id="upload-area">
+                            <div class="ckc-upload-box d-flex justify-content-center">
+                                <p class="formats-txt">${Resource.msg('franchisepage.form.upload.formats.desktop', 'forms', null)}</p>
+                            </div>
+                            <label for="franchisepage-file" class="ckc-upload-label m-0">
+                                <div class="choose-file-box">
+                                    <button type="button" id="choose-file-btn"
+                                        class="choose-file-txt btn ckc-button ckc-button-secondary">
+                                        ${Resource.msg('franchisepage.form.choose.file', 'forms', null)}
+                                    </button>
+                                </div>
+                            </label>
+                            <input type="file" id="franchisepage-file" class="franchisepage-file-input d-none" accept=""
+                                data-path="base-folder" value="" />
+                        </div>
+                        <!-- Uploaded file view -->
+                        <div class="ckc-uploaded-file d-none position-relative" id="uploaded-file">
+                            <button type="button" class="ckc-remove-file-btn btn btn-link position-absolute">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"
+                                    fill="none">
+                                    <path d="M0.75 10.75L10.75 0.751068" stroke="#101828" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M10.75 10.7489L0.75 0.75" stroke="#101828" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <div class="ckc-uploaded-box d-flex align-items-center justify-content-center">
+                                <div class="file-preview-inner d-flex align-items-center flex-column">
+                                    <img class="file-image-preview d-none" alt="Image preview" />
+
+                                    <svg class="pdf-thumb d-none" height="53" width="90">
+                                        <use xlink:href="#pdf-thumb"></use>
+                                    </svg>
+
+                                    <span class="ckc-uploaded-file-name"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block text-center">
+                        <p class="invalid-file-format missing-value d-none">${Resource.msg('franchisepage.form.error.file.format', 'forms', null)}
+                        </p>
+                        <p class="invalid-file-size d-none">${Resource.msg('franchisepage.form.error.file.size', 'forms', null)}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-center align-items-center franchisepage-form-btns buttons">
+                <button class="franchisepage-form-submit-btn modal-cta btn ckc-button ckc-button-primary-red w-100"
+                    type="submit">${Resource.msg('franchisepage.form.submit', 'forms', null)}</button>
+            </div>
+        </form>
+    </div>
+</div>
+<isinclude template="product/components/enquireFormModal" />

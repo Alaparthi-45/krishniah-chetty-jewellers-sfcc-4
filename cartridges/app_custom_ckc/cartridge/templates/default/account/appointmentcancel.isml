@@ -1,0 +1,190 @@
+<div class="modal fade modalshow-${pdict.orderid}" id="cancel-order-modal" data-orderid="${pdict.orderid}" data-appointmentid="${pdict.appointmentid}" tabindex="-1" role="dialog" aria-labelledby="cancelOrderModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered align-items-end align-items-lg-center" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <p class="modal-title" id="cancelOrderModalLabel">
+                    ${Resource.msg('cancel.order.title', 'common', null)}
+                </p>
+                <button type="button" class="close-icon" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body scroll-bar">
+                <div class="modal-subtitle">
+                    ${Resource.msg('cancel.order.subtitle', 'common', null)}
+                </div>
+
+                <div class="modal-description">
+                    ${Resource.msg('cancel.order.description', 'common', null)}
+                </div>
+
+                <form id="cancel-order-form">
+                    <div class="reason-section">
+                        <div class="reason-title">
+                            ${Resource.msg('cancel.order.reason.title', 'common', null)}
+                        </div>
+
+                        <div class="reason-options">
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-mistake">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.mistake', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-mistake" value="Wrong item received" checked>
+                                    <label class="form-check-label" for="reason-mistake">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-price-high">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.price.high', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-price-high" value="Item Price Too High">
+                                    <label class="form-check-label" for="reason-price-high">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-found-cheaper">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.cheaper', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-found-cheaper" value="Found Cheaper Somewhere Else">
+                                    <label class="form-check-label" for="reason-found-cheaper">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-shipping-address">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.shipping', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-shipping-address" value="Need to Change Shipping Address">
+                                    <label class="form-check-label" for="reason-shipping-address">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-billing-address">
+                                <div class="sub-text">
+                                    <label class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.billing', 'common', null)}
+                                    </label>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-billing-address" value="Need to Change Billing Address">
+                                    <label class="form-check-label" for="reason-billing-address">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-payment-method">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.payment', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-payment-method" value="Need to Change Payment Method">
+                                    <label class="form-check-label" for="reason-payment-method">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-change-mind">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.mind', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-change-mind" value="Change of Mind">
+                                    <label class="form-check-label" for="reason-change-mind">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+
+                            <label class="reason-option d-flex justify-content-between align-items-center w-100"
+                                for="reason-design-change">
+                                <div class="sub-text">
+                                    <p class="form-check-label option-label">
+                                        ${Resource.msg('cancel.order.reason.design', 'common', null)}
+                                    </p>
+                                </div>
+                                <div class="form-check ckc-radio">
+                                    <input class="form-check-input" type="radio" name="cancel-reason"
+                                        id="reason-design-change" value=" Want to Change Design">
+                                    <label class="form-check-label" for="reason-design-change">
+                                        <span class="custom-radio"></span>
+                                    </label>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="feedback-section m-0">
+                        <div class="feedback-title">
+                            ${Resource.msg('cancel.order.feedback.title', 'common', null)}
+                        </div>
+                        <div class="customer-details-section m-0">
+                            <div class="form-group datepicker-container m-0">
+                                <input type="text" class="form-control option-input m-0" id="optional-input"
+                                    placeholder="${Resource.msg('cancel.order.feedback.placeholder', 'common', null)}">
+                            </div>
+                            <div class="invalid-feedback d-block">
+                                <p class="descriptionoption error-messages d-none m-0">
+                                    ${Resource.msg('label.error.description', 'common', null)}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel cancel-btn ckc-button-secondary cancel-order-close ckc-button m-0"
+                    data-bs-dismiss="modal">
+                    ${Resource.msg('cancel.order.button.cancel', 'common', null)}
+                </button>
+                <button type="button" class="btn btn-submit ckc-button-primary-red ckc-button m-0" id="cancel-order-submit">
+                    ${Resource.msg('cancel.order.button.submit', 'common', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,204 @@
+
+        <isif condition="${pdict.chartData && pdict.chartData.categories && pdict.chartData.categories.length > 0}">
+            <isset name="chartCategories" value="${pdict.chartData.categories}" scope="page" />
+            
+            <div class="row dashboard-charts-wrapper mx-0">
+                <!-- Pie/Donut Chart Section -->
+                <div class="dashboard-charts-donut d-flex flex-column justify-content-between">
+
+                    <div class="donut-chart-legend d-flex">
+                        <span class="donut-chart-container align-self-center">
+                            <span class="donut-chart d-block" style="
+                                --cat-1: ${chartCategories[0] ? chartCategories[0].percentage : 0};
+                                --cat-2: ${chartCategories[1] ? chartCategories[1].percentage : 0};
+                                --cat-3: ${chartCategories[2] ? chartCategories[2].percentage : 0};
+                                --cat-4: ${chartCategories[3] ? chartCategories[3].percentage : 0};
+                                --cat-5: ${chartCategories[4] ? chartCategories[4].percentage : 0};
+                            "></span>
+                            <span class="donut-center position-absolute"></span>
+                        </span>
+                        
+                        <ul class="chart-legend mb-0 align-self-center pl-0">
+                            <isloop items="${chartCategories}" var="cat" status="loopstatus">
+                                <li class="d-flex align-items-center">
+                                    <span class="legend-color" style="background-color: var(--color-${loopstatus.count});"></span>
+                                    <p class="legend-label-text mb-0">${cat.label} - <isprint value="${cat.count}" style="INTEGER" /></p>
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                <p class="dashboard-charts-caption w-100 mb-0">${Resource.msg('account.category.topcategories', 'account', null)} </p>
+        
+                </div>
+
+                <!-- Bar Chart Section -->
+                <div class="dashboard-charts-bar d-flex flex-column justify-content-between">
+                    <ul class="bar-chart-wrapper d-flex align-items-baseline pl-0">
+                        <!-- Find max count for scaling -->
+                        <isset name="maxCount" value="${0}" scope="page" />
+                        <isloop items="${chartCategories}" var="cat">
+                            <isif condition="${cat.count > maxCount}">
+                                <isset name="maxCount" value="${cat.count}" scope="page" />
+                            </isif>
+                        </isloop>
+
+                        <isloop items="${chartCategories}" var="cat" status="loopstatus">
+                            <isset name="barHeight" value="${(cat.count / maxCount) * 62}" scope="page" />
+                            <li class="bar-item d-flex flex-column align-items-center w-100">
+                                <span class="bar-visual" style="height: ${barHeight}px; background-color: var(--color-${loopstatus.count});"></span>
+                                <p class="bar-label mb-0 text-center">${cat.label}</p>
+                            </li>
+                        </isloop>
+                    </ul>
+
+                    <p class="dashboard-charts-caption mb-0">${Resource.msg('account.category.buyingpattern', 'account', null)} <span class="favorite-category"> ${Resource.msg('account.category.buyingpattern.subtitle', 'account', null)} </span></p>
+                </div>
+            </div>
+        </isif>
+
+        <isif condition="${pdict.serviceError}">
+                        <input type="hidden" name="" class="service-error" value="${pdict.serviceError}">
+        </isif>
+
+        <isif condition="${!pdict.serviceError && pdict.serviceMessage}">
+                        <input type="hidden" name="" class="service-message" value="${pdict.serviceMessage}">
+        </isif>
+
+        <isif condition="${pdict.transactionsRecordsLength === 0}">
+
+            <p class="no-transactions-found text-center">${Resource.msg('label.pasttransactions.none', 'account', null)}</p>
+
+        <iselseif condition="${pdict.tiles && pdict.tiles.length > 0}" />
+
+            <isloop items="${pdict.tiles}" var="tile">
+                <isset name="main" value="${tile.main}" scope="page" />
+                <li class="bill-card d-flex">
+
+
+                    <div class="row align-items-center bill-product mx-0">
+                                <isif condition="${main && main.productImage}">
+                                    <img class="img-fluid bill-product-image" src="${main.productImage}" alt=""
+                                    onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';" />
+                                </isif>
+
+                        <div class="bill-product-details col">
+                            <p class="bill-title">
+                                <isprint value="${(main && main.jewelTypeDesc) ? main.jewelTypeDesc : (tile && tile.displayArticle) ? tile.displayArticle : (main && main.article) ? main.article : ''}" />
+                            </p>
+                            <p class="bill-value d-flex">
+                                <span class="bill-amount">
+                                    <isif condition="${pdict.currencySymbol}">
+                                        <isprint value="${pdict.currencySymbol}" />
+                                    </isif>
+                                    <isprint value="${main && main.totalAmount}" />
+                                </span>
+                            </p>
+
+                            <div class="bill-weight d-flex">
+                                <p class="bill-weight-item product-grossWt position-relative">
+                                    <span class="bill-weight-label">${Resource.msg('label.pasttransactions.grossweight', 'account', 'Gross Weight')}: </span>
+                                    <span class="bill-weight-value"><isprint value="${main && main.grossWt ? Number(main.grossWt).toFixed(3) : '-'}" /></span>
+                                </p>
+                                <p class="bill-weight-item product-netWt position-relative">
+                                    <span class="bill-weight-label">${Resource.msg('label.pasttransactions.netweight', 'account', 'Net Weight')}: </span>
+                                    <span class="bill-weight-value"><isprint value="${main && main.netWt ? Number(main.netWt).toFixed(3) : '-'}" /></span>
+                                </p>
+
+                                <isif condition="${!empty(main && main.purity)}">
+                                    <p class="bill-weight-item product-purity position-relative">
+                                        <span class="bill-weight-label">${Resource.msg('label.pasttransactions.purity', 'account', 'Purity')}: </span>
+                                        <span class="bill-weight-value"><isprint value="${main && main.purity}" /></span>
+                                    </p>
+                                </isif>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row bill-meta-info mx-0">
+                        <div class="bill-meta-attribute d-flex w-auto position-relative">
+                            <span class="bill-meta-label">${Resource.msg('label.pasttransactions.invoicenumber', 'account', 'Invoice Number')}</span>
+                            <span class="bill-meta-value"><isprint value="${main && main.billingDocNo}" /></span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex w-auto position-relative">
+                            <span class="bill-meta-label">${Resource.msg('label.pasttransactions.invoiceserialnumber', 'account', 'Invoice Serialnumber')}</span>
+                            <span class="bill-meta-value"><isprint value="${main && main.billingDocNo}" /></span>
+                        </div>
+                        <div class="bill-meta-attribute invoice-grid d-flex w-auto position-relative">
+                            <span class="bill-meta-label">${Resource.msg('label.pasttransactions.invoicedate', 'account', 'Invoice Date')}</span>
+                            <span class="bill-meta-value"><isprint value="${(main && main.billingDocDateFormatted) ? main.billingDocDateFormatted : (main && main.billingDocDate) ? main.billingDocDate : ''}" /></span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex w-auto position-relative">
+                            <span class="bill-meta-label">${Resource.msg('label.pasttransactions.showroomname', 'account', 'Showroom Name')}</span>
+                            <span class="bill-meta-value">
+                                <isprint value="${(main && main.storeName) ? main.storeName : (main && main.site) ? main.site : ''}" />
+                            </span>
+                        </div>
+                        <div class="bill-meta-attribute d-flex w-auto position-relative">
+                            <span class="bill-meta-label">${Resource.msg('label.pasttransactions.relationshipmanager', 'account', 'Relationship Manager')}</span>
+                            <span class="bill-meta-value"><isprint value="${main && main.rmName}" /></span>
+                        </div>
+                    </div>
+
+                    <div class="bill-download-invoice row bill-meta-info mx-0 justify-content-lg-end">
+                        <button class="order-invoice-link btn" type=""
+                            data-bill-id="${main.billingDocNo}"
+                            data-product-id="${main.serverName}"
+                            data-invoice-endpoint="${URLUtils.https('Order-Invoice')}">
+                            ${Resource.msg('label.download.invoice', 'account', null)}
+                        </button>
+                    </div>
+
+                    <isif condition="${tile.stones && tile.stones.length > 0}">
+                        <isset name="stoneCollapseId" value="${'pastTxStones-' + tile.salesDocNo}" scope="page" />
+                        <button class="btn accordion-button w-100 collapsed text-left d-flex align-items-center justify-content-between" type="button"
+                            data-toggle="collapse"
+                            data-target="${'#' + stoneCollapseId}"
+                            aria-expanded="false"
+                            aria-controls="${stoneCollapseId}">
+                                ${Resource.msg('label.pasttransactions.stoneinformation', 'account', 'Stone Information')}
+                                <svg class="down-arrow" height="16" width="16">
+                                    <use xlink:href="#dropdown-arrow"></use>
+                                </svg>
+                        </button>
+
+                        <div id="${stoneCollapseId}" class="table-responsive accordion-collapse collapse" aria-labelledby="${'pastTxStonesHeading-' + tile.salesDocNo}">
+                                <isif condition="${tile.stones && tile.stones.length}">
+                                        <table class="table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="border-0">${Resource.msg('label.pasttransactions.stone.article', 'account', 'Article')}</th>
+                                                    <th scope="col" class="border-0">${Resource.msg('label.pasttransactions.stone.type', 'account', 'Type')}</th>
+                                                    <th scope="col" class="border-0">${Resource.msg('label.pasttransactions.stone.grosswt', 'account', 'Gross Wt')}</th>
+                                                    <th scope="col" class="border-0">${Resource.msg('label.pasttransactions.stone.netwt', 'account', 'Net Wt')}</th>
+                                                    <th scope="col" class="border-0">${Resource.msg('label.pasttransactions.stone.otherwt', 'account', 'Other Wt')}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <isloop items="${tile.stones}" var="stone">
+                                                    <tr>
+                                                        <td class="border-0"><isprint value="${stone.article}" /></td>
+                                                        <td class="border-0">
+                                                            <isprint value="${stone.metalType}" />
+                                                            <span class="ml-1"><isprint value="${stone.jewelType ? stone.jewelType : '-'}" /></span>
+                                                        </td>
+                                                        <td class="border-0"><isprint value="${stone.grossWt ? Number(stone.grossWt).toFixed(3) : '-'}" /> <isprint value="${stone.wtUnit}" /></td>
+                                                        <td class="border-0"><isprint value="${stone.netWt ? Number(stone.netWt).toFixed(3) : '-'}" /> <isprint value="${stone.wtUnit}" /></td>
+                                                        <td class="border-0"><isprint value="${stone.othStWt}" /></td>
+                                                    </tr>
+                                                </isloop>
+                                            </tbody>
+                                        </table>
+                                <iselse/>
+                                    <p class="no-stone-details-found mb-0">${Resource.msg('label.pasttransactions.stone.none', 'account', 'No stone details found.')}</p>
+                                </isif>
+                        </div>
+                    </isif>
+                </li>
+            </isloop>
+        <iselse/>
+            <div class="row">
+                <div class="col-12">
+                    <p class="no-transactions-found text-center">${Resource.msg('label.no.orders.available.with.this.filter', 'account', null)}</p>
+                </div>
+            </div>
+        </isif>

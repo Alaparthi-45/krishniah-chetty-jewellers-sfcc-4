@@ -1,0 +1,20 @@
+<div class="additional-cta more-first-set-accordian collapsed d-flex justify-content-between align-items-center collapsed lang-n-currency-set flex-xl-column-reverse" data-toggle="collapse" data-target="#languages-list">
+    <span class="right-nav-items-name align-self-start">${Resource.msg('label.header.language', 'common', null)}</span>
+    <span class="selected-prefrence language-options d-flex d-xl-none justify-content-between justify-content-xl-center notranslate text-nowrap">${Resource.msg('label.select.language', 'common', null)}</span>
+    <span class="selected-prefrence language-options d-none d-xl-flex justify-content-between justify-content-xl-center notranslate text-nowrap align-items-xl-end mb-0">
+        <svg width="32" height="32">
+            <use xlink:href="#select-language" class="language-selector"></use>
+        </svg>
+    </span>
+</div>
+<div id="languages-list" class="more-section-wraps more-section-accodian-body text-left collapse mb-0" data-parent="#more-toggle-accordian">
+    <div class="more-section-accodian-body-inner d-flex w-100">
+        <ul class="list-unstyled countrys-wrap-list w-100 scroll-bar track-transparent">
+            <isloop items="${pdict.languages}" var="language" status="loopState">
+                <li class="main-texts countries ${loopState.first ? 'active' : ''}" data-lang="${language.code}">
+                    <span class="notranslate d-block">${language.name}</span>
+                </li>
+            </isloop>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,75 @@
+<div class="modal fade" id="price-request-modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0" style="color: black">
+            <div class="mobile-header d-lg-none">
+               <p class="modal-title">${Resource.msg('priceRequestModal.label.title', 'product', null)}</p>
+                <button type="button" class="close d-block d-lg-none" data-dismiss="modal" aria-label="Close">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="inner-wrapper scroll-bar track-transparent">
+                <button type="button" class="close d-none d-lg-block" data-dismiss="modal" aria-label="Close">
+                    <svg width="20" height="20">
+                        <use xlink:href="#close-icon-black-2"></use>
+                    </svg>
+                </button>
+                <div class="wrapper">
+                    <div class="modal-header d-flex flex-column align-items-center">
+                        <span class="modal-title text-uppercase d-none d-lg-block">${Resource.msg('priceRequestModal.label.title', 'product', null)}</span>
+                        <span class="modal-description text-center">${Resource.msg('priceRequestModal.label.description', 'product', null)}</span>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="body-title">${Resource.msg('priceRequestModal.label.body.title', 'product', null)}</div>
+                    <div class="form-wrapper">
+                        <isinclude url="${URLUtils.url('PriceRequestForm-Form')}" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal hw-action-modal" id="request-success-modal">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('requestSuccessModal.label.title', 'product', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="requestSuccessModal">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="requestSuccessModal">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('requestSuccessModal.label.title', 'product', null)}</p>
+                    <p class="message-text">${Resource.msg('requestSuccessModal.label.description', 'product', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal hw-action-modal" id="request-exist-modal">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="requestExistModal">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="requestExistModal">
+                    <p class="message-text">${Resource.msg('request.price.customer.already.present', 'product', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

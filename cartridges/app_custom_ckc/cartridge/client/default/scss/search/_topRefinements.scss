@@ -1,0 +1,96 @@
+.plp-sticky-header {
+    position: absolute;
+    background: $ckc-white-1;
+    transition: all 0.6s ease-out;
+    width: 100%;
+
+    &.sticky {
+        box-shadow: 0 rem(4) rem(4) 0 $ckc-black-27;
+    }
+
+    @include media-breakpoint-up(lg) {
+        box-shadow: 0 rem(4) rem(4) 0 $ckc-black-27;
+        margin-bottom: rem(24);
+    }
+
+    .plp-sticky-header-container {
+        @include media-breakpoint-up(lg) {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .content-asset {
+            @include media-breakpoint-up(lg) {
+                width: calc(78.5% - rem(11));
+            }
+
+            .category-links {
+                .category-links-div {
+                    display: flex;
+                    white-space: nowrap;
+                    overflow-x: auto;
+                    scrollbar-width: none;
+
+                    @include media-breakpoint-up(lg) {
+                        padding-left: rem(40);
+                    }
+
+                    .category-links-button {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(18);
+                        color: $ckc-grey-21 !important;
+                        text-decoration: none;
+                        margin-right: rem(10);
+                        padding: rem(14) 0;
+
+                        &:last-child {
+                            margin-right: 0;
+                        }
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(22);
+                            margin-right: rem(36);
+                            padding: rem(21) 0;
+                        }
+
+                        @include media-breakpoint-up(xl) {
+                            &:hover {
+                                color: $ckc-black-1 !important;
+                                text-decoration: underline;
+                                text-decoration-color: $ckc-red-3;
+                                text-decoration-thickness: rem(2);
+                                text-underline-offset: rem(24);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .plp-breadcrumb-main {
+        margin: 0;
+        padding-top: rem(6);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            flex-shrink: 0;
+            width: 21.5%;
+        }
+
+        .breadcrumb {
+            max-width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            display: block;
+
+            .bread-styling {
+                display: inline;
+            }
+        }
+    }
+}

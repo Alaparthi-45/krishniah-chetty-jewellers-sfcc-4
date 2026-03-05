@@ -1,0 +1,29 @@
+.dyoj-hero-banner {
+    margin-bottom: rem(32);
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: rem(86);
+    }
+}
+
+// Override for pages rendered with data-action="DYOJProduct-Category"
+.page[data-action="DYOJProduct-Category"] {
+    .dyoj-hero-banner {
+        margin-bottom: rem(60);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(60);
+        }
+    }
+}
+
+.dyoj-landing,
+.dyoj-category-page {
+    >.row {
+        margin: 0 rem(-12);
+    }
+
+    .tab-content {
+        padding: 0 rem(12) !important;
+    }
+}

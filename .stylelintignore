@@ -1,0 +1,7 @@
+node_modules
+sfra-webpack-builder
+storefront-reference-architecture
+coverage/
+doc/
+bin/
+codecept.conf.js

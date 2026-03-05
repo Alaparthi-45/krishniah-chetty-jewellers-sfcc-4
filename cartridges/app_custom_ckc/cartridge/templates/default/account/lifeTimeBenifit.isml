@@ -1,0 +1,159 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<isif condition="${pdict.finalResponse && pdict.finalResponse.totalAmount > 0}">
+    <div class="life-time-benefits-wrapper">
+        <isset name="currencyCode" value="₹" scope="page" />
+        <isset name="finalAmountForOffers" value="${pdict.finalResponse.totalAmount}" scope="page" />
+        <isset name="totalLoyalAmount" value="${pdict.finalResponse.loyalAmount + pdict.finalResponse.starClubAmount}" scope="page" />
+        
+        
+        
+        <div class="benefits-section-wrapper">
+            <div class="life-time-benefits-heading-section">
+                <p class="benefit-heading">${Resource.msg('label.lifetime.benefits.heading', 'login', null)}</p>
+                <p class="benefit-subheading">${Resource.msg('label.lifetime.benefits.subheading', 'login', null)}</p>
+            </div>
+
+            <div class="benefit-donut-detail-section-wrapper">
+                <div class="donut-benifit-detail-wrapper">
+                    <div class="life-time-benefit-details-wrapper">
+                        <div class="life-time-icon-section">
+                            <div class="life-time-icon-heading">
+                                <p class="main-heading-icon">${Resource.msg('label.lifetime.benefit', 'login', null)}</p>
+                                <p class="sub-heading-icon">${Resource.msg('label.lifetime.benefit.purchase', 'login', null)}</p>
+                            </div>
+
+                            <div class="main-icon-section">
+                                <img src="${URLUtils.staticURL('/images/svgIcons/ckc-acc-icon-black.svg')}" alt="CKC Icon"
+                                    class="tier-icon" />
+                            </div>
+                        </div>
+
+                        <div class="total-saving-container">
+                            <p class="life-time-total-savings"><span>${Resource.msg('label.lifetime.benefit.you.saved', 'login', null)}</span> <span class="total-amount-saved">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.totalAmount.toFixed(0), '#,##0')}</span> <span>${Resource.msg('label.lifetime.benefit.with.ckc', 'login', null)}</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="life-time-benefit-donut-wrapper">
+                        <div class="donut-section-detail-wrapper d-flex">
+                            <div class="donut-section">
+
+                                <div class="donut"
+                                    style="
+                                        --rpp: ${pdict.finalResponse.rppAmount > 0 ? pdict.finalResponse.rppAmount / finalAmountForOffers * 100 : 0};
+                                        --loyalty: ${totalLoyalAmount > 0 ? totalLoyalAmount / finalAmountForOffers * 100 : 0};
+                                        --discount: ${pdict.finalResponse.discountAmount > 0 ? pdict.finalResponse.discountAmount / finalAmountForOffers * 100 : 0};
+                                        --promotion: ${pdict.finalResponse.promotionsAmounnt > 0 ? pdict.finalResponse.promotionsAmounnt / finalAmountForOffers * 100 : 0};
+                                        --myday: ${pdict.finalResponse.myDayAmount > 0 ? pdict.finalResponse.myDayAmount / finalAmountForOffers * 100 : 0};
+                                    ">
+                                    <div class="donut-center"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="donut-detail-section">
+                                <ul class="donut-legend">
+                                    <li>${Resource.msg('label.lifetime.benefit.rpp', 'login', null)}</li>
+                                    <li>${Resource.msg('label.lifetime.benefit.loyalty', 'login', null)}</li>
+                                    <li>${Resource.msg('label.lifetime.benefit.discountvouchers', 'login', null)}</li>
+                                    <li>${Resource.msg('label.lifetime.benefit.promotions', 'login', null)}</li>
+                                    <li>${Resource.msg('label.lifetime.benefit.myday', 'login', null)}</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="donut-sub-heading-section">
+                            <p class="donut-sub-heading">${Resource.msg('label.lifetime.benefits.your.savings', 'login', null)}</p>
+                        </div>
+                    </div>  
+                </div>
+                <div class="customer-lifetime-benefits">
+                    <div class="life-time-chat-heading-section">
+                        <p class="customer-lifetime-title">${Resource.msg('label.lifetime.benefit.saving.purchase', 'login', null)}</p>
+                    </div>
+
+                    <div class="life-time-chat">
+                        <div class="benefit-item-wrapper">
+                            <p class="benefit-item-value">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.rppAmount.toFixed(0), '#,##0')}</p>
+                            <p class="benefit-item-sub-heading">${Resource.msg('label.lifetime.benefit.rpp', 'login', null)}</p>
+                        </div>
+                        <div class="benefit-item-wrapper">
+                            <p class="benefit-item-value">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.loyalAmount.toFixed(0), '#,##0')}</p>
+                            <p class="benefit-item-sub-heading">${Resource.msg('label.lifetime.benefit.loyalty', 'login', null)}</p>
+                        </div>
+                        <div class="benefit-item-wrapper">
+                            <p class="benefit-item-value">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.promotionsAmounnt.toFixed(0), '#,##0')}</p>
+                            <p class="benefit-item-sub-heading">${Resource.msg('label.lifetime.benefit.promotions', 'login', null)}</p>   
+                        </div>
+                        <div class="benefit-item-wrapper">
+                            <p class="benefit-item-value">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.myDayAmount.toFixed(0), '#,##0')}</p>
+                            <p class="benefit-item-sub-heading">${Resource.msg('label.lifetime.benefit.myday', 'login', null)}</p>   
+                        </div>
+                        <div class="benefit-item-wrapper">
+                            <p class="benefit-item-value">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.starClubAmount.toFixed(0), '#,##0')}</p>
+                            <p class="benefit-item-sub-heading">${Resource.msg('label.lifetime.benefit.stars', 'login', null)}</p>   
+                        </div>
+                        <div class="benefit-item-wrapper">
+                            <p class="benefit-item-value">${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.discountAmount.toFixed(0), '#,##0')}</p>
+                            <p class="benefit-item-sub-heading">${Resource.msg('label.lifetime.benefit.discountvouchers', 'login', null)}</p>
+                        </div>
+                    </div>
+                </div>    
+            </div>
+        </div>
+
+        <div class="beneift-break-down-section-wrapper">
+            <div class="benefits-break-down-section">
+                <p class="benefits-title">${Resource.msg('label.lifetime.benefit.breakdown', 'login', null)}</p>
+                <p class="benefits-sub-title"><span>${Resource.msg('label.lifetime.benefit.benefits.value', 'login', null)}</span> <span>${currencyCode + dw.util.StringUtils.formatNumber(pdict.finalResponse.totalAmount, '#,##0')}</span> <span>${Resource.msg('label.lifetime.benefit.breakdown.ckc', 'login', null)}</span></p>
+            </div>
+
+            <div class="total-orders">
+                <isloop items="${pdict.finalResponse.total}" var="benefitPlan">
+                    <div class="break-down-details-wrapper scroll-bar">
+                        <div class="life-time-type-of-benefit">
+                            <p class="type-of-benefit-heading">${Resource.msg('label.lifetime.benefit.details', 'login', null)}</p>
+                            <p class="breakdown-beneift-value">${benefitPlan.benefitType}</p>
+                        </div>
+
+                        <div class="life-time-type-of-benefit">
+                            <p class="type-of-benefit-heading">${Resource.msg('label.lifetime.benefit.amount.saved', 'login', null)}</p>
+                            <isif condition="${benefitPlan.benefitType === 'DISCOUNT'}">
+                                <p class="breakdown-beneift-value">${currencyCode + dw.util.StringUtils.formatNumber(benefitPlan.zdvrDv, '#,##0')}</p>
+                            <iselseif condition="${benefitPlan.benefitType === 'PROMOTION'}" />
+                                <p class="breakdown-beneift-value">${currencyCode + dw.util.StringUtils.formatNumber((benefitPlan.promotion + benefitPlan.flatDis), '#,##0')}</p>
+                            <iselseif condition="${benefitPlan.benefitType === 'RPP'}" />
+                                <p class="breakdown-beneift-value">${currencyCode + dw.util.StringUtils.formatNumber((benefitPlan.casBen + benefitPlan.avgBen), '#,##0')}</p>
+                            <iselse/>
+                                <p class="breakdown-beneift-value">${currencyCode + dw.util.StringUtils.formatNumber(benefitPlan.amountSaved, '#,##0')}</p>
+                            </isif>
+                        </div>
+
+                        <div class="life-time-type-of-benefit">
+                            <p class="type-of-benefit-heading">${Resource.msg('label.lifetime.benefit.order', 'login', null)}</p>
+                            <p class="breakdown-beneift-value">${benefitPlan.bVbeln}</p>
+                        </div>
+
+                        <div class="life-time-type-of-benefit">
+                            <p class="type-of-benefit-heading">${Resource.msg('label.lifetime.benefit.marketrate', 'login', null)}</p>
+                            <p class="breakdown-beneift-value">${pdict.metalRates[benefitPlan.zmetalCode] ? currencyCode + dw.util.StringUtils.formatNumber(pdict.metalRates[benefitPlan.zmetalCode], '#,##0') : ''}</p>
+                        </div>
+
+                        <div class="life-time-type-of-benefit">
+                            <p class="type-of-benefit-heading">${Resource.msg('label.lifetime.benefit.finalamount', 'login', null)}</p>
+                            <p class="breakdown-beneift-value">${currencyCode + dw.util.StringUtils.formatNumber(benefitPlan.zpurchasePrice, '#,##0') || '---'}</p>
+                        </div>
+
+                        <div class="life-time-type-of-benefit">
+                            <p class="type-of-benefit-heading">${Resource.msg('label.lifetime.benefit.description', 'login', null)}</p>
+                            <p class="breakdown-beneift-value">${benefitPlan.zprdDesc}</p>
+                        </div>
+                    </div>
+                </isloop>
+            </div>
+        </div>
+
+    </div>
+<iselse/>
+    <iscontentasset aid="lifetime-benefits-no-data" />
+</isif>

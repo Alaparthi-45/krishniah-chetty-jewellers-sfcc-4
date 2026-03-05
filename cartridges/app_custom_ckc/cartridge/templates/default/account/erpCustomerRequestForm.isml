@@ -1,0 +1,371 @@
+<form action="${URLUtils.url('Account-ErpUpdateProfile')}" method="POST" id="erp-profile-update-form">
+    <isset name="preferredAddress" value="${pdict.customer.addressBook ? pdict.customer.addressBook.preferredAddress : null}" scope="page" />
+    <isset name="countryDisplayValue" value="${preferredAddress && preferredAddress.countryCode ? preferredAddress.countryCode.displayValue : null}" scope="page" />
+    <p class="erp-customer-title">${Resource.msg('label.profile.erp.subtitle', 'login', null)}</p>
+    <div class="input-wrapper">
+        <div class="erp-field-toggle form-group">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                    type="checkbox"
+                    id="erpFirstNameToggle"
+                    data-target="#erp-firstname-group" />
+                <label class="form-check-label" for="erpFirstNameToggle">
+                    ${Resource.msg('label.erp.profile.firstname','login',null)}
+                </label>
+            </div>
+
+            <div class="form-group required m-0 d-none" id="erp-firstname-group">
+                <div class="erp-salutation-name-wrapper d-flex align-items-center">
+
+                    <!-- Salutation -->
+                    <div class="custom-drop-down-section erp-salutation-dropdown me-2"
+                        data-value="${pdict.customer.profile.custom.customerTitle.displayValue ? pdict.customer.profile.custom.customerTitle.displayValue : pdict.salutationOptions[0].code}">
+
+                        <select class="custom-select d-none"
+                                name="salutation"
+                                id="erp-profile-salutation"
+                                data-value="${pdict.customer.profile.custom.customerTitle ? pdict.customer.profile.custom.customerTitle.value : pdict.salutationOptions[0].code}">
+                            <option value="${pdict.customer.profile.custom.customerTitle ? pdict.customer.profile.custom.customerTitle.value : pdict.salutationOptions[0].code}">
+                            </option>
+                        </select>
+
+                        <div class="custom-drop-down guest-dropdown"
+                            data-display="${pdict.customer.profile.custom.customerTitle.displayValue ? pdict.customer.profile.custom.customerTitle.displayValue : pdict.salutationOptions[0].title}">
+                            <span class="selected-value">
+                                ${pdict.customer.profile.custom.customerTitle.displayValue ? pdict.customer.profile.custom.customerTitle.displayValue : pdict.salutationOptions[0].title}
+                            </span>
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+
+                        <div class="custom-option-values salutation-option-values" style="display: none;">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.salutationOptions}" var="salutation" status="loopstatus">
+                                    <li class="custom-option-value session profile-dial-code-value ${loopstatus.first ? 'selected' : ''}"
+                                        data-id="${salutation.code}"
+                                        data-title="${salutation.title}">
+                                        ${salutation.title}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- First name -->
+                    <input type="text"
+                        id="erp-profile-firstname"
+                        class="form-control fistname-field"
+                        name="firstname"
+                        value="${pdict.customer.profile.firstName ? pdict.customer.profile.firstName : ''}"
+                        data-value="${pdict.customer.profile.firstName ? pdict.customer.profile.firstName : ''}"
+                        placeholder="${Resource.msg('label.erp.profile.firstname.placeholder','login',null)}"
+                        disabled
+                        data-missing-error="${Resource.msg('register.error.missing.fname','login',null)}" />
+                </div>
+                <p class="invalid-feedback d-block"></p>
+            </div>
+        </div>
+
+        <div class="erp-field-toggle form-group">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                        type="checkbox"
+                        id="erpLastNameToggle"
+                        data-target="#erp-lastname-group" />
+                <label class="form-check-label" for="erpLastNameToggle">
+                    ${Resource.msg('label.erp.profile.lastname','login',null)}
+                </label>
+            </div>
+
+            <div class="form-group required m-0 d-none" id="erp-lastname-group">
+                <input type="text"
+                        id="erp-profile-lastname"
+                        class="form-control fistname-field"
+                        data-value="${pdict.customer.profile.lastName ? pdict.customer.profile.lastName : ''}"
+                        value="${pdict.customer.profile.lastName ? pdict.customer.profile.lastName : ''}"
+                        name="lastname"
+                        disabled
+                        data-missing-error="${Resource.msg('register.error.missing.lname', 'login', null)}"
+                        placeholder="${Resource.msg('label.erp.profile.lastname.placeholder','login',null)}" />
+                <p class="invalid-feedback d-block"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-wrapper">
+        <div class="erp-field-toggle form-group">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                       type="checkbox"
+                       id="erpEmailToggle"
+                       data-target="#erp-email-group" />
+                <label class="form-check-label" for="erpEmailToggle">
+                    ${Resource.msg('label.erp.profile.email.id','login',null)}
+                </label>
+            </div>
+
+            <div class="form-group required m-0 d-none" id="erp-email-group">
+                <input type="email"
+                       class="form-control email-field"
+                       name="email"
+                       data-value="${pdict.customer.profile.email ? pdict.customer.profile.email : ''}"
+                       value="${pdict.customer.profile.email ? pdict.customer.profile.email : ''}"
+                       disabled
+                       data-invalid-error="${Resource.msg('register.error.valid.email', 'login', null)}"
+                       data-missing-error="${Resource.msg('register.error.missing.email', 'login', null)}"
+                       placeholder="${Resource.msg('label.login.email','login',null)}" />
+                <p class="invalid-feedback d-block m-0"></p>
+            </div>
+        </div>
+
+        <div class="erp-field-toggle form-group">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                       type="checkbox"
+                       id="erpPhoneToggle"
+                       data-target="#erp-phone-group" />
+                <label class="form-check-label" for="erpPhoneToggle">
+                    ${Resource.msg('label.erp.profile.mobile.number','login',null)}
+                </label>
+            </div>
+
+            <div class="form-group m-0 d-none ckc-phone-group" id="erp-phone-group">
+                <div class="phone-input-wrapper d-flex">
+                    <div class="country-select-wrapper ckc-profile-country-code-wrapper">
+                        <div class="custom-drop-down-section erp-profile-dialing-code-drop-section"
+                            data-countrycode="${pdict.parsedCountries[0].phoneDialingCode}"
+                            data-phonelength="${pdict.parsedCountries[0].phoneMaxLength}">
+
+                            <div class="custom-drop-down erp-dialing-dropdown guest-dropdown"
+                                data-display="${pdict.parsedCountries[0].phoneDialingCode}">
+                                <span class="selected-value">
+                                    ${pdict.customer.profile.custom.mobileDialingCode}
+                                </span>
+                                <svg class="down-arrow">
+                                    <use xlink:href="#dropdown-arrow-login"></use>
+                                </svg>
+                            </div>
+
+                            <div class="custom-option-values" style="display: none;">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                                        <li class="custom-option-value session erp-profile-dial-code-value ${country.phoneDialingCode === pdict.customer.profile.custom.mobileDialingCode ? 'selected' : ''}"
+                                            data-countrycode="${country.phoneDialingCode}"
+                                            data-phonelength="${country.phoneMaxLength}">
+                                            ${country.phoneDialingCode}
+                                        </li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phone input -->
+                    <input type="tel"
+                        class="form-control phone-input"
+                        id="erp-profile-phone"
+                        name="phone"
+                        disabled
+                        value="${pdict.customer.profile.phoneHome ? pdict.customer.profile.phoneHome : ''}"
+                        data-value="${pdict.customer.profile.phoneHome ? pdict.customer.profile.phoneHome : ''}"
+                        data-countrycode="${pdict.parsedCountries[0].phoneDialingCode}"
+                        data-phonelength="${pdict.customer.profile.phoneHome.length ? pdict.customer.profile.phoneHome.length : pdict.parsedCountries[0].phoneMaxLength}"
+                        maxlength="${pdict.customer.profile.phoneHome.length ? pdict.customer.profile.phoneHome.length : pdict.parsedCountries[0].phoneMaxLength}"
+                        placeholder="${Resource.msg('label.profile.enter.phone','login',null)}"
+                        aria-describedby="profile-phone-error" />
+                </div>
+                <p class="invalid-feedback d-block" id="profile-phone-error">${pdict.form.ckcProfile.phone.error}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="input-wrapper">
+        <div class="erp-field-toggle form-group">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                       type="checkbox"
+                       id="erpAddressToggle"
+                       data-target="#erp-address-group" />
+                <label class="form-check-label" for="erpAddressToggle">
+                    ${Resource.msg('label.profile.your.address','login',null)}
+                </label>
+            </div>
+
+            <div class="field-wrapper d-none" id="erp-address-group">
+                <div class="address-wrapper">
+                    <div class="form-group m-0 required">
+                        <input type="text"
+                            id="erp-profile-address1"
+                            name="address1"
+                            disabled
+                            data-missing-error="${Resource.msg('error.missing.address.line1','address',null)}"
+                            class="form-control"
+                            data-value="${pdict.customer.addressBook.preferredAddress ? pdict.customer.addressBook.preferredAddress.address1 : ''}"
+                            value="${pdict.customer.addressBook.preferredAddress && pdict.customer.addressBook.preferredAddress.address1 ? pdict.customer.addressBook.preferredAddress.address1 : ''}"
+                            placeholder="${Resource.msg('field.address.line.one','address',null)}" />
+                        <p class="invalid-feedback"></p>
+                    </div>
+
+                    <div class="form-group m-0">
+                        <input type="text"
+                            id="erp-profile-address2"
+                            class="form-control"
+                            name="address2"
+                            disabled
+                            data-value="${pdict.customer.addressBook.preferredAddress.address2 ? pdict.customer.addressBook.preferredAddress.address2 : ''}"
+                            value="${pdict.customer.addressBook.preferredAddress && pdict.customer.addressBook.preferredAddress.address2 ? pdict.customer.addressBook.preferredAddress.address2 : ''}"
+                            placeholder="${Resource.msg('field.address.line.two','address',null)}" />
+                    </div>  
+                </div>
+
+                <div class="input-wrapper m-0">
+                    <div class="form-group m-0 required">
+                        <div class="custom-drop-down-section erp-profile-country-drop-down-section"
+                            id="erp-country-group"
+                            data-country-id="${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryCode}"
+                            data-country-name="${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryName}"
+                            data-countrycode="${pdict.parsedCountries[0].phoneDialingCode}"
+                            data-phonelength="${pdict.parsedCountries[0].phoneMaxLength}"
+                            data-regexp="${pdict.parsedCountries[0].phoneRegExp}">
+
+                            <!-- Selected country -->
+                            <div class="custom-drop-down guest-dropdown"
+                                data-display="${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryName}">
+                                <span class="selected-value">
+                                    ${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryName}
+                                </span>
+                                <svg class="down-arrow">
+                                    <use xlink:href="#dropdown-arrow-login"></use>
+                                </svg>
+                            </div>
+
+                            <!-- Country options -->
+                            <div class="custom-option-values" style="display: none;">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                                        <li class="custom-option-value session country-value
+                                            ${country.countryName == countryDisplayValue ? 'selected' : (!countryDisplayValue && loopstatus.first ? 'selected' : '')}"
+                                            data-country-id="${country.countryCode}"
+                                            data-country-name="${country.countryName}"
+                                            data-countrycode="${country.phoneDialingCode}"
+                                            data-phonelength="${country.phoneMaxLength}"
+                                            data-regexp="${country.phoneRegExp}">
+                                            ${country.countryName}
+                                        </li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-group m-0 required">
+                        <input type="text"
+                            id="erpProfileState"
+                            name="state"
+                            readonly
+                            disabled
+                            data-value="${preferredAddress && preferredAddress.stateCode ? preferredAddress.stateCode : ''}"
+                            value="${preferredAddress && preferredAddress.stateCode ? preferredAddress.stateCode : ''}"
+                            data-missing-error="${Resource.msg('error.missing.state','address',null)}"
+                            class="form-control" 
+                            placeholder="${Resource.msg('field.address.state','address',null)}" />
+                        <p class="invalid-feedback"></p>
+                    </div>  
+                </div>
+
+                <div class="input-wrapper m-0">
+                    <div class="form-group m-0 required">
+                        <input type="text"
+                            id="erpProfileCity"
+                            name="city"
+                            readonly
+                            data-value="${preferredAddress && preferredAddress.city ? preferredAddress.city : ''}"
+                            value="${preferredAddress && preferredAddress.city ? preferredAddress.city : ''}"
+                            class="form-control"
+                            data-missing-error="${Resource.msg('error.missing.city','address',null)}"
+                            placeholder="${Resource.msg('field.address.city','address',null)}" />
+                        <p class="invalid-feedback"></p>
+                    </div>
+                    <div class="form-group m-0 required">
+                        <input type="text"
+                            id="erpProfilePincode"
+                            name="pincode"
+                            data-value="${preferredAddress && preferredAddress.postalCode ? preferredAddress.postalCode : ''}"
+                            data-missing-error="${Resource.msg('error.missing.pincode','address',null)}"
+                            value="${preferredAddress && preferredAddress.postalCode ? preferredAddress.postalCode : ''}"
+                            class="form-control"
+                            placeholder="${Resource.msg('field.address.pincode','address',null)}" />
+                        <p class="invalid-feedback"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="erp-field-toggle form-group required ${pdict.dateOfBirth !== 'undefined' ? '' : 'd-none'}">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                    type="checkbox"
+                    id="erp-date-of-birth-toggle"
+                    data-target="#erp-date-of-birth-group" />
+                <label class="form-check-label" for="erp-date-of-birth-toggle">
+                    ${Resource.msg('label.erp.profile.dob','login',null)}
+                </label>
+            </div>
+
+            <div class="field-wrapper m-0 date-picker-dob d-none position-relative" id="erp-date-of-birth-group">
+                <svg width="24" height="24" class="profile-modal-dob">
+                    <use xlink:href="#date-picker-icon" class="d-lg-block"></use>
+                </svg>
+                <input type="text"
+                    class="form-control"
+                    name="dateOfBirth"
+                    disabled
+                    value="${pdict.dateOfBirth}"
+                    id="erp-customer-dob"
+                    data-missing-error="${Resource.msg('register.dob.missing','login',null)}"
+                    placeholder="${Resource.msg('label.profile.dob','login',null)}" />
+                <p class="invalid-feedback"></p>
+            </div>
+        </div>
+
+        <div class="erp-field-toggle form-group required">
+            <div class="form-check ckc-checkbox">
+                <input class="form-check-input erp-toggle-checkbox"
+                       type="checkbox"
+                       id="erpOthersToggle"
+                       data-target="#erp-others-group" />
+                <label class="form-check-label" for="erpOthersToggle">
+                    ${Resource.msg('label.profile.other.queries','login',null)}
+                </label>
+            </div>
+
+            <div class="field-wrapper erp-others-group m-0 d-none" id="erp-others-group">
+                <input type="text"
+                       class="form-control"
+                       name="others"
+                       disabled
+                       data-missing-error="${Resource.msg('data.missing.error.other','login',null)}"
+                       placeholder="${Resource.msg('label.profile.other.queries','login',null)}" />
+                <p class="invalid-feedback"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="invalid-feedback erp-request-service-error d-none"></div>
+
+    <input id="erpProfileCountry" name="country" disabled class="custom-select d-none" data-value="${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryCode}" value="${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryCode}"
+            data-missing-error="${Resource.msg('error.missing.country', 'address', null)}" />
+
+    <input type="hidden" id="erpCustomerTitle" disabled name="customerTitle" value="${pdict.customer.profile.custom.customerTitle.displayValue ? pdict.customer.profile.custom.customerTitle.displayValue : pdict.salutationOptions[0].title}"/>
+    <input type="hidden" id="erpCustomerDialingCode" disabled name="mobileDialingCode" value="${pdict.customer.profile.custom.mobileDialingCode}"/>
+
+    <div class="erp-customer-request-btns d-flex">
+        <button type="button" class="btn ckc-button ckc-button-secondary erp-customer-cancel-btn">${Resource.msg('button.profile.cancel','login',null)}</button>
+        <button type="submit" class="btn ckc-button ckc-button-primary-red">
+            ${Resource.msg('button.submit','login',null)}
+        </button>
+    </div>
+
+    <input type="hidden" id="customerRequestToastMsg" value="${Resource.msg('selection.error.erp.update.request','login',null)}"/>
+</form>

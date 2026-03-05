@@ -1,0 +1,7 @@
+<isloop items="${pdict.productSearch.productIds}" var="product" status="loopstatus">
+    <div class="${loopstatus.count % 7 ? 'col-6 col-lg-4 tile-space' : 'col-12 seventh-tile tile-space'}">
+        <isobject object="${product.productSearchHit}" view="searchhit">
+            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', false, 'ratings', false)}" />
+        </isobject>
+    </div>
+</isloop>

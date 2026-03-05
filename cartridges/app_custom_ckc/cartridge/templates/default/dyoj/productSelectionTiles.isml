@@ -1,0 +1,9 @@
+<isif condition="${!empty(pdict.productIds)}">
+    <div class="product-selection-grid scroll-bar row">
+        <isloop items="${pdict.productIds}" var="pid">
+            <div class="col-6 product-tile-wrapper">
+                <isinclude url="${URLUtils.url('Tile-Show', 'pid', pid, 'dyojTileButtons', true, 'selectionType', pdict.selectionType)}" />
+            </div>
+        </isloop>
+    </div>
+</isif>

@@ -1,0 +1,25 @@
+<isif condition="${pdict.schemaData}">
+   <script type="application/ld+json">
+        <isprint value="${JSON.stringify(pdict.schemaData)}" encoding="off" />
+    </script>
+</isif>
+
+<isif condition="${pdict.action === 'Home-Show'}">
+    <isinclude template="components/home/organisationSchema"/>
+</isif>
+
+<isif condition="${pdict.action === 'Product-Show'}">
+    <isinclude template="components/breadcrumbsSchema"/>
+</isif>
+
+<isif condition="${pdict.action === 'Search-Show'}">
+    <isinclude template="components/breadcrumbsSchema"/>
+</isif>
+
+<iscomment> Sitewide Store Schema </iscomment>
+<isset name="storeSchema" value="${dw.system.Site.current.preferences.custom.storeSchema}" scope="page" />
+<isif condition="${storeSchema}">
+    <script type="application/ld+json">
+        <isprint value="${storeSchema}" encoding="off" />
+    </script>
+</isif>

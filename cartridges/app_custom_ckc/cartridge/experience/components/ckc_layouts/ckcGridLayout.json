@@ -1,0 +1,14 @@
+{
+    "name": "CKC Grid Layout",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [],
+    "region_definitions": [
+        {
+            "id":"gridDetails",
+            "name":"Grid Details",
+            "component_type_inclusions": [
+                { "type_id": "ckc_assets.gridLayout" }
+            ]
+        }
+    ]
+}

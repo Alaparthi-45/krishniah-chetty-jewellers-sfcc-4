@@ -1,0 +1,37 @@
+{
+  "name": "[CKC] Job Listing Layout",
+  "group": "ckc_layouts",
+  "attribute_definition_groups": [
+    {
+      "id": "loadmore_config",
+      "name": "Load More Configuration",
+      "attribute_definitions": [
+        {
+          "id": "initialCount",
+          "name": "Initial Components Count",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "id": "loadMoreCount",
+          "name": "Load More Count",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "id": "loadMoreText",
+          "name": "Load More Button Text",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": [
+    {
+      "id": "main",
+      "name": "Main Region",
+      "component_type_exclusions": []
+    }
+  ]
+}

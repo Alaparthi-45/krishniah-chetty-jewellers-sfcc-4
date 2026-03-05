@@ -1,0 +1,120 @@
+<footer id="footercontent">
+<!-- Hidden container -->
+<div id="google_translate_element" style=""></div>
+
+<input type="hidden" name="" class= "google-translator" value="en">
+<!-- Load Google Translate script with callback -->
+<script src="//translate.google.com/translate_a/element.js?cb=langInit"></script>
+
+    <div class="footer-top-section">
+        <div id="footer-accordian" class="footer-container container">
+            <ul class="row footer-first-section list-unstyled flex-lg-nowrap">
+                <li class="footer-item">
+                    <iscontentasset aid="footer-policies" />
+                </li>
+                <li class="footer-item">
+                    <iscontentasset aid="footer-house-of-ckc" />
+                </li>
+                <li class="footer-item footer-services">
+                    <iscontentasset aid="footer-services-n-appointments" />
+                </li>
+                <li class="footer-item">
+                    <iscontentasset aid="footer-resources" />
+                </li>
+            </ul>
+            <ul class="row footer-middle-section-wrap list-unstyled">
+                <li class="footer-item">
+                    <iscontentasset aid="footer-corporate-office" />
+                </li>
+                <li class="footer-item ">
+                    <iscontentasset aid="footer-registered-offices" />
+                </li>
+                <li class="footer-item ">
+                    <iscontentasset aid="footer-ckc-entities-n-charitable-trust" />
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <ul class="row footer-middle-section-wrap list-unstyled">
+            <li class="footer-item ">
+                <iscontentasset aid="footer-payment-methods" />
+            </li>
+            <li class="footer-item ">
+                <iscontentasset aid="footer-social-media" />
+            </li>
+            <li class="footer-item border-bottom-0">
+                <iscontentasset aid="footer-newsletter-subscription" />
+            </li>
+        </ul>
+
+        <div class="copyright-notice text-center">
+            <iscontentasset aid="footer-copyrights-section" />
+        </div>
+    </div>
+
+    <isinclude template="components/footer/backToTop"/>
+
+    <!-- globalNotification.isml -->
+<div id="globalNotification" class="bag-notification d-flex align-items-center hidden">
+    <div class="bag-icon">
+        <svg class="toast-icon" width="32" height="32">
+            <use id="notif-icon" xlink:href=""></use>
+        </svg>
+    </div>
+    <div class="bag-message d-flex flex-column">
+        <strong id="notif-title" class="d-flex"></strong>
+        <span id="notif-msg"></span>
+    </div>
+</div>
+
+    <div class="modal fade d-none" id="regionModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog ckc-modal-dialog modal-dialog-centered " role="document">
+            <div class="modal-content">
+                <div class="modal-header ckc-action-header align-items-center">
+                    <h5 class="modal-title" id="modalTitle">${Resource.msg('choose.location.message', 'common', null)}</h5>
+                    <button type="button" class="close btn-close" data-dismiss="modal" aria-label="Close">
+                            <svg width="20" height="20">
+                                <use xlink:href="#close-icon-black"></use>
+                            </svg>
+                    </button>
+                </div>
+                <div class="modal-body modal-body-success">
+                    <ul id="dynamicCountryList" class="list-unstyled countrys-wrap-list row flex-lg-row flex-wrap w-100 scroll-bar track-transparent" data-url="${URLUtils.url('Page-LocaleUpdate')}">
+                        <!-- Countries will be added here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="currency-or-locale-change-restricted">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <svg class="align-self-end" width="20" height="20" data-dismiss="modal" type="button">
+                    <use xlink:href="#close-icon-black"></use>
+                </svg>
+                <p class="currency-locale-change-msg text-center mb-0">${Resource.msg('error.currency.locale.change.restricted', 'cart', null)}</p>
+            </div>
+        </div>
+    </div>
+    <isinclude template="cart/cartRemoveProductModal"/>
+    <div class="requestCatalogueParent" id="requestCatalogueParent">
+        <isinclude template="components/requestCatalogueModal"/>
+    </div>
+    <isinclude url="${URLUtils.url('Account-ProfileMenu')}" />
+    <input type="hidden" name="requestCatalogueModalURL" id="requestCatalogueModalURL" value="${URLUtils.url('RequestCatalogue-Show')}">
+    <isif condition="${customer.authenticated}">
+        <input type="hidden" id="isUserRegistered" value="true">
+    <iselse>
+        <input type="hidden" id="isUserRegistered" value="false">
+    </isif>
+    <input type="hidden" class="cart-merge-success-response" name="" value="${Resource.msg('cart.merge.success.response', 'common', null)}">
+    <input type="hidden" id="pagecontactus" value="${URLUtils.url('Page-ContactUs')}">
+    <input type="hidden" name="errorMessage" id="errormessage" value="${Resource.msg('label.error.message', 'common', null)}">
+
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('salesforceChatbotEnabled')}">
+        <iscontentasset aid="salesforceChatbot" />
+    </isif>
+</footer>

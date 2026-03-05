@@ -1,0 +1,34 @@
+<div class="modal fade" id="cancelorder-confirmationmodal" tabindex="-1" role="dialog" aria-labelledby="cancelOrderConfirmationLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content cancel-order-confirmation-modal-content">
+            <div class="close-btn">
+                <button type="button" class="close cancel-order-close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true"><svg class="close-icon" width="16" height="16">
+                            <use xlink:href="#close-icon-black-2"></use>
+                        </svg></span>
+                </button>
+            </div>
+            <div class="modal-header cancel-order-confirmation-header d-flex justify-content-center align-items-center p-0">
+                <p class="modal-title" id="cancelOrderConfirmationLabel">${Resource.msg('label.Cancel.Order', 'common', null)}</p>
+            </div>
+
+            <div class="modal-body cancel-order-confirmation-body">
+                <div class="confirmation-content">
+                    <p class="confirmation-message m-0">
+                       ${Resource.msg('label-cancel-order-confirmation', 'common', null)}
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-footer cancel-order-confirmation-footer">
+                <button type="button" class="ckc-button-secondary ckc-button btn cancel-btn m-0" id="cancel-order-confirm-goback">
+                    ${Resource.msg('label-go-back', 'common', null)}
+                </button>
+                <button type="button" class="ckc-button-primary-red ckc-button btn m-0" id="cancel-order-confirm-proceed">
+                    ${Resource.msg('label-proceed', 'common', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="cancelOrderUrl" value="${URLUtils.url('Order-CancelConfirm')}" />

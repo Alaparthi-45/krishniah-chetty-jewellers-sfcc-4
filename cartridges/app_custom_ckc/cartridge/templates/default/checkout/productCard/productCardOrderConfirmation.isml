@@ -1,0 +1,89 @@
+<div class="order-confirmation-product-card position-relative">
+    <isif condition="${lineItem.giftWraped}">
+        <img class="image-bow" src="${pdict.bowPreviewImagePath}" alt="image">
+    </isif>
+    <div class="order-confirmation-product-tail d-flex" data-product-line-item="${lineItem.UUID}">
+        <div class="order-confirmation-image d-flex align-items-center justify-content-center ${pdict.order.usingMultiShipping === true ? 'multi-shipping-img' : ''}">
+            <img class="product-image"
+                src="${lineItem.images.small[0].url}"
+                alt="${lineItem.images.small[0].alt}"
+                title="${lineItem.images.small[0].title}">
+        </div>
+        <div class="order-confirmation-details">
+            <div class="order-confirmation-name-field d-flex justify-content-lg-between">
+                <p class="order-confirmation-name">${lineItem.productName}</p>
+                <div class="order-quantity-field d-lg-flex d-none">
+                    <p class="order-quantity">${Resource.msg('confirmation.order.quantity','checkout',null)}</p>
+                    <p class="order-quantity-value">${lineItem.quantity.toFixed(0)}</p>
+                </div>
+            </div>
+            <div class="order-confirmation-price-field d-flex">
+                <isinclude template="cart/productCard/cartProductCardProductPrice" />
+                <div class="order-quantity-field d-lg-none">
+                    <p class="order-quantity">${Resource.msg('confirmation.order.quantity','checkout',null)}</p>
+                    <p class="order-quantity-value">${lineItem.quantity.toFixed(0)}</p>
+                </div>
+            </div>
+            <isif condition="${lineItem.bopis}">
+                <p class="showroom-pickup-label">${Resource.msg('label.showroom.pickup.date', 'checkout', null)} <isprint value="${lineItem.bopisDate}" /></p>
+                <p class="showroom-pickup-label">${Resource.msgf('label.showroom.pickup.timeslot', 'checkout', null, lineItem.bopisTimeSlot)}</p>
+                <p class="showroom-pickup-label">${Resource.msgf('label.showroom.pickup', 'checkout', null, lineItem.bopisStoreName)}</p>
+            <iselse/>
+               <div class="order-shipping-details d-flex">
+                <div class="estimated-delivery-date align-items-center ${lineItem.giftVoucher ? 'd-none' : (shippingModel.estimatedDeliveryDate ? 'd-flex' : 'd-none')}">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/delivery-truck.svg')}" alt=""/>
+                    <p class="label mb-0">${Resource.msg('confirmation.order.est.text', 'checkout', null)}</p>
+                    <p class="value mb-0"><isprint value="${shippingModel.estimatedDeliveryDate}" /></p>
+                </div>
+                    <iscomment> <a href="" class="order-confirmation-track ${lineItem.giftVoucher || pdict.order.usingMultiShipping === true ? 'd-none' : ''}">${Resource.msg('confirmation.track.order', 'checkout', null)}</a> </iscomment>
+                </div>
+            </isif>
+            <isif condition="${pdict.order.usingMultiShipping === true}">
+                <div class="order-confirmation-shipping-details d-none d-lg-flex justify-content-lg-between flex-column flex-lg-row">
+                    <div class="order-customer-info-wrapper">
+                        <p class="order-customer-name">${address && address.customerTitle ? address.customerTitle.displayValue : ''} ${address && address.firstName ? address.firstName : ''} ${address && address.lastName ? address.lastName : ''}</p>
+                        <p class="customer-order-address">
+                            <span class="address1">${address && address.address1 ? address.address1 : ''}</span>,
+                            <span class="address2">
+                                <isif condition="${address && address.address2}">
+                                    ${address.address2},
+                                </isif>
+                            </span>
+                            <span class="city">${address && address.city ? address.city : ''}</span>,
+                            <span class="stateCode">${address && address.stateCode ? address.stateCode : ''}</span> -
+                            <span class="postalCode">${address && address.postalCode ? address.postalCode : ''}</span>
+                        </p>
+                        <p class="customer-order-number">${address && address.mobileDialingCode ? address.mobileDialingCode : ''} ${shippingModel.shippingAddress.phone}</p>
+                    </div>
+                    <iscomment> <a href="" class="order-confirmation-track ${lineItem.giftVoucher ? 'd-none' : (pdict.order.usingMultiShipping === true ? '' : 'd-none')}">${Resource.msg('confirmation.track.order', 'checkout', null)}</a> </iscomment>
+                </div>
+            </isif>
+        </div>
+    </div>
+    <isif condition="${pdict.order.usingMultiShipping === true}">
+        <div class="order-confirmation-shipping-details d-flex d-lg-none justify-content-lg-between flex-column">
+            <div class="order-customer-info-wrapper">
+            <div class="order-customer-name">
+                <span>${address && address.customerTitle ? address.customerTitle.displayValue : ''}</span>
+                <span>${address && address.firstName ? address.firstName : ''}</span>
+                <span>${address && address.lastName ? address.lastName : ''}</span>
+            </div>
+                <p class="customer-order-address">
+                    <span class="address1">${address && address.address1 ? address.address1 : ''}</span>,
+                    <span class="address2">
+                        <isif condition="${address && address.address2}">
+                            ${address.address2},
+                        </isif>
+                    </span>
+                    <span class="city">${address && address.city ? address.city : ''}</span>,
+                    <span class="stateCode">${address && address.stateCode ? address.stateCode : ''}</span> -
+                    <span class="postalCode">${address && address.postalCode ? address.postalCode : ''}</span>
+                </p>
+                <p class="customer-order-number">${address && address.mobileDialingCode ? address.mobileDialingCode : ''} ${shippingModel.shippingAddress.phone}</p>
+            </div>
+            <iscomment> <div class="d-flex align-items-end justify-content-end">
+                <a href="" class="order-confirmation-track ${lineItem.giftVoucher ? 'd-none' : (pdict.order.usingMultiShipping === true ? '' : 'd-none')}">${Resource.msg('confirmation.track.order', 'checkout', null)}</a>
+            </div> </iscomment>
+        </div>
+    </isif>
+</div>

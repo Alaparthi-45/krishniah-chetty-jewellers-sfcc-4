@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field formid="firstName"
+        label="giftVoucher.label.forOthers.name"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="giftvoucher.error.missing.name"/>
+
+    <field formid="phone"
+        label="giftVoucher.label.forOthers.Number"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="10"
+        missing-error="giftvoucher.error.missing.phone"
+        regexp="^[0-9]{10}$"/>
+
+    <field formid="email"
+        label="giftVoucher.label.forOthers.email"
+        mandatory="true"
+        max-length="50"
+        missing-error="giftvoucher.error.missing.email"
+        parse-error="giftvoucher.error.parse.email"
+        regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+        value-error="ValueErrorText"
+        type="string"/>
+
+		<field 
+			formid="schedule" 
+			label="description.checkbox.emailsignup.profile"  
+			type="boolean"/>
+
+</form>

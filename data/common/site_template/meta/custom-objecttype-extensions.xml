@@ -1,0 +1,2172 @@
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+        <custom-type type-id="BlueDartJWTToken">
+                <display-name xml:lang="x-default">Blue Dart JWT Token</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>site</storage-scope>
+                <key-definition attribute-id="JWT_Token">
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="JWTTokenValue">
+                                <display-name xml:lang="x-default">JWT Token Value</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="tokenGenerationDate">
+                                <display-name xml:lang="x-default">Token Generation Date</display-name>
+                                <type>datetime</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="custom">
+                                <display-name xml:lang="x-default">Custom</display-name>
+                                <attribute attribute-id="tokenGenerationDate"/>
+                                <attribute attribute-id="JWTTokenValue"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="CKCPromotion">
+                <display-name xml:lang="x-default">CKC Custom Promotion</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="PromotionID">
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="calloutMessage">
+                                <display-name xml:lang="x-default">Callout Message</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="componentType">
+                                <display-name xml:lang="x-default">Component Type</display-name>
+                                <type>enum-of-string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <value-definitions>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Metal Cost</display>
+                                                <value>metal</value>
+                                        </value-definition>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Stone Cost</display>
+                                                <value>stone</value>
+                                        </value-definition>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Diamond Cost</display>
+                                                <value>diamond</value>
+                                        </value-definition>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Making Charge</display>
+                                                <value>making</value>
+                                        </value-definition>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Gemstone Cost</display>
+                                                <value>gemstone</value>
+                                        </value-definition>
+                                </value-definitions>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="customerGroups">
+                                <display-name xml:lang="x-default">Customer group</display-name>
+                                <description xml:lang="x-default">Customer groups are eligible for this promotion</description>
+                                <type>set-of-string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="discountType">
+                                <display-name xml:lang="x-default">Discount Type</display-name>
+                                <type>enum-of-string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <value-definitions>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Amount Offer</display>
+                                                <value>2</value>
+                                        </value-definition>
+                                        <value-definition>
+                                                <display xml:lang="x-default">Percentage Offer</display>
+                                                <value>1</value>
+                                        </value-definition>
+                                </value-definitions>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="discountValue">
+                                <display-name xml:lang="x-default">Discount Value</display-name>
+                                <type>double</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="displayContent">
+                                <display-name xml:lang="x-default">Display Content</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="eligibleCategories">
+                                <display-name xml:lang="x-default">Eligible Categories</display-name>
+                                <description xml:lang="x-default">Categories are eligible for this promotion</description>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="eligibleProducts">
+                                <display-name xml:lang="x-default">Eligible Products</display-name>
+                                <description xml:lang="x-default">Products are eligible for this promotion</description>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="enabled">
+                                <display-name xml:lang="x-default">Enabled</display-name>
+                                <type>boolean</type>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="minimimProductQty">
+                                <display-name xml:lang="x-default">Minimim Product Qty</display-name>
+                                <type>int</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="name">
+                                <display-name xml:lang="x-default">Promotion Name</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="Custom">
+                                <display-name xml:lang="x-default">Custom</display-name>
+                                <attribute attribute-id="PromotionID"/>
+                                <attribute attribute-id="name"/>
+                                <attribute attribute-id="enabled"/>
+                                <attribute attribute-id="componentType"/>
+                                <attribute attribute-id="discountType"/>
+                                <attribute attribute-id="discountValue"/>
+                                <attribute attribute-id="calloutMessage"/>
+                                <attribute attribute-id="customerGroups"/>
+                                <attribute attribute-id="eligibleCategories"/>
+                                <attribute attribute-id="lastModified" system="true"/>
+                                <attribute attribute-id="creationDate" system="true"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="CatalogImportConfigurations">
+                <display-name xml:lang="x-default">CatalogImportConfigurations</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="object">
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="customAttributeMapping">
+                                <display-name xml:lang="x-default">customAttributeMapping</display-name>
+                                <description xml:lang="x-default">Value Header: Attr Id|CSV Header|DataType|RequiredFiled|DefaultValue|Localizable</description>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="ecomAttributeMapping">
+                                <display-name xml:lang="x-default">ecomAttributeMapping</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="priceAttributeMapping">
+                                <display-name xml:lang="x-default">priceAttributeMapping</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="systemAttributeMapping">
+                                <display-name xml:lang="x-default">systemAttributeMapping</display-name>
+                                <description xml:lang="x-default">Value Header: Attr Id|CSV Header|DataType|RequiredFiled|DefaultValue|Localizable</description>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="customAttributeMapping">
+                                <display-name xml:lang="x-default">customAttributeMapping</display-name>
+                                <attribute attribute-id="object"/>
+                                <attribute attribute-id="systemAttributeMapping"/>
+                                <attribute attribute-id="customAttributeMapping"/>
+                                <attribute attribute-id="ecomAttributeMapping"/>
+                                <attribute attribute-id="priceAttributeMapping"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="CustomerImportConfigurations">
+                <display-name xml:lang="x-default">CustomerImportConfigurations</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="objectName">
+                <type>string</type>
+                <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                <attribute-definition attribute-id="customAttributeMapping">
+                        <display-name xml:lang="x-default">Custom Attribute Mapping</display-name>
+                        <type>text</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="systemAttributeMapping">
+                        <display-name xml:lang="x-default">system Attribute Mapping</display-name>
+                        <type>text</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                <attribute-group group-id="Custom">
+                        <attribute attribute-id="objectName"/>
+                        <attribute attribute-id="systemAttributeMapping"/>
+                        <attribute attribute-id="customAttributeMapping"/>
+                        <attribute attribute-id="lastModified" system="true"/>
+                        <attribute attribute-id="creationDate" system="true"/>
+                </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="PersonalizationServices">
+                <display-name xml:lang="x-default">Personalization Services</display-name>
+                <description xml:lang="x-default">Personalization Services</description>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="ServiceName">
+                <type>string</type>
+                <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                <attribute-definition attribute-id="MessageOptions">
+                        <display-name xml:lang="x-default">MessageOptions</display-name>
+                        <description xml:lang="x-default">MessageOptions</description>
+                        <type>text</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="allowedImageFormats">
+                        <display-name xml:lang="x-default">Allowed Image Formats</display-name>
+                        <type>string</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                        <min-length>0</min-length>
+                </attribute-definition>
+                <attribute-definition attribute-id="description">
+                        <display-name xml:lang="x-default">Description</display-name>
+                        <type>text</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="displayName">
+                        <display-name xml:lang="x-default">Display Name</display-name>
+                        <type>string</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                        <min-length>0</min-length>
+                </attribute-definition>
+                <attribute-definition attribute-id="fixedCharge">
+                        <display-name xml:lang="x-default">Fixed Charge</display-name>
+                        <type>double</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="fontOptions">
+                        <display-name xml:lang="x-default">Font Options</display-name>
+                        <type>text</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="maxImageSize">
+                        <display-name xml:lang="x-default">Max Image Size</display-name>
+                        <type>double</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="messageCharLimit">
+                        <display-name xml:lang="x-default">Message Char Limit</display-name>
+                        <type>int</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="perCharacterCharge">
+                        <display-name xml:lang="x-default">Per Character Charge</display-name>
+                        <type>double</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="previewImage1Path">
+                        <display-name xml:lang="x-default">previewImage1Path</display-name>
+                        <type>image</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="previewImage2Path">
+                        <display-name xml:lang="x-default">previewImage2Path</display-name>
+                        <type>image</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="bowPreviewImagePath">
+                        <display-name xml:lang="x-default">bowPreviewImagePath</display-name>
+                        <type>image</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="previewstaticImagemobpath">
+                        <display-name xml:lang="x-default">previewstaticImage mobpath</display-name>
+                        <type>image</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="textCharge">
+                        <display-name xml:lang="x-default">Text Charge</display-name>
+                        <type>double</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                <attribute-definition attribute-id="imageCharge">
+                        <display-name xml:lang="x-default">Image Charge</display-name>
+                        <type>double</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                <attribute-group group-id="Options">
+                        <display-name xml:lang="x-default">Options</display-name>
+                        <attribute attribute-id="displayName"/>
+                        <attribute attribute-id="ServiceName"/>
+                        <attribute attribute-id="creationDate" system="true"/>
+                        <attribute attribute-id="lastModified" system="true"/>
+                        <attribute attribute-id="description"/>
+                        <attribute attribute-id="MessageOptions"/>
+                        <attribute attribute-id="messageCharLimit"/>
+                        <attribute attribute-id="allowedImageFormats"/>
+                        <attribute attribute-id="fontOptions"/>
+                        <attribute attribute-id="maxImageSize"/>
+                        <attribute attribute-id="previewImage1Path"/>
+                        <attribute attribute-id="previewImage2Path"/>
+                        <attribute attribute-id="bowPreviewImagePath"/>
+                        <attribute attribute-id="previewstaticImagemobpath"/>
+                        <attribute attribute-id="textCharge"/>
+                        <attribute attribute-id="imageCharge"/>
+                </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="StoneFactDetails">
+                <display-name xml:lang="x-default">Stone Fact Details</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="Article">
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="articleType">
+                                <display-name xml:lang="x-default">Article Type</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="astralAndCelebratoryComments">
+                                <display-name xml:lang="x-default">Astral And Celebratory Comments</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="fastFacts">
+                                <display-name xml:lang="x-default">Fast Facts</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="funFacts">
+                                <display-name xml:lang="x-default">Fun Facts</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="moreFastFacts">
+                                <display-name xml:lang="x-default">More Fast Facts</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="nameChangeOfGemstones">
+                                <display-name xml:lang="x-default">Name Change Of Gemstones</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="priority">
+                                <display-name xml:lang="x-default">Priority</display-name>
+                                <type>double</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="sortedOnFamily">
+                                <display-name xml:lang="x-default">Sorted On Family</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="visionNameOfGemsCurrent">
+                                <display-name xml:lang="x-default">vVision Name Of Gems Current</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="Custom">
+                                <display-name xml:lang="x-default">Custom</display-name>
+                                <attribute attribute-id="Article"/>
+                                <attribute attribute-id="articleType"/>
+                                <attribute attribute-id="fastFacts"/>
+                                <attribute attribute-id="moreFastFacts"/>
+                                <attribute attribute-id="astralAndCelebratoryComments"/>
+                                <attribute attribute-id="funFacts"/>
+                                <attribute attribute-id="visionNameOfGemsCurrent"/>
+                                <attribute attribute-id="nameChangeOfGemstones"/>
+                                <attribute attribute-id="priority"/>
+                                <attribute attribute-id="sortedOnFamily"/>
+                                <attribute attribute-id="creationDate" system="true"/>
+                                <attribute attribute-id="lastModified" system="true"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="metalRates">
+                <display-name xml:lang="x-default">Metal Rates</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="matnr">
+                        <display-name xml:lang="x-default">Metal</display-name>
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="rate">
+                                <display-name xml:lang="x-default">Rate</display-name>
+                                <type>double</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>true</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="metalRate">
+                                <display-name xml:lang="x-default">Metal Rate</display-name>
+                                <attribute attribute-id="rate"/>
+                                <attribute attribute-id="matnr"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="ResourceBundle">
+                <display-name xml:lang="x-default">Resource Bundle</display-name>
+                <description xml:lang="x-default">Resource bundle containing key-value pairs</description>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>site</storage-scope>
+                <key-definition attribute-id="bundle">
+                <type>string</type>
+                <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                <attribute-definition attribute-id="JSON">
+                        <display-name xml:lang="x-default">Resource JSON</display-name>
+                        <description xml:lang="x-default">JSON structure to store key-value pairs</description>
+                        <type>text</type>
+                        <localizable-flag>true</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                        <min-length>0</min-length>
+                        <field-length>120</field-length>
+                        <field-height>50</field-height>
+                </attribute-definition>
+                <attribute-definition attribute-id="displayName">
+                        <display-name xml:lang="x-default">Display Name</display-name>
+                        <description xml:lang="x-default">Name of the bundle</description>
+                        <type>string</type>
+                        <localizable-flag>false</localizable-flag>
+                        <mandatory-flag>false</mandatory-flag>
+                        <externally-managed-flag>false</externally-managed-flag>
+                        <min-length>0</min-length>
+                </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                <attribute-group group-id="resources">
+                        <display-name xml:lang="x-default">Resources</display-name>
+                        <attribute attribute-id="bundle"/>
+                        <attribute attribute-id="displayName"/>
+                        <attribute attribute-id="JSON"/>
+                </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="JobApplicationData">
+                <display-name xml:lang="x-default">Job Application Data</display-name>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>organization</storage-scope>
+                <key-definition attribute-id="mobile">
+                        <display-name xml:lang="x-default">Mobile</display-name>
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="firstName">
+                                <display-name xml:lang="x-default">First Name</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="lastName">
+                                <display-name xml:lang="x-default">Last Name</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="email">
+                                <display-name xml:lang="x-default">Email</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="values">
+                                <display-name xml:lang="x-default">values</display-name>
+                                <attribute attribute-id="firstName"/>
+                                <attribute attribute-id="lastName"/>
+                                <attribute attribute-id="email"/>
+                                <attribute attribute-id="mobile"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+        <custom-type type-id="AbandonedCart">
+                <display-name xml:lang="x-default">Abandoned Cart</display-name>
+                <description xml:lang="x-default">Tracks abandoned carts for email notification job</description>
+                <staging-mode>no-staging</staging-mode>
+                <storage-scope>site</storage-scope>
+                <key-definition attribute-id="customerNo">
+                        <type>string</type>
+                        <min-length>0</min-length>
+                </key-definition>
+                <attribute-definitions>
+                        <attribute-definition attribute-id="basketUUID">
+                                <display-name xml:lang="x-default">Basket UUID</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="customerEmail">
+                                <display-name xml:lang="x-default">Customer Email</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="lastTouched">
+                                <display-name xml:lang="x-default">Last Touched</display-name>
+                                <type>datetime</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="sentToCRM">
+                                <display-name xml:lang="x-default">Sent To CRM</display-name>
+                                <type>boolean</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="sentToCRMAt">
+                                <display-name xml:lang="x-default">Sent To CRM At</display-name>
+                                <type>datetime</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="siteId">
+                                <display-name xml:lang="x-default">Site ID</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="cartItemsJson">
+                                <display-name xml:lang="x-default">Cart Items JSON</display-name>
+                                <type>text</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                        </attribute-definition>
+                        <attribute-definition attribute-id="customerFullName">
+                                <display-name xml:lang="x-default">Customer Full Name</display-name>
+                                <type>string</type>
+                                <localizable-flag>false</localizable-flag>
+                                <mandatory-flag>false</mandatory-flag>
+                                <externally-managed-flag>false</externally-managed-flag>
+                                <min-length>0</min-length>
+                        </attribute-definition>
+                </attribute-definitions>
+                <group-definitions>
+                        <attribute-group group-id="Custom">
+                                <display-name xml:lang="x-default">Custom</display-name>
+                                <attribute attribute-id="customerNo"/>
+                                <attribute attribute-id="basketUUID"/>
+                                <attribute attribute-id="customerEmail"/>
+                                <attribute attribute-id="lastTouched"/>
+                                <attribute attribute-id="sentToCRM"/>
+                                <attribute attribute-id="sentToCRMAt"/>
+                                <attribute attribute-id="siteId"/>
+                                <attribute attribute-id="cartItemsJson"/>
+                                <attribute attribute-id="customerFullName"/>
+                                <attribute attribute-id="creationDate" system="true"/>
+                                <attribute attribute-id="lastModified" system="true"/>
+                        </attribute-group>
+                </group-definitions>
+        </custom-type>
+
+        <custom-type type-id="AstralAppointmentDetails">
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="Salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <display-name xml:lang="x-default">Country Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="dateofbirth">
+                <display-name xml:lang="x-default">Dtate Of Birth</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email Address</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="optionattribute">
+                <display-name xml:lang="x-default">Opinion Of the Customer</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="placeofbirth">
+                <display-name xml:lang="x-default">Place Of Birth</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="selectedDate">
+                <display-name xml:lang="x-default">Selected Date</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="selectedSlot">
+                <display-name xml:lang="x-default">Slot Time Selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="selectedTags">
+                <display-name xml:lang="x-default">Selected Tags</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="selectedoption">
+                <display-name xml:lang="x-default">Selected Option</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slectedShowroomID">
+                <display-name xml:lang="x-default">selected Showroom ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slectedStaffid">
+                <display-name xml:lang="x-default">Astrologer staff ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="timeofbirth">
+                <display-name xml:lang="x-default">Time Of Birth</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="toupload">
+                <display-name xml:lang="x-default">Uploaded data</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeAddress">
+                <display-name xml:lang="x-default">storeAddress</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeName">
+                <display-name xml:lang="x-default">storeName</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="selectedStaffName">
+                <display-name xml:lang="x-default">selectedStaffName</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="selectedAstrologerName">
+                <display-name xml:lang="x-default">selectedAstrologerName</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="mode">
+                <display-name xml:lang="x-default">Mode</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="uploadFileName">
+                <display-name xml:lang="x-default">uploadFileName</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="astral-customerdetails">
+                <display-name xml:lang="x-default">Astral Customer Details</display-name>
+                <attribute attribute-id="placeofbirth"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="optionattribute"/>
+                <attribute attribute-id="timeofbirth"/>
+                <attribute attribute-id="toupload"/>
+                <attribute attribute-id="dateofbirth"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="lastModified" system="true"/>
+                <attribute attribute-id="selectedoption"/>
+                <attribute attribute-id="selectedTags"/>
+                <attribute attribute-id="uploadFileName"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="textmessage"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="slectedShowroomID"/>
+                <attribute attribute-id="Salutation"/>
+                <attribute attribute-id="selectedSlot"/>
+                <attribute attribute-id="selectedDate"/>
+                <attribute attribute-id="countryCode"/>
+                <attribute attribute-id="slectedStaffid"/>
+                <attribute attribute-id="mode"/>
+                <attribute attribute-id="selectedStaffName"/>
+                <attribute attribute-id="selectedAstrologerName"/>
+                <attribute attribute-id="storeName"/>
+                <attribute attribute-id="storeAddress"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="jewelryAppointmentService">
+        <display-name xml:lang="x-default">Jewelry Appointmnet Service</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="ShowroomName">
+                <display-name xml:lang="x-default">Showroom Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <display-name xml:lang="x-default">Country Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="datepickerInput">
+                <display-name xml:lang="x-default">Date selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="dropdownTitle">
+                <display-name xml:lang="x-default">Purpose of valuation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slotInputTime">
+                <display-name xml:lang="x-default">Slot Time Selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeID">
+                <display-name xml:lang="x-default">Selected Store Id</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="CKC-jewelry-valuation">
+                <display-name xml:lang="x-default">Jewwlry Valuation</display-name>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="datepickerInput"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="slotInputTime"/>
+                <attribute attribute-id="storeID"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="lastModified" system="true"/>
+                <attribute attribute-id="dropdownTitle"/>
+                <attribute attribute-id="countryCode"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="ShowroomName"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="textmessage"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="maintainceAppointmentService">
+        <display-name xml:lang="x-default">Jewelry Maintaince AppointmentService</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="ShowroomName">
+                <display-name xml:lang="x-default">Showroom Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <display-name xml:lang="x-default">countryCode</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="datepickerInput">
+                <display-name xml:lang="x-default">Date selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slotInputTime">
+                <display-name xml:lang="x-default">Slot Time Selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeID">
+                <display-name xml:lang="x-default">storeID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="jewelryMaintainceService">
+                <display-name xml:lang="x-default">Jewelry Maintaince Service</display-name>
+                <attribute attribute-id="storeID"/>
+                <attribute attribute-id="ShowroomName"/>
+                <attribute attribute-id="datepickerInput"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="countryCode"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="slotInputTime"/>
+                <attribute attribute-id="textmessage"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="whatsappOption"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="stylishAppointmentService">
+        <display-name xml:lang="x-default">JewelryStylish Appointmnet Service</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="ShowroomName">
+                <display-name xml:lang="x-default">Showroom Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <display-name xml:lang="x-default">Country Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="datepickerInput">
+                <display-name xml:lang="x-default">Date selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slotInputTime">
+                <display-name xml:lang="x-default">Slot Time Selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeID">
+                <display-name xml:lang="x-default">storeID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="stylishAppointmentService">
+                <display-name xml:lang="x-default">Stylish Appointment Service</display-name>
+                <attribute attribute-id="slotInputTime"/>
+                <attribute attribute-id="ShowroomName"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="datepickerInput"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="storeID"/>
+                <attribute attribute-id="countryCode"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="textmessage"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="privateCatalogAccess">
+        <display-name xml:lang="x-default">Private Catalog Access</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="categoryId">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="allowedEmails">
+                <display-name xml:lang="x-default">Allowed Emails</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="allowedMobileNumber">
+                <display-name xml:lang="x-default">Allowed Mobile Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="isActive">
+                <display-name xml:lang="x-default">Is Active</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="vipCustomerData">
+                <display-name xml:lang="x-default">VIp customer Data</display-name>
+                <attribute attribute-id="allowedEmails"/>
+                <attribute attribute-id="allowedMobileNumber"/>
+                <attribute attribute-id="isActive"/>
+                <attribute attribute-id="categoryId"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="VintageAppointmentDetails">
+        <display-name xml:lang="x-default">Vintage Appointmen tDetails</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="State">
+                <display-name xml:lang="x-default">State</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="address1">
+                <display-name xml:lang="x-default">Address Line 1</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="address2">
+                <display-name xml:lang="x-default">Address Line 2</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="city">
+                <display-name xml:lang="x-default">CIty</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <display-name xml:lang="x-default">Country Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="datepickerInput">
+                <display-name xml:lang="x-default">Date selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="optionattribute">
+                <display-name xml:lang="x-default">Option Attribute</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pincode">
+                <display-name xml:lang="x-default">Pin Code</display-name>
+                <type>int</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slotInputTime">
+                <display-name xml:lang="x-default">Slot Time Selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="VintageCustomerdata">
+                <display-name xml:lang="x-default">Vintagedate Customer Data</display-name>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="address1"/>
+                <attribute attribute-id="CustomerNumber"/>
+                <attribute attribute-id="city"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="pincode"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="State"/>
+                <attribute attribute-id="address2"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="optionattribute"/>
+                <attribute attribute-id="countryCode"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="textmessage"/>
+                <attribute attribute-id="datepickerInput"/>
+                <attribute attribute-id="slotInputTime"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="emailOption"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+     <custom-type type-id="StorePickupAppointment">
+        <display-name xml:lang="x-default">StorePickup Appointment</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CKC-pickup-keyword">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="addeddropaddress">
+                <display-name xml:lang="x-default">Final Drop Address updated</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="addedpickupaddress">
+                <display-name xml:lang="x-default">Final Pickup Address Updated</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="address1">
+                <display-name xml:lang="x-default">First Address</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="address2">
+                <display-name xml:lang="x-default">Second Address</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="appointmentDate">
+                <display-name xml:lang="x-default">Appointment Date</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="appointmentTime">
+                <display-name xml:lang="x-default">Appointment Time</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="city">
+                <display-name xml:lang="x-default">City</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countrycode">
+                <display-name xml:lang="x-default">Country Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pickupconfirmation">
+                <display-name xml:lang="x-default">Same as Pickup Address Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="pinCode">
+                <display-name xml:lang="x-default">Pin Code</display-name>
+                <type>int</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="rideoptionselected">
+                <display-name xml:lang="x-default">Ride Selected Option</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="sameAsPickup">
+                <display-name xml:lang="x-default">Same as Pickup Address Checked</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeID">
+                <display-name xml:lang="x-default">Selected Store ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeName">
+                <display-name xml:lang="x-default">Selected StoreName</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="termsCondition">
+                <display-name xml:lang="x-default">Terms And Conditions</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">TextMessage Option checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="upadateaddress1">
+                <display-name xml:lang="x-default">Updated Drop First Addresss</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="upadateaddress2">
+                <display-name xml:lang="x-default">Updated Drop Second Addresss</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="upadatecity">
+                <display-name xml:lang="x-default">Updated City</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="upadatepinCode">
+                <display-name xml:lang="x-default">Updated PinCode</display-name>
+                <type>int</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="upadatepincode">
+                <display-name xml:lang="x-default">Updated PinCode</display-name>
+                <type>int</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="pickup-Appointment">
+                <display-name xml:lang="x-default">pickup-Appointment-details</display-name>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="address1"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="city"/>
+                <attribute attribute-id="address2"/>
+                <attribute attribute-id="pinCode"/>
+                <attribute attribute-id="CKC-pickup-keyword"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="storeName"/>
+                <attribute attribute-id="rideoptionselected"/>
+                <attribute attribute-id="storeID"/>
+                <attribute attribute-id="upadateaddress1"/>
+                <attribute attribute-id="upadateaddress2"/>
+                <attribute attribute-id="upadatecity"/>
+                <attribute attribute-id="upadatepinCode"/>
+                <attribute attribute-id="creationDate" system="true"/>
+                <attribute attribute-id="lastModified" system="true"/>
+                <attribute attribute-id="addeddropaddress"/>
+                <attribute attribute-id="addedpickupaddress"/>
+                <attribute attribute-id="termsCondition"/>
+                <attribute attribute-id="appointmentTime"/>
+                <attribute attribute-id="appointmentDate"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="textmessage"/>
+                <attribute attribute-id="pickupconfirmation"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="countrycode"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="EarPiercingAppointment">
+        <display-name xml:lang="x-default">EarPiercingAppointment</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="age">
+                <display-name xml:lang="x-default">Age</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="earPiercingCharges">
+                <display-name xml:lang="x-default">Ear Piercing Charges</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="countrycode">
+                <display-name xml:lang="x-default">Selected CountryCode</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="experience">
+                <display-name xml:lang="x-default">Experience</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="month">
+                <display-name xml:lang="x-default">Month</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="piercingDate">
+                <display-name xml:lang="x-default">Selected Piercing Date</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="piercingTime">
+                <display-name xml:lang="x-default">Selected Piercing Time</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="piercingType">
+                <display-name xml:lang="x-default">Piercing Type</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeAddress">
+                <display-name xml:lang="x-default">Selected Store Address</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeID">
+                <display-name xml:lang="x-default">Selected Store ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeName">
+                <display-name xml:lang="x-default">Selected Store Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="termandconditionAccepted">
+                <display-name xml:lang="x-default">termsAccepted</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="totalPiercingCharges">
+                <display-name xml:lang="x-default">Total piering charges</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="nosePiercingCharges">
+                <display-name xml:lang="x-default">Nose Piercing Charges</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="EarPiercingAppointment">
+                <display-name xml:lang="x-default">Ear Piercing Appointment</display-name>
+                <attribute attribute-id="CustomerNumber"/>
+                <attribute attribute-id="piercingType"/>
+                <attribute attribute-id="storeName"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="age"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="experience"/>
+                <attribute attribute-id="month"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="storeID"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="piercingTime"/>
+                <attribute attribute-id="storeAddress"/>
+                <attribute attribute-id="piercingDate"/>
+                <attribute attribute-id="textmessage"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="countrycode"/>
+                <attribute attribute-id="termandconditionAccepted"/>
+                <attribute attribute-id="earPiercingCharges"/>
+                <attribute attribute-id="nosePiercingCharges"/>
+                <attribute attribute-id="totalPiercingCharges"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+
+    <custom-type type-id="liveVideoAppointment">
+        <display-name xml:lang="x-default">Live Video Appointment</display-name>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>organization</storage-scope>
+        <key-definition attribute-id="CustomerNumber">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="ShowroomName">
+                <display-name xml:lang="x-default">Showroom Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="countryCode">
+                <display-name xml:lang="x-default">Country Code</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="datepickerInput">
+                <display-name xml:lang="x-default">Date selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="email">
+                <display-name xml:lang="x-default">Email</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="emailOption">
+                <display-name xml:lang="x-default">Email Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="firstName">
+                <display-name xml:lang="x-default">First Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="languagepreference">
+                <display-name xml:lang="x-default">Language Preferenced Lang</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="lastName">
+                <display-name xml:lang="x-default">Last Name</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="meetoption">
+                <display-name xml:lang="x-default">Meeting Option Checked</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="optionalattribute">
+                <display-name xml:lang="x-default">Option Attribute</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="phone">
+                <display-name xml:lang="x-default">Phone Number</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salutation">
+                <display-name xml:lang="x-default">Salutation</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="slotInputTime">
+                <display-name xml:lang="x-default">Slot Time Selected</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="storeID">
+                <display-name xml:lang="x-default">storeID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="textmessage">
+                <display-name xml:lang="x-default">Text Message Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="whatsappOption">
+                <display-name xml:lang="x-default">Whatsapp Option Checked</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="livevideoappointment">
+                <display-name xml:lang="x-default">Live Video Appointment</display-name>
+                <attribute attribute-id="optionalattribute"/>
+                <attribute attribute-id="phone"/>
+                <attribute attribute-id="firstName"/>
+                <attribute attribute-id="email"/>
+                <attribute attribute-id="slotInputTime"/>
+                <attribute attribute-id="countryCode"/>
+                <attribute attribute-id="emailOption"/>
+                <attribute attribute-id="datepickerInput"/>
+                <attribute attribute-id="lastName"/>
+                <attribute attribute-id="ShowroomName"/>
+                <attribute attribute-id="textmessage"/>
+                <attribute attribute-id="whatsappOption"/>
+                <attribute attribute-id="salutation"/>
+                <attribute attribute-id="storeID"/>
+                <attribute attribute-id="languagepreference"/>
+                <attribute attribute-id="meetoption"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+</metadata>

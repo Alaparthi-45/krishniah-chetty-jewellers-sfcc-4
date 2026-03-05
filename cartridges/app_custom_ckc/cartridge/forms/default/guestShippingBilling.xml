@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+    <!-- optional providing shipment uuid for multiship -->
+    <field formid="shipmentUUID" binding="UUID" type="string"/>
+
+    <!-- form for creating and editing shipping address -->
+    <group formid="shippingAddress" form-error="address.invalid" >
+
+        <!-- use fields from address definition -->
+        <include formid="addressFields" name="address"/>
+
+        <!-- optional flags -->
+        <field formid="shippingAddressUseAsBillingAddress" label="checkout.shippingAddressUseAsBillingAddress" type="boolean" mandatory="false" />
+    </group>
+
+    <!-- form for creating and editing billing address -->
+    <group formid="billingAddress" form-error="address.invalid" >
+
+        <!-- use fields from address definition -->
+        <include formid="addressFields" name="address"/>
+    </group>
+</form>

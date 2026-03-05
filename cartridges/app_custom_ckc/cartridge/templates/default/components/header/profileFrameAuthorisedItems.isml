@@ -1,0 +1,33 @@
+<div class="profile-menu-section">
+    <div class="profile-menu-toggle d-flex justify-content-between align-items-center p-lg-0 collapsed" data-toggle="collapse" data-target="#order-n-appointment">
+        <p class="profile-menu-title mb-0">${Resource.msg('account.nav.myaccount', 'account', null)}</p>
+        <svg class="acc-rotate d-lg-none" width="16" height="16">
+            <use xlink:href="#chevron-up"></use>
+        </svg>
+    </div>
+    <ul id="order-n-appointment" class="profile-menu-list list-unstyled collapse mb-0 d-lg-block">
+        <li class="profile-nav-item d-flex p-lg-0"><a href="${URLUtils.url('Account-Show', 'page', 'orders')}" class="profile-menu-link d-inline-flex">${Resource.msg('account.nav.myopenorders', 'account', null)}</a></li>
+        <li class="profile-nav-item d-flex p-lg-0"><a href="${URLUtils.url('Account-Show', 'page', 'orders', 'past-transactions', 'true')}" class="profile-menu-link d-inline-flex">${Resource.msg('account.nav.pasttransactions', 'account', null)}</a></li>
+        <li class="profile-nav-item d-flex p-lg-0"><a href="${URLUtils.url('Account-Show', 'page', 'appointments')}" class="profile-menu-link d-inline-flex mb-0">${Resource.msg('account.nav.myappointments', 'account', null)}</a></li>
+    </ul>
+</div>
+
+<div class="profile-menu-section">
+    <div class="profile-menu-toggle d-flex justify-content-between align-items-center p-lg-0 collapsed" data-toggle="collapse" data-target="#rewards-plans">
+        <p class="profile-menu-title mb-0">${Resource.msg('account.nav.shopping', 'account', null)}</p>
+        <svg class="acc-rotate d-lg-none" width="16" height="16">
+            <use xlink:href="#chevron-up"></use>
+        </svg>
+    </div>
+    <ul id="rewards-plans" class="profile-menu-list list-unstyled collapse d-lg-block">
+        <li class="profile-nav-item d-flex p-lg-0"><a href="${URLUtils.url('Account-Show', 'page', 'loyaltypoints')}" class="profile-menu-link d-inline-flex">${Resource.msg('account.nav.loyaltypoints', 'account', null)}</a></li>
+        <li class="profile-nav-item d-flex p-lg-0"><a href="${URLUtils.url('Account-Show', 'page', 'protectionplans')}" class="profile-menu-link d-inline-flex mb-0">${Resource.msg('label.rate.protection.plan', 'account', null)}</a></li>
+    </ul>
+</div>
+
+<ul class="profile-menu-section profile-menu-profile list-unstyled">
+    <li class="profile-menu-item d-flex"><a href="${URLUtils.url('Account-Show', 'page', 'profile')}" class="main-texts">${Resource.msg('account.nav.profile', 'account', null)}</a></li>
+    <li class="profile-menu-item d-flex"><a href="${URLUtils.url('Account-Show', 'page', 'inspectionbills')}" class="main-texts">${Resource.msg('account.nav.inspectionbill', 'account', null)}</a></li>
+    <li class="profile-menu-item d-flex"><a href="${URLUtils.url('Account-Show', 'page', 'myinspirationboard')}" class="main-texts">${Resource.msg('account.nav.inspirationboard', 'account', null)}</a></li>
+    <li class="profile-menu-item d-flex mb-0"><a href="${URLUtils.url('Login-Logout')}" class="main-texts">${Resource.msg('account.nav.logout', 'account', null)}</a></li>
+</ul>

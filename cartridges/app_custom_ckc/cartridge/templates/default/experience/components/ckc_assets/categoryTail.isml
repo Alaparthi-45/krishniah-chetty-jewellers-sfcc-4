@@ -1,0 +1,38 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/categoryTail.css');
+</isscript>
+
+
+<div class="category-tail ${pdict.enableXS ? 'enable-xs' : 'disable-xs'} ${pdict.enableSM ? 'enable-sm' : 'disable-sm'} ${pdict.enableMD ? 'enable-md' : 'disable-md'}">
+    <a href="${pdict.imageLink}" class="img-link" target="_blank">
+        <figure class="ckc-image-component">
+            <picture>
+                <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                <img class="carousel-image w-100 itc-image image-fluid common-image-component" src="${pdict.mobileImage.src.mobile}" alt="${pdict.alt}" />
+            </picture>
+        </figure>
+
+        <!-- Text OVER image -->
+        <div class="text position-over-image" data-xs-settings="${JSON.stringify(pdict.xsSettings)}" data-sm-settings="${JSON.stringify(pdict.smSettings)}" data-md-settings="${JSON.stringify(pdict.mdSettings)}">
+            <div>
+                <isif condition="${pdict.title}">
+                   <h2 class="title"><isprint value="${pdict.title}" encoding="on" /></h2>
+                </isif>
+                <isif condition="${pdict.description}">
+                   <p class="img-description"><isprint value="${pdict.description}" encoding="off" /></p>
+                </isif>
+            </div>
+        </div>
+
+        <!-- Text BELOW image -->
+        <div class="text position-below-image">
+            <isif condition="${pdict.title}">
+                <h2 class="title"><isprint value="${pdict.title}" encoding="on" /></h2>
+            </isif>
+            <isif condition="${pdict.description}">
+                <p class="img-description"><isprint value="${pdict.description}" encoding="off" /></p>
+            </isif>
+        </div>
+    </a>
+</div>

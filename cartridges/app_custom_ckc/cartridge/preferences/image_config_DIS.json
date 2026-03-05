@@ -1,0 +1,42 @@
+{
+	"viewTypeMapping": {
+		"large": "hi-res",
+		"x-medium": "hi-res",
+		"xl-medium": "hi-res",
+		"medium": "hi-res",
+		"small": "hi-res",
+		"swatch": "hi-res"
+	},
+	"large": {
+		"scaleWidth": 976,
+		"scaleHeight": 675
+	},
+	"x-medium": {
+		"scaleWidth": 474,
+		"scaleHeight": 645
+	},
+	"xl-medium": {
+		"scaleWidth": 526,
+		"scaleHeight": 562
+	},
+	"medium": {
+		"scaleWidth": 417,
+		"scaleHeight": 295
+	},
+	"small": {
+		"scaleWidth": 115,
+		"scaleHeight": 115
+	},
+	"swatch": {
+		"scaleWidth": 70,
+		"scaleHeight": 70
+	},
+	"missingImages": {
+		"large": "images/missing_image.jpg",
+		"x-medium": "images/missing_image.jpg",
+		"xl-medium": "images/missing_image.jpg",
+		"medium": "images/missing_image.jpg",
+		"small": "images/missing_image.jpg",
+		"swatch": "images/missing_image.jpg"
+	}
+}

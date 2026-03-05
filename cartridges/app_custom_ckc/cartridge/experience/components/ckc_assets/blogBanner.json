@@ -1,0 +1,62 @@
+{
+    "name": "[CKC] Blog Banner",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "blogBanner",
+            "name": "Blog Banner",
+            "attribute_definitions": [
+                {
+                    "id": "blogTitle",
+                    "name": "Blog Title",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "date",
+                    "name": "Date",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "bannerImageDesktop",
+                    "name": "Banner Image For Desktop",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "bannerImageMobile",
+                    "name": "Banner Image For Mobile",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "bannerImageAltText",
+                    "name": "Banner Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "bannerBadges",
+                    "name": "Banner Badges",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "buttonCTAText",
+                    "name": "Button CTA Text",
+                    "type": "string",
+                    "required": false
+
+                },
+                {
+                    "id": "buttonCTALink",
+                    "name": "Button CTA Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

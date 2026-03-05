@@ -1,0 +1,49 @@
+<div class="modal fade track-order-modal" id="trackOrderModal" tabindex="-1" role="dialog" aria-labelledby="track-order-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 id="track-order-modal-label" class="modal-title text-uppercase d-lg-none">${Resource.msg('modal.trackorder.title', 'order', null)}</h4>
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg width="15" height="15" class="d-none d-lg-block">
+                        <use xlink:href="#track-order-close-lg"></use>
+                    </svg>
+                    <svg width="10" height="10" class="d-lg-none">
+                        <use xlink:href="#close-icon-white-md-pis"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body-container scroll-bar"> <iscomment> scroll bar for desktop view </iscomment>
+                <div class="modal-body">
+                    <h4 class="heading-text d-none d-lg-block text-start text-lg-center">${Resource.msg('modal.trackorder.title', 'order', null)}</h4>
+                    <p class="modal-description">${Resource.msg('modal.trackorder.subtitle', 'order', null)}</p>
+
+                    <form id="track-order-form" class="track-order-form" method="post">
+                        <div class="form-group">
+                            <label class="sr-only" for="track-order-awb">${Resource.msg('placeholder.trackorder.awb', 'order', null)}</label>
+                            <input type="text" class="form-control" id="track-order-awb" max-length="40" required name="awbNumber" placeholder="${Resource.msg('placeholder.trackorder.awb', 'order', null)}" autocomplete="off" data-missing-error="Please Enter AWB Number" data-parse-error="Please Enter a Valid AWB Number"/>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group d-flex align-items-center track-order-phone-group">
+                            <isinclude url="${URLUtils.url('Account-CountryList')}" sf-toolkit="off" />
+                            <iscomment> <input type="hidden" class="mobile-dialing-code" name="mobileDialingCode" value="${pdict.customerRecord.mobileDialingCode}" /> </iscomment>
+                            <input type="text" id="track-order-input-mobile"
+                                class="form-control track-order-phone-input"
+                                name="phone"
+                                value=""
+                                data-missing-error="${Resource.msg('enquire.customer.missing.phone', 'product', null)}"
+                                data-parse-error="${Resource.msg('franchisepage.error.parse.phone', 'forms', null)}"
+                                placeholder="${Resource.msg('placeholder.trackorder.phone', 'order', null)}" />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn ckc-button ckc-button-secondary text-uppercase track-order-cancel flex-fill" data-dismiss="modal">${Resource.msg('trackorder.cancel', 'order', null)}</button>
+                    <button type="submit" form="track-order-confirm" class="btn ckc-button ckc-button-primary-red text-uppercase track-order-submit flex-fill" data-url="${URLUtils.url('Order-TrackOrderStatus')}">${Resource.msg('trackorder.submit', 'order', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

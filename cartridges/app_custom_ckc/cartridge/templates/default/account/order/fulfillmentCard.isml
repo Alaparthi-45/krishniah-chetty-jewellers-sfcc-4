@@ -1,0 +1,9 @@
+<isinclude template="/components/modules" />
+<isloop items="${groupedItems}" var="groupedItem" status="loopState">
+    <isset name="orderItems" value="${groupedItem.orderItems.orderItems}" scope="page" />
+
+    <isset name="shipmentStatus" value="${groupedItem.shipments}" scope="page" />
+    
+    <isinclude template="account/order/orderItems"/>
+    <isremove name="orderItems" scope="page" />
+</isloop>

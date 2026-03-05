@@ -1,0 +1,144 @@
+<div class="modal request-catalogue-modal p-0" id="requestCatalogueModal" tabindex="-1" role="dialog"
+    aria-hidden="true" data-url="${URLUtils.url('RequestCatalogue-Submit')}">
+    <div class="modal-dialog d-flex justify-content-center align-items-end align-items-lg-center" role="document">
+        <div class="modal-content border-0">
+
+            <div class="modal-header border-0 d-flex align-items-center justify-content-between ">
+                <div class="modal-heading d-lg-none">
+                    <p class="request-heading">${Resource.msg('catalogueRequestModal.mobile.title', 'product', null)}
+                    </p>
+                </div>
+                <button type="button" class="close modal-close" data-dismiss="modal"
+                    aria-label="${Resource.msg('button.close', 'common', null)}">
+                    <svg width="14" height="16" class="d-lg-none">
+                        <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                    <svg width="16" height="16" class="d-none d-lg-block">
+                        <use xlink:href="#close-icon-black"></use>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body scroll-bar">
+                <div class="modal-heading-section text-center">
+                    <p class="request-order-heading">${Resource.msg('catalogueRequestModal.label.title', 'product', null)}</p>
+                    <p class="request-catalogue-text">
+                        ${Resource.msg('catalogueRequestModal.label.description', 'product', null)}
+                    </p>
+                </div>
+
+                <div class="request-catalogue-section">
+                    <div class="request-catalogue-form-section scroll-bar">
+                        <p class="request-catalogue-subheading">${Resource.msg('priceRequestModal.label.body.title', 'product', null)}</p>
+
+                        <form class="request-catalogue-form" id="catalogueRequestForm" action="#" method="post">
+                            <div class="request-catalogue-details scroll-bar">
+                                <div class="form-group-label">
+                                    <p class="sub-txt">${Resource.msg('register.label.call.you', 'login', null)}</p>
+                                </div>
+                                <div class="form-row justify-content-between">
+                                    <div class="firstname-input-field d-flex">
+                                        <div class="custom-form-group form-group col-12 col-lg-4 required request-firstname-group">
+                                        <div class="custom-drop-down-section form-firstname-dropdown requestcatalogue-fname-group">
+                                            <div class="custom-drop-down d-flex">
+                                                <span class="selected-value">${pdict.customerOBJ && pdict.customerOBJ.customerTitle && pdict.customerOBJ.customerTitle.displayValue ? pdict.customerOBJ.customerTitle.displayValue : pdict.Salutation[0].title}</span>
+                                                <svg class="down-arrow sort-down">
+                                                    <use xlink:href="#dropdown-arrow-login"></use>
+                                                </svg>
+                                            </div>
+
+                                            <div class="custom-option-values">
+                                                <ul class="custom-options scroll-bar">
+                                                <isloop items="${pdict.Salutation}" var="value" status="loopstatus">
+                                                    <li class="custom-option-value ${pdict.customerOBJ.customerTitle ? (pdict.customerOBJ.customerTitle.value  == value.code ? 'selected'  : '') : (loopstatus.first ? 'selected' : '')}" data-code="${value.code}">${value.title}</li>
+                                                </isloop>
+                                                </ul>
+                                            </div>
+                                            <input type="hidden" name="title" id="catalogueTitle" value="${pdict.Salutation[0].code}">
+                                        </div>
+                                            <input type="text" value="<isprint value="${pdict.customerOBJ.firstName}" encoding="off" />"
+                                                class="form-control request-catalogue-input firstname-input catalogue-form-input w-100"
+                                                id="catalogueFirstName" name="firstName" data-pattern-mismatch="^[A-Za-z][A-Za-z\s]*$"
+                                                data-missing-error="${Resource.msg('bulkOrderRequest.error.missing.fname', 'forms', null)}">
+                                            <label class="form-check-label name-row request-catalogue-fn-placeholder placeholder ${pdict.customerOBJ.firstName ? 'd-none' : ''}"
+                                                for="catalogueFirstName">
+                                                ${Resource.msg('bulkOrderRequest.label.firstName', 'forms', null)} <span
+                                                    class="required">*</span>
+                                            </label>
+                                            <div class="invalid-feedback"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-12 col-lg-4 required">
+                                        <input type="text" value="<isprint value="${pdict.customerOBJ.lastName}" encoding="off" />"
+                                            class="form-control request-catalogue-input catalogue-form-input w-100"
+                                            id="catalogueLastName" name="lastName" pattern="^[A-Za-z][A-Za-z\s]*$"
+                                             data-missing-error="${Resource.msg('bulkOrderRequest.error.missing.lname', 'forms', null)}">
+                                        <label class="form-check-label name-row placeholder ${pdict.customerOBJ.lastName ? 'd-none' : ''}" for="catalogueLastName">
+                                            ${Resource.msg('bulkOrderRequest.label.lastName', 'forms', null)}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="invalid-feedback"></div>
+                                    </div>
+                                </div>
+                                <div class="form-group form-group-label col-12">
+                                    <p class="m-0 text-nowrap sub-txt">${Resource.msg('register.label.contact.you', 'login', null)}</p>
+                                </div>
+                                <div class="form-row justify-content-between">
+                                    <div class="form-group col-12 col-lg-6 required">
+                                        <input type="email" value="<isprint value="${pdict.customerOBJ.customerEmail}" encoding="off" />"
+                                            class="form-control request-catalogue-input catalogue-form-input w-100"
+                                            id="catalogueEmail" name="email"
+                                            pattern="" data-missing-error=" ${Resource.msg('bulkOrderRequest.error.missing.email', 'forms', null)}"
+                                            data-pattern-mismatch="${Resource.msg('bulkOrderRequest.error.invalid.email', 'forms', null)}">
+                                        <label class="form-check-label placeholder ${pdict.customerOBJ.customerEmail ? 'd-none' : ''}" for="catalogueEmail">
+                                            ${Resource.msg('bulkOrderRequest.label.email', 'forms', null)} <span
+                                                class="required">*</span>
+                                        </label>
+                                        <div class="invalid-feedback"></div>
+                                    </div>
+                                    <div class="phone-input-field d-flex">
+                                        <div class="form-group form-group-phone required">
+                                            <div class="country-code align-self-start">
+                                                <isinclude url="${URLUtils.url('PriceRequestForm-CountryList')}" />
+                                            </div>
+                                            <input type="hidden" name="requestCatalogueCountryCode" id="requestCatalogueMobileDialCode" value="${pdict.customerOBJ.mobileDialingCode}">
+                                            <input type="tel" value="<isprint value="${pdict.customerOBJ.customerPhone}" encoding="off" />"
+                                                class="form-control request-catalogue-input phone-input catalogue-form-input w-100"
+                                                id="cataloguePhone" name="phone" data-missing-error="${Resource.msg('bulkOrderRequest.error.missing.phone', 'forms', null)}"
+                                                data-invalid-error="${Resource.msg('bulkOrderRequest.error.invalid.phone', 'forms', null)}" maxlength="10" data-countrycode="+91">
+                                                <label class="form-check-label phonelabel placeholder ${pdict.customerOBJ.customerPhone ? 'd-none' : ''}" for="cataloguePhone">
+                                                ${Resource.msg('bulkOrderRequest.label.phone', 'forms', null)} <span
+                                                    class="required">*</span>
+                                            </label>
+                                            <div class="invalid-feedback"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row form-group request-catalogue-extra-details mt-2">
+                                    <input class="custom-input-field request-catalogue-message w-100"
+                                        id="catalogueMessage" type="text"
+                                        name="message"  data-missing-error="${Resource.msg('bulkOrderRequest.label.textarea.message', 'forms', null)}">
+                                    <label class="form-check-label meassagelabel placeholder m-0" for="catalogueMessage">
+                                        ${Resource.msg('catalogueRequestModal.label.jewellery.info', 'product', null)} <span
+                                            class="required">*</span>
+                                    </label>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="form-footer d-flex justify-content-between">
+                <button type="button" class="col-6 btn ckc-button ckc-button-secondary cancel-btn m-0 text-uppercase" data-dismiss="modal">
+                    ${Resource.msg('catalogueRequestModal.button.close', 'product', null)}
+                </button>
+                <button type="submit" class="col-6 btn ckc-button-primary-red ckc-button m-0 text-uppercase" id="submitCatalogueRequestBtn" data-original-text="${Resource.msg('catalogueRequestModal.button.submit', 'product', null)}">
+                    ${Resource.msg('catalogueRequestModal.button.submit', 'product', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<isinclude template="components/requestSuccessModal" sf-toolkit="on" />

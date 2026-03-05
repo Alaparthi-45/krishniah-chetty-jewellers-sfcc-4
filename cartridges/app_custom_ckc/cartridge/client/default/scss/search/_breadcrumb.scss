@@ -1,0 +1,114 @@
+// Breadcrumbs-style
+
+@mixin active-link-style {
+    color: $ckc-black-1;
+    text-decoration: underline;
+}
+
+.plp-breadcrumb-main {
+    margin-top: rem(6);
+
+    @include media-breakpoint-up(lg) {
+        margin: 0;
+    }
+
+    .breadcrumb {
+        color: $ckc-red-4 !important;
+        margin: 0;
+        padding: 0;
+        word-break: break-all;
+        @include media-breakpoint-up(lg) {
+            padding: rem(12) 0;
+        }
+
+        .beard-style-1 {
+            font-size: rem(12);
+            font-family: $ckc-quicksand-font;
+            line-height: rem(18);
+            font-weight: $ckc-medium-font;
+
+            &::after {
+                content: '|';
+                margin: 0 rem(8) 0 rem(5);
+                color: $ckc-grey-21;
+            }
+
+            .style-1 {
+                color: $ckc-grey-21;
+                text-decoration: none;
+
+                &:active,
+                &:focus {
+                    @include active-link-style;
+                }
+
+                @include media-breakpoint-up(xl) {
+                    &:hover {
+                        @include active-link-style;
+                    }
+                }
+            }
+        }
+
+        .beard-style {
+            font-size: rem(12);
+            font-family: $ckc-quicksand-font;
+            line-height: rem(18);
+            font-weight: $ckc-mediumbold-font;
+            border-color: transparent;
+
+            .style {
+                color: unset !important;
+            }
+        }
+
+        > .beard-style {
+            &:nth-child(1) {
+                color: $ckc-grey-21;
+                text-decoration: none;
+
+                &:active,
+                &:focus {
+                    @include active-link-style;
+                }
+
+                @include media-breakpoint-up(xl) {
+                    &:hover {
+                        @include active-link-style;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.page[data-action="Product-Show"] {
+    .plp-breadcrumb-main {
+        display: none !important;
+        padding: 0;
+
+        @include media-breakpoint-up(lg) {
+            display: flex !important;
+        }
+
+        .breadcrumb {
+            max-width: calc(51.14% - 1.5rem);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            display: block;
+
+            .bread-styling {
+                display: inline;
+            }
+
+            .beard-style-1 {
+                &::after {
+                    content: '|';
+                    margin: 0 rem(3) 0 rem(5);
+                    color: $ckc-grey-21;
+                }
+            }
+        }
+    }
+}

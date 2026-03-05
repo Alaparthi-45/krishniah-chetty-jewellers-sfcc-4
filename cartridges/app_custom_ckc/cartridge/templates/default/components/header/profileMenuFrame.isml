@@ -1,0 +1,53 @@
+<div id="profile-menu-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="profile-greeting d-flex align-items-center">
+                <img
+                    class="account-profile-image ${customer.authenticated && customer.profile && !customer.profile.custom.profileImage ? 'd-none' : ''}"
+                    src="${customer.authenticated && customer.profile && customer.profile.custom.profileImage ? customer.profile.custom.profileImage : URLUtils.staticURL('/images/svgIcons/moon-profile-circle.svg')}"
+                    alt="profile icon"
+                />
+
+                <isif condition="${!customer.profile.custom.profileImage}">
+                    <isif condition="${customer.profile.gender.value == 1}">
+                        <img class="non-user-img" src="${URLUtils.staticURL('/images/svgIcons/male-profile.svg')}" alt=""/>
+                    <iselseif condition="${customer.profile.gender.value == 2}"/>
+                        <img class="non-user-img" src="${URLUtils.staticURL('/images/svgIcons/female-profile.svg')}" alt=""/>
+                    <iselse/>
+                        <img
+                            class="non-user-img ${customer.authenticated && customer.profile && customer.profile.custom.profileImage ? 'd-none' : ''}"
+                            src="${URLUtils.staticURL('/images/svgIcons/moon-profile-circle.svg')}"
+                            alt="profile icon"
+                        />
+                    </isif>
+                </isif>
+
+                <isif condition="${customer.authenticated}">
+                    <div class="greeting-content">
+                        <p class="profile-greeting__title mb-0">${Resource.msgf('account.nav.welcome.greeting', 'account', null, customer.profile ? customer.profile.firstName : '')}</p>
+                        <p class="profile-greeting__subtitle mb-0">${Resource.msg('account.nav.welcome.greeting.subtitle', 'account', null)}</p>
+                    </div>
+                <iselse>
+                    <div class="greeting-content">
+                        <p class="profile-greeting__title mb-0">
+                            ${Resource.msg('account.nav.welcome.greeting.guest', 'account', null)}
+                        </p>
+                    </div>
+                </isif>
+
+
+                <svg class="profile-nav-close" width="20" height="20" data-dismiss="modal" type="button">
+                    <use xlink:href="#close-icon-profile"></use>
+                </svg>
+            </div>
+
+            <div class="profile-nav-frame collapse scroll-bar">
+                <isif condition="${customer.authenticated}">
+                    <isinclude template="components/header/profileFrameAuthorisedItems" />
+                <iselse>
+                    <isinclude template="components/header/profileFrameGuestItems" />
+                </isif>
+            </div>            
+        </div>
+    </div>
+</div>

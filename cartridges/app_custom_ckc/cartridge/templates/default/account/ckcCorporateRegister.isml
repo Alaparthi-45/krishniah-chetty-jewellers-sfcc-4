@@ -1,0 +1,239 @@
+<div class="ckc-registeration-form-container">
+    <div class="register-text-center">
+        <h2 class="register-content-heading">
+            ${Resource.msg('register.label.heading', 'login', null)}
+        </h2>
+    </div>
+
+    <div class="progress-indicator">
+        <svg class="register-icon" width="25" height="24">
+            <use xlink:href="#completed-step-register"></use>
+        </svg>
+        <div class="line"></div>
+        <svg class="register-icon" width="25" height="24">
+            <use xlink:href="#current-register-form-icon"></use>
+        </svg>
+        <div class="line"></div>
+        <svg class="register-icon" width="25" height="24">
+            <use xlink:href="#step-3-register-form"></use>
+        </svg>
+    </div>
+
+    <form action="${URLUtils.url('Account-CorporateVerifyDetails')}" method="POST" id="ckc-corporate-registeration-form"
+        name="ckc-corpporate-registeration-form">
+        <p class="ckc-register-form-heading">${Resource.msg('register.label.know.you', 'login', null)}</p>
+
+        <div class="corporate-fields-section1">
+            <p class="ckc-corporate-subheadings">${Resource.msg('label.register.tell.about.company', 'login', null)}</p>
+            <div class="fields-container">
+                <div class="fields-section">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="ckc-corporate-registration-form-companyname"
+                            placeholder="${pdict.form.ckcCorporate.companyname.label}"
+                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                            aria-describedby="form-fname-error" <isprint
+                            value=${pdict.form.ckcCorporate.companyname.attributes} encoding="off" />/>
+                        <div class="invalid-feedback d-block">
+                            <p class="corporate-register-missing-companyname error-messages d-none">
+                                ${Resource.msg('register.missing.company', 'login', null)}</p>
+                            <p class="invalid-feedback" id="form-fname-error">
+                                ${pdict.form.ckcCorporate.companyname.error}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-section">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="ckc-corporate-registration-form-gstnnumber"
+                            placeholder="${pdict.form.ckcCorporate.gstnnumber.label}"
+                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                            aria-describedby="form-lname-error" <isprint
+                            value=${pdict.form.ckcCorporate.gstnnumber.attributes} encoding="off" />/>
+                        <div class="invalid-feedback d-block">
+                            <p class="corporate-register-missing-gstnumber error-messages d-none">
+                                ${Resource.msg('register.error.missing.gstnumber', 'login', null)}</p>
+                            <p class="corporate-register-gstn-failed d-none" id="form-lname-error">
+                                ${Resource.msg('register.error.gstn.exists.error', 'login', null)}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="corporate-fields-section2">
+            <p class="ckc-corporate-subheadings">${Resource.msg('label.register.call.you', 'login', null)}</p>
+            <div class="fields-container">
+                <div class="fields-section">
+                    <div class="form-group ckc-corporate-reg-first-name-group align-items-baseline">
+                        <div class="ckc-customer-title-wrapper">
+                            <input type="hidden" class="title-code" name="customerTitle" value="0001" />
+                            <isinclude url="${URLUtils.url('Account-CustomerTitle')}" sf-toolkit="off" />
+                        </div>
+                        <input type="text" class="form-control border-0" id="ckc-corporate-registration-form-fname"
+                            placeholder="${pdict.form.ckcCorporate.firstname.label}"
+                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                            aria-describedby="form-fname-error" <isprint
+                            value=${pdict.form.ckcCorporate.firstname.attributes} encoding="off" />/>
+                        </div>
+                        <div class="invalid-feedback d-block">
+                            <p class="corporate-register-missing-fname error-messages d-none">
+                                ${Resource.msg('register.error.missing.fname', 'login', null)}</p>
+                            <p class="invalid-feedback" id="form-fname-error">
+                                ${pdict.form.ckcCorporate.firstname.error}
+                            </p>
+                        </div>
+                </div>
+
+                <div class="fields-section">
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="ckc-corporate-registration-form-lname"
+                            placeholder="${pdict.form.ckcCorporate.lastname.label}"
+                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                            aria-describedby="form-lname-error" <isprint
+                            value=${pdict.form.ckcCorporate.lastname.attributes} encoding="off" />/>
+                        <div class="invalid-feedback d-block">
+                            <p class="corporate-register-missing-lname error-messages d-none">
+                                ${Resource.msg('register.error.missing.lname', 'login', null)}</p>
+                            <p class="invalid-feedback" id="form-lname-error">
+                                ${pdict.form.ckcCorporate.lastname.error}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="corporate-fields-section3">
+            <div class="fields-container">
+                <div class="fields-section">
+                    <p class="ckc-corporate-subheadings">${Resource.msg('label.register.joining.us', 'login', null)}</p>
+
+                    <div class="form-group ${pdict.form.ckcCorporate.country.mandatory === true ? 'required' : ''}">
+                        <select id="corporate-selected-country" class="custom-select d-none" <isprint value="${pdict.form.ckcCorporate.country.attributes}" encoding="off"/>>
+                            <option id="corporateCountry" value="${pdict.parsedCountries[0].countryName}" selected></option>
+                        </select>
+                    </div>
+                    <div class="custom-drop-down-section ckc-corporate-country-drop-section">
+                        <div class="custom-drop-down corporate-drop-down-styles country-select-wrapper">
+                            <span class="selected-value">${pdict.parsedCountries[0].countryName}</span>
+                        </div>
+                        <div class="custom-option-values" style="display: none;">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                                    <li class="custom-option-value session corporate-country-value ${loopstatus.count == 1 ? 'selected' : ''}" data-id="${country.countryName}"
+                                        data-regexp="${country.phoneRegExp}" data-name="${country.countryName}"
+                                        data-countrycode="${country.phoneDialingCode}" data-phonelength="${country.phoneMaxLength}">${country.countryName}</li>
+                                </isloop>
+                            </ul>
+                        </div>
+                        <div class="invalid-feedback d-block">
+                            <p class="register-missing-country error-messages d-none">
+                                ${Resource.msg('register.error.missing.country', 'login', null)}
+                            </p>
+                            <p class="invalid-feedback" id="form-country-error">
+                                ${pdict.form.ckcCorporate.country.error}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fields-section">
+                    <p class="ckc-corporate-subheadings">${Resource.msg('register.label.contact.you', 'login', null)}</p>
+                    <div class="form-group ckc-phone-group">
+                        <div class="phone-input-wrapper">
+                            <div class="country-select-wrapper ckc-corporate-country-select-wrapper">
+                                <isinclude url="${URLUtils.url('Account-CountryList')}" />
+                            </div>
+                            <input type="tel" class="form-control phone-input"
+                                id="ckc-corporate-registration-form-phone"
+                                placeholder="${pdict.form.ckcCorporate.phone.label}"
+                                data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                                data-pattern-mismatch="${Resource.msg('error.message.parse.phone.profile.form', 'forms', null)}"
+                                data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                                maxlength="10" aria-describedby="form-phone-error" <isprint
+                                value=${pdict.form.ckcCorporate.phone.attributes} encoding="off" />/>
+                        </div>
+                        <div class="invalid-feedback d-block">
+                            <p class="corporate-register-missing-phone error-messages d-none">
+                                ${Resource.msg('register.error.missing.phone', 'login', null)}</p>
+                            <p class="corporate-register-invalid-phone error-messages d-none" id="form-fname-error">
+                                ${Resource.msg('register.error.valid.phone', 'login', null)}</p>
+                            <p class="corporate-register-customer-exists-phone error-messages d-none">
+                                ${Resource.msg('register.error.customer.exists.phone', 'login', null)}</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="corporate-fields-section4">
+            <div class="fields-container">
+                <div class="fields-section form-group m-0">
+                    <p class="ckc-corporate-subheadings">${Resource.msg('label.select.gender', 'login', null)}</p>
+                    <div class="form-group ${pdict.form.ckcCorporate.gender.mandatory === true ? 'required' : ''}">
+                        <select id="corporate-selected-gender" class="custom-select d-none" <isprint value="${pdict.form.ckcCorporate.gender.attributes}" encoding="off"/>>
+                            <option id="corporateGenders" value="${pdict.genderOptions[0]}"></option>
+                        </select>
+                    </div>
+                    <div class="custom-drop-down-section time-slot-dropdown">
+                        <div class="custom-drop-down corporate-drop-down-styles co-reg-gender-dropdown">
+                            <span id="corporateGender" class="selected-value">${Resource.msg('label.selectplace.gender', 'login', null)}</span>
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values" style="display: none;">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.genderOptions}" var="gender" status="loopstatus">
+                                    <li class="custom-option-value session corporate-gender-value" data-id="${gender}">${gender}</li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block">
+                        <p class="corporate-missing-gender error-messages d-none">
+                            ${Resource.msg('register.error.missing.gender', 'login', null)}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="fields-section">
+                    <p class="ckc-corporate-subheadings">${Resource.msg('label.enter.email', 'login', null)}</p>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="ckc-corporation-registration-form-email"
+                            placeholder="${pdict.form.ckcCorporate.email.label}"
+                            data-missing-error="${Resource.msg('error.message.required', 'forms', null)}"
+                            data-pattern-mismatch="${Resource.msg('error.message.parse.email.profile.form', 'forms', null)}"
+                            data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                            aria-describedby="form-email-error" <isprint
+                            value=${pdict.form.ckcCorporate.email.attributes} encoding="off" />/>
+                        <div class="invalid-feedback d-block">
+                            <p class="corporate-register-missing-email error-messages d-none">
+                                ${Resource.msg('register.error.missing.email', 'login', null)}</p>
+                            <p class="corporate-register-form-email-error error-messages d-none" id="register-form-email-error">
+                                ${Resource.msg('register.error.valid.email', 'login', null)}</p>
+                            <p class="corporate-register-customer-exists-email error-messages d-none">
+                                ${Resource.msg('register.error.customer.exists.email', 'login', null)}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ckc-corporate-register-btn-container">
+            <a href="#" class="go-back-a-btn">${Resource.msg('label.register.button.back', 'login', null)}</a>
+
+            <button type="submit" class="ckc-form-registration-button ckc-button ckc-button-primary ckc-hover-change-btn">
+                ${Resource.msg('button.createaccount.registration', 'login', null)}
+            </button>
+        </div>
+        <isinclude url="${URLUtils.url('Account-GetToken')}" sf-toolkit="on" />
+    </form>
+</div>

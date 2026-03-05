@@ -1,0 +1,72 @@
+<div class="guest-login-modal-container d-flex">
+    <div class="guest-login-modal-content">
+        <div class="guest-login-modal-content-container">
+
+            <!-- Heading -->
+            <div class="guest-login-modal-heading d-flex flex-column align-items-center text-center">
+                <div class="guest-login-modal-title d-lg-none d-block">
+                    ${Resource.msg('label.guestlogin.title', 'login', null)}
+                </div>
+                <div class="guest-login-modal-title d-none d-lg-block">
+                    ${Resource.msg('label.guestlogin.title.desktop', 'login', null)}
+                </div>
+                <div class="guest-login-modal-subtitle">
+                    ${Resource.msg('label.guestlogin.subtitle', 'login', null)}
+                </div>
+                <div class="guest-login-modal-second-subtitle">
+                    ${Resource.msg('label.guestlogin.second.subtitle', 'login', null)}
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="guest-login-form" method="post" action="${URLUtils.https('OtpVerification-CheckUser')}">
+                <div class="guest-login-input-wrapper input-group">
+                    <div class="guest-country-select-wrap ckc-guest-login-countrycode-drop-down w-25 d-none">
+                        <isinclude url="${URLUtils.url('Account-CountryList')}" />
+                    </div>
+                    <input id="guestLoginInput" name="guestLogin" type="text"
+                        placeholder="${Resource.msg('label.login.enter.email.phone', 'login', null)}"
+                        class="guest-login-input w-100" />
+                </div>
+
+                <div class="invalid-feedback d-block">
+                    <p class="login-modal-result login-error-stylings d-none">
+                        ${Resource.msg('error.login.invalid.missing.email', 'login', null)}</p>
+                    <p class="login-modal-missing-error login-error-stylings d-none">
+                        ${Resource.msg('error.login.missing', 'login', null)}</p>
+                    <p class="login-modal-customer-exists-error login-error-stylings d-none">
+                        ${Resource.msg('ckc.error.message.login.form', 'login', null)}</p>
+                    <p class="login-mobile-country-miss-match-error login-error-stylings d-none">
+                        ${Resource.msg('error.login.invalid.phone', 'login', null)}</p>
+                </div>
+
+                <button type="submit" class="guest-login-submit">
+                    ${Resource.msg('label.guestlogin.continue', 'login', null)}
+                </button>
+                <button type="button" class="guest-password-validation-link d-none">
+                    ${Resource.msg('label.signin.password', 'login', null)}
+                </button>
+
+                <input type="hidden" name="countryCode" id="guest-selected-country-code" value="" />
+                <input type="hidden" name="guest-form-submit" id="guestLoginFormRegisterationSubmit" value="">
+            </form>
+
+            <!-- Divider -->
+            <div class="continue-as-guest-section">
+                <div class="guest-login-divider d-flex align-items-center justify-content-center">
+                    <hr class="divider-line">
+                    <span>${Resource.msg('label.or.guestlogin', 'login', null)}</span>
+                    <hr class="divider-line">
+                </div>
+
+
+                <div class="guest-login-continue-button">
+                    <button type="button" class="guest-continue-button" data-type="guest"
+                        data-guest-address-url="${URLUtils.https('Checkout-GetGuestAddressForm')}">
+                        ${Resource.msg('label.guestlogin.continueasguest', 'login', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

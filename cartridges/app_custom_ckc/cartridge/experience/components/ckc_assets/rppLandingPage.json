@@ -1,0 +1,48 @@
+{
+    "name": "RP Landing Page",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+        "id": "rplandingPage",
+        "name": "RP Landing Page",
+        "attribute_definitions": [
+            {
+                "id": "yearTitle",
+                "name": " Year Title",
+                "type": "string"
+            },
+            {
+                "id": "title",
+                "name": "Section Title",
+                "type": "string"
+            },
+            {
+                "id": "titleyear",
+                "name": "Title Year",
+                "type": "string"
+            },
+            {
+                "id": "subtitle",
+                "name": "Section subtitle",
+                "type": "string"
+            },
+            {
+                "id": "totalbenefits",
+                "name": "Total Benefits",
+                "type": "string"
+            },
+            {
+                "id": "imgdesktop",
+                "name": "Image Desktop",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "imgmobile",
+                "name": "Image Mobile",
+                "type": "image",
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}

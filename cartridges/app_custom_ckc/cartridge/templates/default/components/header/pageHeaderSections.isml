@@ -1,0 +1,79 @@
+<li>
+    <a href="${URLUtils.https('Home-Show')}"
+        class="right-nav-items home-nav d-flex flex-column align-items-center d-lg-none text-decoration-none"
+        title="${Resource.msg('label.header.home', 'common', null)}">
+        <svg class="" width="32" height="32">
+            <use xlink:href="#home-icon"></use>
+        </svg>
+        <p class="right-nav-items-names mb-0">${Resource.msg('label.header.home', 'common', null)}</p>
+    </a>
+</li>
+
+<iscomment> user profile </iscomment>
+<li class="user-profile right-nav-items">
+    <isinclude url="${URLUtils.url('Account-Header')}" />
+</li>
+
+<li class="right-nav-items">
+    <div class="right-nav-items minicart minicart-link minicart-tab text-decoration-none d-none d-lg-flex flex-column align-items-center"
+        data-action-url="${URLUtils.url('Cart-MiniCartShow')}" data-cart-url="${URLUtils.https('Cart-Show')}">
+        <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
+    </div>
+    <div class="right-nav-items minicart minicart-link text-decoration-none d-flex d-lg-none flex-column align-items-center"
+        data-action-url="${URLUtils.url('Cart-MiniCartShow')}" data-cart-url="${URLUtils.https('Cart-Show')}"
+        title="${Resource.msg('label.header.cart', 'common', null)}">
+        <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
+    </div>
+</li>
+
+<li class="right-nav-items savings d-lg-none"
+    title="${Resource.msg('label.header.savings', 'common', null)}">
+    <a class="d-flex flex-column align-items-center" href="${URLUtils.https('Page-Show', 'cid', 'categorypage')}">
+        <svg class="" width="32" height="32">
+            <use xlink:href="#savings-icon"></use>
+        </svg>
+        <p class="right-nav-items-names mb-0">${Resource.msg('label.header.savings', 'common', null)}</p>
+    </a>
+</li>
+
+<li class="right-nav-items wishlist-nav-icon" title="${Resource.msg('label.header.wishlist', 'common', null)}">
+    <a href="${URLUtils.https('Account-Show', 'page', 'wishlist')}"
+        class="wishlist-cta d-flex align-items-center flex-column text-decoration-none">
+        <svg width="32" height="32">
+            <use xlink:href="#wishlist-empty-white" class="d-none d-lg-block"></use>
+            <use xlink:href="#wishlist-empty-black" class="d-lg-none"></use>
+        </svg>
+        <p class="right-nav-items-names mb-0">${Resource.msg('label.header.wishlist', 'common', null)}</p>
+    </a>
+</li>
+
+<li class="right-nav-items metal-rate d-flex flex-column justify-content-center align-items-center"
+    title="${Resource.msg('label.header.metal.rate', 'common', null)}">
+    <svg width="32" height="32">
+        <use xlink:href="#metal-rate-icon-mob" class="d-lg-none"></use>
+        <use xlink:href="#metal-rate-icon-desk" class="d-none d-lg-block"></use>
+    </svg>
+    <p class="mb-0 right-nav-items-names">${Resource.msg('label.header.metal.rate', 'common', null)}</p>
+</li>
+
+<li class="right-nav-items lang-n-currency-set-wrap d-none d-xl-block">
+    <isinclude url="${URLUtils.url('Page-LanguageSelector')}" />
+</li>
+<li class="right-nav-items lang-n-currency-set-wrap d-none d-xl-block">
+    <isinclude url="${URLUtils.url('Page-Locale')}" />
+</li>
+
+<li class="right-nav-items menu-div d-flex align-items-center d-lg-none flex-column"
+    title="${Resource.msg('label.header.menu', 'common', null)}">
+    <svg class="" width="32" height="32">
+        <use xlink:href="#menu-icon"></use>
+    </svg>
+    <p class="right-nav-items-names mb-0">${Resource.msg('label.header.menu', 'common', null)}</p>
+</li>
+
+<li class="right-nav-items more-div d-none d-lg-flex flex-column align-items-center">
+    <svg class="" width="32" height="32">
+        <use xlink:href="#more-icon"></use>
+    </svg>
+    <p class="right-nav-items-names mb-0">${Resource.msg('label.header.more', 'common', null)}</p>
+</li>

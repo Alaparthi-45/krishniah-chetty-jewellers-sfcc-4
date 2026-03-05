@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library xmlns="http://www.demandware.com/xml/impex/library/2006-10-31">
+  <folder folder-id="root">
+    <online-flag>true</online-flag>
+    <page-attributes/>
+  </folder>
+  <content content-id="crash-club-footer-quick-links">
+    <display-name xml:lang="x-default">Crash Club Footer Quick Links</display-name>
+    <online-flag>true</online-flag>
+    <searchable-flag>true</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;title-wrap acc-header collapsed d-flex justify-content-between align-items-center&quot; data-toggle=&quot;collapse&quot; data-target=&quot;#quickLinks&quot;&gt;&#13;    &lt;p class=&quot;title-text mb-0&quot;&gt;QUICK LINKS&lt;/p&gt;&#13;&lt;/div&gt;&#13;&lt;ul id=&quot;quickLinks&quot; class=&quot;menu-footer content-wrap collapse list-unstyled d-lg-block visible&quot; data-parent=&quot;#footer-accordian&quot;&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Returns &amp;amp; Exchange&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Refund Policy&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Shipping Policy&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Terms Of Service&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Silver Jewellery FAQs&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Track My Order&lt;/a&gt;&lt;/li&gt;&#13;&lt;/ul&gt;</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
+  <content content-id="crash-club-footer-support">
+    <display-name xml:lang="x-default">Crash Club Footer Support</display-name>
+    <online-flag>true</online-flag>
+    <searchable-flag>true</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;title-wrap acc-header collapsed d-flex justify-content-between align-items-center&quot; data-toggle=&quot;collapse&quot; data-target=&quot;#supportLinks&quot;&gt;&#13;    &lt;p class=&quot;title-text mb-0&quot;&gt;SUPPORT&lt;/p&gt;&#13;&lt;/div&gt;&#13;&lt;ul id=&quot;supportLinks&quot; class=&quot;menu-footer content-wrap collapse list-unstyled d-lg-block visible&quot; data-parent=&quot;#footer-accordian&quot;&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;About Us&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Events&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;FAQ&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Loyalty&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Press Release&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Blog&lt;/a&gt;&lt;/li&gt;&#13;&lt;/ul&gt;</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
+  <content content-id="crash-club-footer-lab-grown-diamonds">
+    <display-name xml:lang="x-default">Crash Club Footer Lab Grown Diamonds</display-name>
+    <online-flag>true</online-flag>
+    <searchable-flag>true</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;div class=&quot;title-wrap acc-header collapsed d-flex justify-content-between align-items-center&quot; data-toggle=&quot;collapse&quot; data-target=&quot;#labGrownLinks&quot;&gt;&#13;    &lt;p class=&quot;title-text mb-0&quot;&gt;LAB GROWN DIAMONDS&lt;/p&gt;&#13;&lt;/div&gt;&#13;&lt;ul id=&quot;labGrownLinks&quot; class=&quot;menu-footer content-wrap collapse list-unstyled d-lg-block visible&quot; data-parent=&quot;#footer-accordian&quot;&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Our Story&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Lab Grown Diamonds Quality&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Lab Grown Diamonds Pricing&lt;/a&gt;&lt;/li&gt;&#13;    &lt;li class=&quot;footer-ctas-wrap&quot;&gt;&lt;a class=&quot;footer-ctas d-flex&quot; href=&quot;&quot;&gt;Lab Grown Diamonds FAQ&lt;/a&gt;&lt;/li&gt;&#13;&lt;/ul&gt;</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
+  <content content-id="crash-club-footer-stay-updated">
+    <display-name xml:lang="x-default">Crash Club Footer Stay Updated</display-name>
+    <online-flag>true</online-flag>
+    <searchable-flag>true</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;!-- STAY UPDATED --&gt;&#13;&lt;div&gt;&#13;&lt;p class=&quot;title-wrap d-flex justify-content-center justify-content-lg-start align-items-center stay-updated&quot;&gt;STAY UPDATED&lt;/p&gt;&#13;&lt;div class=&quot;content-wrap&quot;&gt;&#13;    &lt;p class=&quot;social-media-text text-center text-lg-left&quot;&gt;&#13;        Follow Us And Never Miss Out On Exciting Announcements &amp;amp; Promotions.&#13;    &lt;/p&gt;&#13;&lt;div class=&quot;d-lg-flex align-items-lg-center social-icons-wrapper&quot;&gt;&lt;p class=&quot;social-media-header text-center text-lg-left&quot;&gt;Follow Us For More&lt;/p&gt;&#13;    &lt;ul class=&quot;social-icons list-unstyled d-flex align-items-center justify-content-center justify-content-lg-start&quot;&gt;&#13;        &lt;li&gt;&#13;            &lt;a href=&quot;https://www.youtube.com/@CKrishniahChetty&quot; aria-label=&quot;YouTube&quot;&gt;&#13;                &lt;img class=&quot;social-icon&quot; alt=&quot;YouTube&quot; title=&quot;YouTube&quot;&#13;                     src=&quot;images/homepage/footer/social-icons/youtube.svg?$staticlink$&quot; /&gt;&#13;            &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;a href=&quot;https://www.facebook.com/ckrishniahchettyandsons/&quot; aria-label=&quot;Facebook&quot;&gt;&#13;                &lt;img class=&quot;social-icon&quot; alt=&quot;Facebook&quot; title=&quot;Facebook&quot;&#13;                     src=&quot;images/homepage/footer/social-icons/facebook.svg?$staticlink$&quot; /&gt;&#13;            &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;a href=&quot;https://www.instagram.com/ckcsons/?hl=en&quot; aria-label=&quot;Instagram&quot;&gt;&#13;                &lt;img class=&quot;social-icon&quot; alt=&quot;Instagram&quot; title=&quot;Instagram&quot;&#13;                     src=&quot;images/homepage/footer/social-icons/instagram.svg?$staticlink$&quot; /&gt;&#13;            &lt;/a&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;a href=&quot;https://in.pinterest.com/ckcjewellers/&quot; aria-label=&quot;Pinterest&quot;&gt;&#13;                &lt;img class=&quot;social-icon&quot; alt=&quot;Pinterest&quot; title=&quot;Pinterest&quot;&#13;                     src=&quot;images/homepage/footer/social-icons/pinterest.svg?$staticlink$&quot; /&gt;&#13;            &lt;/a&gt;&#13;        &lt;/li&gt;&#13;    &lt;/ul&gt;&#13;&lt;/div&gt;&#13;    &lt;/div&gt;&#13;&lt;/div&gt;&#13;&lt;!-- WE ACCEPT --&gt;&#13;&lt;div&gt;&#13;&lt;p class=&quot;title-wrap d-flex justify-content-center justify-content-lg-start align-items-center payment-methods-wrapper&quot;&gt;WE ACCEPT&lt;/p&gt;&#13;&lt;div class=&quot;content-wrap&quot;&gt;&#13;    &lt;ul class=&quot;payment-methods list-unstyled d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start&quot;&gt;&#13;        &lt;li&gt;&#13;            &lt;img class=&quot;payment-method-imgs&quot; alt=&quot;RuPay&quot; title=&quot;RuPay&quot;&#13;                 src=&quot;images/homepage/footer/payment-methods/rupay.jpg?$staticlink$&quot; /&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;img class=&quot;payment-method-imgs&quot; alt=&quot;VISA&quot; title=&quot;VISA&quot;&#13;                 src=&quot;images/homepage/footer/payment-methods/visa.jpg?$staticlink$&quot; /&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;img class=&quot;payment-method-imgs&quot; alt=&quot;Mastercard&quot; title=&quot;Mastercard&quot;&#13;                 src=&quot;images/homepage/footer/payment-methods/mastercard.jpg?$staticlink$&quot; /&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;img class=&quot;payment-method-imgs&quot; alt=&quot;American Express&quot; title=&quot;American Express&quot;&#13;                 src=&quot;images/homepage/footer/payment-methods/american-express.jpg?$staticlink$&quot; /&gt;&#13;        &lt;/li&gt;&#13;        &lt;li&gt;&#13;            &lt;img class=&quot;payment-method-imgs&quot; alt=&quot;UPI&quot; title=&quot;UPI&quot;&#13;                 src=&quot;images/homepage/footer/payment-methods/upi.jpg?$staticlink$&quot; /&gt;&#13;        &lt;/li&gt;&#13;    &lt;/ul&gt;&#13;&lt;/div&gt;&#13;&lt;/div&gt;</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
+  <content content-id="crash-club-footer-copyrights-section">
+    <display-name xml:lang="x-default">Crash Club Footer Copyrights Section</display-name>
+    <online-flag>true</online-flag>
+    <searchable-flag>true</searchable-flag>
+    <custom-attributes>
+      <custom-attribute attribute-id="body" xml:lang="x-default">&lt;p class=&quot;logo-text&quot;&gt;crash.club&lt;/p&gt;&#13;                &lt;p class=&quot;copyright&quot;&gt;crash.club © 2025 -A Sub-Brand By C. Krishniah Chetty Group&lt;/p&gt;</custom-attribute>
+    </custom-attributes>
+    <folder-links>
+    </folder-links>
+  </content>
+
+</library>

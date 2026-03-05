@@ -1,0 +1,18 @@
+.description-field{
+    .description-text{
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(12);
+        line-height: rem(17);
+        letter-spacing: rem(0.24);
+        color: $ckc-black-1;
+        margin: 0;
+        width: 81%;
+        @include media-breakpoint-up(lg) {
+            font-size: rem(18);
+            line-height: rem(23);
+            letter-spacing: rem(0.36);
+            width: 60%;
+        }
+    }
+}

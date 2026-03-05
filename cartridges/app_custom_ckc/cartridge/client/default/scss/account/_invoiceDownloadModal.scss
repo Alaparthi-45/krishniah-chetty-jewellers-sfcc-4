@@ -1,0 +1,121 @@
+.invoice-options-modal {
+    padding: 0;
+
+    .modal-dialog {
+        margin: 0;
+        transition: unset !important;
+
+        @include media-breakpoint-up(lg) {
+            margin: auto;
+            transition: transform 0.3s ease-out;
+        }
+
+        .modal-content {
+            position: fixed;
+            bottom: 0;
+            background: $ckc-grey-30;
+            border-radius: rem(18) rem(18) 0 0;
+
+            @include media-breakpoint-up(lg) {
+                position: absolute;
+                bottom: unset;
+                background: $ckc-white-1;
+                border: 0;
+            }
+
+            .modal-header {
+                flex-direction: row;
+                align-items: unset;
+                padding: rem(12);
+                gap: rem(8);
+                border: 0;
+                background: $ckc-grey-30;
+                border-radius: rem(18) rem(18) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(20);
+                    background: $ckc-black-32;
+                    flex-direction: row;
+                    border-radius: 0;
+                }
+
+                .close {
+                    opacity: 1;
+                    padding: rem(6) rem(14);
+                    font-size: 0;
+                    line-height: 0;
+                    margin: 0;
+
+                    &:hover {
+                        opacity: 1;
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(6);
+                    }
+                }
+
+                .modal-title {
+                    color: $ckc-black-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        color: $ckc-white-1 !important;
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(20);
+                        line-height: rem(22);
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: rem(12);
+                background: $ckc-white-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(20);
+                }
+
+                .invoice-download-wrapper {
+                    justify-content: space-between;
+                    align-items: center;
+
+                    .invoice-download-label {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(21);
+                        letter-spacing: rem(0);
+                        color: $ckc-black-10;
+                    }
+
+                    .invoice-dw-btn {
+                        padding: rem(8) rem(16);
+                        font-size: rem(14);
+                        text-decoration: underline;
+                        font-weight: $ckc-mediumbold-font;
+                        letter-spacing: 0;
+                        color: $ckc-black-10;
+                        min-width: max-content;
+                        margin: 0;
+                        width: auto;
+                    }
+                }
+
+                .no-invoice-available {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(21);
+                    letter-spacing: rem(0);
+                    color: $ckc-black-10;
+                }
+            }
+        }
+    }
+}

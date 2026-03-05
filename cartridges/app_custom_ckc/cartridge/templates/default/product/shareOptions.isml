@@ -1,0 +1,98 @@
+<isset name="productUrlencode" value="${encodeURIComponent(URLUtils.https('Product-Show', 'pid', product.id))}" scope="page" />
+
+<div class="modal" id="staticBackdrop" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog popup-wrapper modal-dialog-centered">
+        <div class="modal-content">
+            <div class="closing-section d-flex justify-content-between justify-content-lg-end align-items-lg-center">
+                <p class="share-top-heading d-flex d-lg-none align-items-center">${Resource.msg('share.top.text', 'product', null)}</p>
+                <button type="button" class="share-model-close close align-items-center justify-content-end" data-dismiss="modal" aria-label="Close">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x" class="d-lg-block"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <div class="share-modal-wrapper scroll-bar">
+                    <div class="share-header text-center">
+                        <p class="share-title">${Resource.msg('share.heading.text', 'product', null)}</p>
+                        <p class="share-description">
+                            ${Resource.msg('share.note.text', 'product', null)}
+                        </p>
+                    </div>
+                    <div class="product-preview">
+                        <div class="preview-images d-lg-flex justify-content-lg-center">
+                            <isloop items="${product.images['large']}" var="image" status="loopStatus">
+                                <isif condition="${loopStatus.index < 3}">
+                                    <div class='share-product-images d-none d-lg-block'>
+                                        <img src="${image.url}" class="d-block w-100 img-fluid" alt="${image.alt} image number ${loopStatus.index}" itemprop="image" />
+                                    </div>
+                                </isif>
+                            </isloop>
+                        </div>
+                        <div class="preview-images">
+                            <isloop items="${product.images['large']}" var="image" status="loopStatus">
+                                <div class='share-product-image d-block d-lg-none'>
+                                    <img src="${image.url}" class="d-block w-100 img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                                </div>
+                                <isbreak/>
+                            </isloop>
+                        </div>
+                        <p class="product-url-name text-center">${product.productName}</p>
+                    </div>
+                    <div class="share-section">
+                        <p class="share-label text-center">${Resource.msg('share.text', 'product', null)}</p>
+                        <div class="share-icon-buttons d-flex justify-content-center">
+                            <a href="https://api.whatsapp.com/send?text=${product.productName}%20${productUrlencode}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                    <svg width="28" height="28">
+                                        <use xlink:href="#whatsapp-icon" class="d-lg-block"></use>
+                                    </svg>
+                                </div>
+                            </a>
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&body=${product.productName} ${productUrlencode}" target="_blank">
+                                <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                    <svg width="28" height="28" class="d-lg-block">
+                                        <use xlink:href="#mail-icon"></use>
+                                    </svg>
+                                </div>
+                            </a>
+                            <a href="https://www.instagram.com/?url=${productUrlencode}&text=${product.productName}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                    <svg width="28" height="28">
+                                        <use xlink:href="#instagram-icon" class="d-lg-block"></use>
+                                    </svg>
+                                </div>
+                            </a>
+                            <a href="https://www.facebook.com/share.php?u=${productUrlencode}&text=${product.productName}" 
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                    <svg width="28" height="28">
+                                        <use xlink:href="#facebook-icon" class="d-lg-block"></use>
+                                    </svg>
+                                </div>
+                            </a>
+                            <a href="https://x.com/intent/post?url=${productUrlencode}&text=${product.productName}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                    <svg width="28" height="28">
+                                        <use xlink:href="#twitter-icon" class="d-lg-block"></use>
+                                    </svg>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="main-url-form d-flex">
+                        <input type="text" name="product-url" class="url-copy-label" readonly placeholder="${productUrlencode}">
+                        <button type="button" class="url-copy-btn ckc-button ckc-button-primary" data-copymessage ="${Resource.msg('share.copied.text', 'product', null)}"> ${Resource.msg('share.copy.urltext', 'product', null)} </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

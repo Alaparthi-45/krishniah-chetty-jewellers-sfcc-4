@@ -1,0 +1,69 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.RefundPayment",
+                "module": "int_razorpay/cartridge/scripts/jobs/refundPayment",
+                "function": "run",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "description": "Job will fetch all the orders with the status Failed && Created and will refund if the payment is not refunded.",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "orderPriorToMinutes",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Orders which are created before N minutes",
+                            "default-value": 30
+                        },
+                        {
+                            "@name": "orderFromDays",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Orders to Pick from how many days",
+                            "default-value": 1
+                        },
+                        {
+                            "@name": "status",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Order with this status will be part of this report."
+                        },
+                        {
+                            "@name": "toEmail",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Add to email, if more than one please separate by (,)"
+                        },
+                        {
+                            "@name": "fromEmail",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Add from email address"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "FINISHED_WITH_WARNINGS",
+                            "description": "Used when the step finished with warnings."
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

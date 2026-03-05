@@ -1,0 +1,124 @@
+.pd-services-section {
+    .services-container {
+        position: relative;
+    }
+
+    .services-desktop-layout {
+        width: 100%;
+
+        .services-content {
+            width: 50%;
+            @include media-breakpoint-up(lg) {
+                margin: rem(60) 0;
+            }
+        }
+    }
+
+    .services-heading {
+        font-family: $ckc-cinzel-font;
+        font-size: rem(28);
+        font-weight: $ckc-normal-font;
+        color: $ckc-white-1;
+        margin-bottom: rem(20);
+        line-height: rem(40);
+        letter-spacing: rem(1.96);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(40);
+            font-size: rem(40);
+            line-height: rem(44);
+            letter-spacing: rem(2.8);
+        }
+    }
+
+    .services-items {
+        list-style: none;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(40);
+        }
+
+        .services-item {
+            width: 50%;
+            margin-bottom: rem(0);
+            position: relative;
+
+            &:nth-child(1),
+            &:nth-child(2) {
+                margin-bottom: rem(50);
+            }
+
+            &:hover {
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 85%;
+                    height: rem(0.9);
+                    background: $ckc-white-1;
+                }
+
+                .services-description {
+                    color: $ckc-white-1;
+                }
+            }
+
+            .services-sub-heading {
+                font-family: $ckc-cinzel-font;
+                font-size: rem(20);
+                font-weight: $ckc-normal-font;
+                color: $ckc-white-1;
+                margin: rem(16) 0 rem(8);
+                line-height: rem(28);
+                letter-spacing: rem(1.4);
+            }
+
+            .services-description {
+                font-size: rem(16);
+                font-weight: $ckc-normal-font;
+                color: $ckc-white-4;
+                width: rem(246);
+                margin: 0 auto rem(16);
+                line-height: rem(22);
+                letter-spacing: rem(0.32);
+            }
+        }
+    }
+
+    .services-image {
+        @include media-breakpoint-up(lg) {
+            width: 54.5%;
+        }
+
+        .services-img {
+            aspect-ratio: 0.78;
+            width: 100%;
+            @include media-breakpoint-up(lg) {
+                aspect-ratio: 1.04;
+            }
+        }
+    }
+
+    .services-mobile-layout {
+        .container {
+            padding: 0 rem(14);
+        }
+    }
+
+    .mobile-content {
+        width: calc(100% - rem(24));
+        margin-bottom: rem(126);
+
+        .services-button {
+            width: 100%;
+        }
+    }
+
+    .services-button {
+        margin-bottom: 0;
+        padding: rem(8) rem(20);
+        min-width: rem(280);
+        line-height: rem(24);
+    }
+}

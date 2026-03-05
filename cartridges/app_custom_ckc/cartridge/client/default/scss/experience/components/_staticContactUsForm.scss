@@ -1,0 +1,574 @@
+#contactus {
+    .experience-component {
+        margin: 0 !important;
+    }
+
+    // Target first .experience-component if it has the heroBanner class
+    /* stylelint-disable-next-line selector-class-pattern */
+    .experience-component.experience-ckc_assets-heroBanner:first-of-type {
+        margin-bottom: rem(30) !important;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(60) !important;
+        }
+    }
+}
+
+.contact-us-container {
+    gap: rem(16);
+    margin-bottom: rem(36);
+
+    @include media-breakpoint-up(lg) {
+        gap: rem(36);
+        margin-bottom: rem(60);
+    }
+
+    .contanct-details-section {
+        gap: rem(6);
+        width: 100%;
+
+        @include media-breakpoint-up(lg) {
+            width: 44.14%;
+            order: 1;
+        }
+
+        .contact-details {
+            padding: rem(12) rem(8);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(24);
+            }
+
+            .contact-info-heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: rem(1.12);
+                text-transform: uppercase;
+                color: $ckc-black-1;
+                margin-bottom: rem(4);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(34);
+                    letter-spacing: rem(1.68);
+                }
+            }
+
+            .heading {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: 0;
+                color: $ckc-black-2;
+                margin-bottom: rem(8);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(34);
+                }
+            }
+
+            .description {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(17);
+                letter-spacing: 0;
+                color: $ckc-black-9;
+                margin-bottom: rem(4);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(16);
+                    line-height: rem(22);
+                }
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+
+            .contact-icons {
+                margin-bottom: rem(4);
+            }
+        }
+    }
+
+    .form-section {
+        width: 100%;
+        padding: rem(0) rem(8);
+
+        @include media-breakpoint-up(lg) {
+            flex: 1;
+            padding: rem(24) rem(48);
+            order: 2;
+        }
+
+        .need-help-text {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(15);
+            letter-spacing: 0;
+            color: $ckc-black-2;
+            margin-bottom: rem(36);
+            padding: rem(4) rem(12);
+            border-left: rem(1) solid $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(20);
+                margin-bottom: rem(34);
+                padding: rem(2) rem(12);
+            }
+        }
+
+        .get-in-touch-heading {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(25);
+            letter-spacing: rem(1.26);
+            text-transform: uppercase;
+            color: $ckc-black-1;
+            margin-bottom: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(24);
+                line-height: rem(34);
+                letter-spacing: rem(1.68);
+                margin-bottom: rem(32);
+            }
+        }
+
+        .connect-with-us-btn {
+            font-weight: $ckc-semibold-font;
+            font-size: rem(18);
+            line-height: rem(22);
+            letter-spacing: rem(1.44);
+        }
+
+        .contact-us-modal {
+            padding-right: 0 !important;
+
+            @include media-breakpoint-up(lg) {
+                position: static;
+                height: calc(100% - 120px);
+            }
+
+            .modal-dialog-mobile-end {
+                max-width: unset;
+
+                @include media-breakpoint-up(lg) {
+                    margin: 0;
+                    height: 100%;
+                }
+
+                @include media-breakpoint-down(lg) {
+                    display: flex;
+                    min-height: 100%;
+                    width: 100%;
+                    margin: 0;
+                    align-items: end;
+                }
+
+                .modal-content {
+                    border: none;
+                    background: $ckc-grey-30;
+                    border-top-left-radius: rem(30);
+                    border-top-right-radius: rem(30);
+
+                    @include media-breakpoint-up(lg) {
+                        height: 100%;
+                        border-radius: 0;
+                    }
+
+                    .header-container {
+                        padding: rem(12);
+                        background-color: $ckc-grey-30;
+                        border-top-left-radius: rem(30);
+                        border-top-right-radius: rem(30);
+                        border: none;
+
+                        @include media-breakpoint-up(lg) {
+                            border-radius: 0;
+                            padding: rem(24) rem(32) rem(12);
+                            background-color: transparent;
+                        }
+
+                        p {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(18);
+                            line-height: rem(24);
+                            letter-spacing: 0;
+                            margin: 0;
+                            color: $ckc-black-1;
+                            text-transform: capitalize;
+                        }
+
+                        button {
+                            border: none;
+                            outline: none;
+                            background-color: transparent;
+                            padding: 0;
+                            font-size: 0;
+                        }
+                    }
+
+                    .modal-body {
+                        border-top-right-radius: rem(20);
+                        border-top-left-radius: rem(20);
+                        background-color: $ckc-white-1;
+                        padding: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            height: 100%;
+                            border-radius: 0;
+                        }
+
+                        .modal-body-heading {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(18);
+                            line-height: rem(25);
+                            letter-spacing: rem(1.26);
+                            text-transform: uppercase;
+                            color: $ckc-black-1;
+                            text-align: center;
+                            margin: rem(36) rem(12) rem(24);
+
+                            @include media-breakpoint-up(lg) {
+                                margin: rem(25) 0;
+                            }
+                        }
+
+                        .details-text {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(16);
+                            line-height: rem(21);
+                            letter-spacing: 0;
+                            color: $ckc-black-1;
+                            margin-bottom: rem(20);
+                            padding: 0 rem(30);
+
+                            @include media-breakpoint-up(lg) {
+                                padding: 0 rem(16);
+                            }
+                        }
+
+                        .contact-us-form {
+                            @include media-breakpoint-up(lg) {
+                                height: 100%;
+                            }
+
+                            .form-fields-section {
+                                height: rem(280);
+                                overflow: auto;
+                                margin: 0;
+                                padding: 0 rem(30);
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: 0;
+                                    height: 100%;
+                                }
+
+                                .form-group {
+                                    margin-bottom: rem(15);
+                                    display: flex;
+                                    flex-direction: column;
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(50);
+                                        padding: 0;
+                                    }
+
+                                    input {
+                                        background-color: transparent;
+                                    }
+                                }
+
+                                .input-wrapper {
+                                    display: grid;
+                                    grid-template-columns: repeat(1, 1fr);
+
+                                    @include media-breakpoint-up(lg) {
+                                        padding: 0;
+                                        gap: rem(34);
+                                        grid-template-columns: repeat(2, 1fr);
+                                    }
+
+                                    .contactusform-customer-title-dropdown {
+                                        width: fit-content;
+
+                                        .custom-drop-down-section {
+                                            border-bottom: rem(1) solid $ckc-black-5;
+                                            height: rem(46);
+
+                                            &::before {
+                                                content: '|';
+                                                color: $ckc-black-4;
+                                                position: absolute;
+                                                margin-bottom: rem(0);
+                                                top: rem(4);
+                                                left: rem(72);
+                                            }
+
+                                            &.is-invalid {
+                                                border-color: $ckc-red-1;
+                                            }
+
+                                            .custom-drop-down {
+                                                border: 0;
+                                                padding-left: 0;
+
+                                                .selected-value {
+                                                    width: 5ch;
+                                                    overflow: hidden;
+                                                    text-overflow: ellipsis;
+                                                    white-space: nowrap;
+                                                }
+                                            }
+
+                                            .custom-options {
+                                                width: fit-content;
+                                                background: $ckc-white-1;
+
+                                                .custom-option-value {
+                                                    padding-right: rem(10);
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    .first-name-group {
+                                        flex-flow: row wrap;
+                                    }
+
+                                    .first-name {
+                                        flex: 1;
+                                        padding-left: rem(10);
+                                    }
+
+                                    .fn-placeholder {
+                                        left: rem(84);
+                                    }
+
+                                    .mobile-number-group {
+                                        display: flex;
+                                        flex-flow: row wrap;
+
+                                        .contactusform-mobile-dialing-code {
+                                            width: fit-content;
+
+                                            .custom-drop-down-section {
+                                                border-bottom: 1px solid  $ckc-black-5;
+                                                height: 46px;
+
+                                                &::before {
+                                                    content: '|';
+                                                    color: $ckc-black-4;
+                                                    position: absolute;
+                                                    margin-bottom: rem(0);
+                                                    top: rem(4);
+                                                    left: rem(72);
+                                                }
+
+                                                &.is-invalid {
+                                                    border-color: $ckc-red-1 !important;
+                                                }
+
+                                                .custom-drop-down {
+                                                    border: none;
+                                                    padding-left: 0;
+
+                                                    .selected-value {
+                                                        width: 5ch;
+                                                        overflow: hidden;
+                                                        text-overflow: ellipsis;
+                                                        white-space: nowrap;
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        .contactusform-mobile-input {
+                                            flex: 1;
+                                            padding-left: rem(10);
+                                        }
+
+                                        .contactusform-mobile-placeholder {
+                                            left: rem(84);
+                                        }
+                                    }
+                                }
+                            }
+
+                            .contact-us-form-btns {
+                                gap: rem(16);
+                                padding: rem(12);
+                                background: $ckc-black-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: 0;
+                                }
+
+                                button {
+                                    flex: 1;
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    text-align: center;
+                                    text-transform: uppercase;
+                                    font-size: rem(18);
+                                    line-height: rem(22);
+                                    letter-spacing: rem(1.44);
+                                }
+                            }
+                            
+                            .ckc-button-secondary {
+                                border-color: $ckc-white-6;
+                                color: $ckc-white-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    border-color: $ckc-black-7;
+                                    color: $ckc-black-1;
+
+                                    &:active {
+                                        color: $ckc-white-1;
+                                        border-color: $ckc-red-3;
+                                    }
+                                }
+
+                                @include media-breakpoint-up(xl) {
+                                    &:hover {
+                                        color: $ckc-white-1;
+                                        border-color: $ckc-red-3;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .success-modal {
+        .modal-dialog {
+            justify-content: center;
+            transition: none !important;
+
+            @include media-breakpoint-up(lg) {
+                transition: transform 0.3s ease-out !important;
+            }
+
+            .modal-content {
+                position: fixed;
+                bottom: 0;
+                border-radius: rem(12) rem(12) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    position: relative;
+                    width: rem(600);
+                    border-radius: rem(12);
+                }
+
+                .close-icon {
+                    position: absolute;
+                    top: rem(16);
+                    right: rem(16);
+                    z-index: 1;
+                    cursor: pointer;
+
+                    @include media-breakpoint-up(lg) {
+                        top: rem(14);
+                        right: rem(14);
+                    }
+                }
+
+                .modal-body {
+                    padding: rem(16);
+                    text-align: center;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(46) rem(32) rem(14);
+                    }
+
+                    .heading {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(18);
+                        line-height: rem(25);
+                        letter-spacing: rem(1.26);
+                        color: $ckc-black-1;
+                        margin-bottom: rem(16);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(26);
+                            line-height: rem(36);
+                            letter-spacing: rem(1.82);
+                        }
+                    }
+
+                    .message {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(12);
+                        line-height: rem(20);
+                        letter-spacing: 0;
+                        color: $ckc-grey-3;
+                        margin-bottom: rem(32);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            margin-bottom: rem(84);
+                        }
+                    }
+
+                    .continue-shopping-btn {
+                        width: 100%;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(22);
+                        letter-spacing: rem(1.12);
+                        text-transform: uppercase;
+                        padding: rem(9) 0;
+                        color: $ckc-white-1;
+                        background-color: $ckc-black-1;
+                        margin-bottom: rem(8);
+                        border: none;
+                        outline: none;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(15) 0;
+                        }
+                    }
+
+                    .help-text,
+                    .contact-details {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(12);
+                        line-height: rem(15);
+                        letter-spacing: 0;
+                        color: $ckc-black-1;
+                        margin-bottom: rem(5);
+
+                        span {
+                            font-weight: $ckc-mediumbold-font;
+                            text-decoration: underline;
+                        }
+                    }
+
+                    .contact-details {
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+}

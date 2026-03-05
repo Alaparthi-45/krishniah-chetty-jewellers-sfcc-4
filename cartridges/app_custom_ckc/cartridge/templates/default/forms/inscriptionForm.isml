@@ -1,0 +1,135 @@
+<form action="${URLUtils.url('Inscription-Save')}" method="post" id="inscription-form" enctype="multipart/form-data" class="inscription-form scroll-bar d-flex flex-column">
+    <div class="content-wrapper row flex-column flex-lg-row justify-content-between">
+        <div class="left-section">
+            <div class="text-and-preview">
+                <div class="inner-wrapper">
+                    <div class="form-group">
+                        <textarea rows="2" class="inscription-msg w-100 border-0" maxlength="${pdict.inscriptionConfig.characterLimit}" name="inscription-msg" placeholder="Enter Text Here"></textarea>
+                    </div>
+                    <textarea class="msg-preview w-100 border-0" readonly placeholder="${Resource.msgf('label.msg.placeholder', 'inscription', null, pdict.inscriptionConfig.characterLimit)}"></textarea>
+                </div>
+            </div>
+            <div class="font-wrapper">
+                <isset name="fonts" value="${pdict.inscriptionConfig.fontOptions}" scope="page" />
+                <select name="font-selection" class="custom-select d-none">
+                    <option data-id=""></option>
+                </select>
+                <div class="custom-drop-down-section fonts-dropdown">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${Resource.msg('label.font.select', 'inscription', null)}</span>
+                        <input type="hidden" id="selected-inscription-font" value="">
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options">
+                            <isloop items="${fonts}" var="font" status="loopstatus">
+                                <li class="custom-option-value fonts-dropdown-value ${font.toLowerCase()}" data-family="${font.toLowerCase()}">${font}</li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+                <div class="font-disclaimer">
+                    ${Resource.msg('label.font.disclaimer', 'inscription', null)}
+                </div>
+            </div>
+            <div class="img-uploader">
+                <div class="mobile-text d-lg-none">
+                    ${Resource.msg('label.title.logo', 'inscription', null)}
+                </div>
+                <div class="text-button-wrapper d-flex flex-column align-items-center text-center">
+                    <input type="file" id="imgInput" img-uploaded="false" class="d-none" accept="${pdict.inscriptionConfig.imageFormatArray}" />
+                    <div class="text-content">
+                        ${Resource.msgf('label.img.upload.label', 'inscription', null, pdict.inscriptionConfig.maxImageSize)}
+                    </div>
+                    <button type="button" id="uploadBtn" class="img-upload-btn text-uppercase btn ckc-button-secondary">${Resource.msg('label.img.upload.button', 'inscription', null)}</button>
+                    <div id="img-preview" class="d-none"></div>
+                    <div class="no-preview d-none">
+                        ${Resource.msg('msg.error.no.preview', 'inscription', null)}
+                    </div>
+                </div>
+                <div class="img-details d-none align-items-center">
+                    <span id="file-name"></span>
+                    <span id="file-size"></span>
+                    <span id="close">
+                        <svg>
+                            <use xlink:href="#close-10"></use>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="right-section">
+            <isset name="suggestions" value="${JSON.parse(pdict.inscriptionConfig.suggestions)}" scope="page" />
+            <div class="title text-uppercase">${suggestions.Title}<span class="d-inline-block d-lg-none">:</span></div>
+            <div class="suggestions-wrapper scroll-bar">
+                <div class="accordion" id="suggestionAccordion">
+                    <isloop items="${suggestions.accordions}" var="accordion" status="loopStatus">
+                        <div class="accordion-item">
+                            <p class="accordion-header d-flex align-items-center" id="flush-heading-one">
+                                <button class="accordion-button w-100 collapsed text-left" type="button" data-toggle="collapse" data-target="${'#flush-collapse-' + loopStatus.index}" aria-expanded="false" aria-controls="flush-collapse-${loopStatus.index}">
+                                    ${accordion.title}
+                                    <svg class="down-arrow" width="16" height="16">
+                                        <use xlink:href="#dropdown-arrow"></use>
+                                    </svg>
+                                </button>
+                            </p>
+                            <div id="${'flush-collapse-' + loopStatus.index}" class="accordion-collapse collapse" aria-labelledby="flush-heading-one" data-parent="#suggestionAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <isloop items="${accordion.messages}" var="suggestion">
+                                            <li>${suggestion}</li>
+                                        </isloop>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </isloop>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="no-return-note d-flex">
+        <span class="text-bold">${Resource.msg('label.noReturn.text.bold', 'inscription', null)}</span>
+        <span class="text-normal">${Resource.msg('label.noReturn.text.normal', 'inscription', null)}</span>
+    </div>
+    <div class="charge-calculation">
+        ${Resource.msg('label.calculation.msg.one', 'inscription', null)}<span class="charge-chars">0</span> ${Resource.msg('label.calculation.msg.two', 'inscription', null)}<span class="currency-symbol"></span>${pdict.currencySymbol}<span class="charge-amount">0</span> ${Resource.msg('label.calculation.msg.three', 'inscription', null)}
+    </div>
+    <div class="terms-consent">
+        <div class="form-check ckc-checkbox">
+            <input class="form-check-input" type="checkbox" value="" id="terms-and-conditions-checkbox" />
+            <label class="form-check-label" for="terms-and-conditions-checkbox">
+                ${Resource.msg('label.terms.text.1', 'inscription', null)} <span>${Resource.msg('label.terms.text.2', 'inscription', null)}</span> ${Resource.msg('label.terms.text.3', 'inscription', null)} <span>${Resource.msg('label.terms.text.4', 'inscription', null)}</span> ${Resource.msg('label.terms.text.5', 'inscription', null)}
+            </label>
+        </div>
+        <div class="form-group m-0">
+            <div class="inscription-error-msg d-none invalid-feedback"></div>
+        </div>
+    </div>
+</form>
+<div class="button-wrapper d-flex justify-content-between">
+    <input type="hidden" id="resourceterms" value="${Resource.msg('msg.error.agree.terms', 'inscription', null)}" />
+    <input type="hidden" id="inscriptionAdded" value="${Resource.msg('msg.success.addded.inscription', 'inscription', null)}" />
+    <input type="hidden" id="inscriptionUpdated" value="${Resource.msg('msg.success.updated.inscription', 'inscription', null)}" />
+    <input type="hidden" id="resourcetextlogo" value="${Resource.msg('msg.error.text.logo', 'inscription', null)}" />
+    <input type="hidden" id="resourcecharlength" value="${Resource.msgf('msg.error.char.length', 'inscription', null, pdict.inscriptionConfig.characterLimit)}" />
+    <input type="hidden" id="resourceselectfont" value="${Resource.msg('msg.error.select.font', 'inscription', null)}" />
+    <input type="hidden" id="inscription-csrf-token" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+    <input type="hidden" id="validation-url" value="${URLUtils.url('Inscription-Save')}" />
+    <input type="hidden" class="max-char-limit" value="${pdict.inscriptionConfig.characterLimit}" />
+    <input type="hidden" id="inscriptionLineItemUUID" value="" />
+    <input type="hidden" id="inscriptionProductID" value="" />
+    <input type="hidden" id="inscriptionTextCharge" value="${pdict.inscriptionConfig.textCharge}" />
+    <input type="hidden" id="inscriptionImageCharge" value="${pdict.inscriptionConfig.imageCharge}" />
+    <input type="hidden" id="taxPercent" value="${pdict.taxPercent}" />
+    <input type="hidden" id="maxImageSize" value="${pdict.inscriptionConfig.maxImageSize}" />
+    <input type="hidden" id="delete-inscription-url" value="${URLUtils.url('Inscription-Delete')}" />
+    <input type="hidden" id="imageFormat" value="${pdict.inscriptionConfig.imageFormat}" />
+    <input type="hidden" id="currencyCode" value="${pdict.currencyCode}" />
+    <input type="hidden" id="resourceimgsize" value="${Resource.msgf('label.terms.text.resourceimgsize', 'inscription', null, pdict.inscriptionConfig.maxImageSize)}" />
+    <input type="hidden" id="resourceimgformat" value="${Resource.msgf('label.terms.text.resourceimgformat', 'inscription', null, pdict.inscriptionConfig.imageFormatArray)}" />
+    <button type="button" class="inscription-delete btn ckc-button ckc-button-secondary text-uppercase">${Resource.msg('label.button.delete', 'inscription', null)}</button>
+    <button type="submit" class="inscription-save btn ckc-button ckc-button-primary-red text-uppercase">${Resource.msg('label.button.save', 'inscription', null)}</button>
+</div>

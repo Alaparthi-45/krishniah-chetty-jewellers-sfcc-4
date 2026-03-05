@@ -1,0 +1,32 @@
+<div id="more-section" class="collapse more-active-section">
+    <iscontentasset aid="customer-relationship-content" />
+    <ul class="more-section-wraps additional-ctas-wrap list-unstyled text-left">
+        <li class="additional-cta track-order-footer" data-url="${URLUtils.url('Order-TrackOrder')}">${Resource.msg('label.header.more.track.order.label', 'common', null)}</li>
+        <li class="additional-cta"><a href="" class="main-texts d-inline-flex">${Resource.msg('label.header.more.ckc.live', 'common', null)}</a></li>
+        <li class="additional-cta more-first-set-accordian geography-section collapsed d-flex justify-content-between mb-xl-0 collapsed" data-toggle="collapse" data-target="#countries-list">
+            <span class="right-nav-items-name align-self-start"> ${Resource.msg('label.header.more.geography', 'common', null)} </span>
+            <isif condition="${session.custom.imageUrl}">
+                <span class="selected-prefrence geography-flag d-flex justify-content-between align-items-center justify-content-xl-center" data-selectedregion="${session.custom.localeSelected}">
+                    <img src="${session.custom.imageUrl}" class="county-img" alt="county-img">
+                </span>
+            <iselse/>
+                <span class="selected-prefrence geography-flag d-flex justify-content-between align-items-center justify-content-xl-center" data-selectedregion="IN">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/india-flag.svg')}" class="county-img" alt="county-img">
+                </span>
+            </isif>
+        </li>
+        <div id="countries-list" class="more-section-wraps more-section-accodian-body text-left collapse mb-0" data-parent="#more-toggle-accordian">
+            <div class="more-section-accodian-body-inner d-flex w-100">
+                <isinclude url="${URLUtils.url('Page-GeographyUpdate')}" />
+            </div>
+        </div>
+
+        <li class="d-xl-none">
+            <isinclude url="${URLUtils.url('Page-LanguageSelector')}" />
+        </li>
+
+        <li class="d-xl-none">
+            <isinclude url="${URLUtils.url('Page-Locale')}" />
+        </li>
+    </ul>
+</div>

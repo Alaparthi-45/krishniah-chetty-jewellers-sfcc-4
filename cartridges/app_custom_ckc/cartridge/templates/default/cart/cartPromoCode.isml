@@ -1,0 +1,38 @@
+<iscomment> <div class="promo-code-voucher-container voucher-container">
+    <div class="d-sm-none">
+        <p class="optional-promo">${Resource.msg('action.enter.promo.code', 'cart', null)}</p>
+    </div>
+</div> </iscomment>
+
+<div class="promo-code-wrapper">
+    <div class="promo-code-voucher-container voucher-container">
+        <form action="${pdict.actionUrls.submitCouponCodeUrl}" class="promo-code-form promo-code-voucher-form voucher-form" method="GET" name="promo-code-form">
+            <div class="form-group promo-code-voucher-title voucher-title">
+                <label for="couponCode" class="promo-code-voucher-label voucher-label">
+                    <isprint value="${Resource.msg('label.promo.code', 'cart', null)}" />
+                </label>
+            </div>
+
+            <div class="promo-code-discount-value discount-value d-flex">
+                <input type="text" class="form-control coupon-code-field discount-input" id="couponCode"
+                    name="couponCode" placeholder="${Resource.msg('placholder.text.promo.code.input', 'cart', null)}" />
+                
+                <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+                <div class="promo-code-submit">
+                    <button type="submit"
+                        class="btn ckc-button ckc-button-secondary-white promo-code-voucher-btn promo-code-btn"
+                        id="applyCouponCodeBtn">
+                        <isprint value="${Resource.msg('label.apply', 'cart', null)}" />
+                    </button>
+                </div>
+            </div>
+            <div class="coupon-error form-group mb-0">
+                <span class="coupon-missing-error invalid-feedback" id="missingCouponCode" role="alert">
+                    <isprint value="${Resource.msg('error.missing.promo.code', 'cart', null)}" />
+                </span>
+                <span class="coupon-error-message invalid-feedback" id="invalidCouponCode" role="alert"></span>
+            </div>
+        </form>
+        <isinclude template="cart/productCard/cartCouponDisplay" />
+    </div>
+</div>

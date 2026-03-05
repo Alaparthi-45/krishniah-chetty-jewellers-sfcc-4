@@ -1,0 +1,28 @@
+.hero-carousel {
+    position: relative;
+
+    .carousel-inner {
+        margin: 0;
+    }
+
+    .carousel-indicators {
+        position: absolute;
+        bottom: rem(20);
+        z-index: 1;
+
+        .carousel-dots {
+            color: $ckc-grey-1;
+            opacity: 0.5;
+            height: rem(6);
+            width: rem(6);
+            border-radius: 50%;
+            border: none;
+
+            &.active {
+                opacity: 1;
+                border-radius: rem(24);
+                width: rem(70);
+            }
+        }
+    }
+}

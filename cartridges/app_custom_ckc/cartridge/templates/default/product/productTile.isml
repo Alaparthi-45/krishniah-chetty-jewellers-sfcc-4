@@ -1,0 +1,74 @@
+<a rel="noopener" target="_blank" class="h-100 w-100 d-inline-block"  <isif condition="${pdict.product.availabilityStatusValue !== '1' && pdict.product.articleType === 'ZFAC'}">href="#" onclick="event.preventDefault();"<iselse/>href="${pdict.urls.product}"</isif>>
+    <div class="product-tile position-relative w-100 ${product.price.sales.value >= pdict.requestPrice ? "
+                                                 extra - padding " : "
+                                                 "} d-flex" data-Carttitle="${Resource.msg('Cart.title', 'common', null)}"
+        data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+        data-WishlistTile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+        data-RemoveLabel="${Resource.msg('wishlist.remove', 'common', null)}"
+        data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+        <!-- dwMarker="product" dwContentID="${product.uuid}" -->
+        <div class="product-header row justify-content-between align-items-center">
+            <div class="best-seller bi-heart-fill">Best Seller</div>
+            <div class="row align-items-center">
+                <isif condition="${product.tryOn}">
+                    <button type="button" class="try-on-button" id="tryOnButton">
+                        <svg class="d-none d-lg-block" width="24" height="24">
+                            <use xlink:href="#ar-icon-desktop"></use>
+                        </svg>
+                        <svg class="d-block d-lg-none" width="14" height="18">
+                            <use xlink:href="#ar-icon-mobile"></use>
+                        </svg>
+                    </button>
+                </isif>
+                <span class="wishlist-remove-btn d-none" data-pid="${product.id}" style="font-size: 0;">
+                    <svg class="wishlist-remove-icon-mb d-lg-none">
+                        <use xlink:href="#wishlist-remove-icon-mb"></use>
+                    </svg>
+                    <svg class="wishlist-remove-icon-dt d-none d-lg-block">
+                        <use xlink:href="#wishlist-remove-icon-dt"></use>
+                    </svg>
+                </span>
+                <isinclude url="${URLUtils.url('Tile-Wishliststatus' , 'pid', product.id)}" sf-toolkit="on" />
+            </div>
+        </div>
+        <isinclude template="product/components/productTileImage" />
+        <div class="detail-container mb-0">
+            <div class="tile-body">
+                <isinclude template="product/components/productTileName" />
+                <div class="short-description">
+                    <isprint value="${product.shortTitleDescription}" encoding="on" />
+                </div>
+            </div>
+            <iscomment>Hide price when product falls under request-price rules OR when Customize CTA should be shown</iscomment>
+            <isset name="showCustomizeCTA" value="${pdict.product.availabilityStatusValue !== '1' && pdict.product.articleType !== 'ZFAC'}" scope="page" />
+            <isif
+                condition="${((product.price.sales.value < pdict.requestPrice && pdict.currencyCode === 'INR') || ((product.price.sales.value <= pdict.requestPrice) || (!pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR'))) && !(product.availabilityStatusValue && (product
+                           .availabilityStatusValue === '2' || product.availabilityStatusValue === '0')) && !showCustomizeCTA}">
+                <div class="price-content">
+                    <isset name="price" value="${product.price}" scope="page" />
+                    <isif condition="${product.productType === 'set'}">
+                        <isinclude template="product/components/pricing/setPrice" />
+                    <iselse/>
+                        <isinclude template="product/components/pricing/main" />
+                    </isif>
+                </div>
+            <iselse/>
+                <div class="price-content"></div>
+            </isif>
+
+            <isset name="hasActionButtons" value="${ ((pdict.product.price.sales.value >= pdict.requestPrice && pdict.currencyCode === 'INR') || ((pdict.product.price.sales.value >= pdict.requestPrice) && pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR')) || pdict.product.availabilityStatusValue === '1' || (pdict.product.availabilityStatusValue !== '1' && pdict.product.articleType !== 'ZFAC') }" scope="page" />
+
+            <isif condition="${(!product.paperGold && !product.paperSilver) || session.currency.currencyCode === 'INR'}">
+            <div class="additional-details w-100 ${pdict.isDyojBtns ? 'dyoj-tile' : ''} ${hasActionButtons ? '' : 'btn-not-visible'} ${pdict.product.giftVoucher ? 'd-none' : ''}">
+                <div
+                    class="product-details ${product.availabilityStatusValue && (product.availabilityStatusValue === '2' || product.availabilityStatusValue ===
+                                           '0') ? 'product-customizable' : ''} ${product.price.sales.value >= pdict.requestPrice ? 'product-request-price' : ''}">
+                    <isinclude template="product/productAttributes" />
+                </div>
+                <isinclude url="${URLUtils.url('Tile-ProductActionButtons', 'pid', product.id, 'dyojTileButtons', pdict.isDyojBtns, 'selectionType', pdict.selectionType)}" sf-toolkit="on" />
+            </div>
+            </isif>
+        </div>
+        <!-- END_dwmarker -->
+    </div>
+</a>

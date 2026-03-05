@@ -1,0 +1,28 @@
+<div class="pdp-recommendation-wrapper d-flex flex-column">
+<isif condition="${!product.giftVoucher && !product.paperGold && !product.paperSilver}">
+    <div class="pair-it-up-wrapper">
+        <div class="pdp-einstein-carosuel">
+            <h3 id="pair-it-up-section" class="pair-heading text-left">${Resource.msg('label.pair.heading', 'common', null)}</h3>
+        </div>
+        <div class="einstein-recommendations">
+            <isslot id="product-recommendations-p" description="Recommended products" context="global" context-object="${pdict.product.raw}" />
+        </div>
+    </div>
+</isif>
+    <div class="recommendation-divider">
+        <div class="d-flex justify-content-center">
+            <img src="${URLUtils.staticURL('/images/divider.png')}" class="divider-icon" alt="divider icon" />
+        </div>
+        <div class="ckc-section-asset">
+            <iscontentasset aid="why-ckc" />
+        </div>
+    </div>
+    <div class="you-may-like-wrapper">
+        <div class="pdp-einstein-carosuel">
+            <h3 class="recommendations-heading text-left">${Resource.msg('label.recommendations.heading', 'common', null)}</h3>
+        </div>
+        <div class="einstein-recommendations">
+            <isslot id="product-recommendations-m" description="Recommended products" context="global" context-object="${pdict.product.raw}" />
+        </div>
+    </div>
+</div>

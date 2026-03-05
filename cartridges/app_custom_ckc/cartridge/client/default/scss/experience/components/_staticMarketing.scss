@@ -1,0 +1,79 @@
+.marketing-wrapper {
+    padding: 0;
+    margin-bottom: rem(28);
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+        width: 94%;
+        margin: 0 auto rem(40) auto;
+    }
+
+    .marketing-heading {
+        color: $ckc-black-1;
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(16);
+        line-height: rem(22);
+        letter-spacing: rem(1.12);
+        text-align: center;
+        margin-bottom: rem(32);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(40);
+            line-height: rem(56);
+            letter-spacing: rem(2.8);
+        }
+    }
+
+    .marketing-block-section {
+        display: grid;
+        gap: rem(18);
+        justify-content: center;
+        grid-template-columns: repeat(1, 1fr);
+
+        @include media-breakpoint-up(lg) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .marketing-block-area {
+            background: $ckc-white-18;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            height: rem(171);
+
+            @include media-breakpoint-up(lg) {
+                height: rem(273);
+            }
+
+            .marketing-text {
+                color: $ckc-black-1;
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(16);
+                line-height: rem(20);
+                letter-spacing: rem(1.12);
+                margin-bottom: rem(22);
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 rem(61);
+                    font-size: rem(20);
+                    line-height: rem(28);
+                    letter-spacing: rem(1.4);
+                    margin-bottom: rem(24);
+                }
+            }
+
+            .marketing-subtext {
+                margin: 0;
+                padding: 0 rem(40);
+                color: $ckc-black-1;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(17);
+            }
+        }
+    }
+}

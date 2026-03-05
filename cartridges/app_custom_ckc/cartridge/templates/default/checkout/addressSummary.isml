@@ -1,0 +1,24 @@
+<div class="address-summary ${address ? '' : 'd-none'}">
+    <div class="add-fullname">
+        <span class="customerTitle">${address && address.customerTitle ? address.customerTitle.displayValue : ''}</span>
+        <span class="firstName">${address && address.firstName ? address.firstName : ''}</span>
+        <span class="lastName">${address && address.lastName ? address.lastName : ''}</span>
+    </div>
+    <p class="address-line1 d-flex flex-wrap">
+        <span class="address1">${address && address.address1 ? address.address1 : ''}</span>
+        <span class="address2">${address && address.address2 && address.address1 ? ', ' + address.address2 : ''}</span>
+        <span class="city">${address && address.city && address.address1 ? ', ' + address.city : ''}</span>
+        <span class="stateCode">${address && address.stateCode != 'null' && address.stateCode != null ? ', ' + address.stateCode : ''}</span>
+        <span class="countryCode">${address && address.countryCode != 'null' && address.countryCode != null ? ', ' + address.countryCode.displayValue : ''}</span>
+        <span class="postalCode">${address && address.postalCode != null && address.postalCode != 'null' ? ' - ' + address.postalCode : ''}</span>
+    </p>
+    <p class="add-phone d-flex align-items-center">
+        <isif condition="${fromAddressBook === 'true'}">
+            <svg class="icon icon-phone-icon" width="32" height="32">
+                <use xlink:href="#phone-icon"></use>
+            </svg>
+        </isif>
+        <span class="mobileDialingCode dialing-code">${address && address.mobileDialingCode ? address.mobileDialingCode : ''}</span>
+        <span class="phone">${address ? address.phone : ''}</span>
+    </p>
+</div>

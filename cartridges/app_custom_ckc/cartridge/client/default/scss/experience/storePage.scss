@@ -1,0 +1,88 @@
+@import "../variables";
+@import "../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "./components/heroCarousel";
+@import "./components/serviceAsset";
+@import "./components/dividerImage";
+@import "./components/popularSearches";
+@import "./components/tabStructureLayout";
+@import "./components/tabBannerAsset";
+@import "./components/buttonComponent";
+@import "./components/headingComponent";
+@import "./components/looksOfTheDay";
+@import "../components/clpServiceSlick";
+@import "./components/privilageStaticPage";
+@import "./components/heritagePage";
+@import "./components/testimonialBanner";
+@import "./components/showroomPage";
+@import "./components/staticContactUsForm";
+@import "./components/staticPageTabSection";
+@import "./components/articalCardWithImg";
+@import "./components/awardsAsset";
+@import "./components/timelineContentAssetStlyes";
+@import "./components/jobListingCard";
+@import "./components/resumeUpload";
+@import "./components/staticBoardOfDirecter";
+@import "./components/staticCorporateBlock";
+@import "./components/staticMarketing";
+@import "./components/staticCancellationAndExchange";
+@import "./components/staticBlogPage";
+@import "./components/staticEthos";
+@import "./components/pickup";
+@import "./components/creativeOctopus";
+@import "./components/lookbook";
+@import "./components/franchisePageForm";
+@import "./components/loyalityProgram";
+@import "./components/rppLandingPage";
+@import "./components/headingAndDescription";
+@import "./components/descriptionComponent";
+@import "./components/loyaltyEnrolmentForm";
+@import "./components/gridLayout";
+
+.storepage {
+    &:not(#homepage) {
+        .experience-component {
+            margin-bottom: rem(30);
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(60);
+            }
+
+            .experience-component {
+                margin-bottom: 0;
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: 0;
+                }
+            }
+
+            .divider-content {
+                padding: 0;
+            }
+
+            #our-locations-section {
+                padding: rem(6) 0;
+            }
+
+            .description-section {
+                .hero-button {
+                    @include media-breakpoint-up(lg) {
+                        margin-top: rem(30);
+                    }
+                }
+            }
+        }
+    }
+
+    .container-lg {
+        margin: 0 auto;
+    }
+
+    .top-spacing {
+        margin-top: rem(30);
+
+        @include media-breakpoint-up(lg) {
+            margin-top: rem(60);
+        }
+    }
+}

@@ -1,0 +1,15 @@
+<isif condition="${slotcontent}">
+    <div class="recommendations">
+        <div class="row flex-column einstein-carousel">
+            <div class="col-12 value content">
+                <div class="einstein-slick-carousel cart-slick-carousel">
+                    <isloop items="${slotcontent.content}" var="product" begin="0">
+                        <div class="col-12">
+                            <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'swatches', false, 'ratings', false, 'showQuickView', false)}" />
+                        </div>
+                    </isloop>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>

@@ -1,0 +1,71 @@
+<div class="stone-facts-wrapper">
+    <isif condition="${pdict.stoneFactDetails && pdict.stoneFactDetails.length > 0}">
+        <!-- Mobile Trigger Button -->
+        <button type="button" class="btn stone-facts-trigger d-xl-none">
+            Did You Know
+        </button>
+
+        <!-- Mobile Modal with Carousel -->
+        <div class="modal d-lg-none" id="stoneFactsModal" tabindex="-1" role="dialog" aria-labelledby="stoneFactsModalLabel" aria-hidden="true" data-keyboard="false">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content stone-facts">
+                    <div class="stone-facts-header d-flex">
+                        <h6 class="stone-facts-title">Did You Know</h6>
+                        <img src="${URLUtils.staticURL('/images/svgIcons/close.svg')}" class="you-know-close-icon" alt="close-icon" data-dismiss="modal">
+                    </div>
+
+                    <!-- Bootstrap Carousel for Mobile -->
+                    <div class="mobile-stone-facts-section">
+                        <div id="stoneFactsCarouselMobile" class="carousel stone-facts-mobile-wrap slide" data-ride="carousel" data-interval="2000">
+                            <div class="carousel-inner">
+                                <isloop items="${pdict.stoneFactDetails}" var="fact" status="loopStatus">
+                                    <div class="carousel-item ${loopStatus.first ? 'active' : ''}">
+                                        <isif condition="${fact.header}">
+                                            <h3 class="stone-fact-header"><isprint value="${fact.header}"/></h3>
+                                        </isif>
+                                        <isif condition="${fact.facts}">
+                                            <p class="stone-fact-body"><isprint value="${fact.facts}"/></p>
+                                        </isif>
+                                    </div>
+                                </isloop>
+                            </div>
+
+                            <!-- Dots -->
+                            <ol class="carousel-indicators">
+                                <isloop items="${pdict.stoneFactDetails}" var="fact" status="loopStatus">
+                                    <li data-target="#stoneFactsCarouselMobile" data-slide-to="${loopStatus.index}" class="${loopStatus.first ? 'active' : ''}"></li>
+                                </isloop>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Hover Carousel -->
+        <div class="stone-fact-desktop d-none">
+            <div class="stone-facts">
+                <div id="stoneFactsCarouselDesktop" class="carousel slide" data-ride="carousel" data-interval="2000">
+                    <div class="carousel-inner">
+                        <isloop items="${pdict.stoneFactDetails}" var="fact" status="loopStatus">
+                            <div class="carousel-item ${loopStatus.first ? 'active' : ''}">
+                                <isif condition="${fact.header}">
+                                    <h3 class="stone-fact-header"><isprint value="${fact.header}"/></h3>
+                                </isif>
+                                <isif condition="${fact.facts}">
+                                    <p class="stone-fact-body"><isprint value="${fact.facts}"/></p>
+                                </isif>
+                            </div>
+                        </isloop>
+                    </div>
+
+                    <ol class="carousel-indicators">
+                        <isloop items="${pdict.stoneFactDetails}" var="fact" status="loopStatus">
+                            <li data-target="#stoneFactsCarouselDesktop" data-slide-to="${loopStatus.index}" class="${loopStatus.first ? 'active' : ''}"></li>
+                        </isloop>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </isif>
+</div>

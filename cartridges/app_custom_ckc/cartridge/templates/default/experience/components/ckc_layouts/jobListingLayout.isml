@@ -1,0 +1,17 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/experience/components/jobListingLayout.js');
+</isscript>
+<div class="ckc-job-listing-layout container" id="${pdict.componentID}" data-initial-count="${pdict.initialCount}"
+    data-load-count="${pdict.loadMoreCount}">
+
+    <div class="ckc-job-listing-region">
+        <isprint value="${pdict.regions.main.render()}" encoding="off" />
+    </div>
+
+    <isif condition="${pdict.loadMoreText && pdict.loadMoreText != ''}">
+        <button type="button" class="ckc-button-primary-red btn ckc-button mt-3 d-none load-more-job-btn">
+            ${pdict.loadMoreText}
+        </button>
+    </isif>
+</div>

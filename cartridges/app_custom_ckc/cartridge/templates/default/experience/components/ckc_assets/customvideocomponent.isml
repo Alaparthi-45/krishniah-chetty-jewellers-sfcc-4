@@ -1,0 +1,50 @@
+<style>
+    .mix-video-cus {
+        width: ${pdict.videowidthMobile ? pdict.videowidthMobile : '100%'};
+    }
+    @media (min-width: 1024px) {
+        .mix-video-cus {
+            width: ${pdict.videowidthDesktop ? pdict.videowidthDesktop : '100%'};
+        }
+    }
+    .main-controls-wrapper {
+        bottom: 25px;
+        z-index: 9;
+    }
+</style>
+<isinclude template="/common/layout/svgicons/videoSvgIcons" sf-toolkit="on" />
+<div class="video-component text-center position-relative">
+    <div class="video-container">
+        <div class="main-controls-wrapper d-flex align-items-center position-absolute justify-content-center w-100">
+            <button class="volume-button btn">
+                <svg class="unmuteIcon d-none" width="50" height="50">
+                    <use xlink:href="#unmute-icon"></use>
+                </svg>
+                <svg class="muteIcon" width="50" height="50">
+                    <use xlink:href="#mute-icon"></use>
+                </svg>
+            </button>
+            <button class="play-btn btn">
+                <svg class="pauseIcon d-none" width="50" height="50">
+                    <use xlink:href="#pause-icon"></use>
+                </svg>
+                <svg class="playIcon" width="50" height="50">
+                    <use xlink:href="#play-icon"></use>
+                </svg>
+            </button>
+        </div>
+        <figure class="video-player-wrapper mb-0">
+            <div class="w-100">
+                <video preload="metadata" playsinline="1" class="mix-video-cus video-frames bedar-video"
+                    ${pdict.loop === 1 ? 'loop' : ''} muted>
+                    <isif condition="${pdict.customDesktopVideo}">
+                        <source src="${pdict.customDesktopVideo}" type="video/mp4" media="(min-width: 1024px)" />
+                    </isif>
+                    <isif condition="${pdict.customMobileVideo}">
+                        <source src="${pdict.customMobileVideo}" type="video/mp4" />
+                    </isif>
+                </video>
+            </div>
+        </figure>
+    </div>
+</div>

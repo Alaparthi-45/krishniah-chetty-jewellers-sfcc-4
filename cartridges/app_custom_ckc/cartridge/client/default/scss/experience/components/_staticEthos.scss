@@ -1,0 +1,31 @@
+#ethos {
+    .experience-component {
+        margin: 0 !important;
+    }
+
+    // Target first .experience-component if it has the heroBanner class
+    /* stylelint-disable-next-line selector-class-pattern */
+    .experience-component.experience-ckc_assets-heroBanner:first-of-type {
+        margin-bottom: rem(30) !important;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(60) !important;
+        }
+    }
+
+    .static-carousel {
+        margin-bottom: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(72);
+        }
+    }
+
+    .popular-search {
+        margin-top: rem(30);
+
+        @include media-breakpoint-up(lg) {
+            margin-top: rem(82);
+        }
+    }
+}

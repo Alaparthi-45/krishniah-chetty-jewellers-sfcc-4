@@ -1,0 +1,253 @@
+.history-section {
+    padding: 0;
+
+    @include media-breakpoint-up(lg) {
+        padding: rem(16);
+    }
+
+    .inner-container {
+        border-radius: 0;
+        background: $ckc-black-24;
+        color: $ckc-white-1;
+        display: flex;
+        flex-direction: column;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: rem(20);
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .buttons-section {
+            padding: rem(20);
+
+            .buttons-wrapper {
+                height: rem(40);
+                border-radius: rem(20);
+
+                @include media-breakpoint-up(lg) {
+                    background: $ckc-black-1;
+                }
+
+                button {
+                    border: 0;
+                    color: $ckc-white-1;
+                    background: $ckc-black-24;
+                    margin: 0;
+                    padding: rem(10) rem(52) rem(10) rem(12);
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(16);
+                    line-height: rem(19);
+                    letter-spacing: 0;
+                    border-radius: rem(20);
+                    flex: 1;
+                    position: relative;
+
+                    &::after {
+                        content: '';
+                        width: rem(28);
+                        height: 1px;
+                        position: absolute;
+                        top: 50%;
+                        right: rem(12);
+                    }
+
+                    &.gold-graph {
+                        &::after {
+                            background: $ckc-yellow-1;
+                        }
+                    }
+
+                    &.silver-graph {
+                        &::after {
+                            background: $ckc-white-23;
+                        }
+                    }
+
+                    &.platinum-graph {
+                        &::after {
+                            background: $ckc-white-1;
+                        }
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        background: $ckc-black-1;
+                        flex: 0;
+                    }
+
+                    &.active {
+                        background: $ckc-lightgrey-3;
+                    }
+                }
+            }
+        }
+
+        .benefits-wrapper {
+            border-bottom: 1px solid $ckc-grey-23;
+            padding: rem(20) rem(12);
+            gap: rem(4);
+            order: 1;
+            background: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(20);
+                gap: rem(28);
+                order: unset;
+                border-top: 1px solid $ckc-grey-23;
+            }
+
+            .benefit-item {
+                padding: rem(6) rem(8);
+                background: $ckc-black-24;
+                border-radius: rem(10);
+                flex: 1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(12);
+                }
+
+                .metal-type {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(10);
+                    line-height: rem(13);
+                    letter-spacing: 0.14px;
+                    margin-bottom: rem(6);
+                    color: $ckc-white-8;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(14);
+                        line-height: rem(18);
+                    }
+                }
+
+                .metal-weight,
+                .metal-rate {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(21);
+                    }
+                }
+
+                .metal-weight {
+                    margin-bottom: rem(6);
+                }
+            }
+        }
+
+        .total-stats {
+            padding: rem(85) rem(20) 0;
+
+            .stats {
+                position: relative;
+
+                .stat {
+                    margin-right: rem(12);
+                    width: rem(220);
+
+                    .price {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-bold-font;
+                        font-size: rem(18);
+                        line-height: rem(18);
+                        letter-spacing: 0;
+                        margin-bottom: 2px;
+                        color: $ckc-white-1;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(28);
+                            line-height: rem(28);
+                            margin-bottom: 6px;
+                        }
+                    }
+
+                    .text {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(12);
+                        line-height: rem(16);
+                        letter-spacing: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(19);
+                        }
+                    }
+                }
+
+                .material-price-percent {
+                    padding: 6px 8px;
+                    background: $ckc-black-1;
+                    border-radius: 4px;
+                    position: absolute;
+                    right: 0;
+
+                    .gld-savedvalue,
+                    .slv-savedvalue,
+                    .plt-savedvalue {
+                        gap: rem(16);
+                        display: flex;
+
+                        .label {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(12);
+                            line-height: rem(16);
+                            letter-spacing: 0.14px;
+                            color: $ckc-grey-6;
+                            height: rem(24);
+                            border-bottom: 1px solid $ckc-grey-12;
+                        }
+
+                        .value {
+                            .price {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(19);
+                                letter-spacing: 0.14px;
+                                color: $ckc-white-1;
+                                margin-right: rem(12);
+
+                                &::after {
+                                    content: "";
+                                    border: 3px solid transparent;
+                                    border-bottom-color: $ckc-red-1;
+                                    position: absolute;
+                                    margin: 4px 0 0 5px;
+                                }
+                            }
+
+                            .percent {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-light-font;
+                                font-size: rem(10);
+                                line-height: rem(13);
+                                letter-spacing: 0.14px;
+                                color: $ckc-white-1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .progress-graph {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto 0;
+            background: $ckc-black-1;
+
+            .progress-marker {
+                cursor: pointer;
+            }
+        }
+    }
+}

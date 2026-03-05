@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jobs xmlns="http://www.demandware.com/xml/impex/jobs/2015-07-01">
+
+    <job job-id="ckc-catalog-product-schema-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="CatalogImportProductSchemaData" type="custom.import.CatalogImportProductSchemaData" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/ProductSchema</parameter>
+                    <parameter name="catalogID">ckc-master-catalog</parameter>
+                    <parameter name="ociExportPath">/src/CKC/exports/inventory-oci</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ProductCatalogSchema" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CKC/imports/ProductSchema/xml</parameter>
+                    <parameter name="FileNamePattern">ProductSchema_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-14Z</date>
+                <time>07:58:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-catalog-ecom-schema-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="CatalogImportProductECOMSchemaData" type="custom.import.CatalogImportProductECOMSchemaData" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/ECOMSchema/</parameter>
+                    <parameter name="catalogID">ckc-master-catalog</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportCatalogECOM" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CKC/imports/ECOMSchema/xml/</parameter>
+                    <parameter name="FileNamePattern">ECOMSchema_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-14Z</date>
+                <time>08:25:00.000Z</time>
+                <rules>
+                    <on-exit status="ERROR">
+                        <disable-trigger/>
+                    </on-exit>
+                </rules>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-catalog-stone-schema-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="CatalogImportProductSTONEData" type="custom.import.CatalogImportProductSTONEData" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/STONESchema/</parameter>
+                    <parameter name="OutputFilePath">/src/CKC/imports/STONESchema/xml/catalog-import-products_stone.xml</parameter>
+                    <parameter name="CatalogID">ckc-master-catalog</parameter>
+                    <parameter name="siteId">CKCJ</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportCatalogStoneSchema" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CKC/imports/STONESchema/xml/</parameter>
+                    <parameter name="FileNamePattern">catalog-import-products_stone_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-22Z</date>
+                <time>11:10:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-catalog-stone-fact-details-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="stonefactdetails" type="custom.import.stonefactdetails" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="inputFilePath">/src/CKC/imports/STONEFactData</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-26Z</date>
+                <time>11:42:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-upload-bulk-inventory-to-oci-on-schema-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="OCIBulkUploadInventoryCSVOnSchemaImport" type="custom.ociBulkUploadInventoryCSV" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="inputFolderPath">/src/CKC/exports/inventory-oci</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-10Z</date>
+                <time>11:31:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-update-product-custom-flags">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="UpdateProductCustomAttributes" type="custom.UpdateProductCustomAttributes" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-09-13Z</date>
+                <time>11:09:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-catalog-price-schema-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="CatalogImportPriceSchema" type="custom.import.CatalogImportPriceSchema" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/PriceSchema/</parameter>
+                    <parameter name="OutputFilePath">/src/CKC/imports/PriceSchema/</parameter>
+                    <parameter name="CatalogID">ckc-master-catalog</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="executionType">Schema</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportPriceBook" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CKC/imports/PriceSchema/PriceBookXML</parameter>
+                    <parameter name="FileNamePattern">PriceBook_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportCatalogPriceAttributes" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CatalogImport/PriceSchema/ProductXML/</parameter>
+                    <parameter name="FileNamePattern">ProductPriceAttr_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-25Z</date>
+                <time>09:24:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ConvertPriceBooks">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="importAllPriceBooks" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">pricebook</parameter>
+                    <parameter name="FileNamePattern">prices_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-09-23Z</date>
+                <time>06:28:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-update-product-images-to-catalog-from-ckc-image-path">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="UpdateProductImages" type="custom.UpdateProductImages" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="catalogID">ckc-master-catalog</parameter>
+                    <parameter name="catalogImagePath">/ckc-master-catalog/default/ckc/images/</parameter>
+                    <parameter name="outputFilePath">/src/CKC/imports/ProductImages/ckc-master-catalog-images.xml</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ProductImageUpdateToCatalog" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CatalogImport/ProductImages</parameter>
+                    <parameter name="FileNamePattern">ckc-master-catalog-images_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-11Z</date>
+                <time>06:46:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="update-metal-rate-from-erp-api">
+        <description>Creating Job to Update the Metal Rate into Custom Object,</description>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="updateMetalRate" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">app_custom_ckc/cartridge/scripts/jobs/metalRateUpdate.js</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">execute</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-07-16Z</date>
+                <time>18:28:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-workflow-paper-goldsilver-giftvoucher-inventory-updates-to-oci">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PrepaidInstrumentsInventoryUpdate" type="custom.PrepaidInstrumentsInventoryUpdate" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="outputFilePath">/src/export/inventory-oci/PrepaidProductsInventory.csv</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ckc-upload-bulk-inventory-to-oci-on-schema-import" type="IncludeStepsFromJob" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="JobID">ckc-upload-bulk-inventory-to-oci-on-schema-import</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-08Z</date>
+                <time>13:31:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-workflow-price-exchange-rate-and-update-global-prices">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ExchangeRates" type="custom.update.ExchangeRates" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="preferenceID">PriceBookConvert</parameter>
+                    <parameter name="instance">development</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ConvertPriceBookUSD" type="custom.priceBookConvert" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+            <step step-id="ConverPriceBookEUR" type="custom.priceBookConvertEUR" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+            <step step-id="ConvertPriceBookGBP" type="custom.priceBookConvertGBP" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportPriceBookUSD" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">pricebook</parameter>
+                    <parameter name="FileNamePattern">usd-.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+            <step step-id="ImportPriceBookGBP" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">pricebook</parameter>
+                    <parameter name="FileNamePattern">gbp-.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+            <step step-id="ImportPriceBookEUR" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">pricebook</parameter>
+                    <parameter name="FileNamePattern">eur-.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-21Z</date>
+                <time>11:24:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="create-oci-inventory-import-from-catalog">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ImportCKCInventory" type="custom.exportProductInventoryForOCIImport" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="outputFilePath">/src/export/inventory-oci/inventory-ckc.csv</parameter>
+                    <parameter name="outputSFCCXMLFilePath">/src/CKC/imports/Inventory/xml/inventory-ckc.xml</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-21Z</date>
+                <time>12:51:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-update-product-tax-class">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ProductTaxClassUpdate" type="custom.productTaxClassUpdateCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="catalogID">ckc-master-catalog</parameter>
+                    <parameter name="outputFolderPath">/src/CKC/imports/TaxClassUpdates</parameter>
+                    <parameter name="fileName">updateTaxClass_</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportCatalogForTaxClassUpdate" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/src/CKC/imports/TaxClassUpdates/</parameter>
+                    <parameter name="FileNamePattern">updateTaxClass_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-23Z</date>
+                <time>04:55:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcj-inventory-batch-request">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="BatchRequestProductInventoryCKCJ" type="custom.batchRequestProductInventory" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="productEntity">CKCJ</parameter>
+                    <parameter name="inventoryServiceName">int.sap.zproduct_upd_1_ckcj</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="saleforceConnectedHost">https://dev.ckcjewellers.com</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-10Z</date>
+                <time>07:43:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcj-price-batch-process-response">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PriceBatchProcessERP-ResponseFilesCKCJ" type="custom.import.CatalogImportPriceSchema" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/CKCJ/PriceBatch/</parameter>
+                    <parameter name="OutputFilePath">/src/CKC/imports/CKCJ/PriceBatch</parameter>
+                    <parameter name="CatalogID">ckc-master-catalog</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="productEntity">CKCJ</parameter>
+                    <parameter name="executionType">Batch</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-09Z</date>
+                <time>06:16:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ImportCatalog-ImportEcom-UpdateCustomAttributes">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="CatalogImportProductSchemaData" type="custom.import.CatalogImportProductSchemaData" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/ProductSchema</parameter>
+                    <parameter name="catalogID">ckc-master-catalog</parameter>
+                </parameters>
+            </step>
+            <step step-id="ProductCatalogSchema" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CatalogImport/ProductSchema/xml/</parameter>
+                    <parameter name="FileNamePattern">ProductSchema_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="CatalogImportProductECOMSchemaData" type="custom.import.CatalogImportProductECOMSchemaData" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/ECOMSchema/</parameter>
+                    <parameter name="catalogID">ckc-master-catalog</parameter>
+                </parameters>
+            </step>
+            <step step-id="ImportCatalogECOM" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/CatalogImport/ECOMSchema/xml/</parameter>
+                    <parameter name="FileNamePattern">ECOMSchema_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="UpdateProductCustomAttributes" type="custom.UpdateProductCustomAttributes" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-17Z</date>
+                <time>05:18:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-workflow-papergold-paper-silver-price-updates">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="custom.update.metalrate" type="custom.update.metalrate" enforce-restart="false">
+                <description/>
+                <parameters/>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="custom.update.prepaidinstrumentsprice" type="custom.update.prepaidinstrumentsprice" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="OutputFilePath">/src/CKC/imports/PriceSchema/PriceBookXML/</parameter>
+                    <parameter name="ListPricebookId">ckc-inr-list-prices</parameter>
+                    <parameter name="SalePricebookId">ckc-inr-sale-prices</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="PaperGoldSilverImportPriceBook" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">CKC/imports/PriceSchema/PriceBookXML/</parameter>
+                    <parameter name="FileNamePattern">PriceBook_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PaperGoldSilverPostPriceSearchReindex" type="SearchReindex" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="Product related search indexes">false</parameter>
+                    <parameter name="Active data search index">false</parameter>
+                    <parameter name="Content search index">false</parameter>
+                    <parameter name="Indexer Type">Incremental Index Update</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-04Z</date>
+                <time>04:52:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcs-price-batch-request">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="batchRequestProductPriceCKCS" type="custom.batchRequestProductPrice" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="productEntity">CKCS</parameter>
+                    <parameter name="priceServiceName">int.sap.zws_price_ecomm</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="saleforceConnectedHost">https://dev.ckcjewellers.com</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-10Z</date>
+                <time>13:01:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcs-price-batch-process-response">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PriceBatchProcessERP-ResponseFilesCKCS" type="custom.import.CatalogImportPriceSchema" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/CKCS/PriceBatch/</parameter>
+                    <parameter name="OutputFilePath">/src/CKC/imports/CKCS/PriceBatch/</parameter>
+                    <parameter name="CatalogID">ckc-master-catalog</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="productEntity">CKCS</parameter>
+                    <parameter name="executionType">Batch</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-11Z</date>
+                <time>04:30:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcj-price-batch-request">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="batchRequestProductPriceCKCJ" type="custom.batchRequestProductPrice" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="productEntity">CKCJ</parameter>
+                    <parameter name="priceServiceName">int.sap.zws_price_ecomm_ckcj</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="saleforceConnectedHost">https://dev.ckcjewellers.com</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-07Z</date>
+                <time>09:45:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcj-price-batch-process-response">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PriceBatchProcessERP-ResponseFilesCKCJ" type="custom.import.CatalogImportPriceSchema" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CKC/imports/CKCJ/PriceBatch/</parameter>
+                    <parameter name="OutputFilePath">/src/CKC/imports/CKCJ/PriceBatch</parameter>
+                    <parameter name="CatalogID">ckc-master-catalog</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="productEntity">CKCJ</parameter>
+                    <parameter name="executionType">Batch</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-09Z</date>
+                <time>06:16:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcj-inventory-batch-request">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="BatchRequestProductInventoryCKCJ" type="custom.batchRequestProductInventory" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="productEntity">CKCJ</parameter>
+                    <parameter name="inventoryServiceName">int.sap.zproduct_upd_1_ckcj</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="saleforceConnectedHost">https://dev.ckcjewellers.com</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-10Z</date>
+                <time>07:43:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcj-inventory-batch-process-response">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="batchProcessProductInventoryCKCJ" type="custom.batchProcessProductInventory" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="inputFolderPath">/src/CKC/imports/CKCJ/InventoryBatch/</parameter>
+                    <parameter name="outputOCIFilePath">/src/CKC/exports/CKCJ/inventory-oci/inventory-oci.csv</parameter>
+                    <parameter name="inventoryId">ckc-inventory</parameter>
+                    <parameter name="outputSFCCXMLFilePath">/src/CKC/imports/Inventory/xml/batch-ckc-inventory.xml</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-10Z</date>
+                <time>11:40:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcs-inventory-batch-request">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="BatchRequestProductInventoryCKCS" type="custom.batchRequestProductInventory" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="productEntity">CKCS</parameter>
+                    <parameter name="inventoryServiceName">int.sap.zproduct_upd_1</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="saleforceConnectedHost">https://dev.ckcjewellers.com</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-09Z</date>
+                <time>05:00:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ckc-ckcs-inventory-batch-process-response">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="batchProcessProductInventory" type="custom.batchProcessProductInventory" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="inputFolderPath">/src/CKC/imports/CKCS/InventoryBatch/</parameter>
+                    <parameter name="outputOCIFilePath">/src/CKC/exports/CKCS/inventory-oci/inventory-oci.csv</parameter>
+                    <parameter name="inventoryId">ckc-inventory</parameter>
+                    <parameter name="outputSFCCXMLFilePath">/src/CKC/imports/Inventory/xml/batch-ckc-inventory.xml</parameter>
+                    <parameter name="siteId">CKC</parameter>
+                    <parameter name="FromEmail">noreply@ckcjewellers.com</parameter>
+                    <parameter name="EmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EmailCc">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                    <parameter name="ErrorEmailTo">munisekar.nb@cloudodyssey.co</parameter>
+                    <parameter name="EcomTechTeamEmail">balasubramaniyam.palanichamy@cloudodyssey.co</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-09Z</date>
+                <time>05:02:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="workflow-catalog-import">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ProductSchema-Import" type="IncludeStepsFromJob" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="JobID">catalog-product-schema-import</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ECOMSchema-Import" type="IncludeStepsFromJob" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="JobID">catalog-ecom-schema-import</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="StoneSchema-Import" type="IncludeStepsFromJob" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="JobID">catalog-stone-schema-import</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportStoneFactData" type="IncludeStepsFromJob" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="JobID">catalog-stone-fact-details-import</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-28Z</date>
+                <time>06:29:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="create-usd-eur-gbp-pricebooks-from-inr-pricebooks">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ConvertPriceBookUSD" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">app_custom_ckc/cartridge/scripts/jobs/priceBookConvert.js</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">priceBookUSD</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="ConvertPriceBooksEUR" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">app_custom_ckc/cartridge/scripts/jobs/priceBookConvert.js</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">priceBookEUR</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="ConvertPriceBookGBP" type="ExecuteScriptModule" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">app_custom_ckc/cartridge/scripts/jobs/priceBookConvert.js</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">priceBookGBP</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="ImportPricebook" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">/pricebook</parameter>
+                    <parameter name="FileNamePattern">*.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-09-12Z</date>
+                <time>05:58:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+    
+    <job job-id="ResourceManager.Publish" priority="0">
+        <description/>
+        <parameters>
+            <parameter name="Locale">locale</parameter>
+            <parameter name="TargetFolder">/Dynamic/{siteID}/resources</parameter>
+            <parameter name="ExecutionSiteId">Sites-Site</parameter>
+            <parameter name="BundleName">bundle</parameter>
+        </parameters>
+        <flow>
+            <context site-id="RefArch"/>
+            <step step-id="writeBundle" type="custom.ResourceManager.ProcessBundle" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="BundleName" job-parameter-ref="BundleName"/>
+                    <parameter name="Locale" job-parameter-ref="Locale"/>
+                    <parameter name="ExecutionSiteId" job-parameter-ref="ExecutionSiteId"/>
+                    <parameter name="IsDisabled">false</parameter>
+                </parameters>
+            </step>
+            <step step-id="moveBundle" type="custom.CSComponents.MoveFiles" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="FilePattern">.properties</parameter>
+                    <parameter name="SourceFolder">/Temp</parameter>
+                    <parameter name="TargetFolder" job-parameter-ref="TargetFolder"/>
+                    <parameter name="CopyOnly">false</parameter>
+                    <parameter name="Recursive">false</parameter>
+                    <parameter name="Overwrite">true</parameter>
+                    <parameter name="NoFileFoundStatus">OK</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="true">
+                <date>2021-03-03Z</date>
+                <time>10:08:52.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+    <job job-id="ckc-workflow-prepaid-gift-voucher-product-price-updates">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PrepaidGiftVoucherPrice" type="custom.update.PrepaidGiftVoucherPrice" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="OutputFolder">/src/CKC/imports/GiftVoucher/</parameter>
+                    <parameter name="listPricebookId">ckc-inr-list-prices</parameter>
+                    <parameter name="salePricebookId">ckc-inr-sale-prices</parameter>
+                    <parameter name="currency">INR</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="PrePaidImportPriceBook" type="ImportPriceBook" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">CKC/imports/GiftVoucher</parameter>
+                    <parameter name="FileNamePattern">Pricebook_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-19Z</date>
+                <time>07:33:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="workflow-paper-goldsilver-giftvoucher-product-inventory-updates-to-oci">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="PrepaidInstrumentsInventoryUpdate" type="custom.PrepaidInstrumentsInventoryUpdate" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="outputFilePath">/src/export/inventory-oci/PrepaidProductsInventory.csv</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-12-12Z</date>
+                <time>10:28:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="export-products-for-crm">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="exportProductsForCRM" type="custom.exportProductsForCRM" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="isEnabled">true</parameter>
+                    <parameter name="outputPath">/src/export/CRM/Products/</parameter>
+                    <parameter name="fileName">commerceProducts.csv</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-20Z</date>
+                <time>11:54:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="loyaltycustomerCheck">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="LoyaltyInfoCheck" type="ExecuteScriptModule" enforce-restart="false">
+                <description>Creating to check the loyalty for the specific customer</description>
+                <parameters>
+                    <parameter name="ExecuteScriptModule.Module">int_sap/cartridge/scripts/services/sapHelper.js</parameter>
+                    <parameter name="ExecuteScriptModule.FunctionName">getLoyaltyPointsTier</parameter>
+                    <parameter name="ExecuteScriptModule.Transactional">false</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-08-20Z</date>
+                <time>07:07:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="import-customer">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="custom.import.customer" type="custom.import.customer" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="SourceFilePath">/src/CustomerImport/</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="import-customer" type="ImportCustomers" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">CustomerImport/xml/</parameter>
+                    <parameter name="FileNamePattern">CustomerImport_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-25Z</date>
+                <time>16:37:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="update-default-inventory">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="create.default.inventory" type="custom.create.default.inventory" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="inventoryId">ckc-inventory</parameter>
+                    <parameter name="outputFilePath">/src/CKC/imports/Inventory/</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="InventoryUpdateProductCatalolg" type="ImportCatalog" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">CatalogImport/Inventory/</parameter>
+                    <parameter name="FileNamePattern">Products_.*\.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <flow>
+            <context site-id="Sites"/>
+            <step step-id="DefaultInventoryAdd" type="ImportInventoryLists" enforce-restart="false">
+                <description/>
+                <parameters>
+                    <parameter name="WorkingFolder">CatalogImport/Inventory/</parameter>
+                    <parameter name="FileNamePattern">Inventory\*.xml</parameter>
+                    <parameter name="NoFilesFoundHandling">NO_FILES_FOUND</parameter>
+                    <parameter name="ImportMode">Merge</parameter>
+                    <parameter name="ImportFailedHandling">WARN</parameter>
+                    <parameter name="AfterImportFileHandling">Archive</parameter>
+                    <parameter name="ArchiveFolder">archive</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-11-17Z</date>
+                <time>07:02:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="create-customer-directory">
+        <description>Creates customer-specific directories in IMPEX and LIBRARY for file uploads</description>
+        <parameters>
+            <parameter name="customerNumber">12345</parameter>
+            <parameter name="impexFolders">pan,form60,Gallery</parameter>
+            <parameter name="libraryFolders">Gallery,profile_images,astral_images,dyoj_customized_product_images</parameter>
+        </parameters>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="createCustomerDirectory" type="custom.createCustomerDirectory" enforce-restart="false">
+                <description>This Job will execute when a customer registers on the site</description>
+                <parameters>
+                    <parameter name="customerNumber" job-parameter-ref="customerNumber"/>
+                    <parameter name="impexFolders" job-parameter-ref="impexFolders"/>
+                    <parameter name="libraryFolders" job-parameter-ref="libraryFolders"/>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-27Z</date>
+                <time>06:04:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="ImportedCustomersFolderCreation">
+        <description/>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="ImportedCustomersFolderCreation" type="custom.importedCustomerFolderCreation" enforce-restart="false">
+                <description>This job involves creating folders for imported customers.</description>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2025-10-27Z</date>
+                <time>06:04:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="SendAbandonedCartToCRM">
+        <description>Sends abandoned cart data to Salesforce CRM after inactivity threshold</description>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="SendAbandonedCartToCRM" type="custom.job.SendAbandonedCartToCRM" enforce-restart="false">
+                <description>Send abandoned cart data to CRM</description>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-14Z</date>
+                <time>06:00:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="MoveProfileImageJob" priority="0">
+        <description>Job to move profile images, clean old files, and update customer profile.</description>
+        <parameters>
+            <parameter name="customerNumber">0</parameter>
+            <parameter name="fileName">placeholder</parameter>
+        </parameters>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="MoveImageStep" type="custom.moveProfileImage" enforce-restart="false">
+                <description>Move file to CKC, clean old images, and update profile URL.</description>
+                <parameters/>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-01Z</date>
+                <time>00:00:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+  
+    <job job-id="create-customer-folders">
+        <description>Creates customer directories for all customers without folders</description>
+        <parameters/>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="createCustomerFolders" type="custom.CreateCustomerFolders" enforce-restart="false">
+                <description>Iterates through customers and creates required folders</description>
+                <parameters>
+                    <parameter name="impexFolders">pan,form60</parameter>
+                    <parameter name="libraryFolders">Inscription,profile_images,Gallery,dyoj_customized_product_images</parameter>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-02-02Z</date><time>12:00:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+    <job job-id="create-customer-inscription-folders" priority="0">
+        <description>Creates a folder inside customer's Inscription directory with product ID as folder name</description>
+        <parameters>
+            <parameter name="customerNumber">12345</parameter>
+            <parameter name="productId">product-id</parameter>
+        </parameters>
+        <flow>
+            <context site-id="CKC"/>
+            <step step-id="CreateInscriptionProductFolderStep" type="custom.createInscriptionProductFolder" enforce-restart="false">
+                <description>Create product folder inside Inscription directory</description>
+                <parameters>
+                    <parameter name="customerNumber" job-parameter-ref="customerNumber"/>
+                    <parameter name="productId" job-parameter-ref="productId"/>
+                </parameters>
+            </step>
+        </flow>
+        <rules/>
+        <triggers>
+            <run-once enabled="false">
+                <date>2026-01-01Z</date><time>00:00:00.000Z</time>
+            </run-once>
+        </triggers>
+    </job>
+
+</jobs>

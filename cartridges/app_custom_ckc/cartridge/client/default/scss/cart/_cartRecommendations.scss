@@ -1,0 +1,38 @@
+.cart-recommendation-wrapper {
+    .cart-recommendation-section {
+        padding: rem(30) 0 rem(20);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(24) 0;
+        }
+
+        @include media-breakpoint-up(lg) {
+            border-top: 1px solid $ckc-black-4;
+        }
+
+        .cart-recommendation-title {
+            font-size: rem(18);
+            font-weight: $ckc-mediumbold-font;
+            line-height: rem(22);
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(24);
+                font-weight: $ckc-normal-font;
+                line-height: rem(29);
+                margin-bottom: rem(4);
+            }
+        }
+
+        .cart-recommendation-sub-title {
+            color: $ckc-black-1;
+            font-size: rem(16);
+            line-height: rem(20);
+            margin: 0;
+        }
+    }
+
+    .cart-slick-carousel {
+        margin-top: rem(32);
+    }
+}

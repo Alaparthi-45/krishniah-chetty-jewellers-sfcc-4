@@ -1,0 +1,52 @@
+<isif condition="${!empty(productValue) && !empty(options)}">
+    <isset name="matchingValue" value="${productValue.displayValue}" scope="page" />
+    
+    <div class="form-group ${cssClass}">
+        <label class="form-control-label d-flex" for="${fieldId}">
+            ${label}
+        </label>
+
+        <iscomment> Hidden native select - Always render for form submission </iscomment>
+        <select name="${fieldName}" id="${fieldId}" class="custom-select d-none">
+            <isloop items="${options}" var="opt">
+                <isif condition="${!empty(productValue.value) && opt.value === matchingValue}">
+                    <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}" selected="selected">${opt.value}</option>
+                <iselse/>
+                    <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}">${opt.value}</option>
+                </isif>
+            </isloop>
+        </select>
+
+        <iscomment> Custom Dropdown UI </iscomment>
+        <div class="custom-drop-down-section">
+            <div class="custom-drop-down">
+                <span class="selected-value${empty(matchingValue) ? ' is-empty' : ''}">
+                    <isif condition="${!empty(matchingValue)}">
+                        <isprint value="${matchingValue}" />
+                    <iselse/>
+                        <isprint value="${label}" />
+                    </isif>
+                </span>
+                <svg class="down-arrow">
+                    <use xlink:href="#dropdown-arrow"></use>
+                </svg>
+            </div>
+            <div class="custom-option-values d-none">
+                <ul class="custom-options scroll-bar">
+                    <isloop items="${options}" var="opt">
+                        <isif condition="${opt.value === matchingValue}">
+                            <li class="custom-option-value ${optionClass} selected" data-id="${opt.value}">
+                                ${opt.label}
+                            </li>
+                        <iselse/>
+                            <li class="custom-option-value ${optionClass}" data-id="${opt.value}">
+                                ${opt.label}
+                            </li>
+                        </isif>
+                    </isloop>
+                </ul>
+            </div>
+        </div>
+        <div class="invalid-feedback d-block dyoj-field-error d-none"></div>
+    </div>
+</isif>

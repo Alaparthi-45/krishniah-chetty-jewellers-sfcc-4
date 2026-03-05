@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences xmlns="http://www.demandware.com/xml/impex/preferences/2007-03-31">
+    <custom-preferences>
+        <all-instances>
+            <preference preference-id="languagesConfig">
+                {
+                    "en": { "name": "English" },
+                    "hi": { "name": "Hindi" },
+                    "kn": { "name": "Kannada" },
+                    "ta": { "name": "Tamil" },
+                    "ml": { "name": "Malayalam" },
+                    "te": { "name": "Telugu" }
+                }
+            </preference>
+            <preference preference-id="isDISenable">true</preference>
+        </all-instances>
+        <development>
+
+        </development>
+        <staging>
+
+        </staging>
+        <production>
+
+        </production>
+    </custom-preferences>
+</preferences>

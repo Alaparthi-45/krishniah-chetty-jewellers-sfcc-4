@@ -1,0 +1,144 @@
+@import '../variables';
+@import '../mixins/typographyMixin';
+@import "bootstrap/scss/mixins/breakpoints";
+
+#more-swatch-modal {
+    .modal-dialog {
+        bottom: 0;
+        width: 100%;
+        max-width: unset;
+        margin: 0;
+        overflow: hidden;
+
+        @include media-breakpoint-up(lg) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: rem(712);
+            height: rem(422);
+            max-height: rem(422);
+        }
+
+        .modal-content {
+            padding: rem(12);
+            padding-top: unset;
+            border-radius: 0;
+            border-top-left-radius: rem(30);
+            border-top-right-radius: rem(30);
+            height: 100%;
+            max-height: 83vh;
+            overflow: hidden;
+
+            @include media-breakpoint-up(lg) {
+                border-radius: 0;
+                padding: rem(32) rem(20) rem(32) rem(32);
+            }
+
+            .mobile-header {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: 0;
+                background: $ckc-grey-30;
+                margin: 0 rem(-12) rem(12);
+                min-height: rem(48);
+                padding-left: rem(12);
+            }
+
+            .modal-header {
+                padding: 0;
+                margin-bottom: rem(12);
+
+                .modal-title {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    color: $ckc-black-1;
+                    font-size: rem(20);
+                    line-height: rem(26);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(24);
+                        line-height: rem(43);
+                    }
+                }
+
+                .close {
+                    top: 0;
+                    right: 0;
+                    opacity: 1;
+                    margin: rem(12) rem(24);
+                    padding: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(16);
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: 0;
+                gap: rem(12);
+                max-height: calc(83vh - 120px);
+                overflow: auto;
+
+                @include media-breakpoint-up (lg) {
+                    padding-right: rem(12);
+                    max-height: rem(300);
+                }
+
+                &.scroll-bar {
+                    &::-webkit-scrollbar {
+                        width: rem(4);
+                    }
+                }
+
+                .swatch-label-wrapper {
+                    width: calc(33.33% - rem(8));
+
+                    @include media-breakpoint-up(lg) {
+                        width: calc(20% - rem(10));
+                    }
+
+                    .swatch-attribute {
+                        width: 100%;
+                        aspect-ratio: 1;
+                        border: 1px solid transparent;
+                        padding: 0;
+                        cursor: pointer;
+
+                        span {
+                            display: block;
+                            width: 100%;
+                            height: 100%;
+                            background-repeat: no-repeat;
+                            background-position: center;
+                            background-size: contain;
+                        }
+
+                        @include media-breakpoint-up(lg) {
+                            width: rem(120);
+                            height: rem(120);
+                        }
+
+                        &.selected {
+                            border: 1px solid $ckc-black-1;
+                            padding: 0;
+                        }
+
+                    }
+
+                    .swatch-label {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(22);
+                        letter-spacing: 0;
+                        color: $ckc-black-1;
+                    }
+                }
+            }
+        }
+
+    }
+}

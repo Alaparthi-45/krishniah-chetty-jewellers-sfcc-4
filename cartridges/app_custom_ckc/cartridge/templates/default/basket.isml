@@ -1,0 +1,793 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cart Debug Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<style>
+container {
+  background-color: ${"#"}ccc;
+}
+thead{
+  background:${"#"}C9E4F4;
+}
+table,
+th,
+td {
+  
+  border: 1.5px solid ${"#"}929292 !important;
+}
+${"#"}text1 {
+  background-color: ${"#"}cac;
+}
+${"#"}text2 {
+  background-color: ${"#"}cca;
+}
+${"#"}navigation {
+  background-color: ${"#"}acc;
+}
+</style>
+</head>
+<body>
+<script src="http://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.1.0/bootstrap.min.js"></script>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<isif condition="${!empty(pdict.Basket)}">
+	<isset name="Basket" value="${pdict.Basket}" scope="page"/>
+	<div class="container">
+	  <h2>Current Customer</h2>
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">Groups</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <tbody> 
+	    <tr> 
+	      <th rowspan="100" scope="rowgroup">Customer</th>
+			<td >anonymous  </th>
+			<td><isprint value="${customer.anonymous}"/></td>
+	    </tr>
+	    <tr>
+	      <td >authenticated</td>
+	      <td><isprint value="${customer.authenticated}"/></td>
+	    </tr>
+	    <tr>
+	      <td >ID</td>
+	      <td><isprint value="${customer.ID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >registered</td> 
+	      <td><isprint value="${customer.registered}"/></td>
+	    </tr>
+	    <tr>
+	      <td >customer.profile</td>
+	      <td><isprint value="${customer.profile.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >customer UUID</td>
+	      <td><isprint value="${customer.UUID}"/></td>
+	    </tr>
+	  </tbody>
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Profile</th>
+			<td >customerNo  </th>
+			<td>${customer.profile.customerNo}</td>
+	    </tr>
+	    <tr>
+	      <td >email</th>
+	      <td>${customer.profile.email}</td>
+	    </tr>
+	    <tr>
+	      <td >firstName  </th>
+	      <td>${customer.profile.firstName}</td>
+	    </tr>
+	    <tr>
+	      <td >lastName</th>
+	      <td>${customer.profile.firstName}</td>
+	    </tr>
+	    <tr>
+	      <td >profile UUID</th>
+	      <td>${customer.profile.UUID}</td>
+	    </tr>
+	  </tbody>
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Custom</th>
+			<td >id</th>
+			<td>value</td>
+	    </tr>
+	    <tr>
+	      <td >id</th>
+	      <td>A1</td>
+	    </tr>
+	  </tbody>
+	</table>
+	
+	  
+	  <h2>Current Basket Details</h2>
+	  
+	  <h3>Price Summary</h3>
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">Groups</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <tbody> 
+	    <tr> 
+	     
+	      <th rowspan="100" scope="rowgroup">Order Summary</th>
+			<td >Sub Total</th>
+			<td><isprint value="${Basket.adjustedMerchandizeTotalPrice}"/></td>
+	    </tr>
+	    <tr>
+	      <td >order total</td>
+	      <td><isprint value="${Basket.getAdjustedMerchandizeTotalPrice(true).add(Basket.giftCertificateTotalPrice).add(Basket.totalTax)}"/></td> 
+	    </tr>
+		<tr>
+	      <td >AdjustedMerchandizeTotalGrossPrice</td>
+	      <td><isprint value="${Basket.getAdjustedMerchandizeTotalGrossPrice()}"/></td>
+	    </tr>
+	    <tr>
+	      <td >totalGrossPrice</td>
+	      <td><isprint value="${Basket.totalGrossPrice}"/></td>
+	    </tr>
+	    <tr>
+	      <td >totalNetPrice</td>
+	      <td><isprint value="${Basket.totalNetPrice}"/></td>
+	    </tr>
+	    <tr>
+	      <td >totalTax</td> 
+	      <td><isprint value="${Basket.totalTax}"/></td>
+	    </tr>
+	    <tr>
+	      <td >Shipping Excl Discounts [shippingTotalPrice]</td>
+	      <td><isprint value="${Basket.shippingTotalPrice}"/></td>
+	    </tr>
+	    <tr>
+	      <td >Shipping Incl Discounts [getAdjustedShippingTotalPrice]</td>
+	      <td><isprint value="${Basket.adjustedShippingTotalPrice}"/></td>
+	    </tr>
+	    <tr>
+	      <td >shippingDiscount</td>
+	      <td>
+	      	<isscript>
+				var shippingExclDiscounts : dw.value.Money = Basket.shippingTotalPrice;
+				var shippingInclDiscounts : dw.value.Money = Basket.getAdjustedShippingTotalPrice();
+				var shippingDiscount : dw.value.Money = shippingExclDiscounts.subtract( shippingInclDiscounts );
+			</isscript>
+	      	<isprint value="${shippingDiscount}"/></td>
+	    </tr>
+	  </tbody>
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Custom</th>
+			<td >id</th>
+			<td>value</td>
+	    </tr>
+	    <tr>
+	      <td >id</th>
+	      <td>A1</td>
+	    </tr>
+	  </tbody>
+	</table>
+	
+	  <h3>Basket  Properties</h3>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">Groups</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Basics</th>
+			<td >Id</th>
+			<td><isprint value="${Basket.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >agentBasket</td>
+	      <td><isprint value="${Basket.agentBasket}"/></td>
+	    </tr>
+	    <tr>
+	      <td >creationDate</td>
+	      <td><isprint value="${Basket.creationDate}"/></td>
+	    </tr>
+	    <tr>
+	      <td >currencyCode</td>
+	      <td><isprint value="${Basket.currencyCode}"/></td>
+	    </tr>
+	    <tr>
+	      <td >notes</td>
+	      <td><isprint value="${Basket.notes}"/></td>
+	    </tr>
+	    <tr>
+	      <td >customer ID</td>
+	      <td><isprint value="${Basket.customer.ID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >customerEmail</td>
+	      <td><isprint value="${Basket.customerEmail}"/></td>
+	    </tr>
+	    <tr>
+	      <td >customerName</td>
+	      <td><isprint value="${Basket.customerName}"/></td>
+	    </tr>
+	    <tr>
+	      <td >customerNo</td>
+	      <td><isprint value="${Basket.customerNo}"/></td>
+	    </tr>
+	    <tr>
+	      <td >lastModified</td>
+	      <td><isprint value="${Basket.lastModified}"/></td>
+	    </tr>
+	  </tbody>
+	   
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Basket's Customer</th>
+			<td >registered</th>
+			<td>${Basket.customer.registered}</td>
+	    </tr>
+	  	<tr>
+	      <td >id</th>
+	      <td>${Basket.customer.ID}</td>
+	    </tr>
+	    <tr>
+	      <td >anonymous</th>
+	      <td>${Basket.customer.anonymous}</td>
+	    </tr>
+	    <tr>
+	      <td >authenticated</th>
+	      <td>${Basket.customer.authenticated}</td>
+	    </tr>
+	     <tr>
+	      <td >profile id</th>
+	      <td>${Basket.customer.profile.UUID}</td>
+	    </tr>
+	     <tr>
+	      <td >profile login</th>
+	      <td>${Basket.customer.profile.login}</td>
+	    </tr>
+	     <tr>
+	      <td >profile email</th>
+	      <td>${Basket.customer.profile.email}</td>
+	    </tr>
+	  </tbody> 
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Custom</th>
+			<td >id</th>
+			<td>value</td>
+	    </tr>
+	    <tr>
+	      <td >id</th>
+	      <td>A1</td>
+	    </tr>
+	  </tbody>
+	</table>
+	
+	<p>ProductLineItem Details</p>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">ProductLineItem</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <isloop items="${Basket.productLineItems}" var="productLineItem" status="loopstatus">
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">ProductLineItem ${loopstatus.index+1}</th>
+			<td >id</th>
+			<td><isprint value="${productLineItem.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >quantityValue</th>
+	      <td><isprint value="${productLineItem.quantityValue}"/></td>
+	    </tr>
+	    <tr>
+	      <td >Variant ID</td>
+	      <td><b><isprint value="${productLineItem.productID}"/></b></td>
+	    </tr>
+	    <tr>
+	      <td >Master Product ID</td>
+	      <td><isprint value="${productLineItem.product.masterProduct.ID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >manufacturerSKU</td>
+	      <td><isprint value="${productLineItem.manufacturerSKU}"/></td>
+	    </tr>
+	    <tr>
+	      <td >minOrderQuantity</td>
+	      <td><isprint value="${productLineItem.minOrderQuantity}"/></td>
+	    </tr>
+	    <tr>
+	      <td >categoryID</td>
+	      <td><isprint value="${productLineItem.categoryID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >category</td>
+	      <td><isprint value="${productLineItem.category.name}"/></td>
+	    </tr>
+	    <tr>
+	      <td >Price Details</td>
+	      <td>
+	      	<ul>
+	      		<li>basePrice : ${productLineItem.basePrice}</li>
+	      		<li>price : ${productLineItem.price}</li>
+	      		<li>netPrice : ${productLineItem.netPrice}</li>
+	      		<li>grossPrice : ${productLineItem.grossPrice}</li>
+	      		<li><b>adjustedPrice : ${productLineItem.adjustedPrice}</b></li>
+	      		<li>adjustedNetPrice : ${productLineItem.adjustedNetPrice}</li>
+	      		<li>adjustedGrossPrice : ${productLineItem.adjustedGrossPrice}</li>
+	      		<li>adjustedTax : ${productLineItem.adjustedTax}</li>
+	      	</ul>
+	      </td>
+	    </tr>
+	     <tr>
+	      <td>
+	      	priceAdjustments [Promotion and Coupons]
+	      </td>
+	      <td>
+		      <ol>
+		      <isloop items="${productLineItem.priceAdjustments}" var="priceAdjustment" status="loopstateLI">
+		      	<li>ID : ${priceAdjustment.UUID}</li>
+		      	<li>appliedDiscount Type : ${priceAdjustment.appliedDiscount.type}</li>
+		      	<li>appliedDiscount quantity : ${priceAdjustment.appliedDiscount.quantity}</li>
+		      	<li>basePrice : ${priceAdjustment.basePrice}</li>
+		      	<li>grossPrice : ${priceAdjustment.grossPrice}</li>
+		      	<li>netPrice : ${priceAdjustment.netPrice}</li>
+		      	<li><b>price : ${priceAdjustment.price}</b></li>
+		      	<li>quantity : ${priceAdjustment.quantity}</li>
+		      	<li>campaignID : ${priceAdjustment.campaignID}</li>
+		      	<li>promotionID : ${priceAdjustment.promotionID}</li>
+		      	<li>promotion.calloutMsg : ${priceAdjustment.promotion.calloutMsg}</li>
+		      	<li>coupon.ID : ${priceAdjustment.promotion.coupons[0].ID}</li>
+		      	<li>tax : ${priceAdjustment.tax}</li>
+		      </isloop>
+		      </ol>
+	      </td>
+	    <tr>
+	      <td >Shipment</td>
+	      <td><isprint value="${productLineItem.shipment.UUID}"/></td>
+	    </tr>
+	  </tbody>
+	  </isloop>
+	</table>
+	
+	<p>Default Shipment Details</p>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">Shipment</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <ttbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Default Shipment </th>
+			<td >uuid</th>
+			<td><isprint value="${Basket.defaultShipment.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >id</th>
+	      <td><isprint value="${Basket.defaultShipment.ID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >shippingMethodID</th>
+	      <td><b><isprint value="${Basket.defaultShipment.shippingMethodID}"/></b></td>
+	    </tr>
+	    <tr>
+	      <td >shippingStatus</th>
+	      <td><isprint value="${Basket.defaultShipment.shippingStatus}"/></td>
+	    </tr>
+	    <tr>
+	      <td >productLineItems</th>
+	      <td>
+		      <ol>
+		      <isloop items="${Basket.defaultShipment.productLineItems}" var="pli" status="loopstateLI">
+		      	<li>${pli.UUID} : ${pli.productID} : ${pli.quantityValue}</li>
+		      </isloop>
+		      </ol>
+	      </td>
+	    </tr>
+	     <tr>
+	      <td >shippingAddress</th>
+	      <td>
+		      <ul>
+		      	<li>${Basket.defaultShipment.shippingAddress.UUID}</li>
+		      	<li>address1 : ${Basket.defaultShipment.shippingAddress.address1}</li>
+		      	<li>address2 : ${Basket.defaultShipment.shippingAddress.address2}</li>
+		      	<li><b>city : ${Basket.defaultShipment.shippingAddress.city}</b></li>
+		      	<li><b>postalCode : ${Basket.defaultShipment.shippingAddress.postalCode}</b></li>
+		      	<li><b>stateCode : ${Basket.defaultShipment.shippingAddress.stateCode}</b></li>
+		      	<li>countryCode : ${Basket.defaultShipment.shippingAddress.countryCode.value}</li>
+		      	<li>phone : ${Basket.defaultShipment.shippingAddress.phone}</li>
+		      	<li>fullName : ${Basket.defaultShipment.shippingAddress.fullName}</li>
+		      	<li>Custom
+		      		<ul>
+		      			<li>email: ${Basket.defaultShipment.shippingAddress.custom.email}</li>
+		      			<li>addressId : ${Basket.defaultShipment.shippingAddress.custom.addressId}</li>
+		      		</ul>
+		      	</li>
+		      	<li>${Basket.defaultShipment.shippingAddress.UUID}</li>
+		      </ul>
+	      </td>
+	    </tr>
+	    
+	    
+	    <tr>
+	      <td >shippingMethod</th>
+	      <td>
+      		<ul>
+      			<li>UUID : ${Basket.defaultShipment.shippingMethod.UUID} </li>
+      			<li><b>ID : ${Basket.defaultShipment.shippingMethod.ID} </b></li>
+      			<li>displayName : ${Basket.defaultShipment.shippingMethod.displayName}
+      			<li>description : ${Basket.defaultShipment.shippingMethod.description}
+      			<li>defaultMethod : ${Basket.defaultShipment.shippingMethod.defaultMethod} </li>
+      			<li>online : ${Basket.defaultShipment.shippingMethod.online}
+      		</ul>
+	      </td>
+	    </tr>
+	    
+	    <tr>
+	      <td >shippingLineItems</th>
+	      <td>
+		      <ol>
+		      <isloop items="${Basket.defaultShipment.shippingLineItems}" var="sli" status="loopstateLI">
+		      	<li>
+		      		<ol>
+		      			<li>UUID : ${sli.UUID} </li>
+		      			<li><b>ID : ${sli.ID} </b></li>
+		      			<li>basePrice : ${sli.basePrice} </li>
+		      			<li>grossPrice : ${sli.grossPrice} </li>
+		      			<li>adjustedGrossPrice : ${sli.adjustedGrossPrice} </li>
+		      			<li>adjustedNetPrice : ${sli.adjustedNetPrice} </li>
+		      			<li>adjustedPrice : ${sli.adjustedPrice} </li>
+		      			<li>netPrice : ${sli.netPrice} </li>
+		      			<li>price : ${sli.price} </li>
+		      			<li>tax : ${sli.tax} </li>
+		      			<li>taxClassID   : ${sli.taxClassID} </li>
+		      			
+		      		</ol>
+		      	</li>
+		      </isloop>
+		      </ol>
+	      </td>
+	    </tr>
+	    <tr>
+	    <td>
+	    	Custom attributes
+	    </td>
+	    <td>
+	    	<ul>
+	    		<li>methodId: ${shipment.custom.methodId}</li>
+		      	<li>shippingMethodName: ${shipment.custom.shippingMethodName}</li>
+		      	<li>cost: ${shipment.custom.cost}</li>
+	    		<li>customerPrefAddressSelected : ${Basket.defaultShipment.customerPrefAddressSelected} </li>
+	    	</ul>
+	    </td>
+	    </tr>
+	    
+	  </tbody>
+	</table>
+	
+	<p>All Shipment Details</p>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">Shipment</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <isloop items="${Basket.shipments}" var="shipment" status="loopstatus">
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">Shipment ${loopstatus.index+1}</th>
+			<td >uuid</th>
+			<td><isprint value="${shipment.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >id</th>
+	      <td><isprint value="${shipment.ID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >shippingMethodID</th>
+	      <td><b><isprint value="${shipment.shippingMethodID}"/></b></td>
+	    </tr>
+	    <tr>
+	      <td >shippingStatus</th>
+	      <td><isprint value="${shipment.shippingStatus}"/></td>
+	    </tr>
+	    <tr>
+	      <td >productLineItems</th>
+	      <td>
+		      <ol>
+		      <isloop items="${shipment.productLineItems}" var="pli" status="loopstateLI">
+		      	<li>${pli.UUID} : ${pli.productID} : ${pli.quantityValue}</li>
+		      </isloop>
+		      </ol>
+	      </td>
+	    </tr>
+	     <tr>
+	    <td>
+	    	Custom attributes
+	    </td>
+	    <td>
+	    	<ul>
+	    		<li>methodId: ${shipment.custom.methodId}</li>
+		      	<li>shippingMethodName: ${shipment.custom.shippingMethodName}</li>
+		      	<li>cost: ${shipment.custom.cost}</li>
+	    		<li>customerPrefAddressSelected : ${Basket.defaultShipment.customerPrefAddressSelected} </li>
+	    	</ul>
+	    </td>
+	    </tr>
+	    
+	     <tr>
+	      <td >shippingAddress</th>
+	      <td>
+		      <ul>
+		      	<li>${shipment.shippingAddress.UUID}</li>
+		      	<li>address1 : ${shipment.shippingAddress.address1}</li>
+		      	<li>address2 : ${shipment.shippingAddress.address2}</li>
+		      	<li><b>city : ${shipment.shippingAddress.city}</b></li>
+		      	<li><b>postalCode : ${shipment.shippingAddress.postalCode}</b></li>
+		      	<li><b>stateCode : ${shipment.shippingAddress.stateCode}</b></li>
+		      	<li>countryCode : ${shipment.shippingAddress.countryCode.value}</li>
+		      	<li>phone : ${shipment.shippingAddress.phone}</li>
+		      	<li>fullName : ${shipment.shippingAddress.fullName}</li>
+		      	<li>Custom
+		      		<ul>
+		      			<li>email: ${shipment.shippingAddress.custom.email}</li>
+		      			<li>addressId : ${shipment.shippingAddress.custom.addressId}</li>
+		      		</ul>
+		      	</li>
+		      	<li>${shipment.shippingAddress.UUID}</li>
+		      </ul>
+	      </td>
+	    </tr>
+	    
+	    
+	    <tr>
+	      <td >shippingMethod</th>
+	      <td>
+      		<ul>
+      			<li>UUID : ${shipment.shippingMethod.UUID} </li>
+      			<li><b>ID : ${shipment.shippingMethod.ID} </b></li>
+      			<li>displayName : ${shipment.shippingMethod.displayName}
+      			<li>description : ${shipment.shippingMethod.description}
+      			<li>defaultMethod : ${shipment.shippingMethod.defaultMethod} </li>
+      			<li>online : ${shipment.shippingMethod.online}
+      			<li>custom.NetSuiteShippingID : ${shipment.shippingMethod.custom.NetSuiteShippingID}
+      		</ul>
+	      </td>
+	    </tr>
+	    
+	    <tr>
+	      <td >shippingLineItems</th>
+	      <td>
+		      <ol>
+		      <isloop items="${shipment.shippingLineItems}" var="sli" status="loopstateLI">
+		      	<li>
+		      		<ol>
+		      			<li>UUID : ${sli.UUID} </li>
+		      			<li><b>ID : ${sli.ID} </b></li>
+		      			<li>basePrice : ${sli.basePrice} </li>
+		      			<li>grossPrice : ${sli.grossPrice} </li>
+		      			<li>adjustedGrossPrice : ${sli.adjustedGrossPrice} </li>
+		      			<li>adjustedNetPrice : ${sli.adjustedNetPrice} </li>
+		      			<li>adjustedPrice : ${sli.adjustedPrice} </li>
+		      			<li>netPrice : ${sli.netPrice} </li>
+		      			<li>price : ${sli.price} </li>
+		      			<li>tax : ${sli.tax} </li>
+		      		</ol>
+		      	</li>
+		      </isloop>
+		      </ol>
+	      </td>
+	    </tr>
+	    
+	    
+	  </tbody>
+	  </isloop>
+	</table>
+	
+	
+	<p>Billing Address Details</p>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">Billing Address</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <tbody>
+	    <tr>
+	      <td >billingAddress</th>
+	      <td>
+		      <ul>
+		      	<li>${Basket.billingAddress.UUID}</li>
+		      	<li>address1 : ${Basket.billingAddress.address1}</li>
+		      	<li>address2 : ${Basket.billingAddress.address2}</li>
+		      	<li><b>city : ${Basket.billingAddress.city}</b></li>
+		      	<li><b>postalCode : ${Basket.billingAddress.postalCode}</b></li>
+		      	<li><b>stateCode : ${Basket.billingAddress.stateCode}</b></li>
+		      	<li>countryCode : ${Basket.billingAddress.countryCode}</li>
+		      	<li>phone : ${Basket.billingAddress.phone}</li>
+		      	<li>fullName : ${Basket.billingAddress.fullName}</li>
+		      	<li>Custom
+		      		<ul>
+		      			<li>addressId : ${Basket.billingAddress.custom.addressId}</li>
+		      		</ul>
+		      	</li>
+		      	<li>${Basket.billingAddress.UUID}</li>
+		      </ul>
+	      </td>
+	    </tr>
+	  </tbody>
+	</table>
+	
+	<p>Payment Instruments Details</p>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">OrderPaymentInstrument</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <isloop items="${Basket.paymentInstruments}" var="paymentInstrument" status="loopstatus">
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">PaymentInstrument ${loopstatus.index+1}</th>
+			<td >id</th>
+			<td><isprint value="${paymentInstrument.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >paymentMethod</th>
+	      <td><isprint value="${paymentInstrument.paymentMethod}"/></td>
+	    </tr>
+	    <tr>
+	      <td >creationDate</th>
+	      <td><isprint value="${paymentInstrument.creationDate}"/></td>
+	    </tr>
+	    <tr>
+	      <td >creditCardExpirationMonth</th>
+	      <td><isprint value="${paymentInstrument.creditCardExpirationMonth}"/></td>
+	    </tr>
+	    <tr>
+	      <td >creditCardExpirationYear</th>
+	      <td><isprint value="${paymentInstrument.creditCardExpirationYear}"/></td>
+	    </tr>
+	    <tr>
+	      <td >creditCardExpired</th>
+	      <td><isprint value="${paymentInstrument.creditCardExpired}"/></td>
+	    </tr>
+	    <tr>
+	      <td >creditCardNumber</th>
+	      <td><isprint value="${paymentInstrument.creditCardNumber}"/></td>
+	    </tr>
+	     <tr>
+	      <td >creditCardType</th>
+	      <td><isprint value="${paymentInstrument.creditCardType}"/></td>
+	    </tr>
+	     <tr>
+	      <td >giftCertificateID</th>
+	      <td><isprint value="${paymentInstrument.giftCertificateID}"/></td>
+	    </tr>
+	     <tr>
+	      <td >giftCertificateCode</th>
+	      <td><isprint value="${paymentInstrument.giftCertificateCode}"/></td>
+	    </tr>
+	    <tr>
+	      <td >capturedAmount</th>
+	      <td><isprint value="${paymentInstrument.capturedAmount}"/></td>
+	    </tr>
+	    <tr>
+	      <td >paymentTransaction</th>
+	      <td>
+	      <ul>
+	      <li>UUID: <isprint value="${paymentInstrument.paymentTransaction.UUID}"/> </li>
+	      <li>amount: <isprint value="${paymentInstrument.paymentTransaction.amount}"/> </li>
+	      <li>transactionID: <isprint value="${paymentInstrument.paymentTransaction.transactionID}"/> </li>
+	      </ul>
+	      </td>
+	    </tr>
+	    
+	  </tbody>
+	  </isloop>
+	</table>
+	
+	<p>Sample Details</p>  
+	  <table class="table table-hover">
+	  <col>
+	  <col>
+	  <colgroup span="3"></colgroup>
+	  <thead>
+	    <tr>
+	      <th scope="col">ProductLineItem</th>
+	      <th scope="col">Attribute Name</th>
+	      <th scope="col">Attribute Value</th>
+	    </tr>
+	  </thead>
+	  <isloop items="${Basket.productLineItems}" var="productLineItem" status="loopstatus">
+	  <tbody>
+	    <tr>
+	      <th rowspan="100" scope="rowgroup">ProductLineItem ${loopstatus.index+1}</th>
+			<td >id</th>
+			<td><isprint value="${productLineItem.UUID}"/></td>
+	    </tr>
+	    <tr>
+	      <td >quantityValue</th>
+	      <td><isprint value="${productLineItem.quantityValue}"/></td>
+	    </tr>
+	  </tbody>
+	  </isloop>
+	</table>
+	
+	  <table class="table table-hover">
+	    <thead>
+	      <tr>
+	        <th>Groups</th>
+	        <th>Object</th>
+	        <th>Value</th>
+	      </tr>
+	    </thead>
+	    <tbody>
+	      <tr>
+	        <td></td>
+	        <td></td>
+	        <td></td>
+	      </tr>
+	
+	    </tbody>
+	  </table>
+	</div>
+<iselse/>
+	  <h2>Current Basket is Empty</h2>
+</isif>
+
+
+</body>
+</html>

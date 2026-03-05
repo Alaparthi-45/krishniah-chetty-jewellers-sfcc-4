@@ -1,0 +1,61 @@
+<isif condition="${pdict.productSearch.productIds.length > 0}">
+    <select name="sort-order" class="custom-select d-none" aria-label="${Resource.msg('label.sort.by', 'search', null)}">
+        <isloop items="${pdict.productSearch.productSort.options}" var="option">
+            <option class="${option.id}" value="${option.url}"
+                data-id="${option.id}"
+                ${pdict.productSearch.productSort.ruleId === option.id ? 'selected' : '' }
+            >
+                ${option.displayName}
+            </option>
+        </isloop>
+    </select>
+
+    <div class="custom-drop-down-section">
+        <div class="custom-drop-down d-none d-lg-flex">
+            <div class="sort-by-text">
+                <svg class="sort-icon">
+                    <use xlink:href="#sort-icon"></use>
+                </svg>
+                <p class="sort-text">${Resource.msg('label.button.sortby', 'search', null)}</p>
+            </div>
+            <isloop items="${pdict.productSearch.productSort.options}" var="option">
+                <isif condition="${pdict.productSearch.productSort.ruleId === option.id}">
+                    <span class="selected-value">
+                        ${option.displayName}
+                    </span>
+                    <isset name="selectedSortValue" value="${option.displayName}" scope="page" />
+                </isif>
+            </isloop>
+
+            <svg class="down-arrow sort-down" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.64628 11.3538L2.64628 6.35378C2.59982 6.30733 2.56297 6.25218 2.53783 6.19148C2.51269 6.13079 2.49975 6.06573 2.49975 6.00003C2.49975 5.93434 2.51269 5.86928 2.53783 5.80859C2.56297 5.74789 2.59982 5.69274 2.64628 5.64628C2.69273 5.59983 2.74788 5.56298 2.80858 5.53784C2.86928 5.5127 2.93433 5.49976 3.00003 5.49976C3.06572 5.49976 3.13078 5.5127 3.19147 5.53784C3.25217 5.56298 3.30732 5.59983 3.35378 5.64628L8.00003 10.2932L12.6463 5.64628C12.7401 5.55246 12.8673 5.49976 13 5.49976C13.1327 5.49976 13.26 5.55246 13.3538 5.64628C13.4476 5.7401 13.5003 5.86735 13.5003 6.00003C13.5003 6.13272 13.4476 6.25996 13.3538 6.35378L8.35378 11.3538C8.30734 11.4003 8.2522 11.4372 8.1915 11.4623C8.1308 11.4875 8.06573 11.5004 8.00003 11.5004C7.93432 11.5004 7.86926 11.4875 7.80856 11.4623C7.74786 11.4372 7.69271 11.4003 7.64628 11.3538Z" fill="black"/>
+            </svg>
+        </div>
+        <div class="custom-option-values">
+            <div class="sort-heading-section d-lg-none">
+                <div class="sort-by-div">
+                    <div class="sort-by-text">
+                        <svg class="sort-icon">
+                            <use xlink:href="#sort-icon"></use>
+                        </svg>
+                        <p class="sort-text">${Resource.msg('label.button.sortby', 'search', null)}</p>
+                    </div>
+                    <span class="selected-value">
+                        ${selectedSortValue}
+                    </span>
+                </div>
+                <svg class="sort-icon-close">
+                    <use xlink:href="#sort-icon-close"></use>
+                </svg>
+            </div>
+            <ul class="custom-options sort-custom-options">
+                <isloop items="${pdict.productSearch.productSort.options}" var="option">
+                    <li class="custom-option-value ${pdict.productSearch.productSort.ruleId === option.id? 'selected': ''}" data-id="${option.id}">
+                        ${option.displayName}
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+    </div>
+
+</isif>

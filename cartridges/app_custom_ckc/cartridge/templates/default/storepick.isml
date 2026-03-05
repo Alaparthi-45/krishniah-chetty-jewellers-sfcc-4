@@ -1,0 +1,160 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="storepick-page-container scroll-bar" id="storepickPageContainer">
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('free.pickup.drop.service', 'common', null)}</span>
+    </p>
+    <div class="storepickup-container">
+        <div class="store-pickup-details">
+            <p class="title">${Resource.msg('msg.choose.ride.option', 'common', null)}</p>
+            <div class="pickup-progress-indicator">
+                <svg class="pickup-icon" width="26" height="26">
+                    <use xlink:href="#pickup-icon"></use>
+                </svg>
+                <div class="line"></div>
+                <svg class="pickup-icon" width="26" height="26">
+                    <use xlink:href="#pickup-icon"></use>
+                </svg>
+                <div class="line"></div>
+                <svg class="pickup-icon" width="26" height="26">
+                    <use xlink:href="#pickup-icon"></use>
+                </svg>
+            </div>
+            <div class="pickup-subheading-text">
+                <p class="pickup-details">${Resource.msg('label-pickup-assist', 'common', null)}</p>
+            </div>
+            <div class="pickup-type-switch">
+                <label for="rideOptionPickup" class="pick-type-option radio-check checked">
+                    <input type="radio" name="rideOption" class="accounttype d-none" id="rideOptionPickup"
+                        value="pickup" checked="checked">
+                    <div class="custom-checkbox d-none d-lg-block"><span></span></div>
+                    <span class="option-box">
+                        <span class="label-text">${Resource.msg('label.pickup', 'common', null)}</span>
+                    </span>
+                </label>
+                <label for="rideOptionDrop" class="drop-type-option radio-check">
+                    <input type="radio" name="rideOption" class="accounttype d-none" id="rideOptionDrop" value="drop">
+                    <div class="custom-checkbox d-none d-lg-block"><span></span></div>
+                    <span class="option-box">
+                        <span class="label-text">${Resource.msg('label.drop', 'common', null)}</span>
+                    </span>
+                </label>
+                <label for="rideOptionBoth" class="both-type-option radio-check">
+                    <input type="radio" name="rideOption" class="accounttype d-none" id="rideOptionBoth" value="both">
+                    <div class="custom-checkbox d-none d-lg-block"><span></span></div>
+                    <span class="option-box">
+                        <span class="label-text">${Resource.msg('label.both', 'common', null)}</span>
+                    </span>
+                </label>
+            </div>
+            <div class="invalid-feedback d-block">
+                <p class="ridepickup error-messages d-none">
+                    ${Resource.msg('label.error.missing.ridepickup', 'common', null)}
+                </p>
+            </div>
+            <div class="pickup-subheading-text">
+                <p class="pickup-details">${Resource.msg('label-pickup-showroom', 'common', null)}</p>
+            </div>
+            <div class="store-selection-section">
+            <div class="storedata">
+                <isloop items="${pdict.storeData}" var="store" status="loopstatus">
+                    <label for="storedata-${store.storeData.ID}" class="store-container align-items-start radio-check ${loopstatus.first ? 'checked' : '' }">
+                        <input type="radio" name="storeOption" class="storeselect d-none" value="${store.storeData.ID}"
+                            id="storedata-${store.storeData.ID}" />
+                        <div class="custom-checkbox"><span></span></div>
+                        <div class="store-item-container w-100">
+                            <div class="flex-fill store-details d-flex align-items-start flex-column w-100">
+                                <div class="w-100">
+                                    <svg class="search-icon" width="16" height="18">
+                                        <use xlink:href="#location-icon"></use>
+                                    </svg>
+                                </div>
+                                <div class="w-100">
+                                    <div class="store-name">${store.storeData.name}</div>
+                                    <div class="store-address">${store.storeData.address1}</div>
+                                    <div class="store-phone">${store.storeData.phone}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="store-images-container">
+                            <img src="${store.storeData.getImage().getHttpsURL()}" alt="Store-Image"
+                                class="store-image" />
+                        </div>
+                    </label>
+                </isloop>
+            </div>
+            </div>
+            <div class="bottom-content">
+                <div class="date-slot-select-group datepicker-container position-relative">
+                    <p class="date-slot">${Resource.msg('label.pickup.holder', 'common', null)}</p>
+                    <div class="d-flex date-picker-input">
+                        <div class="date-picker-icon">
+                            <svg width="24" height="24">
+                                <use xlink:href="#calendar-icon"></use>
+                            </svg>
+                        </div>
+                        <div class="form-group m-0 w-100">
+                            <input type="text" class="form-control ckc-pickup-appointment-date"
+                                id="ckc-pickup-appointment-date" placeholder="DD/MM/YYYY" encoding="off" />
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block">
+                        <p class="select-date-picker error-messages d-none">
+                            ${Resource.msg('label.error.missing.datepicker', 'common', null)}</p>
+                    </div>
+                </div>
+                <div class="time-slot-select date-slot-select-group">
+                    <p class="time-slot">${Resource.msg('label-pickup-slot', 'common', null)}</p>
+                    <div class="custom-drop-down-section slot-dropdown-section" id="slot-dropdown-section">
+                        <div class="custom-drop-down slot-dropdown disabledstate">
+                            <span class="selected-value pick-selected-value" id="picktimeslots" data-slot="" data-url="${URLUtils.url('TryAtShowRoom-GetTimeSlots')}"
+                                data-alttext="${Resource.msg('label-pickup-choose', 'common', null)}">
+                                ${Resource.msg('label-pickup-choose', 'common', null)}
+                            </span>
+
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow"></use>
+                            </svg>
+                        </div>
+
+                        <div class="custom-option-values " style="display: none;">
+                            <div class="pickup-slot-scroll scroll-bar">
+                                <ul class="custom-options d-flex flex-column" id="pickupSlots">
+                                    <!-- Dynamic Slot Values -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block">
+                        <p class="pickup-slots error-messages d-none">
+                            ${Resource.msg('label.error.missing.slottiming', 'common', null)}
+                        </p>
+                        <p class="noslots-available error-messages d-none">
+                            ${Resource.msg('label.error.no.slots.available', 'common', null)}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" id="rideoptionselected" name="rideoptionselected" value="" />
+            <input type="hidden" id="formurl" value="${URLUtils.url('Storepickup-ShowForm')}" />
+            <input type="hidden" id="storename" value="">
+            <input type="hidden" id="storeid" value="">
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                 <div class="pickup-section">
+                    <button class="pickup-button pickup-ride-button ckc-button-primary-red ckc-button">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" name="bookconfirmation" id="bookconfirmation" value="${Resource.msg('label-booking-confirmation', 'common', null)}">
+<input type="hidden" id="appointmentID" name="appointmentID" value="" />
+<input type="hidden" id="selectdate" name="selectdate" value="">
+<input type="hidden" id="selecttime" name="selecttime" value="">
+<input type="hidden" id="storeaddress" name="storeaddress" value="">
+<input type="hidden" id="storePickupDropHolidays" name="storePickupDropHolidays" value="${pdict.storePickupDropHolidays}">
+<div class="storepick-appointment-form scroll-bar d-none" id="pickup-appointment-form"></div>
+<div class="storepick-address-page scroll-bar d-none" id="storepick-address-page"></div>
+<div class="storepick-updateaddress-page scroll-bar d-none" id="storepick-updateaddress-page"></div>
+<iscontentasset aid="appointment-confirmation-divider-image" />
+<div class="storepick-confirmation-page scroll-bar d-none" id="storepick-confirmation-page"></div>
+<isinclude template="pickupappointment/ourlocationmodal.isml" sf-toolkit="on" />

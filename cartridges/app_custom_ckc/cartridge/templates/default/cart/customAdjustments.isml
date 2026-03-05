@@ -1,0 +1,53 @@
+<isset name="adjustments" value="${pdict.adjustments}" scope="page" />
+<isif condition="${adjustments && adjustments.length > 0}">
+    <!-- RPP Summary -->
+    <isloop items="${adjustments}" var="adj">
+        <isif condition="${adj.adjustmentType === 'RPP'}">
+            <div class="order-summary-item">
+                <span class="col-8 label p-0"><isprint value="${adj.description}" />
+                <isif condition="${adj.tradeMark === true}" >
+                    <sup class="summary-prefix">™</sup>
+                </isif>
+                    <br/>
+                    <isif condition="${adj.externalAdjustmentId}">
+                    <p class="sub-label m-0">${Resource.msg('label.plan.no', 'cart', null)} ${adj.externalAdjustmentId}</p>
+                </isif>
+                </span>
+                <span class="col-4 value p-0"><span><isprint value="${dw.value.Money(Number(adj.amountApplied), session.currency.currencyCode)}" />
+            </div>
+        </isif>
+    </isloop>
+    <!-- RPP Summary -->
+    <isloop items="${adjustments}" var="adj">
+        <isif condition="${adj.adjustmentType === 'MyDayDiscount'}">
+        <div class="order-summary-item">
+            <span class="col-8 label p-0"><isprint value="${adj.description}" />
+            <isif condition="${adj.tradeMark === true}" >
+                <sup class="summary-prefix">™</sup>
+            </isif>
+                <br/>
+                <isif condition="${adj.externalAdjustmentId}">
+                <p class="sub-label m-0">${Resource.msg('label.plan.no', 'cart', null)} ${adj.externalAdjustmentId}</p>
+            </isif>
+            </span>
+            <span class="col-4 value p-0"><span><isprint value="${dw.value.Money(Number(adj.amountApplied), session.currency.currencyCode)}" />
+        </div>
+        </isif>
+    </isloop>
+    <isloop items="${adjustments}" var="adj">
+        <isif condition="${adj.adjustmentType === 'LoyaltyPoints'}">
+        <div class="order-summary-item">
+            <span class="col-8 label p-0"><isprint value="${adj.description}" />
+            <isif condition="${adj.tradeMark === true}" >
+                <sup class="summary-prefix">™</sup>
+            </isif>
+                <br/>
+                <isif condition="${adj.externalAdjustmentId}">
+                <p class="sub-label m-0">${Resource.msg('label.plan.no', 'cart', null)} ${adj.externalAdjustmentId}</p>
+            </isif>
+            </span>
+            <span class="col-4 value p-0"><span><isprint value="${dw.value.Money(Number(adj.amountApplied), session.currency.currencyCode)}" />
+        </div>
+        </isif>
+    </isloop>
+</isif>

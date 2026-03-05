@@ -1,0 +1,18 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isdecorate template="common/layout/pdStorePage">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('js/experience/storePage.js');
+        assets.addCss('css/experience/storePage.css');
+    </isscript>
+    <div class="storepage category-landing" id="${pdict.page.ID}">
+        <div class="row m-0">
+            <isprint value="${pdict.regions.top.setClassName(" col-12 p-0").render()}" encoding="off" />
+        </div>
+        <div class="row m-0">
+            <isprint value="${pdict.regions.main.setClassName(" col-12 p-0").render()}" encoding="off" />
+        </div>
+    </div>
+</isdecorate>
+
+<isinclude template="components/priceRequestModal" />

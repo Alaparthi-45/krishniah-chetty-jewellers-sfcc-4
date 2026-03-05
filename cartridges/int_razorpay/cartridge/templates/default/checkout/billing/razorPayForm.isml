@@ -1,0 +1,18 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/razorpay.js');
+</isscript>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<div class="razorpaybuttoncontainer">
+    <input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack')}" class="handlecallback" value="" />
+    <input type="hidden" data-url="${URLUtils.url('RazorPay-InitiatePayment')}" class="razorpayservicecall" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Checkout-Begin', 'stage', 'payment', 'backFromPG', true)}"
+        class="redirectCheckout" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+    <p><b>Review Your Order: </b>${Resource.msg('Review.Your.Order', 'razorpay', null)}</p>
+    <p><b>Confirm and Pay: </b>${Resource.msg('Confirm.and.Pay', 'razorpay', null)}</p>
+    <button class="btn btn-primary btn-block submit-payment razorpaycheckout" type="button">
+        ${Resource.msg('button.next.razorpay.place.order', 'razorpay', null)}
+    </button>
+</div>

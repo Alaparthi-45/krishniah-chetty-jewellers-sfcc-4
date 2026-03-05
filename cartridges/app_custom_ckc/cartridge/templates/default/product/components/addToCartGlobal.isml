@@ -1,0 +1,9 @@
+<input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+<button class="add-to-cart-global ckc-button-secondary btn-n cart ckc-button
+  ${!product.price.sales.decimalPrice ? 'no-cursor': ''} ${existsInCart || product.inProductlist ? 'd-none' : ''}" data-pid="${product.id}" data-plpActionButtons="${JSON.stringify(plpActionButtons)}" ${displayButton ? "" : "disabled"}>
+    <isif condition="${product.productType === 'set' || product.productType === 'bundle'}">
+        ${Resource.msg('button.addalltocart', 'common', null)}
+    <iselse>
+        ${Resource.msg('button.addtocart', 'common', null)}
+    </isif>
+</button>

@@ -1,0 +1,172 @@
+<form id="pan-n-form60-verificarion-form" method="post" 
+    data-file-size-exceeds="${Resource.msg('error.file.size.exceeds.limit','checkout',null)}"
+    data-mandatory-error="${Resource.msg('mandatory.error','checkout',null)}"
+    data-submit-url="${URLUtils.url('Checkout-SubmitPAN')}"
+    data-max-file-size="${pdict.maxPanNForm60FileSize}"
+    data-check-url="${URLUtils.url('Checkout-CheckPanVisibility')}"
+    data-pan-mandatory="${Resource.msg('pan-mandatory.error','checkout',null)}"
+    data-form60-mandatory="${Resource.msg('form60.mandatory.required.error','checkout',null)}"
+    data-pan-submitted="${pdict.order && pdict.order.custom && pdict.order.custom.panCardSubmitted ? true : false}"
+    data-form60-submitted="${pdict.order && pdict.order.custom && pdict.order.custom.form60Submitted ? true : false}"
+    class="${pdict.showPanForm ? '' : 'd-none'}">
+
+    <div class="pan-block d-lg-flex flex-wrap" data-already-submitted="${Resource.msg('button.already.verified','checkout',null)}">
+        <div class="ckc-radio">
+            <input class="custom-control-input" type="radio" name="panOption" id="panOptionPAN" value="PAN" checked="checked">
+            <label class="spec-block-title form-check-label d-flex align-items-center" for="panOptionPAN"><span class="custom-radio"></span>${Resource.msg('label.pan.card','checkout',null)}</label>
+        </div>
+
+        <iscomment> Hidden fields for PAN file base64 & meta </iscomment>
+        <input type="hidden" name="panFileBase64" id="panFileBase64" value="${pdict.panData && pdict.panData.fileBase64 ? pdict.panData.fileBase64 : ''}">
+        <input type="hidden" name="panFileName" id="panFileName" value="${pdict.panData && pdict.panData.fileName ? pdict.panData.fileName : ''}">
+        <input type="hidden" id="rppPanFlag" name="rppPanFlag" value="false">
+
+        <div class="fields-wrap d-flex flex-column col-lg-6 form-group mb-lg-0">
+            
+        
+            <iscomment> PAN Holder Name </iscomment>
+            <input type="text" class="pan-name" id="panHolderName" name="panHolderName" placeholder="${Resource.msg('label.pan.holder.name','checkout',null)}" value="${pdict.panData && pdict.panData.holderName ? pdict.panData.holderName : ''}" ${pdict.panData && pdict.panData.holderName ? 'readonly' : ''}>
+            <div class="invalid-feedback pan-name-error"></div>
+
+            <iscomment> PAN Number </iscomment>
+            <input type="text" class="pan-number" id="panNumber" name="panNumber" placeholder="${Resource.msg('label.pan.number','checkout',null)}" value="${pdict.panData && pdict.panData.panNumber ? pdict.panData.panNumber : ''}"
+            data-valid-error="${Resource.msg('pan.valid.error','checkout',null)}" maxlength="10" ${pdict.panData && pdict.panData.panNumber ? 'readonly' : ''} />
+            <div class="invalid-feedback pan-number-error mb-0"></div>
+
+        </div>
+
+        <iscomment> File Upload / Preview </iscomment>
+        <div class="col-lg-6 px-0 form-group mb-lg-0">
+
+            <p class="payment-file-label upload-label">${Resource.msg('label.upload.file','checkout',null)}</p>
+            <iscomment> Upload block (shown initially, hidden after upload) </iscomment>
+            <div class="file-upload pan-file-upload ${pdict.panData.fileBase64 ? 'd-none' : ''}">
+                <label class="label-file d-block">${Resource.msg('label.pan.upload.instruction','checkout',null)}</label>
+                <input type="file" id="panFile" class="pan-file-input d-none" data-allowed-types="${pdict.panAllowedTypes}" ${pdict.panData && pdict.panData.fileBase64 ? 'disabled' : ''}>
+                <button type="button" class="file-trigger-pan btn ckc-button ckc-button-secondary" ${pdict.panData && pdict.panData.fileBase64 ? 'disabled' : ''}>
+                    ${Resource.msg('button.choose.file','checkout',null)}
+                </button>
+                <div class="invalid-feedback pan-file-error mb-0" data-invalid-error="${Resource.msg('pan.file.invalid.error','checkout',null)}"></div>
+            </div>
+
+            <iscomment> Preview block (hidden until file selected or existing saved file) </iscomment>
+            <div class="file-preview pan-file-preview ${pdict.panData.fileBase64 ? '' : 'd-none'}">
+                <div class="prev-card d-flex align-items-center">
+
+                    <isscript>
+                        var b64 = pdict.panData.fileBase64;
+                        var len = b64.length;
+                        var padding = 0;
+
+                        if (b64.charAt(len - 1) === '=') {
+                            padding += 1;
+                        }
+                        if (b64.charAt(len - 2) === '=') {
+                            padding += 1;
+                        }
+
+                        var sizeInBytes = (len * 3) / 4 - padding;
+
+                        // MB = bytes / (1024 * 1024)
+                        var sizeInMB = sizeInBytes / (1024 * 1024);
+
+                        // keep 2 decimals
+                        sizeInMBRounded = Math.round(sizeInMB * 100) / 100;
+                    </isscript>
+
+
+                    <img src="data:image/jpeg;base64,${pdict.panData.fileBase64}" alt="PAN preview" class="pan-file-thumb file-thumb"/>
+
+                    <div class="prev-card-info"> 
+                        <span class="pan-file-name mb-0">${pdict.panData.fileName}</span> · <span class="pan-file-size">${sizeInMBRounded} MB</span>
+                        <p class="pan-file-type mb-0">${Resource.msg('message.uploaded.successfully','checkout',null)}</p>
+                    </div>
+
+                    <svg class="close pan-file-remove ${pdict.panData && pdict.panData.fileBase64 ? 'd-none' : ''}" type="button" width="12" height="12">
+                        <use xlink:href="#close-img"></use>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="or-separator d-lg-none">${Resource.msg('label.or.separator','checkout',null)}</p>
+
+    <iscomment> Placeholder for Form 60 UI </iscomment>
+    <div class="form60-block d-lg-flex flex-wrap">
+        <div class="ckc-radio form60-radio-wrapper">
+            <input class="custom-control-input form-check-input" type="radio" name="panOption" id="panOptionForm60" value="FORM60">
+            <label class="spec-block-title form-check-label d-flex align-items-center" for="panOptionForm60"><span class="custom-radio"></span>${Resource.msg('label.form60','checkout',null)}</label>
+        </div>
+
+            <iscomment> Hidden fields for Form 60 file base64 & meta </iscomment>
+        <input type="hidden" name="form60FileBase64" id="form60FileBase64" value="">
+        <input type="hidden" name="form60FileName" id="form60FileName" value="">
+
+
+        <div class="fields-wrap d-flex flex-column col-lg-6">
+            <iscomment> Download block (shown initially) </iscomment>
+            <label class="payment-file-label">${Resource.msg('label.download.file','checkout',null)}</label>
+
+            <a href="${pdict.form60DownloadURL}"
+            class="btn ckc-button ckc-button-secondary form60-download d-flex align-items-center justify-content-center"
+            download>
+                ${Resource.msg('button.download.file','checkout',null)}
+
+                <svg height="24" width="24">
+                    <use xlink:href="#download-icon"></use>
+                </svg>
+            </a>
+
+            <p class="form60-download-instruction">${Resource.msg('instruction.form60.download','checkout',null)}</p>
+        </div>
+
+        <iscomment> Upload/Preview for Form 60 </iscomment>
+        <div class="col-lg-6 px-0 form-group mb-lg-0">
+            <p class="payment-file-label upload-label">${Resource.msg('label.upload.file','checkout',null)}</p>
+
+            <div class="file-upload form60-file-upload">
+
+
+                    <label class="label-file d-block">${Resource.msg('label.upload.instruction.form60','checkout',null)}</label>
+                    <input type="file"
+                        id="form60File"
+                        class="form60-file-input d-none"
+                        data-allowed-types="${pdict.form60AllowedTypes}">
+                    <button type="button" class="file-trigger-form60 btn ckc-button ckc-button-secondary">
+                        ${Resource.msg('button.choose.file','checkout',null)}
+                    </button>
+                    <div class="invalid-feedback form60-file-error mb-0" data-invalid-error="${Resource.msg('form60.invalid.error','checkout',null)}"
+                    data-mandatory-error="${Resource.msg('form60.mandatory.error','checkout',null)}"></div>
+            </div>
+            <div class="form60-file-preview d-none file-preview">
+
+                <div class="prev-card d-flex align-items-center">
+
+                <svg class="pdf-thumb d-none" height="53" width="90">
+                    <use xlink:href="#pdf-thumb"></use>
+                </svg>
+                    <img src="" alt="PAN preview" class="form60-file-thumb file-thumb d-none" />
+                    <div class="prev-card-info">
+                        <p class="form60-file-name mb-0"></p>
+
+                        <p class="pan-file-type mb-0">${Resource.msg('message.uploaded.successfully','checkout',null)}</p>
+                    </div>
+
+                    <svg class="form60-file-remove close" type="button" width="12" height="12">
+                        <use xlink:href="#close-img"></use>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button id="pan-submit" type="button" class="required-form-submit btn ckc-button ckc-button-primary-red d-flex" ${pdict.panData && pdict.panData.holderName && pdict.panData.panNumber ? 'disabled' : ''}>
+        <isif condition="${pdict.panData && pdict.panData.holderName && pdict.panData.panNumber}">
+            ${Resource.msg('button.already.verified','checkout',null)}
+        <iselse/>
+            ${Resource.msg('button.submit','checkout',null)}
+        </isif>
+    </button>
+</form>

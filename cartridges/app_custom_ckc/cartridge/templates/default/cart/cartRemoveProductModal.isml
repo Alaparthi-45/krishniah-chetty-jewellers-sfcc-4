@@ -1,0 +1,35 @@
+<div class="modal fade remove-product-modal" id="removeProductModal" tabindex="-1" role="dialog"
+    aria-labelledby="removeProductLineItemModal">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <svg width="16" height="16" data-dismiss="modal" class="d-none d-lg-block">
+                <use xlink:href="#close-11"></use>
+            </svg>
+            <div class="modal-header delete-confirmation-header">
+                <h2 class="modal-title " id="removeProductLineItemModal">
+                    ${Resource.msg('heading.remove.product.confirmation.modal', 'cart', null)}
+                </h2>
+                <span class="d-lg-none">
+                    <svg class="close-model-md-remove-product-lineitem" data-dismiss="modal" height="10" width="10">
+                        <use xlink:href="#close-icon-white-md-pis"></use>
+                    </svg>
+                </span>
+            </div>
+            <div class="modal-body delete-confirmation-body">
+                <input type="hidden" class="resource-mSg"
+                    value="${Resource.msg('msg.remove.product.confirmation.modal', 'cart', null)}" />
+                <p class="body-text"></p>
+            </div>
+            <div class="modal-footer d-flex">
+                <input type="hidden" id="movedToWishlist" value="${Resource.msg('label.msg.movedtowishlist', 'cart', null)}">
+                <input type="hidden" id="removedFromCart" value="${Resource.msg('label.msg.removedfromcart', 'cart', null)}">
+                <input type="hidden" id="unableToProcess" value="${Resource.msg('label.msg.unabletoprocess', 'cart', null)}">
+                <button type="button" class="btn ckc-button-secondary ckc-button cart-delete-confirmation-btn"
+                    data-dismiss="modal">${Resource.msg('button.remove', 'cart', null)}</button>
+                <button type="button" href="${URLUtils.url('Wishlist-AddProduct')}" data-wishlist-status-url="${URLUtils.url('Tile-Wishliststatus')}" class="btn ckc-button ckc-button-primary-red move-to-wishlist-btn">
+                    ${Resource.msg('button.confirms', 'cart', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

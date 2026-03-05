@@ -1,0 +1,102 @@
+<isif condition="${!empty(orderItem.sfccProductID)}">
+    <div class="row align-items-center bill-product mx-0">
+        <img class="img-fluid bill-product-image" src="${orderItem.sfccProductImage.small[0].url}"
+                    alt="${orderItem.sfccProductImage.small[0].alt}"
+                    title="${orderItem.sfccProductImage.small[0].title}">
+        <div class="bill-product-details col">
+            <div class="bill-product-summary d-flex align-items-start align-items-lg-center flex-column flex-lg-row justify-content-between">
+                <div>
+                    <isif condition="${orderItem.sfccProductName}">
+                        <p class="bill-title">
+                            <isprint value="${orderItem.sfccProductName}" encoding="on" />
+                        </p>
+                    </isif>
+                    <isif condition="${orderItem.Denomination__c}">
+                        <p class="bill-value d-flex mb-0">
+                            <span class="bill-amount">
+                                ${session.currency.symbol} 
+                                <isprint value="${orderItem.Denomination__c}" encoding="on" />
+                            </span>
+                        </p>
+                    </isif>
+                </div>
+                <isif condition="${orderItem.invoiceBillID}">
+                    <button type="button" class="order-invoice-link btn ckc-button p-gift-voucher"
+                        data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                        data-bill-id="${orderItem.invoiceBillID}"
+                        data-product-id="${orderItem.stockKeepingUnit}">
+                    ${Resource.msg('label.download.invoice','account',null)}
+                    </button>
+                </isif>
+            </div>
+            <div class="bill-weight d-none d-lg-flex">
+                <isif condition="${orderItem.Quantity__c}">
+                    <p class="bill-weight-item position-relative mb-0 d-flex">
+                        <span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+                        <span class="bill-weight-value">
+                            <isprint value="${orderItem.Quantity__c}" encoding="on" />
+                        </span>
+                    </p>
+                </isif>
+                <isif condition="${orderItem.BarCodeIdPlain__c}">
+                    <p class="bill-weight-item position-relative mb-0 d-flex">
+                        <span class="bill-weight-label">${Resource.msg('giftVoucher.order.barcode','orderDetails',null)}</span>
+                        <span class="bill-weight-value">
+                            <isprint value="${orderItem.BarCodeIdPlain__c}" encoding="on" />
+                        </span>
+                    </p>
+                </isif>
+                <isif condition="${orderItem.Issued_on__c}">
+                    <p class="bill-weight-item position-relative mb-0 d-flex">
+                        <span class="bill-weight-label">${Resource.msg('giftVoucher.order.issuedOn','orderDetails',null)}</span>
+                        <span class="bill-weight-value">
+                            <isprint value="${new Date(orderItem.Issued_on__c)}" encoding="on"  formatter="dd/MM/yyyy"/>
+                        </span>
+                    </p>
+                </isif>
+                <isif condition="${orderItem.Valid_Upto__c}">
+                    <p class="bill-weight-item position-relative mb-0 d-flex">
+                        <span class="bill-weight-label">${Resource.msg('giftVoucher.order.validUpto','orderDetails',null)}</span>
+                        <span class="bill-weight-value">
+                            <isprint value="${new Date(orderItem.Valid_Upto__c)}" encoding="on"  formatter="dd/MM/yyyy"/>
+                        </span>
+                    </p>
+                </isif>
+            </div>
+        </div>
+    </div>
+    <div class="bill-weight d-flex d-lg-none">
+        <isif condition="${orderItem.Quantity__c}">
+            <p class="bill-weight-item position-relative mb-0 d-flex">
+                <span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+                <span class="bill-weight-value">
+                    <isprint value="${orderItem.Quantity__c}" encoding="on" />
+                </span>
+            </p>
+        </isif>
+        <isif condition="${orderItem.BarCodeIdPlain__c}">
+            <p class="bill-weight-item position-relative mb-0 d-flex">
+                <span class="bill-weight-label">${Resource.msg('giftVoucher.order.barcode','orderDetails',null)}</span>
+                <span class="bill-weight-value">
+                    <isprint value="${orderItem.BarCodeIdPlain__c}" encoding="on" />
+                </span>
+            </p>
+        </isif>
+        <isif condition="${orderItem.Issued_on__c}">
+            <p class="bill-weight-item position-relative mb-0 d-flex">
+                <span class="bill-weight-label">${Resource.msg('giftVoucher.order.issuedOn','orderDetails',null)}</span>
+                <span class="bill-weight-value">
+                    <isprint value="${new Date(orderItem.Issued_on__c)}" encoding="on"  formatter="dd/MM/yyyy"/>
+                </span>
+            </p>
+        </isif>
+        <isif condition="${orderItem.Valid_Upto__c}">
+            <p class="bill-weight-item position-relative mb-0 d-flex">
+                <span class="bill-weight-label">${Resource.msg('giftVoucher.order.validUpto','orderDetails',null)}</span>
+                <span class="bill-weight-value">
+                    <isprint value="${new Date(orderItem.Valid_Upto__c)}" encoding="on"  formatter="dd/MM/yyyy"/>
+                </span>
+            </p>
+        </isif>
+    </div>
+</isif>

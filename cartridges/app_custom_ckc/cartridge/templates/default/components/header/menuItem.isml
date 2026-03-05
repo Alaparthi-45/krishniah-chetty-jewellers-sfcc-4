@@ -1,0 +1,55 @@
+<div class="category-backdrop d-lg-none">
+    <div class="l2-wrap">
+        <ul class="l2-category-items collapse list-unstyled scroll-bar track-transparent" id="<isprint value="${'L2-toggle-accordian-'+menuItem.id}" encoding="htmldoublequote"/>" role="menu" aria-label="${category.id}">
+            <li class="l2-category-item l2-cat-view-all-cta">
+                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>">${Resource.msg('label.view.all', 'common', null)}</a>
+            </li>
+            <isloop items="${menuItem.subCategories}" var="category">
+                <isif condition="${category.subCategories || category.isCustomizationAllowed}">
+                    <li class="l2-category-item has-l3">
+                        <div class="l2-header-wrap">
+                            <isif condition="${category.isCustomizationAllowed}">
+                                <a href="${URLUtils.url('Search-Show', 'cgid', 'root')}" id="${category.id}" class="l2-category-item-text is-customization d-flex justify-content-between text-decoration-none w-100">
+                                    ${category.name}
+                                    <svg class="right-arrow d-none" width="24" height="24">
+                                        <use xlink:href="#category-right-arrow"></use>
+                                    </svg>
+                                </a>
+                            <iselse/>
+                                <p id="${category.id}" class="l2-category-item-text d-flex d-xl-none justify-content-between text-decoration-none dropdown-link dropdown-toggle w-100"
+                                role="button"
+                                data-target="${'#L3-category-modal-' + category.id}"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                tabindex="0">
+                                    ${category.name}
+                                    <svg class="right-arrow d-none" width="24" height="24">
+                                        <use xlink:href="#category-right-arrow"></use>
+                                    </svg>
+                                </p>
+                                <a href="${category.url}" id="${category.id}" class="l2-category-item-text d-none d-xl-flex justify-content-between text-decoration-none dropdown-link dropdown-toggle w-100"
+                                role="button"
+                                data-target="${'#L3-category-modal-' + category.id}"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                tabindex="0">
+                                    ${category.name}
+                                    <svg class="right-arrow d-none" width="24" height="24">
+                                        <use xlink:href="#category-right-arrow"></use>
+                                    </svg>
+                                </a>
+                            </isif>
+                        </div>
+                        <isset name="menuItemLevel3" value="${category}" scope="page" />
+                        <isinclude template="components/header/levelThreeCategories" />
+                    </li>
+                <iselse/>
+                    <li class="l2-category-item has-no-l3">
+                        <a href="${category.url}" id="${category.id}" role="menuitem" class="dropdown-link no-l3" tabindex="0">${category.name}</a>
+                    </li>
+                </isif>
+            </isloop>
+        </ul>
+    </div>
+</div>
+

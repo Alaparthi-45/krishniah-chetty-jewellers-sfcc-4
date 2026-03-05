@@ -1,0 +1,37 @@
+<span class="display-price d-flex align-items-center flex-wrap">
+    <isset name="finalOrigPrice" value="${price}" scope="page" />
+
+    <isset name="price" value="${finalOrigPrice.sales}" scope="page" />
+    <span class="sales">
+        <isif condition="${isLowPrice == 'range-low'}">
+            <span class="value" content="${price.decimalPrice}"></span>
+        </isif>
+        <isif condition="${isLowPrice == 'range-high'}">
+            <span class="value" content="${price.decimalPrice}"></span>
+        </isif>
+        <isif condition="${isLowPrice == null}">
+            <span class="value" content="${price.decimalPrice}"></span>
+        </isif>
+        <isinclude template="/product/components/pricing/formatted" />
+    </span>
+    <isif condition="${finalOrigPrice.list !== null}">
+            <isset name="price" value="${finalOrigPrice.list}" scope="page" />
+            <del class="strike-through list">
+                <isinclude template="/product/components/pricing/formatted" />
+            </del>
+        <div class="discount-price align-items-center d-inline-flex">
+            <isif condition="${!empty(pdict.product.price.percentage)}">
+                <span class="off-text">${Math.floor(pdict.product.price.percentage).toFixed(0)}${Resource.msg('label.percent.off', 'common', null)}</span>
+            </isif>
+        </div>
+    </isif>
+<isif condition="${!pdict.product.giftVoucher && !pdict.product.paperGold && !pdict.product.paperSilver}">
+    <isif condition="${pdict.action == 'Product-Show'}">
+        <isif condition="${session.currency.currencyCode == 'INR'}">
+            <span class="price-inc-label">${Resource.msg('label.price.inclusive', 'product', null)}</span>
+        <iselse/>
+            <span class="price-inc-label">${Resource.msg('label.price.exclusive', 'product', null)}</span>
+        </isif>
+    </isif>
+</isif>
+</span>

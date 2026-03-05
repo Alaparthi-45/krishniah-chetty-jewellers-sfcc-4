@@ -1,0 +1,29 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/blogBanner.css');
+</isscript>
+
+<div class="ckc-blog-banner">
+    <p class="date">${pdict.date}</p>
+    <div
+        class="blog-content-wrapper d-flex flex-wrap flex-column flex-lg-row justify-content-lg-between align-items-lg-end">
+        <h5 class="blog-title">${pdict.blogTitle}</h5>
+        <div class="image-with-badges-container position-relative">
+            <a href="${pdict.buttonCTALink}" target="_blank">
+                <picture>
+                    <source media="(min-width:1024px)" srcset="${pdict.bannerImageDesktop.src.desktop}" />
+                    <img class="image w-100" src="${pdict.bannerImageMobile.src.mobile}"
+                        alt="${pdict.bannerImageAltText}" />
+                </picture>
+            </a>
+            <div class="badges-wrapper d-flex flex-wrap position-absolute">
+                <isloop items="${pdict.bannerBadges.split(',')}" var="textItem">
+                    <p class="badge-labels">${textItem.trim()}</p>
+                </isloop>
+            </div>
+        </div>
+        <a href="${pdict.buttonCTALink}"
+            target="_blank"
+            class="btn ckc-button ckc-button-primary-red read-more-cta">${pdict.buttonCTAText}</a>
+    </div>
+</div>

@@ -1,0 +1,209 @@
+<p class="title-caption astral-caption">
+    | <span class="text">${Resource.msg('information.confidential', 'common', null)}</span>
+</p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title">${Resource.msg('get.to.know.you', 'common', null)}</p>
+        <div class="pickup-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+            <div class="line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+        </div>
+        <div class="pickup-subheading-text w-100">
+            <p class="pickup-details astral-subheading-text">${Resource.msg('first.last.name.question', 'common', null)}</p>
+        </div>
+        <form class="w-100 jewelry-formdata" id="jewelry-formdata" data-submiturl="${pdict.category == 'jewellery-stylish' ? URLUtils.url('JewelryStylish-SaveAppointmentData') : pdict.category == 'jewellery-valuation' ? URLUtils.url('JewelryService-SaveAppointmentData') : pdict.category == 'Live-Video-Appointment' ? URLUtils.url('LiveVideoAppointment-SaveAppointmentData') : pdict.category == 'jewellery-maintaince' ? URLUtils.url('JewelryMaintainceCard-SaveAppointmentData') : ''}">
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group required">
+                    <div class="firstname-input-field">
+                        <div class="custom-drop-down-section form-firstname-dropdown">
+                            <div class="custom-drop-down d-flex">
+                                    <span class="selected-value">${pdict.customerData.customerTitle}</span>
+                                    <svg class="down-arrow sort-down">
+                                        <use xlink:href="#dropdown-arrow-login"></use>
+                                    </svg>
+                            </div>
+
+                            <div class="custom-option-values">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.Salutation}" var="value" status="loopstatus">
+                                        <li class="custom-option-value ${loopstatus.first ? 'selected' : ''}"
+                                            data-code="${value.code}" data-title="${value.title}">
+                                            ${value.title}</li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                            <input type="hidden" name="title" id="catalogueTitle" value="${pdict.customerData.customerTitle}">
+                        </div>
+                        <input type="text" class="form-control firstname-input" id="firstName"
+                            placeholder="${Resource.msg('label.firstName.form', 'common', 'Enter First Name')}"
+                            data-missing-error="${Resource.msg('error.firstName.required', 'common', null)}" 
+                            value="${pdict.customerData.firstName}" readonly <isprint
+                            value="${pdict.vintagecarregisterForm.firstName.attributes}" encoding="off" />>
+                        <div class="invalid-feedback m-0"></div>
+                    </div>
+                </div>
+                <div class="form-group required">
+                    <input type="text" class="form-control" id="lastName"
+                        placeholder="${Resource.msg('label.lastName.form', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.lastName.required', 'common', null)}" 
+                        value="${pdict.customerData.lastName}" readonly <isprint
+                        value="${pdict.astralregisterForm.lastName.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group required">
+                    <input type="email" class="form-control" id="email"
+                        placeholder="${Resource.msg('label.Email.form', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.email.required', 'common', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.email.invalid', 'common', null)}"
+                        value="${pdict.customerData.email}" readonly <isprint
+                        value="${pdict.vintagecarregisterForm.email.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group required">
+                    <div class="phone-input-field">
+                        <div class="form-group country-code indian-number-code">
+                            <div class="mobile-border jewelry-border">
+                                <p class="country-code-text">${Resource.msg('label.country.INDNumber', 'common', null)}</p>
+                            </div>
+                        </div>
+                        <input type="tel" class="form-control phone-input" id="phone" maxlength="10" data-countrycode="+91"
+                            placeholder="${Resource.msg('label.phonenumber.form', 'common', null)}"
+                            data-missing-error="${Resource.msg('error.phone.required', 'common', null)}"
+                            value="${pdict.customerData.phone}" readonly <isprint
+                            value="${pdict.vintagecarregisterForm.phone.attributes}" encoding="off" />>
+                        <div class="invalid-feedback m-0"></div>
+                    </div>
+                </div>
+            </div>
+            <isif condition="${pdict.category == 'jewellery-valuation'}">
+                <div class="pickup-subheading-text w-100">
+                    <p class="pickup-details astral-subheading-text">${Resource.msg('help.with.more.details', 'common', null)}</p>
+                </div>
+                 <div class="customer-details-section customer-details d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group required">
+                    <label for="Piercingtype" class="form-label piercing-label">
+                        ${Resource.msg('label.purpose.of.valuation', 'common', null)}
+                    </label>
+                    <div class="custom-drop-down-section w-100 salutation-dropdown purpose-of-valuation-dropdown">
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value piercing-selected-value appointment-dropdown-placeholder">${Resource.msg('select.purpose.of.valuation', 'common', null)}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.Valuation}" var="value" status="loopstatus">
+                                    <li class="custom-option-value"
+                                        data-code="${value}">${value}</li>
+                                </isloop>
+                            </ul>
+                        </div>
+                        <input type="hidden" name="title" id="purposeOfValuation" value=""  data-missing-error="${Resource.msg('please.select.purpose.of.valuation', 'common', null)}"/>
+                    </div>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            </isif>
+            <isif condition="${pdict.category === 'Live-Video-Appointment'}">
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group required">
+                    <input type="text" class="form-control custom-input" id="languagepreference"
+                        placeholder="${Resource.msg('label.languagepreference.attribute', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.languagepreference.attribute.required', 'common', null)}" />
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group required">
+                    <input type="text" class="form-control" id="optionalattribute"
+                        placeholder="${Resource.msg('label.optional.attribute', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.optional.attribute.required', 'common', null)}" />
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="meeting-type-options d-flex align-items-center justify-content-between w-100" id="meetingType">
+                <div class="form-check ckc-radio">
+                    <input class="form-check-input" type="radio" name="meetingType" id="whatsapp" value="whatsapp" checked>
+                    <label class="form-check-label pickup-details astral-subheading-text d-flex align-items-center" for="whatsapp">
+                        <span class="custom-radio"></span>
+                         ${Resource.msg('label.meetingtype.whatsapp', 'common', null)}
+                    </label>
+                </div>
+
+                <div class="form-check ckc-radio">
+                    <input class="form-check-input" type="radio" name="meetingType" id="zoom" value="zoommeet">
+                    <label class="form-check-label pickup-details astral-subheading-text d-flex align-items-center" for="zoom">
+                        <span class="custom-radio"></span>
+                        ${Resource.msg('label.meetingtype.zoom', 'common', null)}
+                    </label>
+                </div>
+
+                <div class="form-check ckc-radio">
+                    <input class="form-check-input" type="radio" name="meetingType" id="googlemeet" value="googlemeet">
+                    <label class="form-check-label pickup-details astral-subheading-text d-flex align-items-center" for="googlemeet">
+                        <span class="custom-radio"></span>
+                         ${Resource.msg('label.meetingtype.googlemeet', 'common', null)}
+                    </label>
+                </div>
+            </div>
+            </isif>
+            <div class="confirmation-methods astralconfirmation-btn vintage-detailsoption w-100">
+                <p class="confirmation-title pickup-details">${Resource.msg('label-confirmation-receive', 'common', null)}</p>
+            <div class="confirmation-buttons w-100">
+                <input class="form-check-input d-none" type="checkbox" value="" id="emailoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option confirm-btn checked" for="emailoption">
+                    <div class="astral-email-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-email-selected" class="astral-email"></use>
+                            <use xlink:href="#astral-email" class="astral-email-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-email', 'common', null)} 
+                    </div>
+                </label>
+
+                <input class="form-check-input d-none" type="checkbox" value="" id="textoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option confirm-btn checkbox-checked" for="textoption" data-icon="textmessage" data-icon-checked="textmessagefilled">
+                    <div class="astral-message-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-message" class="astral-message"></use>
+                            <use xlink:href="#astral-message-selected" class="astral-message-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-text-message', 'common', null)}
+                    </div>
+                </label>
+ 
+                <input class="form-check-input d-none" type="checkbox" value="" id="whatsappoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option confirm-btn checkbox-checked" for="whatsappoption"  data-icon="textmessage" data-icon-checked="textmessagefilled">
+                    <div class="astral-whatsapp-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-whatsapp" class="astral-whatsapp"></use>
+                            <use xlink:href="#astral-whatsapp-selected" class="astral-whatsapp-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-whatsapp', 'common', null)}
+                    </div>
+                </label>
+            </div>
+            </div>
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <div class="pickup-section formbtn d-flex justify-content-between align-items-center w-100">
+                    <a class="go-back style-go-back" id="backto-showroomPage" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                    <button class="pickup-button ckc-button-primary-red ckc-button"
+                        id="SubmitDatabtn">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

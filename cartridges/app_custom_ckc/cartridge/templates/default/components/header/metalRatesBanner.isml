@@ -1,0 +1,19 @@
+<isset name="metalRates" value="${pdict.metalRateObj}" scope="page" />
+<div class="wrapper-title d-flex d-lg-none justify-content-between align-items-center">
+    ${Resource.msg('label.wrapper.title', 'common', null)}
+    <div class="metal-rates-close d-flex d-xl-none align-items-center">
+        <img src="${URLUtils.staticURL('/images/svgIcons/close-icon.svg')}" alt="">
+    </div>
+</div>
+<ul class="metal-rates-wrapper w-100 d-flex justify-content-start justify-content-xl-center align-items-center flex-wrap">
+    <isloop items="${metalRates}" var="rate" status="loopstatus">
+        <li class="metal-type d-flex flex-column flex-lg-row">
+            <span class="text">${rate.materialQuality}<span class="${rate.materialQuality ? "" : "d-none"}">&nbsp;</span><span class="subtext">${rate.materialName}</span></span>
+            <span class="text-colon d-none d-lg-block">${Resource.msg('label.colon', 'common', null)}&nbsp;</span>
+            <span class="material-rate text-capitalize">${pdict.currencySymbol} ${rate.rate}<span class="material-gm-text">${Resource.msg('label.per.gram', 'common', null)}</span></span>
+        </li>
+    </isloop>
+</ul>
+<div class="metal-rates-close d-none d-lg-flex align-items-center">
+    <img src="${URLUtils.staticURL('/images/svgIcons/close-icon.svg')}" alt="">
+</div>

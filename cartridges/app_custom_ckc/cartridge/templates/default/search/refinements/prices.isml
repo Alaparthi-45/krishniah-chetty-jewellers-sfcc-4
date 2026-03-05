@@ -1,0 +1,47 @@
+<isif condition="${refinement.values && refinement.values.length > 0}">
+    <isset name="priceFilterURL" value="${refinement.values[0].url}" scope="page" />
+<iselse/>
+    <isset name="priceFilterURL" value="${URLUtils.url('Search-ShowAjax')}" scope="page" />
+</isif>
+
+<div id="price-slider" class="price-slider w-100">
+    <div class="price-filter-container d-flex align-items-center justify-content-between" data-currency="${session.currency.currencyCode === 'INR' ? 'rupee' : 'dollar'}">    
+        <div class="price-min-container">
+                <div class="price-input-fields d-flex align-items-center">
+                    <span class="price-input-label">${session.currency.symbol}</span>
+                    <isif condition="${session.currency.currencyCode === 'INR'}">
+                        <input type="text" class="price-input price-input-min w-100" data-min-price="${pdict.productSearch.priceMin}"
+                            value="<isprint value="${pdict.productSearch.currentMinPrice}" formatter="#,##,###" encoding="on" />" />
+                    <iselse/>
+                        <input type="text" class="price-input price-input-min w-100" data-min-price="${pdict.productSearch.priceMin}"
+                            value="<isprint value="${pdict.productSearch.currentMinPrice}" formatter="#0.00" encoding="on" />" />
+                    </isif>
+                </div>
+        </div>
+        <span class="text-label">${Resource.msg('text.to', 'search', null)}</span>
+        <div class="price-max-container">
+                <div class="price-input-fields d-flex align-items-center">
+                    <span class="price-input-label">${session.currency.symbol}</span>
+                    <isif condition="${session.currency.currencyCode === 'INR'}">
+                        <input type="text" class="price-input price-input-max w-100" data-max-price="${pdict.productSearch.priceMax}"
+                            value="<isprint value="${pdict.productSearch.currentMaxPrice}" formatter="#,##,###" encoding="on" />" />
+                    <iselse/>
+                        <input type="text" class="price-input price-input-max w-100" data-max-price="${pdict.productSearch.priceMax}"
+                            value="<isprint value="${pdict.productSearch.currentMaxPrice}" formatter="#0.00" encoding="on" />" />
+                    </isif>
+                </div>
+        </div>
+    </div>
+    <button class="price-filter-btn d-none" data-href="${priceFilterURL}"></button>
+    <input type="text"
+        class="price-range-slider js-range-slider d-none"
+        name="price-range"
+        data-from="${pdict.productSearch.currentMinPrice}"
+        data-to="${pdict.productSearch.currentMaxPrice}"
+        data-min="${pdict.productSearch.priceMin}"
+        data-max="${pdict.productSearch.priceMax}"
+        data-url="${priceFilterURL}"
+        data-currency-symbol="${session.currency.symbol}"
+        data-locale="${session.custom.localeSelectedValue}"
+    />
+</div>

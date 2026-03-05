@@ -1,0 +1,296 @@
+.tab-content-wrapper {
+    .tab-pane {
+        .no-active-plans-message {
+            padding: rem(130) rem(56);
+            background: $ckc-white-1;
+
+            .no-plan-message {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(24);
+                line-height: rem(36);
+                letter-spacing: 0;
+                margin-bottom: rem(24);
+            }
+
+            .explore-plans-link {
+                font-size: rem(16);
+                height: rem(42);
+                width: rem(380);
+            }
+        }
+
+        .plan-overview-section {
+            background: $ckc-white-22;
+            padding: rem(16) 0;
+            gap: rem(8);
+            margin-bottom: rem(20);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(32) rem(56);
+                background: $ckc-white-1;
+                gap: rem(16);
+            }
+
+            .active-class-section,
+            .matured-plans-section,
+            .total-savings-section {
+                padding: rem(16);
+                border: 1px solid $ckc-grey-73;
+                border-radius: rem(4);
+                box-shadow: 0 1px 1.5px 0 $ckc-grey-44;
+                background: $ckc-white-1;
+                min-width: calc(50% - 4px);
+
+                @include media-breakpoint-up(lg) {
+                    min-width: unset;
+                    padding: rem(20);
+                    flex-grow: 1;
+                    background: $ckc-white-1;
+                }
+
+                .value {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(28);
+                    line-height: rem(32);
+                    letter-spacing: 0;
+                    margin-bottom: rem(12);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(36);
+                    }
+
+                    span {
+                        color: $ckc-black-5;
+                        font-size: rem(20);
+                    }
+                }
+
+                .title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(16);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+                }
+            }
+        }
+
+        .active-plans-section {
+            background: $ckc-white-1;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(32) rem(56);
+            }
+
+            .active-plan-heading {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(16);
+                line-height: rem(24);
+                letter-spacing: 0;
+                margin-bottom: rem(12);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(36);
+                    letter-spacing: 0;
+                    margin-bottom: rem(24);
+                }
+            }
+
+            .plan-container {
+                border-radius: rem(8);
+                overflow: hidden;
+                margin-bottom: rem(24);
+
+                .name-button-wrapper {
+                    display: inline-flex;
+                    align-items: center;
+                    background: $ckc-black-26;
+                    height: rem(40);
+                    padding: rem(10) rem(12);
+                    border-top-right-radius: rem(8);
+                    border-top-left-radius: rem(8);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(5) rem(8);
+                    }
+
+                    .plan-name {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(10);
+                        line-height: rem(13);
+                        letter-spacing: 0;
+                        margin-right: rem(8);
+                        color: $ckc-white-1;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(14);
+                            line-height: rem(21);
+                        }
+                    }
+
+                    .button-wrapper {
+                        height: rem(34);
+                        border-radius: rem(20);
+                        background: $ckc-lightgrey-2;
+                        padding: 0 2px;
+
+                        button {
+                            height: rem(30);
+                            width: rem(80);
+                            color: $ckc-white-1;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(12);
+                            line-height: rem(16);
+                            letter-spacing: 0;
+                            border-radius: rem(20);
+                            border: 0;
+                            background: $ckc-lightgrey-2;
+
+                            &.active {
+                                background: $ckc-black-1;
+                            }
+                        }
+                    }
+                }
+
+                .inner-wrapper {
+                    border: 1px solid $ckc-grey-4;
+                    border-radius: rem(8) rem(8) rem(4) rem(4);
+
+                    .plan-details-overview-section {
+                        .maturity-progress {
+                            width: 100%;
+                            margin: rem(6) 0;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(16);
+                            line-height: rem(24);
+                            letter-spacing: 0;
+                            border-bottom: 1px solid $ckc-grey-4;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(12);
+                                line-height: rem(18);
+                                margin: rem(16);
+                                width: rem(320);
+                            }
+
+                            .maturity {
+                                margin-bottom: rem(10);
+                                color: $ckc-black-10;
+                                padding: 0 rem(12);
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: 0;
+                                }
+
+                                .date {
+                                    gap: rem(8);
+                                }
+                            }
+
+                            .progress {
+                                height: rem(8);
+                                border-radius: 0;
+
+                                @include media-breakpoint-up(lg) {
+                                    height: rem(12);
+                                    border-radius: rem(24);
+                                }
+
+                                .progress-bar {
+                                    background: $ckc-green-1;
+                                    height: 100%;
+
+                                    @include media-breakpoint-up(lg) {
+                                        border-radius: 6px;
+                                    }
+                                }
+                            }
+                        }
+
+                        .plan-details {
+                            background: $ckc-grey-84;
+                            border-top: 1px solid $ckc-grey-4;
+                            border-bottom: 1px solid $ckc-grey-4;
+                            overflow-x: auto;
+
+                            .detail {
+                                min-width: rem(130);
+                                padding: rem(8) 0 rem(8) rem(20);
+
+                                .title,
+                                .value {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-normal-font;
+                                    font-size: rem(14);
+                                    line-height: rem(21);
+                                    letter-spacing: 0;
+                                    color: $ckc-black-56;
+                                    margin-bottom: rem(2);
+
+                                    @include media-breakpoint-up(lg) {
+                                        margin-bottom: rem(8);
+                                    }
+
+                                    &.green {
+                                        color: $ckc-green-6;
+                                    }
+                                }
+
+                                .value {
+                                    font-weight: $ckc-semibold-font;
+                                }
+                            }
+                        }
+
+                        .make-payment-section {
+                            padding: rem(12);
+                            flex-flow: column;
+
+                            @include media-breakpoint-up(lg) {
+                                margin: 0 rem(20);
+                                flex-flow: row;
+                                padding: rem(16) 0;
+                            }
+
+                            .stay-on-track {
+                                width: 100%;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(12);
+                                line-height: rem(15);
+                                letter-spacing: 0;
+                                margin-bottom: rem(12);
+
+                                @include media-breakpoint-up(lg) {
+                                    width: rem(380);
+                                    margin-bottom: 0;
+                                    font-size: rem(16);
+                                    line-height: rem(19);
+                                }
+                            }
+
+                            .make-payment-button,
+                            .view-details-button {
+                                height: rem(40);
+                                width: 100%;
+                                letter-spacing: 1.8px;
+
+                                @include media-breakpoint-up(lg) {
+                                    width: rem(204);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

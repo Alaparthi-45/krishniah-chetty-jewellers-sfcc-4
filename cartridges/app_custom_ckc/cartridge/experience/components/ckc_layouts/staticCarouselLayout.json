@@ -1,0 +1,17 @@
+{
+    "name": "Static Carousel Layout",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [
+        {
+        "id": "heading",
+        "attribute_definitions": []
+        }
+    ],
+    "region_definitions": [
+        {
+        "id":"slides",
+        "name":"Slides",
+        "component_type_exclusions": []
+        }
+    ]
+}

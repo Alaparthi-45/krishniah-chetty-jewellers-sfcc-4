@@ -1,0 +1,266 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<isset name="loyaltyData" value="${pdict.loyaltyClubData}" scope="page" />
+
+<div class="loyalty-points-club-wrapper container flex-column align-items-start justify-content-center w-100 ${pdict.erpCustomerId ? 'd-flex' : 'd-none'}">
+    <div class="loyalty-points-club-section1 d-flex w-100  flex-column align-items-start justify-content-center}">
+        <div class="loyalty-points-club-content d-flex flex-column align-items-start p-0 gap-1">
+            <span class="loyalty-points-club-heading">${Resource.msg('account.loyaltypoints.heading', 'account', null)}</span>
+            <span class="loyalty-points-club-heading-content">${Resource.msg('account.loyaltypoints.heading.content', 'account', null)}</span>
+        </div>
+        <div class="loyalty-points-club-tiles d-flex flex-column flex-lg-row align-items-start w-100 p-0">
+            <iscomment>Tier Card (Black)</iscomment>
+            <div class="loyalty-tier-card d-flex flex-column justify-content-between align-items-start w-100">
+                <iscomment>Tier Info</iscomment>
+                <div class="tier-info-section d-flex flex-column align-items-start p-0 w-100">
+                    <div class="tier-header d-flex flex-row align-items-start p-0 w-100">
+                        <div class="tier-details d-flex flex-column align-items-start p-0 flex-grow-1">
+                            <div
+                                class="tier-name-wrapper d-flex flex-column justify-content-center align-items-start p-0">
+                                <span class="tier-name text-uppercase">${loyaltyData.currentTier}</span>
+                            </div>
+                            <span class="tier-since ${loyaltyData.tierSince ? '' : 'd-none'}">
+                                ${Resource.msg('account.loyaltypoints.tier.since.label', 'account', null)}
+                                ${loyaltyData.tierSince}
+                            </span>
+                        </div>
+                        <div class="tier-icon-wrapper d-flex align-self-stretch">
+                            <img src="${URLUtils.staticURL('/images/svgIcons/ckc-acc-icon-white.svg')}" alt="CKC Icon"
+                                class="tier-icon" />
+                        </div>
+                    </div>
+                </div>
+
+                <iscomment>Upgrade Progress</iscomment>
+                <div class="upgrade-section d-flex flex-column align-items-start w-100 p-0">
+                    <div class="upgrade-text-wrapper d-flex flex-row align-items-center p-0">
+                        <span
+                            class="upgrade-text ${loyaltyData.nextTier && loyaltyData.nextTier === 'N/A' ? 'd-none' : ''}">${StringUtils.format(Resource.msg('account.loyaltypoints.upgrade.text', 'account', null), '₹' + loyaltyData
+                                                 .amountPurchased, loyaltyData.nextTier)}</span>
+                    </div>
+                    <div class="progress-bar-wrapper w-100">
+                        <div class="progress-bar-bg w-100"></div>
+                        <div class="progress-bar-fill" data-progress="${loyaltyData.tierUpgradeProgress}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <iscomment>Points Cards Row</iscomment>
+            <div class="points-cards-row d-flex flex-row align-items-center w-100 p-0">
+                <iscomment>Available Points Card</iscomment>
+                <div
+                    class="points-card available-points-card d-flex flex-column justify-content-center align-items-center">
+                    <div
+                        class="available-card-content d-flex flex-column justify-content-center align-items-center p-0">
+                        <div
+                            class="available-value-wrapper d-flex flex-column justify-content-center align-items-center">
+                            <div class="available-value">
+                               ${loyaltyData.ckcjTotalPoints ? loyaltyData.ckcjTotalPoints : '0'}
+                            </div>
+                            <span class="available-card-label fs-10 ${loyaltyData.ckcjNearestExpiry.points !== 'N/A' ? '' : 'd-none'}">${loyaltyData.ckcjNearestExpiry.points <= loyaltyData.ckcjTotalPoints ? loyaltyData.ckcjNearestExpiry.points : loyaltyData.ckcjTotalPoints} ${Resource.msg('account.loyaltypoints.expiry.label', 'account', null)} ${loyaltyData.ckcjNearestExpiry.expiryDate}</span>
+                            <div class="available-card-label fs-10">
+                                ${Resource.msg('label.loyalty.starclub.points', 'account', null)}
+                            </div>
+                        </div>
+                        <div
+                            class="available-value-wrapper d-flex flex-column justify-content-center align-items-center">
+                            <div class="available-value">
+                                ${loyaltyData.ckcsTotalPoints ? loyaltyData.ckcsTotalPoints : '0'}
+                            </div>
+                            <span class="available-card-label fs-10 ${loyaltyData.ckcsNearestExpiry.points !== 'N/A' ? '' : 'd-none'}">${loyaltyData.ckcsNearestExpiry.points <= loyaltyData.ckcsTotalPoints ? loyaltyData.ckcsNearestExpiry.points : loyaltyData.ckcsTotalPoints} ${Resource.msg('account.loyaltypoints.expiry.label', 'account', null)} ${loyaltyData.ckcsNearestExpiry.expiryDate}</span>
+                            <div class="available-card-label fs-10">
+                                ${Resource.msg('label.loyalty.listof.starclub.points', 'account', null)}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="available-card-label d-none">
+                        ${Resource.msg('account.loyaltypoints.available.label', 'account', null)}
+                    </div>
+                </div>
+
+                <iscomment>Redeemable Amount Card</iscomment>
+                <isif condition="${pdict.currentBasket && pdict.currentBasket.productLineItems && pdict.currentBasket.productLineItems.length > 0 && loyaltyData.redeemableAmountValue}">
+                <div class="points-card redeemable-card d-flex flex-column align-items-start">
+                    <div
+                        class="redeemable-card-content d-flex flex-column justify-content-center align-items-center w-100 p-0">
+                        <div
+                            class="redeemable-value-wrapper d-flex flex-column justify-content-center align-items-start">
+                            <span class="redeemable-value">${loyaltyData.redeemableAmount}</span>
+                            <span class="redeemable-description d-flex flex-column align-items-start text-capitalize">
+                                ${Resource.msg('account.loyaltypoints.redeemable.description.line1', 'account', null)}
+                                <span>${Resource.msg('account.loyaltypoints.redeemable.description.line2', 'account', null)} <strong>${Resource.msg('account.loyaltypoints.myday.label', 'account', null)}</strong></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="redeemable-showroom-link d-flex flex-row align-items-center w-100" data-toggle="modal"
+                        data-target="#showroom-overlay">
+                        <span class="redeemable-showroom-text">${Resource.msg('account.loyaltypoints.showroom.text', 'account', null)}</span>
+                        <div class="redeemable-location-icon d-flex align-items-center justify-content-center">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <use href="#account-geolocation-icon" />
+                            </svg>
+                        </div>
+                    </div>
+                    <a href="${URLUtils.url('Cart-Show')}"
+                        class="redeemable-card-action d-flex flex-row align-items-center justify-content-between p-0 w-100">
+                        <div class="redeemable-action-text-wrapper d-flex flex-row align-items-center">
+                            <span
+                                class="redeemable-action-text">${Resource.msg('account.loyaltypoints.redeemable.action', 'account', null)}</span>
+                            <div class="redeemable-cart-icon d-flex align-items-center justify-content-center">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <use href="#account-basket-icon" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="redeemable-arrow-wrapper d-flex align-items-center justify-content-center">
+                            <svg width="8" height="15" viewBox="0 0 8 15" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <use href="#arrow-icon-right" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+    <div class="loyalty-points-club-section2 w-100 ${loyaltyData.currentTier !== 'N/A' ? '' : 'd-none'}">
+        <isset name="currentTier"
+            value="${loyaltyData && loyaltyData.currentTier ? loyaltyData.currentTier.toLowerCase() : 'classic'}"
+            scope="page" />
+        <div
+            class="benefits-header-wrapper d-flex justify-content-between justify-content-lg-start align-items-center scroll-bar p-0">
+            <span class="tier-name classic ${currentTier === 'classic' ? 'active' : 'd-none'}" data-toggle="tab"
+                data-target="#classic-benefits" role="tab">
+                <isif condition="${currentTier === 'classic'}">
+                    ${StringUtils.format(Resource.msg('account.loyaltypoints.benefits.heading.withtier', 'account', null), Resource.msg(
+                    'account.loyaltypoints.tier.classic', 'account', null))}
+                <iselse/>
+                    ${Resource.msg('account.loyaltypoints.tier.classic', 'account', null)}
+                </isif>
+            </span>
+            <span class="tier-name silver ${currentTier === 'silver' ? 'active': '' } ${currentTier === 'silver' || currentTier === 'classic' ? '' : 'd-none'}" data-toggle="tab"
+                data-target="#silver-benefits" role="tab">
+                <isif condition="${currentTier === 'silver'}">
+                    ${StringUtils.format(Resource.msg('account.loyaltypoints.benefits.heading.withtier', 'account', null), Resource.msg(
+                    'account.loyaltypoints.tier.silver', 'account', null))}
+                <iselse/>
+                    ${Resource.msg('account.loyaltypoints.tier.silver', 'account', null)}
+                </isif>
+            </span>
+            <span class="tier-name gold ${currentTier === 'gold' ? 'active': '' } ${currentTier === 'gold' || currentTier === 'silver' || currentTier === 'classic' ? '' : 'd-none'}" data-toggle="tab"
+                data-target="#gold-benefits" role="tab">
+                <isif condition="${currentTier === 'gold'}">
+                    ${StringUtils.format(Resource.msg('account.loyaltypoints.benefits.heading.withtier', 'account', null), Resource.msg(
+                    'account.loyaltypoints.tier.gold', 'account', null))}
+                <iselse/>
+                    ${Resource.msg('account.loyaltypoints.tier.gold', 'account', null)}
+                </isif>
+            </span>
+            <span class="tier-name diamond ${currentTier === 'diamond' ? 'active' : ''}" data-toggle="tab"
+                data-target="#diamond-benefits" role="tab">
+                <isif condition="${currentTier === 'diamond'}">
+                    ${StringUtils.format(Resource.msg('account.loyaltypoints.benefits.heading.withtier', 'account', null), Resource.msg(
+                    'account.loyaltypoints.tier.diamond', 'account', null))}
+                <iselse/>
+                    ${Resource.msg('account.loyaltypoints.tier.diamond', 'account', null)}
+                </isif>
+            </span>
+        </div>
+        <div class="tab-content benefits-content d-flex flex-column">
+            <div class="tab-pane fade ${currentTier === 'classic' ? 'show active' : ''}" id="classic-benefits"
+                role="tabpanel" aria-labelledby="classic-tab">
+                <iscontentasset aid="loyaltyclub-mybenifits-classic" />
+            </div>
+            <div class="tab-pane fade ${currentTier === 'silver' ? 'show active' : ''}" id="silver-benefits"
+                role="tabpanel" aria-labelledby="silver-tab">
+                <iscontentasset aid="loyaltyclub-mybenifits-silver" />
+            </div>
+            <div class="tab-pane fade ${currentTier === 'gold' ? 'show active' : ''}" id="gold-benefits" role="tabpanel"
+                aria-labelledby="gold-tab">
+                <iscontentasset aid="loyaltyclub-mybenifits-gold" />
+            </div>
+            <div class="tab-pane fade ${currentTier === 'diamond' ? 'show active last-tab' : ''}" id="diamond-benefits"
+                role="tabpanel" aria-labelledby="diamond-tab">
+                <iscontentasset aid="loyaltyclub-mybenifits-diamond" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscomment>Showroom Modal</iscomment>
+<isif condition="${loyaltyData.discountPercentage !== 'N/A' && loyaltyData.eligibleStores && loyaltyData.eligibleStores.length > 0}">
+<div class="modal fade" id="showroom-overlay" tabindex="-1" role="dialog" aria-labelledby="showroomModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column align-items-start">
+                <div class="modal-header-content d-flex flex-row justify-content-between align-items-center w-100">
+                    <span class="modal-title"
+                        id="showroomModalLabel">${Resource.msg('account.loyaltypoints.showroom.modal.title', 'account', null)}</span>
+                    <button type="button" class="close" data-dismiss="modal"
+                        aria-label="${Resource.msg('button.close', 'account', null)}">
+                        <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <use href="#modal-close-white-icon" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body d-flex flex-column">
+                <div class="modal-info-block d-flex flex-column align-items-start">
+                    <span class="modal-info-heading">${Resource.msg('account.loyaltypoints.modal.info.heading', 'account', null)}</span>
+                    <span class="modal-info-description">${Resource.msg('account.loyaltypoints.modal.info.description', 'account', null)}</span>
+                </div>
+                <div class="modal-eligibility-block d-flex flex-column align-items-start">
+                    <span class="eligibility-title">${Resource.msg('account.loyaltypoints.modal.eligibility.title', 'account', null)}</span>
+                    <div
+                        class="eligibility-badge d-flex flex-row justify-content-center align-items-center ${loyaltyData.eligible ? 'eligible' : 'not-eligible'}">
+                        <span class="eligibility-status">${loyaltyData.eligible ? 'Eligible' : 'Not Eligible yet'}</span>
+                    </div>
+                    <div class="eligibility-last-used d-flex flex-row align-items-center">
+                        <span
+                            class="last-used-text">${Resource.msg('account.loyaltypoints.modal.eligibility.lastused.label', 'account', null)} ${loyaltyData.lastUsedStoreName},
+                            ${Resource.msg('account.loyaltypoints.modal.eligibility.lastused.on', 'account', null)}
+                            ${loyaltyData.lastUsedDate}</span>
+                    </div>
+                    <span
+                        class="next-date-label">${Resource.msg('account.loyaltypoints.modal.eligibility.nextdate.label', 'account', null)}</span>
+                    <span class="next-date-value">${loyaltyData.nextEligibleDate}</span>
+                </div>
+                <iscomment>Showrooms List Block</iscomment>
+               <div class="modal-showrooms-block d-flex flex-column">
+                    <div class="showrooms-container d-flex flex-column align-items-center">
+                        <isloop items="${pdict.loyaltyClubData.eligibleStores}" var="showroom" status="loopStatus">
+                            <div class="showroom-tile d-flex flex-row align-items-center w-100">
+                                <div class="showroom-image d-flex flex-column justify-content-center align-items-center">
+                                    <isif condition="${showroom.image && showroom.image.url}">
+                                        <img src="${showroom.image.url}" alt="${showroom.name}" />
+                                    <iselse/>
+                                        <img src="${URLUtils.staticURL('/images/showroom-placeholder.jpg')}"
+                                            alt="${showroom.name}" />
+                                    </isif>
+                                </div>
+                                <div class="showroom-details d-flex flex-column justify-content-center align-items-start">
+                                    <div class="showroom-info d-flex flex-column align-items-start">
+                                        <span class="showroom-offer">${StringUtils.format(Resource.msg('account.loyaltypoints.showroom.offer', 'account', null), loyaltyData.discountPercentage)}</span>
+                                        <span class="showroom-name">${showroom.name}</span>
+                                        <span class="showroom-address">${showroom.address1}</span>
+                                        <span class="showroom-phone">${showroom.phone}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</isif>
+
+<div class="customer-loyal-points-none ${pdict.erpCustomerId ? 'd-none' : ''}">
+    <iscontentasset aid="loyalty-points-club-no-data" />
+</div>

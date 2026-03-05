@@ -1,0 +1,45 @@
+<isif condition="${pdict.name === null}">
+    <a href=""
+        class="guest-nav user text-decoration-none d-flex flex-column align-items-center loginModalTrigger"
+        role="button"
+        data-toggle="modal"
+        data-target="#ckc-login-modal"
+        title="${Resource.msg('label.header.login', 'common', null)}">
+            <svg width="32" height="32">
+                <use xlink:href="#guest-profile-white" class="d-none d-lg-block"></use>
+                <use xlink:href="#guest-profile-black" class="d-lg-none"></use>
+            </svg>
+            <p class="user-message right-nav-items-names mb-0">
+                ${Resource.msg('label.header.login', 'common', null)}
+            </p>
+        </a>
+<iselse/>
+    <a href="${URLUtils.https('Account-Show', 'page', 'dashboard')}" class="user text-decoration-none d-flex flex-column" id="myaccount">
+        
+            <img class="account-profile-image ${pdict.currentCustomer.custom.profileImage ? '' : 'd-none'}" src="${pdict.currentCustomer.custom.profileImage}" alt=""/>
+        
+            <isif condition="${!pdict.currentCustomer.custom.profileImage}">
+                <isif condition="${pdict.currentCustomer.gender.value == 1}">
+                    <img class="non-user-img" src="${URLUtils.staticURL('/images/svgIcons/male-profile.svg')}" alt=""/>
+                <iselseif condition="${pdict.currentCustomer.gender.value == 2}"/>
+                    <img class="non-user-img" src="${URLUtils.staticURL('/images/svgIcons/female-profile.svg')}" alt=""/>
+                <iselse/>
+                    <svg class="non-user-img" width="32" height="32">
+                        <use xlink:href="#guest-profile-white" class="d-none d-lg-block"></use>
+                        <use xlink:href="#guest-profile-black" class="d-lg-none"></use>
+                    </svg>
+                </isif>
+            </isif>
+        
+        <p class="user-message right-nav-items-names mb-0">${Resource.msgf('label.hi', 'login', null, pdict.customer.firstName.substring(0,1), pdict.customer.lastName.substring(0,1))}</p>
+    </a>
+    <input type="hidden" class="isLoggedInUser" value="true" />
+</isif>
+
+<input type="hidden" id="ckcBrandKey" value="${dw.system.Site.current.preferences.custom.tryOnBrandKey}">
+<input type="hidden" id="ckcMirrArCDNLink" value="${dw.system.Site.current.preferences.custom.tryOnMirrArCDNLink}">
+<input type="hidden" class="customerFirstname" name="customerFirstname" value="${pdict.customer.firstName}">
+<input type="hidden" class="customerLastName" name="customerLastNmae" value="${pdict.customer.lastName}">
+<input type="hidden" class="customerPhone" name="customerPhone" value="${pdict.customer.customerPhone}">
+<input type="hidden" id="isAuthenticated" class="isAuthenticated" value="${customer.authenticated}">
+<input type="hidden" class="customerEmail" name="customerEmail" value="${pdict.customer.customerEmail}">

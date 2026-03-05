@@ -1,0 +1,115 @@
+<!-- Mobile Button to trigger modal -->
+<button id="check-availability-btn" class="btn d-flex align-items-center d-lg-none checkavailability">
+   ${Resource.msg('label.product.availability', 'common', null)}
+    <svg class="icon-arrow-right" width="16" height="16">
+        <use xlink:href="#caret-right"></use>
+    </svg>
+</button>
+
+<!-- Delivery Check Section (Desktop) -->
+<div id="availability-modal" class="modal delivery-check">
+    <div class="modal-dialog delivery-check-section w-100">
+
+        <div class="modal-content">
+
+            <div class="modal-header align-items-center d-lg-none">
+                
+                <p class="head-title mb-0">${Resource.msg('label.product.availability', 'common', null)}</p>
+
+                <svg class="close-btn" width="14" height="16" type="button" data-dismiss="modal">
+                    <use xlink:href="#modal-close-icon"></use>
+                </svg>
+            </div>
+
+            <div class="modal-body">
+                <p class="pin-code-text d-lg-none">${Resource.msg('label.input.helper', 'common', null)}</p>
+                <form class="delivery-check-form delivery-check d-flex flex-wrap align-items-start" 
+                    id="deliveryCheckForm" 
+                    action="${URLUtils.url('Serviceability-Check')}" 
+                    method="GET">
+                    
+                    <input type="hidden" class="productId" name="productId" value="${pdict.locationObj.productId}" />
+
+                    <!-- Country Selector -->
+                    <div class="delivery-check-drop-down custom-drop-down-section">
+                        <select id="deliveryCountrySelector" class="country-dropdown d-none" name="deliveryCheckISOCode">
+                            <isloop items="${pdict.countryObj}" var="country" status="loopStatus">
+                                <option
+                                    value="${country.countryIsoCode}"
+                                    data-id="${country.countryValue}"
+                                    data-check-field="${country.CheckFieldName}"
+                                    data-min-length="${country.minLength}"
+                                    data-max-length="${country.maxLength}"
+                                    data-regex="${country.regex}"
+                                    data-type="${country.type}"
+                                    data-pincode-display-name="${country.pincodeDisplayName}"
+                                    <isif condition="${pdict.locationObj.deliveryCheckISOCode == country.countryIsoCode}">
+                                        selected
+                                    </isif>>
+                                    <isprint value="${country.countryIsoCode}" />
+                                </option>
+                            </isloop>
+                        </select>
+
+                        <!-- Custom dropdown -->
+                        <div class="custom-drop-down">
+                            <span class="selected-value">
+                                <isif condition="${!empty(pdict.locationObj.deliveryCheckISOCode)}">
+                                    ${pdict.locationObj.deliveryCheckISOCode}
+                                <iselse>
+                                    ${pdict.countryObj[0].countryIsoCode}
+                                </isif>
+                            </span>
+
+                            <svg class="sort-down down-arrow" width="14" height="9">
+                                <use xlink:href="#down-arrow"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.countryObj}" var="country" status="loopStatus">
+                                    <li class="custom-option-value delivery-check-country ${(pdict.locationObj.deliveryCheckISOCode == null && loopStatus.index == 0) || (pdict.locationObj.deliveryCheckISOCode == country.countryIsoCode) ? 'selected' : ''}"
+                                        data-id="${country.countryIsoCode}"
+                                        data-check-field="${country.CheckFieldName}"
+                                        data-min-length="${country.minLength}"
+                                        data-max-length="${country.maxLength}"
+                                        data-regex="${country.regex}"
+                                        data-type="${country.type}"
+                                        data-pincode-display-name="${country.pincodeDisplayName}">
+                                        <isprint value="${country.countryIsoCode}" />
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <!-- Pin Code Input -->
+                    <input type="text" 
+                        class="delivery-check-input rounded-0"
+                        minlength="6" maxlength="6" 
+                        data-type="number" data-checkfield="pincode" 
+                        id="postalCode"
+                        data-invalid-message-domestic="${Resource.msg('error.invalid.pincode.domestic', 'common', null)}"
+                        placeholder="${Resource.msg('label.pincode.zipcode', 'common', null)}" 
+                        name="pincode"
+                        value="${pdict.locationObj.pincode ? pdict.locationObj.pincode : ''}"
+                        required />
+
+                    <div class="delivery-status form-group mb-0"></div>
+
+                    <!-- Check Button -->
+                    <div class="btn-wrapper">
+                        <button type="submit" class="delivery-check-cta btn ckc-button ckc-button-primary-red d-lg-none">
+                            ${Resource.msg('label.check.button', 'common', null)}
+                        </button>
+                        <button type="submit" class="delivery-check-cta ckc-button-secondary btn ckc-button d-none d-lg-block">
+                            ${Resource.msg('label.check.button', 'common', null)}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>

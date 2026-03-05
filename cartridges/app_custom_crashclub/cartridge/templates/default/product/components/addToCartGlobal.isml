@@ -1,0 +1,9 @@
+<input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}" />
+<button class="add-to-cart-global crash-button-secondary btn cart crash-button text-uppercase
+  ${!product.price.sales.decimalPrice ? 'no-cursor': ''} ${existsInCart ? 'd-none' : ''}" data-pid="${product.id}">
+    <isif condition="${product.productType === 'set' || product.productType === 'bundle'}">
+        ${Resource.msg('button.addalltocart', 'common', null)}
+    <iselse/>
+        ${Resource.msg('button.addtocart', 'common', null)}
+    </isif>
+</button>

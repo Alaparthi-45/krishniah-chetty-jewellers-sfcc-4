@@ -1,0 +1,26 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/verticalTabStructureLayout.css');
+</isscript>
+
+<div class="vertical-tab-structure-wrapper">
+    <div class="container vertical-tab-structure-section d-flex flex-column flex-lg-row align-items-center justify-content-between">
+        <ul class="nav nav-tabs flex-lg-column flex-nowrap vertical-tab-headings justify-content-start scroll-bar" role="tablist">
+            <isloop items="${pdict.headings}" var="heading" status="loopstatus">
+                <isif condition="${pdict.renderSize >= loopstatus.count}">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link headings ${loopstatus.count == 1 ? 'active' : ''}"
+                           data-toggle="tab"
+                           data-target="${'#' + pdict.headingAnchor + loopstatus.count}"
+                           role="tab"
+                           aria-selected="${loopstatus.count == 1 ? 'true' : 'false'}">
+                           ${heading}
+                        </button>
+                    </li>
+                </isif>
+            </isloop>
+        </ul>
+
+        <isprint value="${pdict.regions.tabs.render()}" encoding="off" />
+    </div>
+</div>

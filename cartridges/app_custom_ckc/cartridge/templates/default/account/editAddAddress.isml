@@ -1,0 +1,221 @@
+<div
+    class="modal-dialog ckc-co-modal-dialog modal-dialog-centered modal-dialog-mobile-end align-items-end align-items-lg-center justify-content-center">
+    <div class="modal-content content-container">
+
+        <iscomment> Modal header </iscomment>
+        <div class="modal-header header-container d-flex justify-content-between align-items-center">
+            <p class="modal-title"> ${pdict.isEditMode ? Resource.msg('label.checkout.edit.address', 'checkout', null) : Resource.msg(
+                                    'label.checkout.add.address', 'checkout', null)}</p>
+            <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                aria-label="Close">
+                <svg width="14" height="16" class="d-block d-lg-none">
+                    <use xlink:href="#address-modal-close-icon-mob"></use>
+                </svg>
+                <svg width="24" height="24" class="d-none d-lg-block">
+                    <use xlink:href="#address-modal-close-icon-desk"></use>
+                </svg>
+            </button>
+        </div>
+        <iscomment> Modal body </iscomment>
+        <div class="modal-body">
+            <isset name="addressForm" value="${pdict.addressForm}" scope="page" />
+            <isset name="addressFields" value="${pdict.addressFields}" scope="page" />
+
+            <iscomment> Shipping address form </iscomment>
+            <form data-action-url="${pdict.isEditMode ? URLUtils.url('Address-SaveAddress', 'addressId', pdict.addressId) : URLUtils.url('Address-SaveAddress')}" method="post" id="addressForm" class="address-form-container">
+                <div class="content-wrapper scroll-bar">
+                    <iscomment> First and Last Name fields </iscomment>
+                    <div class="input-wrapper flex-wrap align-items-center">
+
+                        <iscomment> Customer Title and First Name field </iscomment>
+                        <div class="name-title-wrapper d-flex form-group required flex-wrap">
+                            <div class="firstname-wrapper d-flex">
+                                <div class="title-section">
+                                    <input type="hidden" class="title-code"
+                                        value="${addressFields ? addressFields.customerTitle.value : pdict.customerTitlesList[0].code}"
+                                        <isprint value="${addressForm.customerTitle.attributes}" encoding="off" />
+                                    />
+                                    <div class="custom-drop-down-section">
+                                        <div class="custom-drop-down d-flex">
+                                            <span class="selected-value">${(addressFields && addressFields.customerTitle.displayValue != '') ? addressFields.customerTitle.displayValue: pdict
+                                                                         .customerTitlesList[0].title}</span>
+                                            <svg class="down-arrow sort-down">
+                                                <use xlink:href="#dropdown-arrow-login"></use>
+                                            </svg>
+                                        </div>
+                                        <div class="custom-option-values">
+                                            <ul class="custom-options scroll-bar">
+                                                <isloop items="${pdict.customerTitlesList}" var="customerTitle"
+                                                    status="loopstatus">
+                                                    <li class="custom-option-value title-code-option ${addressFields ? (addressFields.customerTitle.value == customerTitle.code ? 'selected' : '') : (loopstatus.count == 1 ?
+                                                                                                     'selected' : '')}"
+                                                        data-code="${customerTitle.code}"
+                                                        data-title="${customerTitle.title}">${customerTitle.title}
+                                                    </li>
+                                                </isloop>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control form-firstname-field" id="firstName"
+                                    value="${addressFields ? addressFields.firstName : ''}"
+                                    placeholder="${Resource.msg('field.address.first.name', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.first.name', 'address', null)}"
+                                    <isprint value="${addressForm.firstName.attributes}" encoding="off" /> />
+                            </div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <iscomment> Last Name field </iscomment>
+                        <div class="form-group required">
+                            <input type="text" class="form-control" id="lastName"
+                                value="${addressFields ? addressFields.lastName : ''}"
+                                placeholder="${Resource.msg('field.address.last.name', 'address', null)}"
+                                data-missing-error="${Resource.msg('error.missing.last.name', 'address', null)}"
+                                <isprint value="${addressForm.lastName.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <iscomment> Phone Number field </iscomment>
+                        <div class="form-group ckc-phone-group required">
+                            <div class="phone-input-wrapper d-flex">
+                                <div class="country-select-wrapper">
+                                    <input type="text" class="mobile-dialing-code" readonly
+                                        value="${addressFields ? addressFields.mobileDialingCode : '+91'}"
+                                        <isprint value="${addressForm.mobileDialingCode.attributes}" encoding="off" />
+                                    />
+                                </div>
+                                <input type="tel" class="form-control phone-input" id="phone"
+                                    value="${addressFields ? addressFields.phone : ''}"
+                                    placeholder="${Resource.msg('field.address.enter.mobile.number', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.mobile.number', 'address', null)}"
+                                    data-pattern-mismatch="${Resource.msg('error.invalid.mobile.number', 'address', null)}"
+                                    data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                                    data-format-error="${Resource.msg('error.invalid.mobile.number.format', 'address', null)}"
+                                    aria-describedby="form-phone-error"
+                                    data-countrycode="${addressFields ? addressFields.mobileDialingCode : '+91'}"
+                                    <isprint value="${addressForm.phone.attributes}" encoding="off" />
+                                />
+                            </div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <iscomment> Email Address field </iscomment>
+                        <div class="form-group required">
+                            <input type="email" class="form-control" id="emailAddress"
+                                value="${addressFields ? addressFields.email : ''}"
+                                placeholder="${Resource.msg('field.address.email.address', 'address', null)}"
+                                data-missing-error="${Resource.msg('error.missing.email.address', 'address', null)}"
+                                data-pattern-mismatch="${Resource.msg('error.invalid.email.address', 'address', null)}"
+                                <isprint value="${addressForm.email.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <iscomment> Address Line 1 and 2 fields </iscomment>
+                        <div class="form-group required">
+                            <input type="text" class="form-control address-section" id="addressLine1"
+                                value="${addressFields ? addressFields.address1 : ''}"
+                                placeholder="${Resource.msg('field.address.line.one', 'address', null)}"
+                                data-missing-error="${Resource.msg('error.missing.address.line1', 'address', null)}"
+                                <isprint value="${addressForm.address1.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control address-section" id="addressLine2"
+                                value="${addressFields && addressFields.address2 ? addressFields.address2 : ''}"
+                                placeholder="${Resource.msg('field.address.line.two', 'address', null)}" <isprint
+                                value="${addressForm.address2.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+
+                        <iscomment> Postal Code, City and State fields </iscomment>
+                        <div class="form-group ${pdict.hidePostal ? 'd-none' : 'required'}">
+                            <input type="text" class="form-control pincode-section" id="postalCode"
+                                value="${addressFields ? addressFields.postalCode : ''}" data-group="reg"
+                                data-prefix="shipping"
+                                placeholder="${Resource.msg('field.address.pincode', 'address', null)}"
+                                data-invalid-error="${Resource.msg('error.invalid.pincode', 'address', null)}"
+                                data-missing-error="${Resource.msg('error.missing.pincode', 'address', null)}" <isprint
+                                value="${addressForm.postalCode.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group required">
+                            <input type="text" class="form-control city-section" id="city"
+                                value="${addressFields ? addressFields.city : ''}"
+                                placeholder="${Resource.msg('field.address.city', 'address', null)}"
+                                data-missing-error="${Resource.msg('error.missing.city', 'address', null)}" <isprint
+                                value="${addressForm.city.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group ${pdict.hideState ? 'd-none' : 'required'}">
+                            <input type="text" class="form-control state-section" id="state"
+                                value="${addressFields ? addressFields.stateCode : ''}"
+                                placeholder="${Resource.msg('field.address.state', 'address', null)}"
+                                data-missing-error="${Resource.msg('error.missing.state', 'address', null)}" <isprint
+                                value="${addressForm.stateCode.attributes}" encoding="off" /> />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group required">
+                            <input id="country" class="custom-select d-none country-code" type="hidden"
+                                data-missing-error="${Resource.msg('error.missing.country', 'address', null)}"
+                                data-countryname="${addressFields ? addressFields.countryCode.displayValue : pdict.parsedCountries[0].countryName}"
+                                value="${addressFields ? addressFields.countryCode.value : pdict.parsedCountries[0].countryCode}"
+                                <isprint value="${addressForm.country.attributes}" encoding="off" />
+                            />
+                            <div
+                                class="custom-drop-down-section ckc-address-country-drop-down ckc-country-drop-down-section">
+                                <div class="custom-drop-down address-dropdown">
+                                    <span class="selected-value">
+                                        ${addressFields ? addressFields.countryCode.displayValue : pdict.parsedCountries[0].countryName}
+                                    </span>
+                                    <svg class="down-arrow">
+                                        <use xlink:href="#dropdown-arrow-login"></use>
+                                    </svg>
+                                </div>
+
+                                <div class="custom-option-values" style="display: none;">
+                                    <ul class="custom-options scroll-bar">
+                                        <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                                            <li class="custom-option-value country-value
+                            ${addressFields ? (addressFields.countryCode.value == country.countryCode ? 'selected' : '') : (loopstatus.count == 1 ?
+                            'selected' : '')}" data-id="${country.countryCode}" data-regexp="${country.phoneRegExp}"
+                                                data-pincoderegex="${country.regex}"
+                                                data-countryname="${country.countryName}"
+                                                data-countrycode="${country.phoneDialingCode}"
+                                                data-phonelength="${country.phoneMaxLength}"
+                                                data-hasstates="${country.state != false ? 'true' : 'false'}"
+                                                data-haspostal="${country.postal != false ? 'true' : 'false'}">
+                                                ${country.countryName}
+                                            </li>
+                                        </isloop>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" value="${pdict.addressId ? pdict.addressId : ''}" <isprint value="${pdict.addressForm.addressId.attributes}" encoding="off" /> />
+                <input type="hidden" id="isEditedMode" value="${pdict.isEditMode}" />
+
+                <input type="hidden" id="ckc-guest-address-form-token" name="${dw.web.CSRFProtection.getTokenName()}"
+                    value="${dw.web.CSRFProtection.generateToken()}" />
+
+                <iscomment> Modal Footer </iscomment>
+                <div
+                    class="modal-footer d-flex ${pdict.usingMultiShipping ? 'justify-content-end' : 'justify-content-between'} align-items-center">
+                    <div class="action-btns d-flex">
+                        <button type="button" class="btn ckc-button ckc-button-secondary cancel-btn modal-btns"
+                            data-dismiss="modal">
+                            ${Resource.msg('label.checkout.cancel', 'checkout', null)}
+                        </button>
+                        <button type="submit" class="btn ckc-button ckc-button-primary-red proceed-btn modal-btns"
+                            id="saveShippingAddressBtn">
+                            ${Resource.msg('label.checkout.save', 'checkout', null)}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+<nav class="header-navbar bg-inverse main-menu d-lg-block">
+    <div class="category-modal-wrap w-100">
+        <button type="button" class="close-category d-flex d-lg-none p-0 bg-transparent border-0 text-white" data-dismiss="modal">
+            <svg width="20" height="20">
+                <use xlink:href="#close-icon"></use>
+            </svg>
+        </button>
+        <div class="categories-and-more-section-wrapper scroll-bar track-transparent">
+            <ul class="nav navbar-nav d-block d-lg-flex justify-content-lg-between justify-content-xl-center flex-lg-row" role="menu">
+                <isif condition="${pdict.categories}">
+                    <isloop items="${pdict.categories}" var="category"> 
+                        <isif condition="${category.subCategories}">
+                            <li class="l1-category-item nav-item dropdown" role="presentation">
+                                <!-- MOBILE: Accordion trigger -->
+                                <a href="${'#L2-toggle-accordian-'+category.id}" id="${category.id}" class="mobile-category-item collapsed d-lg-none nav-link text-decoration-none d-flex justify-content-between text-white"
+                                role="button"
+                                data-toggle="collapse"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                tabindex="0">${category.name}</a>
+                                <!-- DESKTOP: for redirection -->
+                                <p class="desktop-redirection d-none d-lg-block d-xl-none nav-link text-white">${category.name}</p>
+                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" class="desktop-redirection d-none d-xl-block nav-link text-white">${category.name}</a>
+                                <isset name="menuItem" value="${category}" scope="page" />
+                                <isinclude template="components/header/menuItem" />
+                            </li>
+                        <iselse/>
+                            <li class="nav-item" role="presentation">
+                                <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link text-decoration-none d-flex justify-content-between text-white" role="link" tabindex="0">${category.name}
+                                    <svg width="26" height="26" class="d-lg-none">
+                                        <use xlink:href="#right-arrow"></use>
+                                    </svg>
+                                </a>
+                            </li>
+                        </isif>
+                    </isloop>
+                </isif>
+            </ul>
+            <div class="dropdown d-lg-none countries-more-section" role="presentation">
+                <p class="more-title d-flex justify-content-between collapsed" data-toggle="collapse" data-target="#more-section">${Resource.msg('label.header.more', 'common', null)}</p>
+                <isinclude template="components/header/moreOptions" />
+            </div>
+        </div>
+    </div>
+</nav>

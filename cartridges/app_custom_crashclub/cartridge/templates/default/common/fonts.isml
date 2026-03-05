@@ -1,0 +1,26 @@
+<link
+    rel="stylesheet" preload
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    media="print"
+    onload="this.media='all'"
+/>
+<link rel="preload" as="font" href="${URLUtils.staticURL('fonts/Montserrat-Regular.woff2')}" type="font/woff2" crossorigin/>
+<link rel="preload" as="font" href="${URLUtils.staticURL('fonts/fontawesome-webfont.woff2')}" type="font/woff2" crossorigin />
+
+<style>
+    @font-face {
+        font-family: "Montserrat Variable";
+        src: url('${URLUtils.staticURL('fonts/Montserrat-Regular.woff2')}') format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: "Font Awesome";
+        src: url('${URLUtils.staticURL('fonts/fontawesome-webfont.woff2')}') format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+    }
+</style>

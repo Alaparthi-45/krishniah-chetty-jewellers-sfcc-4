@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field formid="inscripton-message"
+        label="inscription.label.message"
+        type="string"
+        mandatory="true"
+        max-length="20"
+        missing-error="inscription.error.missing.message"/>
+
+    <field formid="terms-and-conditions"
+        label="insription.label.terms"
+        type="boolean"
+        mandatory="true"/>
+
+</form>

@@ -1,0 +1,134 @@
+<iscomment> <button type="button" class="ckc-button ckc-button-primary erp-customer-request-btn d-flex ml-auto" data-url="${URLUtils.url('Account-ErpRequestForm')}" >
+    ${Resource.msg('button.request', 'login', null)}
+</button> </iscomment>
+<form action="${URLUtils.url('Account-UpdateSocialProfiles')}" method="post" class="ckc-erp-profile-update">
+    <div class="ckc-erp-customer-details">
+        <isset name="preferredAddress" value="${pdict.customer.addressBook ? pdict.customer.addressBook.preferredAddress : null}" scope="page" />
+        <div class="ckc-erp-customer-personal-details">
+            <p class="ckc-register-form-heading">${Resource.msg('label.input.your.details','login',null)}</p>
+            <div class="input-wrapper">
+                <div class="form-group required">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.customer.profile.custom.customerTitle.displayValue}  ${pdict.customer.profile.firstName}
+                    </div>
+                </div>
+
+                <div class="form-group required">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.customer.profile.lastName}
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <div class="form-group">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.customer.profile.custom.mobileDialingCode} ${pdict.customer.profile.phoneHome}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.customer.profile.email}
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-wrapper flex-wrap">
+                <div class="form-group">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.customer.profile.gender.displayValue}
+                    </div>
+                </div>
+
+                <div class="${pdict.dateOfBirth ? 'form-group' : 'd-none'}">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.dateOfBirth}
+                    </div>
+                </div>
+
+                <div class="form-group ${pdict.dateOfBirth ? 'customer-type' : ''} w-100">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${pdict.selectedCustomerType}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ckc-erp-customer-address">
+            <p class="ckc-register-form-heading">${Resource.msg('label.profile.your.address','login',null)}</p>
+            <div class="ckc-erp-prefered-address">
+                <div class="form-group required field-section">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${preferredAddress && preferredAddress.address1 ? preferredAddress.address1 : '---'}
+                    </div>
+                </div>
+
+                <div class="form-group required field-section ${preferredAddress.address2 ? '' : 'd-none'}">
+                    <div class="form-control ckc-profile-margin field-value">
+                        ${preferredAddress && preferredAddress.address2? preferredAddress.address2 : '---'}
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="form-group">
+                        <div class="form-control ckc-profile-margin field-value">
+                            ${preferredAddress && preferredAddress.countryCode.displayValue ? preferredAddress.countryCode.displayValue : '---'}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-control ckc-profile-margin field-value">
+                            ${preferredAddress && preferredAddress.stateCode ? preferredAddress.stateCode : '---'}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="form-group">
+                        <div class="form-control ckc-profile-margin field-value">
+                            ${preferredAddress && preferredAddress.postalCode ? preferredAddress.postalCode : '---'}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-control ckc-profile-margin field-value">
+                            ${preferredAddress && preferredAddress.city ? preferredAddress.city : '---'}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="ckc-erp-customer-pan-card">
+    <isinclude template="account/erpPanCard" sf-toolkit="on" />
+</div>
+
+<div class="ckc-erp-customer-gstn-section ${pdict.customer.profile.custom.gstnumber ? '': 'd-none'}">
+    <isinclude template="account/erpGstForm" sf-toolkit="on" />
+</div>
+
+<div class="ckc-customer-social-profiles">
+    <isinclude template="account/socialProfileUpdate" sf-toolkit="on" />
+</div>
+
+
+<div class="modal fade overflow-hidden p-0" id="erp-customer-request-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="login-modal-close" data-dismiss="modal" aria-label="label.close">
+                <p class="erp-profile-header-title">${Resource.msg('label.profile.erp.request', 'login', null)}</p>
+                <svg width="24" height="24">
+                    <use xlink:href="#white-color-close-x"></use>
+                </svg>
+            </div>
+            <div class="erp-profile-update-form-modal-body scroll-bar">
+                <isinclude template="account/erpCustomerRequestForm" sf-toolkit="on" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<isinclude template="product/components/enquireFormModal" sf-toolkit="off" />

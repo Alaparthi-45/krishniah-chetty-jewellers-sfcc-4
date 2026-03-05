@@ -1,0 +1,17 @@
+node_modules/
+cartridges/*/cartridge/static/
+coverage/
+npm-debug.log
+*.zip
+.idea/
+dw.json
+launch.json
+.DS_Store
+test/appium/webdriver/config.json
+.vscode
+.history
+*.iml
+.idea
+test/acceptance/report
+test/integration/config.json
+package-lock.json

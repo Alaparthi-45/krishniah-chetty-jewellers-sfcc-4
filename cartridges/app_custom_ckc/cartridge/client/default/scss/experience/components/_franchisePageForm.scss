@@ -1,0 +1,355 @@
+.franchise-page-form-section {
+    color: $ckc-black-1;
+
+    @include media-breakpoint-up(lg) {
+        background: $ckc-white-2;
+        padding: rem(42);
+    }
+
+    .franchise-page-form-title {
+        font-size: rem(24);
+        line-height: rem(34);
+        letter-spacing: 0;
+        text-align: center;
+        vertical-align: middle;
+        padding: rem(8);
+        margin-bottom: rem(26);
+
+        @include media-breakpoint-up(lg) {
+            letter-spacing: rem(0.72);
+            padding: 0 0 rem(32);
+            border-bottom: rem(1) solid $ckc-black-1;
+        }
+    }
+
+    .franchise-page-form-wrapper {
+        .franchisepage-form-row-wrapper {
+            padding: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0;
+            }
+        }
+
+        .section-title {
+            font-weight: $ckc-semibold-font;
+            font-size: rem(18);
+            line-height: rem(18);
+            letter-spacing: 0;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(28);
+                letter-spacing: rem(0.6);
+                padding-bottom: rem(8);
+                border-bottom: rem(1) solid $ckc-grey-41;
+                margin-block: rem(40) rem(34);
+            }
+        }
+
+
+        .contact-section {
+            flex-direction: column;
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row;
+                gap: rem(28);
+            }
+
+            .first-name-input {
+                padding-left: rem(30);
+                flex: 1;
+            }
+        }
+
+
+        .franchisepage-form-name-section {
+            flex-wrap: wrap;
+
+            @include media-breakpoint-up(lg) {
+                gap: 0;
+            }
+
+            .custom-drop-down-section {
+                height: rem(49);
+                border-bottom: rem(1) solid $ckc-black-5;
+                max-width: fit-content;
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    width: rem(1);
+                    height: calc(100% - rem(6));
+                    background-color: $ckc-black-4;
+                }
+
+                .custom-drop-down  {
+                    border: 0;
+                    gap: rem(4);
+                    padding-left: 0;
+
+                    .selected-value {
+                        width: 5ch;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                }
+
+                .custom-option-values {
+                    width: fit-content;
+
+                    .custom-options {
+                        
+                        @include media-breakpoint-up(lg) {
+                            background-color: $ckc-white-2;
+                        }
+
+                        .custom-option-value {
+                            padding-right: rem(10);
+                        }
+                    }
+                }
+
+                &.is-invalid {
+                    border-bottom-color: $ckc-red-1 !important;
+                }
+            }
+        }
+
+
+        .franchisepage-form-contact-section {
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row !important;
+                gap: rem(34);
+            }
+        }
+
+        .form-group {
+            flex: 1;
+
+            .city-txt-m {
+                font-weight: $ckc-semibold-font;
+                font-size: rem(16);
+                line-height: rem(16);
+                letter-spacing: rem(0);
+                color: $ckc-black-2;
+            }
+
+            input {
+                font-size: rem(18);
+                line-height: rem(18);
+            }
+        }
+
+        .upload-title {
+
+            @include media-breakpoint-up(lg) {
+                border: 0;
+                padding: 0;
+                margin-block: rem(16) rem(12);
+            }
+        }
+
+        .upload-title-m {
+            font-weight: $ckc-semibold-font;
+            font-size: rem(12);
+            line-height: rem(12);
+            letter-spacing: 0;
+            margin-bottom: rem(12);
+        }
+    }
+
+    .file-upload-container {
+        padding-inline: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+        }
+
+        .franchisepage-file-upload {
+            border: rem(1) dashed $ckc-grey-68;
+            border-radius: rem(8);
+            padding: rem(26) rem(12);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0;
+            }
+
+
+            .franchisepage-file-upload-inner {
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(16) rem(12);
+                }
+
+                .ckc-upload-box {
+                    .formats-txt {
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(12);
+                        line-height: rem(18);
+                        letter-spacing: 0;
+                        text-align: center;
+                        color: $ckc-black-3;
+                        margin-bottom: rem(8);
+                        width: 54%;
+
+                        @include media-breakpoint-up(lg) {
+                            width: 13%;
+                        }
+                    }
+                }
+
+                .ckc-upload-label {
+                    .choose-file-box {
+                        .choose-file-txt {
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(14);
+                            line-height: rem(18);
+                            letter-spacing: rem(2.8);
+                            text-align: center;
+                            text-transform: uppercase;
+                            margin: 0;
+                            padding: rem(10) rem(60);
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(18);
+                                line-height: rem(22);
+                                letter-spacing: rem(3.6);
+                                padding: rem(8) rem(44);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .ckc-remove-file-btn {
+                right: 0;
+                line-height: 0;
+
+            }
+
+            .ckc-uploaded-box {
+                border: rem(1) solid $ckc-black-4;
+                border-radius: rem(8);
+                padding: rem(16);
+            }
+
+            .file-preview-inner {
+                gap: rem(8);
+
+                @include media-breakpoint-up(lg) {
+                    gap: rem(16);
+                    flex-direction: row !important;
+                    justify-content: center;
+                }
+
+                .file-image-preview {
+                    width: 50%;
+
+                    @include media-breakpoint-up(lg) {
+                        width: 15%;
+                    }
+                }
+
+                .ckc-uploaded-file-name {
+                    color: $ckc-black-3;
+                    font-size: rem(12);
+                    font-weight: $ckc-mediumbold-font;
+
+                }
+            }
+
+            .invalid-file-size,
+            .invalid-file-format {
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(14);
+                letter-spacing: 0;
+                color: $ckc-red-1;
+            }
+        }
+    }
+
+    .franchisepage-form-btns {
+
+        @include media-breakpoint-up(lg) {
+            justify-content: end !important;
+        }
+
+        .franchisepage-form-submit-btn {
+            font-weight: $ckc-semibold-font;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: rem(18);
+            line-height: rem(24);
+            letter-spacing: rem(1.44);
+            margin-block: rem(40) rem(64);
+
+            @include media-breakpoint-up(lg) {
+                font-weight: $ckc-medium-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: rem(1.12);
+                max-width: fit-content;
+                margin-block: rem(30) rem(42);
+            }
+        }
+    }
+
+    .franchisepage-customer-phone {
+        .custom-drop-down-section {
+            position: relative;
+            max-width: fit-content;
+            height: rem(49);
+            border-bottom: rem(1) solid $ckc-black-5;
+
+            &::before {
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 0;
+                width: rem(1);
+                height: calc(100% - rem(6));
+                background-color: $ckc-black-4;
+            }
+
+            &.is-invalid  {
+                border-bottom-color: $ckc-red-1 !important;
+            }
+
+            .custom-drop-down {
+                gap: rem(4);
+                border: 0;
+                justify-content: flex-start;
+                padding-bottom: rem(17);
+
+                .selected-value  {
+                    width: 5ch;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+            }
+
+            .custom-options {
+                
+                @include media-breakpoint-up(lg) {
+                    background-color: $ckc-white-2;
+                }
+            }
+
+            .border-bottom {
+                border-bottom-color: $ckc-red-1;
+            }
+        }
+
+        .input-mobile {
+            padding-left: rem(30);
+        }
+    }
+}

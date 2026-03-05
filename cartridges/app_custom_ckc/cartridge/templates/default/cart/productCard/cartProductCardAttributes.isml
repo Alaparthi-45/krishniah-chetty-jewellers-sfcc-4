@@ -1,0 +1,102 @@
+<div class="attributes flex-wrap">
+    <isif condition="${lineItem.variationAttributes}">
+        <isloop items="${lineItem.variationAttributes}" var="attribute">
+            <p class="line-item-attributes ${attribute.displayName}-${lineItem.UUID}">
+                <isif condition="${!miniCart}">
+                    ${attribute.displayName}:
+                </isif>
+                ${attribute.displayValue}
+            </p>
+        </isloop>
+        <iscomment>
+            <isloop items="${lineItem.options}" var="option">
+                <isif condition="${!!option}">
+                    <div class="lineItem-options-values" data-option-id="${option.optionId}"
+                        data-value-id="${option.selectedValueId}">
+                        <p class="line-item-attributes">${option.displayName}</p>
+                    </div>
+                </isif>
+            </isloop>
+        </iscomment>
+    <iselse/>
+
+        <!-- Accessory - ZFAC -->
+        <isif condition="${lineItem.articleType == 'ZFAC'}">
+            <isif condition="${lineItem.netMetalWeight}">
+                <p class="line-item-attributes">
+                    ${Resource.msg('label.attr.net.metal.weight', 'cart', null)}: ${lineItem.netMetalWeight}
+                    ${lineItem.netMetalWeightUnit || ''}
+                </p>
+            </isif>
+            <isif condition="${lineItem.size || lineItem.length}">
+                <p class="line-item-attributes">
+                    ${Resource.msg('label.attr.size', 'cart', null)}: ${lineItem.size || lineItem.length}
+                </p>
+            </isif>
+        </isif>
+
+        <!-- Diamond - ZRDS -->
+        <isif condition="${lineItem.articleType == 'ZRDS'}">
+            <isif condition="${lineItem.jewelType}">
+                <p class="line-item-attributes">
+                    <isif condition="${!miniCart}">
+                        ${Resource.msg('label.attr.purity', 'cart', null)}:
+                    </isif>
+                    ${lineItem.jewelType} ${lineItem.netMetalWeightUnit || ''}
+                </p>
+            </isif>
+            <isif condition="${lineItem.purity}">
+                <p class="line-item-attributes">
+                    <isif condition="${!miniCart}">
+                        ${Resource.msg('label.attr.purity', 'cart', null)}:
+                    </isif>
+                    ${lineItem.purity}
+                </p>
+            </isif>
+        </isif>
+
+        <!-- Jewellery - ZFNG -->
+        <isif condition="${lineItem.articleType == 'ZFNG'}">
+            <isif condition="${lineItem.size || lineItem.length}">
+                <p class="line-item-attributes">
+                    ${Resource.msg('label.attr.size', 'cart', null)}: ${lineItem.size || lineItem.length}
+                </p>
+            </isif>
+            <isif condition="${lineItem.metalPurity}">
+                <p class="line-item-attributes">
+                    <isif condition="${!miniCart}">
+                        ${Resource.msg('label.attr.metal.purity', 'cart', null)}:
+                    </isif>
+                    ${lineItem.metalPurity}
+                </p>
+            </isif>
+            <isif condition="${lineItem.netMetalWeight}">
+                <p class="line-item-attributes">
+                    <isif condition="${!miniCart}">
+                        ${Resource.msg('label.attr.net.metal.weight', 'cart', null)}:
+                    </isif>
+                    ${lineItem.netMetalWeight} ${lineItem.netMetalWeightUnit || ''}
+                </p>
+            </isif>
+        </isif>
+
+        <!-- GemStone - ZROS -->
+        <isif condition="${lineItem.articleType == 'ZROS'}">
+            <isif condition="${lineItem.netMetalWeight}">
+                <p class="line-item-attributes">
+                    <isif condition="${!miniCart}">
+                        ${Resource.msg('label.attr.net.metal.weight', 'cart', null)}:
+                    </isif>
+                    ${lineItem.netMetalWeight}
+                    ${lineItem.netMetalWeightUnit || ''}
+                </p>
+            </isif>
+        </isif>
+    </isif>
+
+    <isif condition="${(((!ATS) || ((ATS > maxPurchaseQty ? maxPurchaseQty : ATS) === 1)) && miniCart)}">
+        <p class="item-quantity m-0">${Resource.msgf('label.minicart.item.quantity', 'cart', null)}
+            <isprint value="${lineItem.quantity}" style="INTEGER" encoding="on" />
+        </p>
+    </isif>
+</div>

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
+    <service-credential service-credential-id="resourcemanager.ocapi">
+        <url>your-instance.demandware.net</url>
+        <user-id/>
+        <password/>
+        <custom-attributes>
+            <custom-attribute attribute-id="apiKey">your-api-key</custom-attribute>
+            <custom-attribute attribute-id="apiSecret">your-api-secret</custom-attribute>
+            <custom-attribute attribute-id="ocapiVersion">v23_1</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-credential service-credential-id="resourcemanager.openai">
+        <url>api.openai.com</url>
+        <user-id/>
+        <password/>
+        <custom-attributes>
+            <custom-attribute attribute-id="apiKey">your-openai-api-key</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="resourcemanager.http">
+        <timeout-millis>0</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="resourcemanager.http.ocapi">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix/>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>resourcemanager.http</profile-id>
+        <credential-id>resourcemanager.ocapi</credential-id>
+    </service>
+
+    <service service-id="resourcemanager.http.openai">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix/>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>resourcemanager.http</profile-id>
+        <credential-id>resourcemanager.openai</credential-id>
+    </service>
+
+
+    <!-- SMS Service -->
+    <service-credential service-credential-id="ckc.http.smsservice.get">
+        <url>http://cannyinfotech.in/api/mt/SendSMS</url>
+        </user-id>
+        <password encrypted="false"/>
+    </service-credential>
+    <service service-id="ckc.http.smsservice.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>smsservice</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>ckc.http.smsservice.get</profile-id>
+        <credential-id>ckc.http.smsservice.get</credential-id>
+    </service>
+
+    <!-- WhatsApp Service -->
+    <service-credential service-credential-id="ckc.http.whatsappservice.get">
+        <url>https://public.doubletick.io/whatsapp/message/template</url>
+        <user-id/>
+        <password encrypted="false">
+    </service-credential>
+    <service service-id="ckc.http.whatsappservice.get">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>whatsapp</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>ckc.http.whatsappservice.get</profile-id>
+        <credential-id>ckc.http.whatsappservice.get</credential-id>
+    </service>
+
+    <!-- DHL Shipping Service -->
+    <service-credential service-credential-id="int.dhl.shipping.credential">
+        <url>https://api.dhl.com/shipping/v1/rates</url>
+        <user-id>your-dhl-api-key</user-id>
+        <password encrypted="false">your-dhl-api-secret</password>
+    </service-credential>
+    
+    <service-profile service-profile-id="int.dhl.shipping.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>30000</cb-millis>
+    </service-profile>
+
+     <service-credential service-credential-id="int.diamondoncall.credential">
+        <url>https://api.testrun3.diamondsoncall.com</url>
+        <user-id/>
+        <password/>
+        <custom-attributes>
+            <custom-attribute attribute-id="apiKey">9c0730c475df4862c0062db91327a697</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="int.diamondoncall.profile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>30000</cb-millis>
+    </service-profile>
+
+    <service service-id="int.diamondoncall.auth">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>diamondoncall-auth</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int.diamondoncall.profile</profile-id>
+        <credential-id>int.diamondoncall.credential</credential-id>
+    </service>
+
+    <service service-id="int.diamondoncall.detail">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>diamondoncall-detail</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int.diamondoncall.profile</profile-id>
+        <credential-id>int.diamondoncall.credential</credential-id>
+    </service>
+    
+    <service service-id="int.dhl.shipping.service">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>dhl-shipping</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int.dhl.shipping.profile</profile-id>
+        <credential-id>int.dhl.shipping.credential</credential-id>
+    </service>
+
+    <!-- CRM RPP Lead Service -->
+     <service-credential service-credential-id="crm.http.rpp.lead.credentials">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/sfcc/multi-sku-rpp</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">FuU9Rm/62L+eRlpmW7RTn1E44BNjXMyJ1AxCdVnHJhA=</password>
+    </service-credential>
+
+    <service-profile service-profile-id="crm.http.rpp.lead.create">
+        <timeout-millis>120000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.rpp.lead.create">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>CRMRPPCreation</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>crm.http.rpp.lead.create</profile-id>
+        <credential-id>crm.http.rpp.lead.credentials</credential-id>
+    </service>
+
+    <!-- CRM Abandoned Cart Service -->
+    <service-credential service-credential-id="crm.http.abandoned.cart.credentials">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/sfcc/abandoned-cart</url>
+        <user-id/>
+        <password encrypted="false"/>
+    </service-credential>
+
+    <service service-id="crm.http.abandoned.cart.create">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>CRMAbandonedCart</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.abandoned.cart.credentials</credential-id>
+    </service>
+
+    <!-- CRM Appointment Fetch Service -->
+     <service-credential service-credential-id="crm.http.get.all.appointment.cancel.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AppointmentAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">B+mBZAapAB1tvriwTj3Y9ZeX3vEKZTFQ4wmyng7YD6Q=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+	"appointmentId": "APT-0213",&#13;
+	"message": "Appointment is already cancelled.",&#13;
+	"status": "Failed"&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-credential service-credential-id="crm.http.get.all.appointment.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AppointmentFetchAPI</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">UaL3E5Em+5MlGV7UTqPFMCBdmW2Zai7TutJ9mIVrqfs=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[&#13;
+	{&#13;
+		"status": "Scheduled",&#13;
+		"showroomName": "",&#13;
+		"serviceName": "Pick and Drop",&#13;
+		"place": null,&#13;
+		"pickupstreet": null,&#13;
+		"pickupstate": null,&#13;
+		"pickuppinCode": null,&#13;
+		"pickupcountryCode": null,&#13;
+		"pickupcity": null,&#13;
+		"paymentStatus": null,&#13;
+		"paymentAmount": 0,&#13;
+		"name": "APT-0011",&#13;
+		"id": "a08HF00000GbNpGYAV",&#13;
+		"homeStreet": null,&#13;
+		"homeState": null,&#13;
+		"homePostalCode": null,&#13;
+		"homeCountry": null,&#13;
+		"homeCity": null,&#13;
+		"dropstreet": null,&#13;
+		"dropstate": null,&#13;
+		"droppinCode": null,&#13;
+		"dropcountryCode": null,&#13;
+		"dropcity": null,&#13;
+		"customerPhone": "923456781",&#13;
+		"customerName": "ViratDhoni",&#13;
+		"astroType": null,&#13;
+		"areaofintrest": null,&#13;
+		"appointmentStartTime": "13:00:00.000Z",&#13;
+		"appointmentMode": null,&#13;
+		"appointmentEndTime": "14:00:00.000Z",&#13;
+		"appointmentDate": "2026-01-01"&#13;
+	}&#13;
+]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-credential service-credential-id="crm.http.get.all.appointment.rescheduled.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AppointmentAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">wxlnZlJrzki8zVdrDI0IZM88JywCKiDt9bNfImJv7lk=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+	"appointmentId": "APT-0211",&#13;
+	"message": "Appointment is already rescheduled.",&#13;
+	"status": "Failed"&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="crm.http.get.all.appointment.cancel.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="crm.http.get.all.appointment.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-profile service-profile-id="crm.http.get.all.appointment.rescheduled.profile">
+        <timeout-millis>1000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.get.all.appointment">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>getAllAppointments</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>crm.http.get.all.appointment.profile</profile-id>
+        <credential-id>crm.http.get.all.appointment.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.get.all.appointment.cancel">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>AllAppointmentsCancelled</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>crm.http.get.all.appointment.cancel.profile</profile-id>
+        <credential-id>crm.http.get.all.appointment.cancel.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.get.all.appointment.rescheduled">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>AllAppointmentsReschedule</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>crm.http.get.all.appointment.rescheduled.profile</profile-id>
+        <credential-id>crm.http.get.all.appointment.rescheduled.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.onlineastologer.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>OnlineAstroList</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.onlineastologer.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.onlineAstrotimeslots.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>OnlineAstroTimeslotsList</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>OnlineAstrotimeSlots</credential-id>
+    </service>
+        <service-credential service-credential-id="int.crm.store.details.credentails">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/getShowroomsByService</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">XD9eHXv8ghikA76UN65vmtu27YXAl9A0xfL/k1KtvAM=</password>
+    </service-credential>
+
+    <service-profile service-profile-id="int.crm.store.details.profile">
+        <timeout-millis>6000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="int.crm.store.details.service">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>CRM-Stores</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>int.crm.store.details.profile</profile-id>
+        <credential-id>int.crm.store.details.credentails</credential-id>
+    </service>
+</services>

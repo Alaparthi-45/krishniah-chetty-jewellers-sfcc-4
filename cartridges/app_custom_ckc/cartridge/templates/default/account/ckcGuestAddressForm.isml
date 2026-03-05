@@ -1,0 +1,42 @@
+<div class="guest-checkout-address-section w-100 d-flex">
+    <div class="address-form-container">
+        <h3 class="title">${Resource.msg('label.guest.address.form.title', 'login', null)}</h3>
+        <form id="guest-address-form" class="m-0" data-action-url="${URLUtils.url('CheckoutShippingServices-SubmitShipping', 'guest', true)}" method="POST" novalidate>
+            <div class="address-form-section" id="shipping-address-form-section">
+                <h5 class="form-section-heading">${Resource.msg('label.add.shipping.address', 'login', null)}</h5>
+                <isinclude template="account/ckcGuestShippingAddressForm" sf-toolkit="on" />
+            </div>
+
+            <div class="address-form-section" id="billing-address-form-section">
+                <h5 class="form-section-heading">${Resource.msg('label.billing.address', 'login', null)}</h5>
+                <div class="form-check ckc-checkbox new-billing-checkbox form-group " id="add-new-billing-address">
+                    <input  class="form-check-input position-absolute"
+                            type="checkbox"
+                            checked
+                            id="billing-same-as-shipping"
+                            <isprint value="${pdict.forms.shippingForm.shippingAddressUseAsBillingAddress.attributes}" encoding="off" />
+                            />
+                    <label class="form-check-label checkbox-label" for="billing-same-as-shipping">
+                        ${Resource.msg('label.same.as.shipping', 'login', null)}
+                        <span>${Resource.msg('label.change.address', 'login', null)}</span>
+                    </label>
+                </div>
+                <div class="billing-address d-none" id="billing-address-form-container">
+                    <isinclude template="account/ckcGuestBillingAddressForm" sf-toolkit="on" />
+                </div>
+            </div>
+
+            <input type="hidden" id="ckc-guest-address-form-token" name="${dw.web.CSRFProtection.getTokenName()}"
+                value="${dw.web.CSRFProtection.generateToken()}" />
+
+            <div class="guest-cta-section d-flex justify-content-between align-items-center">
+                <p class="back-cta">${Resource.msg('label.register.button.back', 'login', null)}</p>
+                <input type="submit" class="btn ckc-btn ckc-button-primary next-btn guest-address-continue-btn" value="${Resource.msg('button.createaccount.registration', 'login', null)}" />
+            </div>
+        </form>
+
+        <input type="hidden" name="googleMapsAPIKey" value="${dw.system.Site.current.preferences.custom.googleMapsAPIKey}" id="google-maps-api-key" />
+        <input type="hidden" name="checkouturl" value="${URLUtils.url('Checkout-Begin')}" id="checkout-begin-url" />
+        <input type="hidden" id="errorSavingAddress" name="errorSavingAddress" value="${Resource.msg('error.saving.address', 'address', null)}" />
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="plp-sticky-header">
+    <div class="container plp-sticky-header-container">
+        <isinclude template="search/components/plpBreadcrumbs" />
+        <iscontentasset aid="PLP-Sticky-filters" />
+        <isif condition="${pdict.productSearch.productIds.length > 0}">
+            <div class="row d-lg-none sticky-header-row">
+                <div class="col-6">
+                    <div class="custom-drop-down-section">
+                        <div class="custom-drop-down-sticky">
+                            <div class="sort-by-text">
+                                <p class="sort-text">${Resource.msg('label.button.sortby', 'search', null)}</p>
+                            </div>
+                            <isloop items="${pdict.productSearch.productSort.options}" var="option">
+                                <isif condition="${pdict.productSearch.productSort.ruleId === option.id}">
+                                    <span class="selected-value">
+                                        ${option.displayName}
+                                    </span>
+                                    <isset name="selectedSortValue" value="${option.displayName}" scope="page" />
+                                </isif>
+                            </isloop>
+ 
+                            <svg class="down-arrow d-none d-lg-block sort-down">
+                                <use xlink:href="#dropdown-arrow"></use>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-12 filter-section d-lg-none">
+                    <button type="button" class="text-left filter-results w-100 d-flex align-items-center">
+                        <img class="filter-icon" src="${URLUtils.staticURL('/images/svgIcons/iconoir_filter.svg')}" alt="${Resource.msg('label.filters', 'search', null)}"/>
+                        ${Resource.msg('button.filter', 'search', null)}
+                    </button>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>

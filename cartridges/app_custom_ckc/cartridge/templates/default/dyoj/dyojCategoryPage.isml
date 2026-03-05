@@ -1,0 +1,58 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="/components/modules" />
+    <section class="dyoj-hero-banner">
+        <isif condition="${!empty(pdict.pageBannerAssetId)}">
+            <iscontentasset aid="${pdict.pageBannerAssetId}" />
+        </isif>
+    </section>
+
+    <div class="container search-results overflow-hidden dyoj-category-page">
+        <div class="row">
+            <div class="tab-content col-12">
+                <div class="tab-pane container active p-0" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
+                    <div class="row m-lg-0">
+                        <!-- Category Header -->
+                        <div class="dyoj-category-header text-center col-12">
+                            <img src="${URLUtils.staticURL('/images/divider.png')}" alt="divider"/>
+                            <h1 class="text-center m-0">${pdict.category.name}</h1>
+                        </div>
+                        
+                        <!-- Products Grid -->
+                        <div class="col-12 p-lg-0">
+                            <div class="row product-grid">
+                                <isinclude template="dyoj/components/productTiles" />
+                            </div>
+                            
+                            <isif condition="${pdict.productIds.length === 0}">
+                                <div class="no-products text-center py-5">
+                                    <h3>${Resource.msg('label.noproducts', 'common', 'No products found in this category')}</h3>
+                                </div>
+                            </isif>
+
+                            <isif condition="${pdict.loadMore && pdict.loadMore.hasMore}">
+                                <div class="show-more dyoj-show-more">
+                                    <div class="text-center">
+                                        <button class="btn ckc-button-secondary ckc-button seemore-button col-12 col-sm-4 more"
+                                            data-url="${pdict.loadMore.url}"
+                                            data-cgid="${pdict.loadMore.cgid}"
+                                            data-start="${pdict.loadMore.start}"
+                                            data-page-size="${pdict.loadMore.pageSize}">
+                                            ${Resource.msg('button.see.more', 'common', null)}
+                                        </button>
+                                    </div>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="dyoj-bottom">
+        <iscontentasset aid="be-a-part-of-it-section" />
+        <iscontentasset aid="find-us-section" />
+        <iscontentasset aid="homepage-our-locations" />
+        <iscontentasset aid="popular-searches" />
+    </section>
+</isdecorate>

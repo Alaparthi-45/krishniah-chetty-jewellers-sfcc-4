@@ -1,0 +1,5 @@
+<isloop items="${pdict.orders}" var="orderItem" status="loopState">
+    <li class="bill-card">
+        <isinclude template="account/order/giftVoucherOrderItems"/>
+    </li>
+</isloop>

@@ -1,0 +1,52 @@
+<isinclude template="/components/modules" />
+
+<div class="empty-cart-tittle text-lg-center">
+    <isif condition="${pdict.authentication}">
+        <p class="empty-cart-heading">${Resource.msg('emptycart.welcome.hi.text','cart',null)} ${pdict.userName}${Resource.msg('emptycart.welcome.text.loggedin','cart',null)}</p>
+    <iselse/>
+        <iscontentasset aid="welcome-text-guest-emptycart" />
+    </isif>
+    <iscontentasset aid="start-exploring-emptycart" />
+</div>
+<div class="empty-cart-wishlist-wrapper">
+    <isif condition="${pdict.authentication}">
+        <isif condition="${pdict.wishlistcount===0}">
+            <iscontentasset aid="you-might-also-emptycart" />
+            <div class="einstein-recommendations recomendaation-slicker">
+                <isslot id="cart-recommendations-w" description="Recommended products" context="global" />
+            </div>
+        <iselse/>
+            <iscontentasset aid="from-your-wishlist-emptycart" />
+            <div class="einstein-recommendations">
+                <div class="einstein-slick-carousel wishlist-slicker">
+                    <isloop items="${pdict.productIds}" var="productId" status="loopstatus">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', productId)}" sf-toolkit="on" />
+                    </isloop>
+                </div>
+            </div>
+        </isif>
+    <iselse/>
+        <iscontentasset aid="you-might-also-emptycart" />
+        <div class="einstein-recommendations recomendaation-slicker">
+            <isslot id="cart-recommendations-w" description="Recommended products" context="global" />
+        </div>
+    </isif>
+
+</div>
+
+<div class="empty-cart-hero-section">
+    <div class="empty-cart-hero-text d-flex justify-content-center flex-column align-items-lg-custom-center">
+        <isif condition="${!customer.authenticated}">
+            <iscontentasset aid="rpp-plans-guest-emptycart" />
+        <iselseif condition="${customer.authenticated && pdict.rppPlans.totalPlans !== 0}" />
+            <iscontentasset aid="rpp-plans-enrolled-empty-cart" />
+        <iselseif condition="${customer.authenticated && pdict.rppPlans.totalPlans === 0}" />
+            <iscontentasset aid="rpp-plans-not-enrolled-emptycart" />
+        </isif>
+    </div>
+    <div class="text-center continue-shopping-section">
+        <a class="continue-shopping" href="${pdict.continueShopping ? pdict.continueShopping : URLUtils.url('Home-Show')}">
+            <button type="button" class="ckc-button ckc-button-primary-red emptycart-button">${Resource.msg('emptycart.button.text','cart',null)}</button>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<span class="product-attributes">
+    <isif condition="${!empty(product.size)}">
+        <span class="attr-size">${Resource.msg('label.attr.size', 'common', null)}
+            ${product.size.toFixed(0)} ${product.sizeUnits}</span>
+        <isif condition="${!empty(product.bangleSize) || !empty(product.itemDiameter) || !empty(product.length)}">
+            <isprint value="${Resource.msg('separator.pipe', 'common', '|')}" />
+        </isif>
+    </isif>
+    <isif condition="${!empty(product.bangleSize)}">
+        <span class="attr-size">${Resource.msg('label.attr.size', 'common', null)}
+            ${product.bangleSize}</span>
+        <isif condition="${!empty(product.itemDiameter) || !empty(product.length)}">
+            <isprint value="${Resource.msg('separator.pipe', 'common', '|')}" />
+        </isif>
+    </isif>
+    <isif condition="${!empty(product.itemDiameter)}">
+        <span class="attr-diameter">${Resource.msg('label.attr.diameter', 'common', null)}
+            ${product.itemDiameter.toFixed(0)} ${product.itemDiameterUnits}</span>
+        <isif condition="${!empty(product.length)}">
+            <isprint value="${Resource.msg('separator.pipe', 'common', '|')}" />
+        </isif>
+    </isif>
+    <isif condition="${!empty(product.length)}">
+        <span class="attr-length">${Resource.msg('label.attr.length', 'common', null)}
+            ${product.length.toFixed(0)} ${product.lengthUnits}</span>
+    </isif>
+</span>

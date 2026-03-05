@@ -1,0 +1,40 @@
+<isset name="miniCart" value="${true}" scope="page" />
+<div class="container cart mini-cart-container">
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+    <div class="minicart-header">
+        <h5 class="mini-cart-heading">${Resource.msg('mini.cart.heading', 'cart', null)} (<span class="mini-cart-total-items">${StringUtils.formatInteger(pdict.numItems)}</span>)</h5>
+        <p class="sub-heading">${Resource.msg('mini.cart.sub.heading', 'cart', null)} (<span class="mini-cart-lineitem-count">${StringUtils.formatInteger(pdict.lineItemsCount)}</span>)</p>
+        <div class="minicart-error cart-error">
+            <isif condition="${pdict.valid.error && pdict.items.length !== 0}">
+                <div class="alert alert-danger alert-dismissible valid-cart-error fade show" role="alert">
+                    ${pdict.valid.message}
+                </div>
+            </isif>
+        </div>
+    </div>
+
+    <div class="minicart-body scroll-bar">
+        <div class="product-summary">
+            <isloop items="${pdict.items}" var="lineItem">
+                <div class="product-item uuid-${lineItem.UUID}">
+                    <isinclude template="checkout/productCard/miniCartProductCard" />
+                </div>
+            </isloop>
+        </div>
+    </div>
+
+    <div class="minicart-footer">
+        <div class="estimated-total d-flex justify-content-between align-items-center">
+            <p class="sub-total-label">${Resource.msg('label.sub.total', 'cart', null)}</p>
+            <p class="sub-total">${pdict.totals.subTotal}</p>
+        </div>
+        <div class="mini-cart-btns d-flex">
+            <a href="${URLUtils.https('Cart-Show')}" class="btn ckc-button ckc-button-secondary-white">${Resource.msg('cta.see.bag.text', 'cart', null)}</a>
+            <a href="${URLUtils.https('Checkout-Begin')}"
+                class="btn ckc-button-primary-red ckc-button checkout-btn proceed-to-checkout-btn" data-action-url="${URLUtils.https('Cart-Get')}">${Resource.msg('cta.checkout.text', 'cart', null)}</a>
+            <input type="hidden" class="proceed-to-checkout" value="" />
+        </div>
+    </div>
+</div>

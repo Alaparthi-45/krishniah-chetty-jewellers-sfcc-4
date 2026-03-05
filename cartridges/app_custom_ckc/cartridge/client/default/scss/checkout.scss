@@ -1,0 +1,83 @@
+@import "~base/checkout/checkout";
+@import "./mixins/typographyMixin";
+@import './variables';
+@import "./cart/cartProductTile";
+@import "./cart/cartordersummary";
+@import './cart/cartTab';
+@import './checkout/checkoutStyles';
+@import "./checkout/pricesticky";
+@import "./checkout/checkoutModals";
+@import "./checkout/checkoutProductTile";
+@import "./checkout/panNForm60";
+@import "./checkout/paymentMethods";
+@import "./cart/inscriptionModal";
+@import "./cart/orderProductSummary";
+@import "./checkout/checkoutOTPModal";
+@import "./cart/selectiveCheckout";
+
+.page[data-action="Checkout-Begin"] {
+    #checkout-main {
+        background-color: $ckc-white-1;
+        padding-top: rem(46);
+
+        @include media-breakpoint-up(lg) {
+            padding-top: rem(60);
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding-top: rem(80);
+        }
+
+        .tab-content {
+            .custom-container {
+                background-color: $ckc-white-1;
+            }
+        }
+
+        .cart-order-summary {
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(20);
+            }
+
+            .checkout-btn {
+                display: none;
+            }
+        }
+    }
+
+    .header {
+        position: fixed;
+    }
+}
+
+.data-checkout-stage {
+    .order-summary-saving {
+        display: none !important;
+        @include media-breakpoint-up(lg) {
+            display: flex !important;
+        }
+    }
+    
+    .cart-checkout-buttons,
+    .cart-order-summary .order-checkout{
+        display: none !important;
+    }
+
+    // Shipping ------------------------------
+    &[data-checkout-stage="shipping"] {
+        #pan-n-form60-verificarion-form,
+        #gstn-form,
+        .payment-form,
+        .terms-consent,
+        .order-product-summary  {
+            display: none;
+        }
+    }
+
+    // Payment -------------------------------
+    &[data-checkout-stage="payment"] {
+        .billing-address.address-container  {
+            display: none;
+        }
+    }
+}

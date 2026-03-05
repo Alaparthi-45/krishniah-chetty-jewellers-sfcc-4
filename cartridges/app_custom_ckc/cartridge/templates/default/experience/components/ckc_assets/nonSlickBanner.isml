@@ -1,0 +1,51 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/nonSlickBanner.css');
+</isscript>
+
+<div class="jewelry-section background-section"
+    <isif condition="${pdict.desktopbackgroundimg}">
+        style="background-image: url('${pdict.desktopbackgroundimg.src.desktop}');"
+    <iselse>
+        style="background: ${pdict.backgroundColor};"
+    </isif>
+>
+    <a class="info-link container" href="${pdict.redirectLink}" target="_blank">
+    <div class="jewelry-wrapper flex-column flex-lg-row align-items-lg-center row">
+        <isif condition="${pdict.contentAlignment == 'Top'}">
+            <div class="content-details d-flex flex-column h-100 justify-content-between col-lg-6">
+                <div class="content-top">
+                    <h3 class="content-heading">${pdict.headline}</h3>
+                    <p class="content-discription">${pdict.description}</p>
+                </div>
+                <button type="button" class="ckc-button-secondary-white first-btn ${pdict.hideFirstBtn ? 'd-none' : ''}">
+                    ${pdict.firstBtn}
+                </button>
+                <button type="button" class="ckc-button-secondary-white second-btn ${pdict.hideSecondBtn ? 'd-none' : ''}">
+                    ${pdict.secondBtn}
+                </button>
+            </div>
+        <iselseif condition="${pdict.contentAlignment == 'Bottom'}" />
+            <div class="content-details d-flex flex-column h-100 justify-content-end col-lg-6">
+                <div class="content-bottom">
+                    <h3 class="content-heading">${pdict.headline}</h3>
+                    <p class="content-discription">${pdict.description}</p>
+                </div>
+                <button type="button" class="ckc-button-secondary-white first-btn ${pdict.hideFirstBtn ? 'd-none' : ''}">
+                    ${pdict.firstBtn}
+                </button>
+                <button type="button" class="ckc-button-secondary-white second-btn ${pdict.hideSecondBtn ? 'd-none' : ''}">
+                    ${pdict.secondBtn}
+                </button>
+            </div>
+        </isif>
+        <div class="content-image col-lg-6">
+            <picture>
+                <source  media="(min-width:1024px)" srcset="${pdict.cardImage.src.desktop}" />
+                <img class="non-slick-img w-100" src="${pdict.mobileimg.src.mobile}" alt="Img" />
+            </picture>
+        </div>
+    </div>
+</a>
+</div>
+

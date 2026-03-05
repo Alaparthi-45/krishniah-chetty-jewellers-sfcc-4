@@ -1,0 +1,39 @@
+<div class="tab-slot-wrapper">
+    <isif condition="${pdict.imageLink}">
+        <a href="${pdict.imageLink}" class="tab-link" target="_blank">
+        <picture>
+            <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+            <img class="tab-image w-100" src="${pdict.mobileImage.src.mobile}" alt="${pdict.alt}" />
+        </picture>
+        <div class="tab-slot-section d-flex flex-column ${pdict.enableGradientDesktop ? 'gradient-desktop' : ''} ${pdict.enableGradientMobile ? 'gradient-mobile' : ''}">
+            <isif condition="${pdict.heading}">
+                <h3 class="tab-heading">${pdict.heading}</h3>
+            </isif>
+            <isif condition="${pdict.description}">
+                <p class="tab-description">${pdict.description}</p>
+            </isif>
+            <isif condition="${pdict.buttonName}">
+                <button class="text-center tab-button btn ckc-button ckc-button-secondary-white">${pdict.buttonName}</button>
+            </isif>
+        </div>
+    </a>
+    <iselse/>
+        <div class="tab-link">
+        <picture>
+            <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+            <img class="tab-image w-100" src="${pdict.mobileImage.src.mobile}" alt="${pdict.alt}" />
+        </picture>
+        <div class="tab-slot-section d-flex flex-column ${pdict.enableGradientDesktop ? 'gradient-desktop' : ''} ${pdict.enableGradientMobile ? 'gradient-mobile' : ''}">
+            <isif condition="${pdict.heading}">
+                <h3 class="tab-heading">${pdict.heading}</h3>
+            </isif>
+            <isif condition="${pdict.description}">
+                <p class="tab-description">${pdict.description}</p>
+            </isif>
+            <isif condition="${pdict.buttonName}">
+                <button class="text-center tab-button btn ckc-button ckc-button-secondary-white">${pdict.buttonName}</button>
+            </isif>
+        </div>
+    </div>
+    </isif>
+</div>

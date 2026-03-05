@@ -1,0 +1,879 @@
+.loyalty-points-club-wrapper {
+    padding: rem(16) rem(8) 0 rem(8);
+    gap: rem(24);
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+        gap: rem(20);
+        background-color: $ckc-grey-75;
+    }
+
+    .loyalty-points-club-section1 {
+        gap: rem(14);
+        margin: rem(12) 0;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(32) rem(56);
+            gap: rem(24);
+            background: $ckc-white-1;
+            margin: 0;
+        }
+
+        .loyalty-points-club-content {
+            @include media-breakpoint-up(lg) {
+                gap: rem(12);
+            }
+
+            .loyalty-points-club-heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(18);
+                line-height: rem(23);
+                color: $ckc-black-1;
+                margin-bottom: rem(8);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(28);
+                    margin-bottom: 0;
+                }
+            }
+
+            .loyalty-points-club-heading-content {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(12);
+                line-height: rem(17);
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(18);
+                    line-height: rem(23);
+                    margin-right: rem(170);
+                }
+            }
+        }
+
+        .loyalty-points-club-tiles {
+            gap: rem(14);
+
+            @include media-breakpoint-up(lg) {
+                display: grid !important;
+                grid-template-columns: 242fr 169fr 169fr;
+                gap: rem(16);
+                min-width: rem(603);
+
+                &:not(:has(.redeemable-card)) {
+                    grid-template-columns: 1fr 1fr;
+                }
+            }
+
+            .loyalty-tier-card {
+                min-height: rem(190);
+                padding: rem(20);
+                gap: rem(47);
+                background: $ckc-black-1;
+                border-radius: rem(8);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(20);
+                    width: rem(340) !important;
+                }
+
+                .tier-info-section {
+                    gap: rem(6);
+
+                    .tier-header {
+                        gap: rem(10);
+
+                        .tier-details {
+                            gap: rem(6);
+                            flex: 1;
+
+                            .tier-name-wrapper {
+                                gap: rem(16);
+
+                                .tier-name {
+                                    font-family: $ckc-cinzel-font;
+                                    font-weight: $ckc-mediumbold-font;
+                                    font-size: rem(21);
+                                    line-height: rem(19);
+                                    text-transform: uppercase;
+                                    color: $ckc-white-1;
+                                    overflow-wrap: break-word;
+                                }
+                            }
+
+                            .tier-since {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-normal-font;
+                                font-size: rem(12);
+                                line-height: rem(12);
+                                letter-spacing: rem(0.14);
+                                color: $ckc-grey-59;
+                                overflow-wrap: break-word;
+                            }
+                        }
+
+                        .tier-icon-wrapper {
+                            width: rem(32);
+                            height: rem(35);
+                            flex-shrink: 0;
+
+                            img {
+                                width: 100%;
+                                height: 100%;
+                                object-fit: contain;
+                            }
+                        }
+                    }
+                }
+
+                .upgrade-section {
+                    gap: rem(10);
+
+                    .upgrade-text-wrapper {
+                        gap: rem(12);
+
+                        .upgrade-text {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(18);
+                            line-height: rem(23);
+                            letter-spacing: rem(0.14);
+                            color: $ckc-white-1;
+                            overflow-wrap: break-word;
+
+                            @include media-breakpoint-up(lg) {
+                                width: rem(256);
+                            }
+                        }
+                    }
+
+                    .progress-bar-wrapper {
+                        position: relative;
+                        height: rem(12);
+
+                        .progress-bar-bg {
+                            position: absolute;
+                            height: rem(12);
+                            background: $ckc-grey-72;
+                            border-radius: rem(24);
+                        }
+
+                        .progress-bar-fill {
+                            position: absolute;
+                            height: rem(12);
+                            background: $ckc-red-9;
+                            border-radius: rem(24);
+                            transition: width 0.3s ease-in-out;
+                        }
+                    }
+                }
+            }
+
+            .points-cards-row {
+                gap: rem(14);
+                flex-wrap: wrap;
+                align-items: stretch !important;
+
+                @include media-breakpoint-up(lg) {
+                    display: contents !important;
+                }
+
+                .points-card {
+                    padding: rem(20);
+                    background: $ckc-white-1;
+                    border: rem(1) solid $ckc-grey-73;
+                    box-shadow: rem(0) rem(1) rem(1.5) $ckc-grey-44;
+                    border-radius: rem(4);
+                    width: 100%;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(17);
+                        min-height: rem(190);
+                        gap: rem(16);
+                        flex: none;
+                    }
+
+                    &.available-points-card {
+                        .available-card-content {
+                            gap: rem(16);
+                        }
+
+                        .available-value {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(24);
+                            line-height: rem(29);
+                            color: $ckc-black-1;
+                            overflow-wrap: break-word;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(24);
+                            }
+                        }
+
+                        .available-description {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(14);
+                            line-height: rem(20);
+                            color: $ckc-black-1;
+
+                            @include media-breakpoint-up(lg) {
+                                width: rem(144);
+                                font-size: rem(14);
+                                color: $ckc-black-52;
+                            }
+                        }
+
+                        .available-card-label {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(14);
+                            line-height: rem(18);
+                            color: $ckc-black-1;
+                            margin-top: rem(16);
+                            overflow-wrap: break-word;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(15);
+                                line-height: rem(16);
+                                margin-top: 0;
+                            }
+                        }
+
+                        .fs-10 {
+                            font-size: rem(13);
+                            margin-top: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(10);
+                            }
+                        }
+                    }
+
+                    &.redeemable-card {
+                        .redeemable-card-content {
+                            gap: rem(8);
+                        }
+
+                        .redeemable-value-wrapper {
+                            gap: rem(8);
+                        }
+
+                        .redeemable-value {
+                            font-family: $ckc-cinzel-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(20);
+                            line-height: rem(24);
+                            color: $ckc-black-1;
+                            overflow-wrap: break-word;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(28);
+                                line-height: rem(34);
+                            }
+                        }
+
+                        .redeemable-description {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(12);
+                            line-height: rem(17);
+                            color: $ckc-black-1;
+                            text-transform: capitalize;
+                            overflow-wrap: break-word;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(14);
+                                max-width: rem(144);
+                            }
+
+                            .redeemable-description-label {
+                                font-weight: $ckc-mediumbold-font;
+                            }
+                        }
+
+                        .redeemable-showroom-link {
+                            cursor: pointer;
+                            margin-top: rem(21);
+                            gap: rem(4);
+                            border-bottom: rem(1) solid $ckc-grey-74;
+
+                            @include media-breakpoint-up(lg) {
+                                margin: 0;
+                            }
+
+                            .redeemable-showroom-text {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(21);
+                                text-transform: capitalize;
+                                color: $ckc-black-22;
+                                overflow-wrap: break-word;
+                            }
+
+                            .redeemable-location-icon {
+                                width: rem(16);
+                                height: rem(16);
+                            }
+                        }
+
+                        .redeemable-card-action {
+                            gap: rem(8);
+                            cursor: pointer;
+                            text-decoration: none;
+                            transition: opacity 0.2s ease;
+                            margin-top: rem(21);
+
+                            @include media-breakpoint-up(lg) {
+                                margin: 0;
+                            }
+
+                            &:hover {
+                                opacity: 0.8;
+                            }
+
+                            .redeemable-action-text-wrapper {
+                                gap: rem(4);
+                            }
+
+                            .redeemable-action-text {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(14);
+                                line-height: rem(18);
+                                color: $ckc-black-1;
+                                overflow-wrap: break-word;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                    line-height: rem(20);
+                                }
+                            }
+
+                            .redeemable-cart-icon {
+                                width: rem(20);
+                                height: rem(20);
+                            }
+
+                            .redeemable-arrow-wrapper {
+                                width: rem(14.22);
+                                height: rem(8);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .loyalty-points-club-section2 {
+        gap: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(32) rem(56);
+            gap: rem(24);
+            background: $ckc-white-1;
+        }
+
+        .scroll-bar {
+            &::-webkit-scrollbar {
+                width: 0;
+                height: 0;
+            }
+        }
+
+        .benefits-header-wrapper {
+            margin-top: rem(12);
+            gap: rem(24);
+            overflow: auto;
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(40);
+            }
+
+            .tier-name {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(16);
+                line-height: rem(30);
+                text-transform: capitalize;
+                color: $ckc-black-1;
+                overflow-wrap: break-word;
+                flex: 0 0 auto;
+                cursor: pointer;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(20);
+                }
+
+                &.active {
+                    font-weight: $ckc-mediumbold-font;
+                    text-decoration-line: underline;
+                    white-space: nowrap;
+                    cursor: default;
+                }
+            }
+        }
+
+        .benefits-content {
+            margin-top: rem(38);
+
+            // Desktop only: fixed height with custom scrollbar
+            @include media-breakpoint-up(lg) {
+                max-height: rem(508);
+                overflow-y: auto;
+
+                // Custom scrollbar styling
+                &::-webkit-scrollbar {
+                    width: rem(7);
+                }
+
+                &::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: $ckc-black-5;
+                    border-radius: rem(32);
+                    min-height: rem(67);
+                }
+
+                &::-webkit-scrollbar-thumb:hover {
+                    background: $ckc-black-3;
+                }
+
+                scrollbar-width: thin;
+                scrollbar-color: $ckc-black-5 transparent;
+            }
+        }
+    }
+
+    .benefits-list {
+        margin-bottom: rem(72);
+        gap: rem(16);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 0;
+        }
+
+        .benefit-item {
+            padding: rem(12);
+            gap: rem(12);
+            background: $ckc-white-2;
+            border: rem(1) solid $ckc-white-19;
+            border-radius: rem(4);
+            line-height: rem(12);
+
+            .benefit-number {
+                width: rem(20);
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(14);
+                line-height: 120%;
+                text-align: center;
+                color: $ckc-black-1;
+                flex-shrink: 0;
+                margin-right: rem(8);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(20);
+                }
+            }
+
+            .benefit-text {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(14);
+                line-height: rem(14);
+                color: $ckc-black-1;
+                overflow-wrap: break-word;
+                flex: 1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(18);
+                    line-height: rem(22);
+                }
+            }
+        }
+    }
+}
+
+.ckc-customer-no-loyal-points {
+    .ckc-customer-loyalty-content {
+        padding: rem(12) rem(8);
+        @include media-breakpoint-up(lg) {
+            padding: rem(32) rem(56);
+            background: $ckc-white-1;  
+        }
+
+        .loyalty-points-club-heading {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(21.6);
+            margin-bottom: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(28);
+                line-height: rem(23);
+            }
+        }
+
+        .loyalty-points-club-heading-content {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(12);
+            line-height: rem(17);
+            margin: 0;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(23);
+            }
+        }
+    }
+
+    .ckc-customer-content-asset {
+        color: $ckc-black-1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: rem(361);
+        gap: rem(24);
+        background: $ckc-white-1;
+        margin-top: rem(24);
+
+        @include media-breakpoint-up(lg) {
+            margin-top: rem(20);
+            padding: 0;
+        }
+
+        .no-active-enrollment {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(24);
+            line-height: rem(36);
+            text-transform: capitalize;
+        }
+
+        .erp-enroll-btn {
+            width: 100%;
+            height: rem(40);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(16);
+            letter-spacing: rem(3.2);
+            text-align: center;
+
+
+            @include media-breakpoint-up(lg) {
+                width: rem(380);
+                height: rem(42);
+                font-size: rem(16);
+                line-height: rem(16);
+                letter-spacing: rem(3.2);
+            }
+        }
+    }
+}
+
+// Showroom Modal Styles
+#showroom-overlay {
+    .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+        height: calc(100vh - rem(112));
+        margin-top: rem(156);
+
+        @include media-breakpoint-up(lg) {
+            max-width: rem(689);
+            margin: 1.75rem auto;
+            height: auto;
+            margin-top: 1.75rem;
+        }
+    }
+
+    .modal-content {
+        background-color: $ckc-white-1;
+        border-radius: 0;
+        box-shadow: none;
+
+        @include media-breakpoint-up(lg) {
+            max-height: rem(644);
+            height: auto;
+            border-radius: rem(4);
+            box-shadow: rem(0) rem(4) rem(16) $ckc-black-21;
+        }
+    }
+
+    .modal-header {
+        padding: rem(20);
+        gap: rem(16);
+        background: $ckc-black-32;
+        border-bottom: rem(1) solid $ckc-black-4;
+
+        .modal-header-content {
+            gap: rem(24);
+        }
+
+        .modal-title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(20);
+            line-height: 110%;
+            color: $ckc-white-1;
+        }
+
+        .close {
+            width: rem(24);
+            height: rem(24);
+            padding: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            opacity: 1;
+
+            &:hover,
+            &:focus,
+            &:active {
+                opacity: 1;
+                background: transparent;
+                outline: none;
+            }
+        }
+    }
+
+    .modal-body {
+        gap: rem(20);
+        padding: rem(20);
+        max-height: calc(rem(824) - rem(62));
+        overflow-y: auto;
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(24);
+            max-height: calc(rem(644) - rem(80));
+        }
+
+        .modal-info-block {
+            padding: rem(12) 0;
+            gap: rem(8);
+            background: $ckc-white-1;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(12) rem(16);
+            }
+
+            .modal-info-heading {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-bold-font;
+                font-size: rem(16);
+                line-height: 140%;
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(20);
+                    line-height: 130%;
+                }
+            }
+
+            .modal-info-description {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(14);
+                line-height: 140%;
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(15);
+                    line-height: 130%;
+                }
+            }
+        }
+
+        .modal-eligibility-block {
+            padding: rem(20);
+            gap: rem(16);
+            background: $ckc-white-1;
+            border: rem(1) solid $ckc-grey-73;
+            box-shadow: rem(0) rem(1) rem(1.5) $ckc-grey-44;
+            border-radius: rem(4);
+
+            .eligibility-title {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-semibold-font;
+                font-size: rem(16);
+                line-height: rem(20);
+                color: $ckc-black-1;
+            }
+
+            .eligibility-badge {
+                padding: rem(6) rem(12);
+                gap: rem(8);
+                width: rem(64);
+                background: $ckc-light-green-1;
+                border: rem(1) solid $ckc-green-4;
+                border-radius: rem(32);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(8.0625) rem(16.125);
+                    gap: rem(10.75);
+                    width: rem(170);
+                    border: rem(1.35) solid $ckc-green-4;
+                    border-radius: rem(43);
+                }
+
+                .eligibility-status {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: 150%;
+                    text-transform: capitalize;
+                    color: $ckc-green-5;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16.125);
+                    }
+                }
+
+                &.not-eligible {
+                    background: $ckc-grey-4;
+                    border: rem(1) solid $ckc-grey-76;
+
+                    @include media-breakpoint-up(lg) {
+                        border: rem(1.34) solid $ckc-grey-76;
+                    }
+
+                    .eligibility-status {
+                        color: $ckc-black-1;
+                    }
+                }
+            }
+
+            .eligibility-last-used {
+                padding: rem(4) 0;
+                gap: rem(4);
+                border-bottom: rem(1) solid $ckc-grey-74;
+
+                .last-used-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: 150%;
+                    text-transform: capitalize;
+                    color: $ckc-black-52;
+                }
+            }
+
+            .next-date-label,
+            .next-date-value {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-semibold-font;
+                font-size: rem(16);
+                line-height: rem(20);
+                color: $ckc-black-1;
+            }
+        }
+
+        .modal-showrooms-block {
+            gap: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(12);
+            }
+
+            .showrooms-container {
+                gap: rem(8);
+                border: none;
+                border-radius: 0;
+
+                @include media-breakpoint-up(lg) {
+                    border: rem(1) solid $ckc-grey-4;
+                    border-radius: rem(8);
+                }
+
+                .showroom-tile {
+                    padding: rem(4.5) rem(0) rem(4.5) rem(8);
+                    gap: rem(8);
+                    border: rem(1) solid $ckc-black-29;
+                    border-radius: rem(6);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(4);
+                        gap: 0;
+                        border: none;
+                        border-radius: 0;
+                    }
+
+                    .showroom-image {
+                        width: rem(115);
+                        height: rem(115);
+                        border-radius: rem(2);
+                        overflow: hidden;
+
+                        @include media-breakpoint-up(lg) {
+                            width: rem(151);
+                            height: rem(151);
+                        }
+
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            object-position: center;
+                        }
+                    }
+
+                    .showroom-details {
+                        padding: 0;
+                        gap: rem(8);
+                        flex: 1;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(12) rem(16);
+                            gap: rem(16);
+                        }
+
+                        .showroom-info {
+                            @include media-breakpoint-up(lg) {
+                                gap: rem(12);
+                            }
+
+                            .showroom-offer,
+                            .showroom-name,
+                            .showroom-address,
+                            .showroom-phone {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(20);
+                                color: $ckc-black-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                    line-height: rem(21);
+                                }
+                            }
+
+                            .showroom-offer {
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(15);
+                                line-height: rem(19);
+                                margin-bottom: rem(8);
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(20);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

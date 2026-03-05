@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+    <group formid="ckcProfile">
+
+        <field 
+			formid="firstname" 
+			label="label.input.firstname.profile"  
+			max-length="50"
+			missing-error="error.message.required" 
+			range-error="error.message.50orless" 
+			type="string" />
+
+		<field 
+			formid="lastname" 
+			label="label.input.lastname.profile" 
+			max-length="50" 
+			missing-error="error.message.required"
+			range-error="error.message.50orless"
+			type="string" />
+
+         <field
+            formid="phone"
+            label="label.input.phone.profile"
+            missing-error="error.message.required"
+            parse-error="error.message.parse.phone.profile.form"
+            type="string"/>
+
+        <field
+            formid="email" 
+            label="label.input.email.profile" 
+            max-length="50" 
+            missing-error="error.message.required"
+            parse-error="error.message.parse.email.profile.form"
+            range-error="error.message.50orless"
+            regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+            value-error="ValueErrorText"
+            type="string"/> 
+
+        <field
+            formid="dateofbirth"
+            label="user.label.dob"
+            mandatory="true"
+            type="string"
+            format="DD-MM-YYYY"
+            missing-error="error.message.required" />
+
+        <field
+            formid="gender"
+            label="Select Your Gender"
+            type="string"
+            missing-error="error.message.required">
+            <options>
+            </options>
+        </field>
+
+        <field formid="facebook"
+            label="Facebook Profile"
+            type="string"
+            mandatory="false" />
+
+        <field formid="instagram"
+            label="Instagram Profile"
+            type="string"
+            mandatory="false" />
+
+        <field formid="twitter"
+            label="Twitter Profile"
+            type="string"
+            mandatory="false" />
+
+        <field formid="linkedin"
+            label="LinkedIn Profile"
+            type="string"
+            mandatory="false" />
+
+        <field formid="customerType"
+            label="Customer Type"
+            type="string">
+        </field>
+
+        <!-- Address -->
+        <field formid="address1"
+            label="Address Line 1"
+            type="string"
+            missing-error="error.message.required" />
+
+        <field formid="address2"
+            label="Address Line 2"
+            type="string"
+            mandatory="false" />
+
+        <field formid="country"
+            label="label.input.country"
+            type="string"
+            mandatory="false"
+            binding="countryCode"
+            missing-error="error.message.required"/>
+
+        <field formid="state"
+            label="State"
+            type="string"
+            missing-error="error.message.required"/>
+
+        <field formid="pincode"
+            label="Pin Code"
+            type="string"
+            missing-error="error.message.required" />
+
+        <field formid="city"
+            label="City"
+            type="string"
+            missing-error="error.message.required"/>
+
+    </group>
+</form>

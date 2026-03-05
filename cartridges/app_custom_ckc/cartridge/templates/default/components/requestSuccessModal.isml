@@ -1,0 +1,43 @@
+<!-- Request Catalogue Success Modal -->
+<div class="modal hw-action-modal request-success-modal" id="requestSuccessModal">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('thankyou.submit.details', 'forms', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="requestSuccessModal">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="requestSuccessModal">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('thankyou.submit.details', 'forms', null)}</p>
+                    <p class="message-text">${Resource.msg('thankyou.support.contact', 'forms', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- all ready have response request catalogue -->
+<div class="modal hw-action-modal" id="allreadyhaveresponserequestcatalogue">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="allreadyhaveresponserequestcatalogue">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="allreadyhaveresponserequestcatalogue">
+                    <p class="message-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

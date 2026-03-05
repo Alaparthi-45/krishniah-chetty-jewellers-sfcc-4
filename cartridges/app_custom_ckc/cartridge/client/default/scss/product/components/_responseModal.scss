@@ -1,0 +1,130 @@
+#customersubmitresponse,
+#allreadyhaveresponse,
+#allreadyhaveresponsebulkorder,
+#allreadyhaveresponsetryatshowroom,
+#currencychangecustomizationrestrictionmodal,
+#dyojcustomizesuccessresponse,
+#dyojcustomizeerrorresponse,
+.request-success-modal,
+#allreadyhaveresponserequestcatalogue, 
+#franchisepagesubmitresponse,
+#franchisepagealreadyresponse,
+#request-success-modal,
+#request-exist-modal,
+#erp-customer-request-fail,
+#erp-customer-request-success {
+    .modal-dialog {
+        margin: 0;
+        height: 100%;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 auto;
+            width: rem(600);
+        }
+
+        .modal-content {
+            border-radius: rem(12) rem(12) 0 0;
+            background: $ckc-grey-30;
+            position: fixed;
+            bottom: 0;
+            padding: 0;
+            margin: 0;
+
+
+            @include media-breakpoint-up(lg) {
+                position: relative;
+                background-color: $ckc-white-2;
+                border-radius: rem(12);
+            }
+
+            .header-container {
+                padding: rem(14) rem(12);
+                justify-content: space-between !important;
+                align-items: center;
+                background: $ckc-grey-30;
+                border-radius: rem(12) rem(12) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    justify-content: flex-end !important;
+                    border: none;
+                    background: $ckc-white-1;
+                    border-radius: rem(12);
+                    padding: rem(24) rem(32) rem(12);
+                }
+
+                button {
+                    border: none;
+                    outline: none;
+                    background-color: transparent;
+                    font-size: 0;
+                    padding: 0;
+                }
+            }
+
+            .thank-you-text {
+                letter-spacing: 0;
+                line-height: rem(22);
+                font-size: rem(16);
+                font-weight: $ckc-mediumbold-font;
+                padding: 0;
+                margin: 0;
+                justify-content: space-between !important;
+                align-items: center;
+                background: $ckc-grey-30;
+                border-radius: rem(12) rem(12) 0 0;
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    letter-spacing: 0;
+                    text-align: center;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(16);
+                    font-size: rem(26);
+                    line-height: rem(36);
+                    background: $ckc-white-1;
+                }
+            }
+
+            .modal-body {
+                background: $ckc-white-1;
+                padding: rem(14) 0 rem(38);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(0) rem(32) rem(46);
+                    border-radius: rem(12);
+                }
+
+                .track-title {
+                    padding: rem(12);
+                    border-bottom: rem(1) solid $ckc-black-53;
+
+                    @include media-breakpoint-up(lg) {
+                        border-bottom: none;
+                        padding: 0;
+                    }
+                }
+
+                .message-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                    letter-spacing: 0;
+                    text-align: center;
+                    color: $ckc-grey-3;
+                    padding: rem(12);
+                    margin: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        padding: 0;
+                    }
+                }
+            }
+        }
+    }
+}

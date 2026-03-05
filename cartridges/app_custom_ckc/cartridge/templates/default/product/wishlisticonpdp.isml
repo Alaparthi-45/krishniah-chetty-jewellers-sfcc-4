@@ -1,0 +1,10 @@
+<form class="wishlists-btn" method="POST">
+    <button type="submit" class="pdpwishlist-btn ${pdict.inWishlist ? 'is-active' : ''}" data-pid="${pdict.productid}"
+        data-add-url="${URLUtils.https('Wishlist-AddProduct')}"
+        data-remove-url="${URLUtils.https('Wishlist-RemoveProduct')}">
+        <svg>
+            <use xlink:href="${pdict.inWishlist ? '#redpdp-wishlisticon' : '#dpd-wishlisticon'}">
+            </use>
+        </svg>
+    </button>
+</form>

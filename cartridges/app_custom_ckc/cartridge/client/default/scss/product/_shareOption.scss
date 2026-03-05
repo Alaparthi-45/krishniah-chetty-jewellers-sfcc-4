@@ -1,0 +1,249 @@
+.popup-wrapper {
+    margin: rem(112) auto;
+    margin: 0;
+    position: fixed;
+    bottom: 0;
+    max-width: none;
+    align-items: end;
+    width: 100%;
+
+    @include media-breakpoint-up(lg) {
+        margin: auto;
+        max-width: min-content;
+        bottom: unset;
+        position: unset;
+        align-items: center;
+        height: 100%;
+    }
+
+    .modal-content {
+        border-radius: rem(24) rem(24) 0 0;
+        border: 0;
+        max-height: 100%;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: rem(12);
+            width: rem(600);
+        }
+
+        .closing-section {
+            padding: rem(12);
+            background: $ckc-grey-30;
+            border: rem(1) solid $ckc-light-green-2;
+            border-bottom: none;
+            border-radius: rem(24) rem(24) 0 0;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(24) rem(34) rem(12) 0;
+                background: $ckc-white-2;
+                border: none;
+            }
+
+            .share-top-heading {
+                color: $ckc-black-1;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                border-radius: rem(12) rem(12) 0 0;
+                margin: 0;
+            }
+
+            .share-model-close {
+                opacity: 1;
+                font-size: 0;
+                padding: rem(4) rem(12) rem(4) rem(10);
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                }
+            }
+        }
+
+        .modal-body {
+            background: $ckc-white-2;
+            padding: rem(12) rem(6) rem(16) 0;
+            margin: 0 rem(6) 0 rem(12);
+            overflow-y: auto;
+            max-height: calc(83vh - 50px);
+
+            /* Track */
+            &::-webkit-scrollbar-track {
+                background: $ckc-light-4;
+            }
+
+            @include media-breakpoint-up(lg) {
+                padding: 0;
+                margin: 0;
+                border-radius: rem(12);
+                overflow-y: unset;
+                max-height: none;
+            }
+
+            .share-modal-wrapper {
+                @include media-breakpoint-up(lg) {
+                    margin: 0 rem(32) rem(46) rem(32);
+                    overflow-y: auto;
+                    max-height: calc(80vh - rem(25));
+                    padding-right: rem(4);
+                }
+
+                .share-header {
+                    .share-title {
+                        font-family: $ckc-cinzel-font;
+                        color: $ckc-black-1;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(20);
+                        line-height: rem(26);
+                        margin-bottom: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(16);
+                            font-size: rem(26);
+                            line-height: rem(36);
+                        }
+                    }
+
+                    .share-description {
+                        color: $ckc-grey-3;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(20);
+                        margin-bottom: rem(20);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            margin-bottom: rem(36);
+                            font-weight: $ckc-medium-font;
+                        }
+                    }
+                }
+
+                .product-preview {
+                    border: rem(1) solid $ckc-grey-4;
+                    margin-bottom: rem(8);
+                    border-radius: rem(8);
+                    background-color: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(4);
+                        margin-bottom: rem(36);
+                    }
+
+                    .preview-images {
+                        border-radius: rem(8);
+
+                        @include media-breakpoint-up(lg) {
+                            gap: rem(4);
+                        }
+
+                        .share-product-images {
+                            @include media-breakpoint-up(lg) {
+                                flex: 1 0 33%;
+                                max-width: 33%;
+                            }
+
+                            img {
+                                width: 100%;
+                                aspect-ratio: 1;
+
+                                @include media-breakpoint-up(lg) {
+                                    aspect-ratio: 0.95;
+                                }
+                            }
+                        }
+
+                        .share-product-image {
+                            padding: rem(4);
+                            padding-bottom: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                width: 100%;
+                            }
+
+                            img {
+                                aspect-ratio: 1.42;
+
+                                @include media-breakpoint-up(lg) {
+                                    aspect-ratio: 0.95;
+                                }
+                            }
+                        }
+                    }
+
+                    .product-url-name {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        color: $ckc-black-1;
+                        letter-spacing: rem(1.12);
+                        line-height: rem(36);
+                        font-size: rem(16);
+                        margin: rem(8) rem(12);
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(4) 0;
+                        }
+                    }
+                }
+
+                .share-section {
+                    .share-label {
+                        color: $ckc-black-1;
+                        font-size: rem(18);
+                        line-height: rem(22);
+                        font-weight: $ckc-semibold-font;
+                        margin: 0;
+                    }
+
+                    .share-icon-buttons {
+                        gap: rem(16);
+                        padding: rem(18) rem(18.5);
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(18) rem(112);
+                        }
+
+                        .social-media-icons {
+                            border: rem(1) solid $ckc-black-5;
+                            width: rem(50);
+                            aspect-ratio: 1;
+                            border-radius: rem(40);
+                        }
+                    }
+                }
+
+                .main-url-form {
+                    gap: rem(12);
+
+                    .url-copy-label {
+                        width: 64%;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        border: rem(1) solid $ckc-black-17;
+                        padding: rem(9) rem(12) rem(10) rem(10);
+                        font-size: rem(14);
+                        line-height: rem(21);
+                        letter-spacing: rem(0.28);
+                        border-radius: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            width: 80%;
+                        }
+                    }
+
+                    .url-copy-btn {
+                        width: 36%;
+                        font-weight: $ckc-semibold-font;
+                        padding: rem(0) rem(6);
+                        letter-spacing: rem(1.44);
+
+                        @include media-breakpoint-up(lg) {
+                            width: 24%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/ckcServicesComponent.css');
+</isscript>
+<div class="astralcomponent-container">
+    <div class="desktop-iamge">
+        <picture>
+            <source media="(min-width:1024px)" srcset="${pdict.desktopimage.src.desktop}" />
+            <img class="image w-100" src="${pdict.mobimage.src.mobile}"
+                alt="${pdict.alttext}" />
+        </picture>
+    </div>
+    <div class="content d-flex flex-column justify-content-center align-items-center">
+        <p class="title text-center text-uppercase">${pdict.tile}</p>
+        <p class="titledescription d-lg-none">${pdict.tileDescription}</p>
+        <div class="section-body">
+            <div class="section  d-flex flex-column align-items-center">
+            <div class="icon-wrapper">
+                <img class="image w-100" src="${pdict.firsticon.src.mobile}"
+                    alt="${pdict.alttext}" />
+            </div>
+            <p class="heading">${pdict.heading1}</p>
+            <p class="sub-heading">${pdict.headingDescription1}</p>
+        </div>
+        <div class="section  d-flex flex-column align-items-center">
+            <div class="icon-wrapper">
+                <img class="image w-100" src="${pdict.secondicon.src.mobile}"
+                    alt="${pdict.alttext}" />
+            </div>
+            <p class="heading">${pdict.heading2}</p>
+            <p class="sub-heading">${pdict.headingDescription2}</p>
+        </div>
+        <div class="section  d-flex flex-column align-items-center">
+            <div class="icon-wrapper">
+                <img class="image w-100" src="${pdict.thirdicon.src.mobile}"
+                    alt="${pdict.alttext}" />
+            </div>
+            <p class="heading">${pdict.heading3}</p>
+            <p class="sub-heading">${pdict.headingDescription3}</p>
+        </div>
+        </div>
+    </div>
+</div>

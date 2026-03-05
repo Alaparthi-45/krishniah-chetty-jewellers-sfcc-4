@@ -1,0 +1,125 @@
+#plan-extension-success-modal {
+    .modal-dialog {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        max-width: unset;
+        margin: 0;
+
+        @include media-breakpoint-up(lg) {
+            top: 50%;
+            left: 50%;
+            bottom: unset;
+            transform: translate(-50%, -50%);
+            width: rem(670);
+        }
+
+        .modal-content {
+            padding: 0;
+            background: $ckc-grey-30;
+            border-top-left-radius: rem(12);
+            border-top-right-radius: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                border-radius: 0;
+                padding: rem(40) rem(80);
+                background: $ckc-white-1;
+            }
+
+            .modal-header {
+                border: 0;
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+
+                @include media-breakpoint-up(lg) {
+                    align-items: center;
+                }
+
+                .spacer {
+                    margin-bottom: rem(40);
+                }
+
+                .modal-title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-bold-font;
+                    font-size: rem(16);
+                    line-height: rem(21);
+                    letter-spacing: 0;
+                    margin: rem(12);
+
+                    @include media-breakpoint-up(lg) {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(40);
+                        line-height: rem(56);
+                        letter-spacing: 2.8px;
+                        margin-bottom: 0 0 rem(10);
+                    }
+                }
+
+                .subtitle {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(14);
+                    letter-spacing: 0;
+                    color: $ckc-black-9;
+                    padding: rem(20) rem(12);
+                    background: $ckc-white-1;
+                    border-top-left-radius: rem(20);
+                    border-top-right-radius: rem(20);
+                    width: 100%;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: 0;
+                        font-size: rem(18);
+                        line-height: rem(18);
+                        max-width: rem(580);
+                        margin: 0 auto rem(24);
+                        background: transparent;
+                    }
+                }
+
+                .close {
+                    position: absolute;
+                    top: rem(12);
+                    right: rem(12);
+                    opacity: 1;
+
+                    svg {
+                        margin: 7px rem(10) 0 0;
+                        height: rem(14);
+                        width: rem(14);
+                        padding: 0;
+                        opacity: 1;
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: rem(16) rem(12);
+                background: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                    background: unset;
+                }
+
+                button {
+                    width: rem(186);
+                    height: rem(40);
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(16);
+                    line-height: rem(16);
+                    letter-spacing: 3.2px;
+                }
+
+                .payment-wrapper {
+                    padding: 0;
+                }
+            }
+        }
+    }
+}

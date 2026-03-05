@@ -1,0 +1,116 @@
+<isdecorate template="common/layout/accountPage">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/account.css');
+        assets.addJs('/js/account.js');
+        assets.addJs('/js/profile.js');
+        assets.addJs('/js/cart/rateProtectionPlan.js');
+        assets.addJs('/js/razorpay.js');
+        assets.addJs('/js/ckcWishlist.js');
+        assets.addJs('/js/addressBook.js');
+        assets.addJs('/js/profileOrder.js');
+        assets.addCss('css/ckcWishlist.css');
+        assets.addJs('js/manageRegistry.js');
+        assets.addJs('/js/orderHistory.js');
+        assets.addCss('/css/account/profile.css');
+        assets.addJs('/js/somInvoiceDownload.js');
+        assets.addJs('/js/orderCancel.js');
+    </isscript>
+
+    <isinclude template="common/layout/svgicons/commonAccountIcons" />
+
+    <isset name="activePage" value="${pdict.activePage || 'dashboard'}" scope="page" />
+
+    <div class="account-wrapper d-flex flex-row custom-container">
+        <div class="col-12 col-lg-3 d-none d-lg-flex p-0 account-sidebar-wrapper scroll-bar">
+            <isinclude template="account/components/accountSidebar" />
+        </div>
+
+        <div class="account-main-content col-12 col-lg-9">
+            <svg class="account-hamburger-icon d-lg-none" width="32" height="32" type="button">
+                <use xlink:href="#account-hamburger-icon"></use>
+            </svg>
+            <isif condition="${activePage === 'dashboard'}">
+                <iscomment>dashboard content</iscomment>
+                <isinclude template="account/dashboard/dashboardContent" />
+
+            <iselseif condition="${activePage === 'orders'}" />
+                <iscomment>orders content</iscomment>
+                <isinclude template="account/myOrdersPage" />
+
+            <iselseif condition="${activePage === 'appointments'}" />
+                <isinclude template="account/myAppointments" />
+
+            <iselseif condition="${activePage === 'loyaltypoints'}" />
+                <isinclude template="account/loyaltyPointsClub" />
+
+            <iselseif condition="${activePage === 'protectionplans'}" />
+                <iscomment>protection plans content</iscomment>
+                <isinclude template="account/rateProtectionPlan" />
+
+            <iselseif condition="${activePage === 'profile'}" />
+                <div class="profile-edit-class d-none">
+                    <div
+                        class="header-section d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between">
+                        <div class="header-text-section">
+                            <p class="profile-header">${Resource.msg('label.profile.header', 'login', null)}</p>
+                            <p class="profile-sub-heading">${Resource.msg('label.profile.subheading', 'login', null)}
+                            </p>
+                        </div>
+                        <button type="button" class="ckc-button ckc-button-primary erp-customer-request-btn d-none"
+                            data-url="${URLUtils.url('Account-ErpRequestForm')}">
+                            ${Resource.msg('label.profile.request.edit', 'account', null)}
+                        </button>
+                    </div>
+                    <div class="ckc-profile-update-forms">
+                        <isinclude template="account/ckcProfile" sf-toolkit="on" />
+                    </div>
+                    <input type="hidden" id="panSectionToastMsg"
+                        value="${Resource.msg('pan.section.toast.message', 'account', null)}" />
+                    <input type="hidden" id="socialMediaSectionToastMsg"
+                        value="${Resource.msg('social.media.section.toast.message', 'account', null)}" />
+                    <input type="hidden" id="profileUpdateToastMsg"
+                        value="${Resource.msg('profile.update.toast.message', 'account', null)}" />
+                    <input type="hidden" id="gstnUpdateToastMsg"
+                        value="${Resource.msg('gstn.update.toast.message', 'account', null)}" />
+                </div>
+
+            <iselseif condition="${activePage === 'addressbook'}" />
+                <isinclude url="${URLUtils.url('Address-List')}" sf-toolkit="on" />
+
+            <iselseif condition="${activePage === 'wishlist'}" />
+                <isinclude url="${URLUtils.url('Wishlist-Show')}" sf-toolkit="on" />
+
+            <iselseif condition="${activePage === 'inspectionbills'}" />
+                <isinclude template="account/inspectionBills" />
+
+            <iselseif condition="${activePage === 'myinspirationboard'}" />
+                <isinclude template="account/myInspirationBoard" />
+
+            <iselseif condition="${activePage === 'manageregistry'}" />
+                <isinclude template="account/manageRegistry" />
+                <iscomment>gift registry content</iscomment>
+
+            <iselseif condition="${activePage === 'lifetimebenefits'}" />
+                <iscomment>
+                    <p>${Resource.msg('account.nav.lifetimebenefits', 'account', null)}</p>
+                </iscomment>
+                <isinclude template="account/lifeTimeBenifit" sf-toolkit="on" />
+            <iselseif condition="${activePage === 'manageregistryDetails'}" />
+                <isinclude template="account/registryDetails" sf-toolkit="on" />
+            <iselse/>
+                <h1>${Resource.msg('account.dashboard', 'account', null)}</h1>
+                <iscomment>Default dashboard view</iscomment>
+            </isif>
+        </div>
+    </div>
+
+    <div id="globalNotification" class="bag-notification d-flex align-items-center hidden">
+        <div class="bag-message d-flex flex-column">
+            <strong id="notif-title" class="d-flex"></strong>
+            <span id="notif-msg"></span>
+        </div>
+    </div>
+
+</isdecorate>

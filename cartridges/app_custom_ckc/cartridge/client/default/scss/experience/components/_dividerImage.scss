@@ -1,0 +1,62 @@
+.pd-divider-banner {
+    .divider-image {
+        .divider-content {
+            padding: rem(16) 0;
+        }
+
+        .divider-description {
+            margin-bottom: 0;
+        }
+
+        .image-description {
+            font-weight: $ckc-semibold-font;
+            font-size: rem(16);
+            color: $ckc-black-1;
+            margin: 0;
+            padding: 0 rem(34);
+            line-height: rem(22);
+            letter-spacing: rem(0.32);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(25);
+                letter-spacing: rem(0.36);
+            }
+        }
+
+        .divider-markup {
+            color: $ckc-black-1;
+            font-family: $ckc-cinzel-font;
+            max-width: rem(1088);
+            margin: 0 auto rem(15) auto;
+
+            @include media-breakpoint-up (lg) {
+                margin: 0 auto rem(18) auto;
+            }
+        }
+    }
+
+    &.reverse {
+        .divider-content {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: rem(32);
+
+            .content-wrapper{
+                gap: rem(32);
+
+                .divider-description {
+                    margin-bottom: 0;
+                }
+            }
+
+        }
+    }
+
+    &.has-both {
+        .divider-description {
+            margin-bottom: rem(24);
+        }
+    }
+}

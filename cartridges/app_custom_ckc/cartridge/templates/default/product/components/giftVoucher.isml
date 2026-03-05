@@ -1,0 +1,149 @@
+<form class="giftvoucher-start-form">
+    <input type="hidden" id="receiver-name" value="${customer.profile.firstName} ${customer.profile.lastName}" />
+    <input type="hidden" id="receiver-email" value="${customer.profile.email}" />
+    <input type="hidden" id="receiver-phone" value="+91${customer.profile.phoneHome}" />
+    <div class="forothers-wrapper giftvoucher-form-forothers d-none">
+        <p class="voucher-heading">${Resource.msg('giftVoucher.forOthers.title', 'product', null)}</p>
+        <div class="resiver-details">
+            <p class="voucher-forothers-heading">${Resource.msg('giftVoucher.forothers.heading', 'product', null)}</p>
+            <div class="form-group required">
+                <input type="text" class="form-control" id="receiverName"
+                    placeholder="${Resource.msg('giftVoucher.label.forOthers.name', 'product', null)}"
+                    data-missing-error="${Resource.msg('giftvoucher.error.missing.name','product',null)}"
+                    <isprint value="${pdict.giftvoucherForm.firstName.attributes}" encoding="off"/> />
+                <div class="invalid-feedback"></div>
+                <div class="invalid-feedback invalid-feedback-recivername">
+                    <span>${Resource.msg('giftvoucher.error.missing.name', 'product', null)}</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" id="receiverEmail"
+                    placeholder="${Resource.msg('giftVoucher.label.forOthers.email', 'product', null)}"
+                    data-missing-error="${Resource.msg('giftvoucher.error.missing.email','product',null)}"
+                    parse-error="${Resource.msg('giftvoucher.error.parse.email','product',null)}"
+                    <isprint value="${pdict.giftvoucherForm.email.attributes}" encoding="off"/> />
+                    <div class="invalid-feedback"></div>
+
+                <div class="invalid-feedback invalid-feedback-reciveremail d-block">
+                    <span class="emptyError d-none">${Resource.msg('giftvoucher.error.missing.email', 'product', null)}</span>
+                    <span class="regexError d-none">${Resource.msg('giftVoucher.form.invaild.email', 'product', null)}</span>
+                </div>
+            </div>
+            <div class="voucher-contact-number d-flex">
+                <div class="form-group indian-number-code">
+                    <input type="text" class="form-control" id="receiverCountryCode" readonly
+                        value="${Resource.msg('giftVoucher.label.forOthers.INDNumber', 'product', null)}" />
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group indian-phone-number w-100">
+                    <!-- submit country code (+91) along with the phone number -->
+                    <input type="hidden" id="receiverMobileCountryCode" name="receiverMobileCountryCode"
+                        value="${Resource.msg('giftVoucher.label.forOthers.INDNumber', 'product', null)}" />
+
+                    <input type="text" class="form-control" id="receiverMobileNumber" minlength="10" maxlength="10"
+                        placeholder="${Resource.msg('giftVoucher.label.forOthers.Number', 'product', null)}"
+                        <isprint value="${pdict.giftvoucherForm.phone.attributes}" encoding="off"/> />
+                    <div class="invalid-feedback"></div>
+                    <div class="invalid-feedback d-block">
+                        <span class="missing-feedback-recivercontact d-none">${Resource.msg('giftvoucher.error.missing.phone', 'product', null)}</span>
+                        <span class="invalid-feedback-recivercontact d-none">${Resource.msg('giftvoucher.form.invalid.phone', 'product', null)}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" id="giftMessageForReceiver"
+                    placeholder="${Resource.msg('giftVoucher.label.forOthers.message', 'product', null)}" />
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+        <div class="form-group voucher-icons">
+            <p class="sharing-giftvocher">${Resource.msg('giftVoucher.forothers.shring.title', 'product', null)}</p>
+            <div class="position-relative">
+                <div class="icons-wrapper d-flex">
+            <label>
+                <input type="checkbox" hidden class="whatsapp-icon-checkbox" name="giftvoucher-icon-checkbox" />
+                <div class="media-icons whatsapp-icon-after d-flex align-items-center justify-content-center">
+                    <svg width="28" height="28">
+                        <use xlink:href="#whatsapp-icon" class="whatsapp"></use>
+                        <use xlink:href="#whatsapp-icon-after" class="whatsapp-selected"></use>
+                    </svg>
+                </div>
+            </label>
+
+            <label>
+                <input type="checkbox" hidden class="mail-icon-checkbox" name="giftvoucher-icon-checkbox" />
+                <div class="media-icons mail-icon-after d-flex align-items-center justify-content-center">
+                    <svg width="28" height="28">
+                        <use xlink:href="#mail-icon" class="mail-icon"></use>
+                        <use xlink:href="#email-icon-after" class="mail-icon-selected"></use>
+                    </svg>
+                </div>
+            </label>
+
+            <label>
+                <input type="checkbox" hidden class="message-icon-checkbox" name="giftvoucher-icon-checkbox" />
+                <div class="media-icons message-icon-after d-flex align-items-center justify-content-center">
+                    <svg width="28" height="28">
+                        <use xlink:href="#message-icon" class="message-icon"></use>
+                        <use xlink:href="#message-icon-after" class="message-icon-selected"></use>
+                    </svg>
+                </div>
+            </label>
+                </div>
+                <div class="invalid-feedback invalid-feedback-sharevia d-none position-absolute top-50">
+                    <span>${Resource.msg('giftvoucher.error.sharevia', 'product', null)}</span>
+                </div>
+            </div>
+        </div>
+        <p class="voucher-title">${Resource.msg('giftVoucher.forothers.deliveryDate', 'product', null)}</p>
+        <div class="form-delivery-date form-group">
+            <div class="d-flex ckc-radio">
+                <div class="form-check schedule-prohibit">
+                    <input
+                        type="radio"
+                        checked
+                        id="giftvoucher-sendnow"
+                        value="sendnow"
+                        name="giftvoucher-delivery-date"
+                        class="schedule-prohibit-pointer" />
+
+                    <label class="form-check-label voucher-for-sendnow schedule-prohibit-pointer" for="giftvoucher-sendnow">
+                        <span class="custom-radio"></span>
+                        ${Resource.msg('giftVoucher.deliveryDate.sendNow', 'product', null)}
+                    </label>
+                </div>
+
+                <div class="form-check schedule-trigger">
+                    <input
+                        type="radio"
+                        id="giftvoucher-schedule-later"
+                        value="schedule-later"
+                        name="giftvoucher-delivery-date"
+                        class="schedule-trigger-pointer"/>
+
+                    <label class="form-check-label voucher-for-schedule-later schedule-trigger-pointer" for="giftvoucher-schedule-later">
+                        <span class="custom-radio"></span>
+                        ${Resource.msg('giftVoucher.deliveryDate.ScheduleLater', 'product', null)}
+                    </label>
+                </div>
+            </div>
+
+            <div class="giftvoucher-date-picker d-none">
+                    <svg width="24" height="24">
+                        <use xlink:href="#giftvoucher-date-icon" class="d-lg-block"></use>
+                    </svg>
+                <input
+                    type="text"
+                    placeholder="${Resource.msg('giftVoucher.Schedule.date', 'product', null)}"
+                    value=""
+                    data-missing-error="${Resource.msg('pis.error.missing.pickupdate', 'cart', null)}"
+                    class="giftvoucher-data-trigger" />
+            </div>
+            <div class="invalid-feedback invalid-feedback-deliverydate"></div>
+        </div>
+            </div>
+            <div class="voucher-offer-details d-flex flex-column">
+                <p class="voucher-heading-feild">${Resource.msg('giftVoucher.details.heading', 'product', null)}</p>
+                <p class="voucher-subheading">${Resource.msg('giftVoucher.details.subheading', 'product', null)}</p>
+            </div>
+</form>

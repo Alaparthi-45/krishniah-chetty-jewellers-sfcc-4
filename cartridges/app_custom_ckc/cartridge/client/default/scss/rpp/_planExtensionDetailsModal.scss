@@ -1,0 +1,222 @@
+#plan-extension-details-modal {
+    .modal-dialog {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        max-width: unset;
+        margin: 0;
+
+        @include media-breakpoint-up(lg) {
+            top: 50%;
+            left: 50%;
+            bottom: unset;
+            transform: translate(-50%, -50%);
+            width: rem(890);
+        }
+
+        .modal-content {
+            background: $ckc-grey-30;
+            border-top-left-radius: rem(12);
+            border-top-right-radius: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(55) rem(80) rem(35);
+                background: $ckc-white-1;
+                border-radius: 0;
+            }
+
+            .modal-header {
+                padding: rem(12);
+                border: 0;
+                align-items: start;
+
+                @include media-breakpoint-up(lg) {
+                    align-items: center;
+                }
+
+                .spacer {
+                    margin-bottom: rem(40);
+                }
+
+                .title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(21);
+                    letter-spacing: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(40);
+                        line-height: rem(56);
+                        letter-spacing: 2.8px;
+                    }
+                }
+
+                .close {
+                    position: absolute;
+                    top: rem(12);
+                    right: rem(12);
+                    opacity: 1;
+
+                    svg {
+                        margin: 7px rem(10) 0 0;
+                        height: rem(14);
+                        width: rem(14);
+                        padding: 0;
+                        opacity: 1;
+                    }
+                }
+            }
+
+            .modal-body {
+                background: $ckc-white-1;
+                border-top-left-radius: rem(20);
+                border-top-right-radius: rem(20);
+                padding: 0;
+
+                .plan-extension-details-body {
+                    &.scroll-bar {
+                        overflow-y: auto;
+                        margin-top: rem(8);
+
+                        @include media-breakpoint-up(lg) {
+                            overflow-y: unset;
+                            margin-top: 0;
+                        }
+                    }
+                }
+
+                .subtitle {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(14);
+                    letter-spacing: 0;
+                    color: $ckc-black-1;
+                    max-width: rem(338);
+                    margin: rem(12) 0 rem(18) rem(12);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        line-height: rem(18);
+                        max-width: rem(580);
+                        margin: 0 auto rem(24);
+                    }
+                }
+
+                .wrapper {
+                    gap: rem(14);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(48);
+                    }
+
+                    .wrap {
+                        gap: rem(14);
+                        margin: 0 rem(12);
+
+                        @include media-breakpoint-up(lg) {
+                            width: rem(300);
+                            gap: rem(24);
+                        }
+
+                        span {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(14);
+                            line-height: rem(14);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(16);
+                                line-height: rem(24);
+                                letter-spacing: 0.32px;
+                            }
+                        }
+
+                        .months {
+                            color: $ckc-black-9;
+                        }
+
+                        .custom-drop-down {
+                            border: 0;
+                            border-bottom: 1px solid $ckc-black-5;
+                            padding: 0 0 rem(14);
+
+                            &.is-invalid {
+                                border-color: $ckc-red-1 !important;
+                            }
+
+                            .selected-value {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(12);
+                                line-height: rem(18);
+                                letter-spacing: 0.24px;
+                                color: $ckc-black-54;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                    line-height: rem(24);
+                                    letter-spacing: 0.48px;
+                                }
+                            }
+                        }
+
+                        .custom-option-values {
+                            margin-top: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                margin-top: rem(4);
+                            }
+                        }
+
+                        .custom-option-value {
+                            color: $ckc-black-16;
+                            margin: rem(10) 0;
+                        }
+
+                        .custom-options {
+                            max-height: rem(68);
+
+                            @include media-breakpoint-up(lg) {
+                                max-height: rem(170);
+                            }
+                        }
+                    }
+                }
+
+                .extension-duration-wrapper {
+                    &.validation-error {
+                        .custom-feedback {
+                            display: block;
+                        }
+                    }
+
+                    .custom-feedback {
+                        display: none;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        letter-spacing: 0;
+                        color: $ckc-red-1;
+                        margin-top: rem(16);
+                    }
+                }
+
+                .payment-wrapper {
+                    background: $ckc-black-1;
+                    padding: rem(16) rem(12);
+
+                    @include media-breakpoint-up(lg) {
+                        background: $ckc-white-1;
+                        padding: 0;
+                    }
+                }
+            }
+        }
+    }
+}

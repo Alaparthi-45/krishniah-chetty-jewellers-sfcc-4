@@ -1,0 +1,74 @@
+{
+    "name": "[CKC] Custom Video Component",
+    "description": "Video or Image with Text and CTA component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+            "id": "customVideoComponent",
+            "name": "Custom Video Component Configurations",
+            "description": "Custom Video Component Configurations",
+            "attribute_definitions": [{
+                    "id": "videoIdDesktopCustom",
+                    "name": "Enter Video ID/URL for Desktop",
+                    "description": "Video url hosted from third party",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "videoIdMobileCustom",
+                    "name": "Enter Video ID/URL for Mobile",
+                    "description": "Video url hosted from third party",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "customVideoUploaderDesktop",
+                    "name": "Custom Video Uploader for Desktop",
+                    "description": "Video uploaded from BM library",
+                    "type": "file",
+                    "required": false
+                },
+                {
+                    "id": "customVideoUploaderMobile",
+                    "name": "Custom Video Uploader for Mobile",
+                    "description": "Video uploaded from BM library",
+                    "type": "file",
+                    "required": false
+                },
+                {
+                    "id": "videowidthDesktop",
+                    "name": "provide Video Width for Desktop",
+                    "description": "customise video width for desktop video",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "videowidthMobile",
+                    "name": "provide Video Width for Mobile",
+                    "description": "customise video width for mobile video",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "Controls",
+            "name": "Video controls",
+            "attribute_definitions": [{
+                    "id": "autoplay",
+                    "name": "Autoplay",
+                    "description": "Select if autoplay is required",
+                    "type": "boolean",
+                    "default_value": false
+                },
+                {
+                    "id": "loop",
+                    "name": "Looping",
+                    "description": "Select if loop is required for the current video",
+                    "type": "boolean",
+                    "default_value": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

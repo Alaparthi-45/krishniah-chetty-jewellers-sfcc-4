@@ -1,0 +1,14 @@
+<div class="minicart-total hide-link-med cart-count-container d-flex align-items-center justify-content-center">
+    <div class="minicart-link d-flex align-items-center" title="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-label="${Resource.msgf('minicart.count','common',null, pdict.quantityTotal)}" aria-haspopup="true">
+        <svg width="32" height="32">
+            <use xlink:href="#cart-icon-white" class="d-none d-lg-block"></use>
+            <use xlink:href="#cart-icon-black" class="d-lg-none"></use>
+        </svg>
+        <span class="minicart-quantity position-relative ${pdict.quantityTotal > 0 ? '' : 'd-none'}">
+            <isprint value="${pdict.quantityTotal}" formatter="##" />
+        </span>
+    </div>
+</div>
+<p class="mb-0 right-nav-items-names text-center">${Resource.msg('label.header.cart', 'common', null)}</p>
+<div class="popover popover-bottom"></div>
+

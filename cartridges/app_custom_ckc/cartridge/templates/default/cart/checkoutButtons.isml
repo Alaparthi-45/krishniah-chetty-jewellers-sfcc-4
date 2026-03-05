@@ -1,0 +1,8 @@
+<div class="col-12  d-lg-block d-none m-0 p-0">
+    <a href="${URLUtils.https('Checkout-Begin')}"
+        class="btn-block ckc-button-primary-red btn-n ckc-button d-flex justify-content-center align-items-center button-space proceed-to-checkout-btn" ${pdict.valid.error ? 'disabled' : ''} role="button"
+        data-min-selected-length="${Resource.msg('label-min-selected-length', 'cart', null)}" data-action-url="${URLUtils.https('Cart-Get')}">
+        ${Resource.msg('button.checkout', 'cart', null)}
+    </a>
+    <input type="hidden" class="proceed-to-checkout" value=""/>
+</div>

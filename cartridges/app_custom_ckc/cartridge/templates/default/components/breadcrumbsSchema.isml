@@ -1,0 +1,5 @@
+<isif condition="${pdict.breadcrumbsSchema}">
+    <script type="application/ld+json">
+        <isprint value="${JSON.stringify(pdict.breadcrumbsSchema)}" encoding="off" />
+    </script>
+</isif>

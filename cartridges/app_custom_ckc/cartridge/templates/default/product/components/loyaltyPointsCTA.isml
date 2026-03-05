@@ -1,0 +1,23 @@
+<section class="reward-points-section ${pdict.isCustomizable ? 'd-none' : ''}">
+    <div class="reward-points-text">
+        <div class="reward-points-heading">
+            ${Resource.msg('reward.cta.line1', 'common', null)}
+        </div>
+        <div class="reward-points-subheading">
+            ${Resource.msgf('reward.cta.line2', 'common', null)}
+            <div class="d-block d-md-inline">
+                <a href="${URLUtils.https('Loyalty-Redeem')}" 
+                    class="reward-points-calc-link reward-points-link" 
+                    data-product-id="${pdict.product.id}" 
+                    data-product-price="${pdict.product.price}" 
+                    role="button"
+                    aria-haspopup="dialog"
+                    aria-controls="rewardPointsModal">
+                    ${Resource.msg('reward.cta.clickHere', 'common', null)}
+                </a>
+                ${Resource.msg('reward.cta.click', 'common', null)}
+            </div>
+        </div>
+    </div>
+
+</section>

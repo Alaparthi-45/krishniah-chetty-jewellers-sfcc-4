@@ -1,0 +1,38 @@
+/* stylelint-disable-next-line selector-class-pattern */
+.embeddedMessagingFrame {
+    /* stylelint-disable-next-line selector-class-pattern */
+    &.isMinimized {
+        right: 10px !important;
+        bottom: 250px !important;
+
+        @include media-breakpoint-up(lg) {
+            right: 60px !important;
+            bottom: 170px !important;
+        }
+    }
+
+    /* stylelint-disable-next-line selector-class-pattern */
+    &.isMaximized {
+        right: -16px !important;
+        z-index: 1000 !important;
+
+        @include media-breakpoint-up(md) {
+            right: 0 !important;
+        }
+
+        @include media-breakpoint-up(lg) {
+            right: 16px !important;
+        }
+    }
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.embeddedMessagingConversationButton {
+    right: 10px !important;
+    bottom: 250px !important;
+
+    @include media-breakpoint-up(lg) {
+        right: 60px !important;
+        bottom: 170px !important;
+    }
+}

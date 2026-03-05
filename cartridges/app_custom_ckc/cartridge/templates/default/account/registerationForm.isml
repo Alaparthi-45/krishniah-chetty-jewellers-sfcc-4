@@ -1,0 +1,49 @@
+<div class="registration-step2 d-flex">
+    <!-- Header -->
+    <div class="register-text-center">
+        <h2 class="register-content-heading">
+            ${Resource.msg('register.label.heading', 'login', null)}
+        </h2>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="progress-indicator">
+       <svg class="register-icon" width="25" height="24">
+            <use xlink:href="#current-register-form-icon"></use>
+        </svg>
+        <div class="line"></div>
+        <svg class="register-icon" width="25" height="24">
+            <use xlink:href="#step-2-register-form"></use>
+        </svg>
+        <div class="line"></div>
+        <svg class="register-icon" width="25" height="24">
+            <use xlink:href="#step-3-register-form"></use>
+        </svg>
+    </div>
+
+    <!-- Question -->
+    <div class="register-subcontainer">
+        <p class="register-content-subheading">
+            ${Resource.msg('register.representing.company', 'login', null)}
+        </p>
+
+        <!-- Buttons -->
+        <div class="register-type-btn-container type-switch d-flex">
+            <div class="individual-btn checked d-flex">
+                <input type="radio" id="individual" name="accountType" value="individual" hidden />
+                <label for="individual">${Resource.msg('register.individual.selection', 'login', null)}</label>
+            </div>
+            <div class="corporate-btn d-flex">
+                <input type="radio" id="corporate" name="accountType" value="corporate" hidden />
+                <label for="corporate">${Resource.msg('register.corporate.selection', 'login', null)}</label>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="register-got-account-text">
+    <p class="register-content-footer-signin-text d-flex"> ${Resource.msg('register.got.account', 'login', null)} <a href="#" class="ckc-sign-in">${Resource.msg('register.sign.in.option', 'login', null)}</a></p>
+    <div class="ckc-footer-skip-next">
+        <a href="javascript:void(0)" class="skip-for-now">${Resource.msg('register.skip.for.now', 'login', null)}</a>
+        <button type="submit" class="register-form-next ckc-button-primary ckc-hover-change-btn" data-individual="${URLUtils.url('Account-IndividualRegister')}" data-corporate="${URLUtils.url('Account-CorporateRegister')}">${Resource.msg('button.createaccount.registration', 'login', null)}</button>
+    </div>
+</div>

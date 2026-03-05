@@ -1,0 +1,21 @@
+{
+    "name": "RPP Locations",
+    "description": "RPP Locations Component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "rppLocations",
+            "name": "RPP Locations",
+            "description": "RPP Locations Component",
+            "attribute_definitions": [
+                {
+                    "id": "rppaddress",
+                    "name": "RPP Plan Card Address",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

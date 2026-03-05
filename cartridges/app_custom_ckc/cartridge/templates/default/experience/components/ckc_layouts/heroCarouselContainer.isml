@@ -1,0 +1,12 @@
+<div class="hero-carousel">
+    <div id="${pdict.id}" class="carousel slide" data-keyboard="true" ${pdict.autoScroll ? 'data-ride=carousel' : ''}
+        data-interval=${pdict.autoScroll ? pdict.delayTimer : false}>
+        <isprint value="${pdict.regions.slides.render()}" encoding="off" />
+        <ul class="carousel-indicators p-0 d-flex">
+            <isloop items="${pdict.regions.slides.region.visibleComponents}" var="indicator" status="loopState">
+                <li data-target='${"#" + pdict.id}' data-slide-to="${loopState.index}"
+                    class="carousel-dots ${loopState.index == 0 ? 'active' : ''}"></li>
+            </isloop>
+        </ul>
+    </div>
+</div>

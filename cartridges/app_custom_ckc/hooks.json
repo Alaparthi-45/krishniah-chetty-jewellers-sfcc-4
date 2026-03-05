@@ -1,0 +1,64 @@
+{
+    "hooks": [
+        {
+            "name": "dw.order.calculate",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.order.calculateShipping",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.order.calculateDHLShipping",
+            "script": "./cartridge/scripts/hooks/cart/dhlShipping.js"
+        },
+        {
+            "name": "dw.order.calculateBlueDartShipping",
+            "script": "./cartridge/scripts/hooks/cart/blueDartShipping.js"
+        },
+        {
+            "name": "app.shipping.updateDeliveryDate.india",
+            "script": "./cartridge/scripts/hooks/shipping/updateDeliveryDateIndia.js"
+        },
+        {
+            "name": "app.shipping.updateDeliveryDate.international",
+            "script": "./cartridge/scripts/hooks/shipping/updateDeliveryDateInternational.js"
+        },
+        {
+            "name": "dw.order.calculateTax",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.order.calculateInscription",
+            "script": "./cartridge/scripts/hooks/order/calculateInscription.js"
+        },
+        {
+            "name": "app.payment.processor.default",
+            "script": "./cartridge/scripts/hooks/payment/processor/default"
+        },
+        {
+            "name": "app.payment.processor.basic_credit",
+            "script": "./cartridge/scripts/hooks/payment/processor/basic_credit"
+        },
+        {
+            "name": "app.payment.processor.cod",
+            "script": "./cartridge/scripts/hooks/payment/processor/cod_processor"
+        },
+        {
+            "name": "app.payment.form.processor.basic_credit",
+            "script": "./cartridge/scripts/hooks/payment/processor/basic_credit_form_processor"
+        },
+        {
+            "name": "app.payment.form.processor.default_form_processor",
+            "script": "./cartridge/scripts/hooks/payment/processor/default_form_processor"
+        },
+        {
+            "name": "app.experience.editmode",
+            "script": "./cartridge/experience/hooks.js"
+        },
+        {
+            "name": "dw.order.item.customPromotions",
+            "script": "./cartridge/scripts/hooks/cart/customPromotions.js"
+        }
+    ]
+}

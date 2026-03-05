@@ -1,0 +1,6 @@
+<div class="ckc-carousel ${pdict.customClass}">
+    <div id="${pdict.id}" class="ckc-slick-carousel container" data-xs-settings="${JSON.stringify(pdict.xsSettings)}"
+        data-sm-settings="${JSON.stringify(pdict.smSettings)}" data-md-settings="${JSON.stringify(pdict.mdSettings)}">
+        <isprint value="${pdict.regions.slides.render()}" encoding="off" />
+    </div>
+</div>

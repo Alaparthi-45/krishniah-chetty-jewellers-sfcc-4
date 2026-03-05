@@ -1,0 +1,63 @@
+.pdp-recommendation-wrapper {
+    width: 100%;
+
+    .pair-it-up-wrapper {
+        order: 1;
+    }
+
+    .recommendation-divider {
+        order: 2;
+    }
+
+    .you-may-like-wrapper {
+        order: 3;
+    }
+
+    &:not(:has(.pair-it-up-wrapper)) {
+        .you-may-like-wrapper {
+            order: 1;
+        }
+
+        .recommendation-divider {
+            order: 2;
+        }
+    }
+
+    .pdp-einstein-carosuel {
+        .pair-heading,
+        .recommendations-heading {
+            color: $ckc-black-1;
+            margin: rem(40) 0 rem(16);
+            font-size: rem(20);
+            line-height: rem(28);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(40);
+                line-height: rem(56);
+                margin: rem(60) 0;
+            }
+        }
+    }
+
+    .ckc-section-asset {
+        @include media-breakpoint-up(lg) {
+            padding-bottom: rem(6);
+        }
+
+        .ckc-scroll-wrapper {
+            padding-bottom: 0;
+
+            @include media-breakpoint-up(lg) {
+                padding-bottom: rem(16);
+            }
+        }
+
+        .section-heading {
+            padding: rem(14) 0 0;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(7) 0 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,321 @@
+<isdecorate template="application/MenuFrame">
+    <iscontent type="text/html" charset="UTF-8"/>
+    <isinclude template="inc/Modules" />
+    <link rel="stylesheet" href="${URLUtils.staticURL('/assets/styles/salesforce-lightning-design-system.min.css')}" />
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/resourceManager.css')}" />
+    <style>
+        /* Small fix for duplicate paddings */
+        .slds-template_bottom-magnet {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    </style>
+
+    <isset name="minimumQueryLength" value="${dw.system.Site.getCurrent().getCustomPreferenceValue('resourceManagerQueryLength') || 2}" scope="page" />
+    <div id="main-wrapper" data-query-length="${minimumQueryLength.toFixed()}">
+        <div class="slds-page-header slds-m-bottom_medium">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <span class="slds-icon_container slds-icon-standard-quotes">
+                                <svg class="slds-icon slds-page-header__icon" aria-hidden="true">
+                                    <use xlink:href="${URLUtils.staticURL('/assets/icons/standard-sprite/svg/symbols.svg')}#quotes"></use>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span>${Resource.msg('header.title', 'resource_manager', 'Resource Manager')}</span>
+                                        <span class="slds-page-header__title slds-truncate" title="Overview">${Resource.msg('header.overview', 'resource_manager', 'Overview')} ${pdict.selectedBundle ? '- ' + pdict.selectedBundle: ''}</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <div class="slds-button-group" role="group">
+                                <form method="POST" id="publish-form" data-statuscheck="${URLUtils.url('ResourceManager-Status')}">
+                                    <div class="slds-button-group" role="group">
+                                        <button type="submit" formaction="${URLUtils.url('ResourceManager-Publish','bundle', pdict.selectedBundle, 'locale', pdict.selectedLocale)}" class="slds-button slds-button_neutral">${Resource.msg('button.publish', 'resource_manager', 'Publish')}</button>
+                                        <button type="submit" formaction="${URLUtils.url('ResourceManager-Publish')}" class="slds-button slds-button_neutral">${Resource.msg('button.publish.all', 'resource_manager', 'Publish All')}</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <isif condition="${pdict.enableTranslation}">
+                                <div class="slds-button-group" role="group">
+                                    <form method="POST" id="translate-form">
+                                        <iscomment> We can probably ditch this hidden field and simply use local storage instead </iscomment>
+                                        <input type="hidden" class="js-translation-style" name="translation-style" value="${pdict.translationStyle}" />
+                                        <button type="submit" formaction="${URLUtils.url('ResourceManager-Translate','bundle', pdict.selectedBundle, 'locale', pdict.selectedLocale)}" class="slds-button slds-button_neutral" ${(pdict.selectedLocale === 'default' || pdict.selectedBundle === 'ALL' || !pdict.selectedBundle) ? 'disabled' : ''}>${Resource.msg('button.translate.bundle', 'resource_manager', 'Translate Bundle')}
+                                            <svg class="slds-button__icon slds-button__icon_right" aria-hidden="true">
+                                                <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#comments"></use>
+                                            </svg>
+                                        </button>
+
+                                        <isinclude template="extensions/writing_styles" sf-toolkit="off" />
+
+                                    </form>
+                                </div>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <isif condition="${pdict.selectedBundle && pdict.selectedBundle !== 'ALL'}">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-meta">
+                        <p class="slds-page-header__meta-text">
+                            ${Resource.msgf('header.items', 'resource_manager', null, pdict.resources.keys.length)}
+                            <isif condition="${pdict.lastModified}">
+                                ${Resource.msgf('header.last.modified', 'resource_manager', null, pdict.lastModified)}
+                            </isif>
+                        </p>
+                    </div>
+                </div>
+            </isif>
+            <div class="slds-page-header__detail-row">
+                <div class="slds-page-header__col-meta">
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-grow-none">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label slds-p-bottom_xx-small" for="locale">${Resource.msg('settings.locale', 'resource_manager', 'Locale')}</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-select_container">
+                                        <select class="slds-select" id="locale" name="locale">
+                                            <isloop items="${pdict.allowedLocales}" var="locale">
+                                                <option value="${locale}" ${pdict.selectedLocale === locale ? 'selected' : ''}>${Resource.msg('locale.' + locale, 'resource_manager', 'Unknown locale')}</option>
+                                            </isloop>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-col slds-grow-none">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label slds-p-bottom_xx-small" for="bundle">${Resource.msg('settings.bundles', 'resource_manager', 'Available Bundles')}</label>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-select_container">
+                                        <select class="slds-select js-select-bundle-dropdown" id="bundle" name="bundle">
+                                            <option value="" ${pdict.selectedBundle === null ? 'selected' : 'disabled'} >
+                                                ${Resource.msg('bundles.select', 'resource_manager', null)}
+                                            </option>
+                                            <option value="ALL" ${pdict.selectedBundle === 'ALL' ? 'selected' : ''}>
+                                                ${Resource.msg('bundles.all', 'resource_manager', 'All Bundles')}
+                                            </option>
+                                            <isloop items="${pdict.resourceBundles}" var="bundle">
+                                                <option value="${bundle.name}" ${pdict.selectedBundle === bundle.name ? 'selected' : ''}>
+                                                    ${Resource.msgf('bundle.name', 'resource_manager', null, bundle.displayName, bundle.count)}
+                                                </option>
+                                            </isloop>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-col">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label slds-p-bottom_xx-small" for="bundle">${Resource.msgf('search.heading', 'resource_manager', null, minimumQueryLength.toFixed())}</label>
+                                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left-right slds-input-has-fixed-addon">
+                                    <svg class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" aria-hidden="true">
+                                        <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#search"></use>
+                                    </svg>
+                                    <input type="text" id="search" <isprint value="${pdict.selectedBundle === null ? 'disabled title="Please select a bundle first"' : ''}" encoding="off" /> placeholder="${Resource.msg('search.placeholder', 'resource_manager', 'Search keys...')}" class="slds-input js-search" style="font-size:0.8rem" />
+                                    <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" title="Clear" style="display:none">
+                                        <svg class="slds-button__icon slds-icon-text-light" aria-hidden="true">
+                                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#clear"></use>
+                                        </svg>
+                                        <span class="slds-assistive-text">${Resource.msg('search.clear', 'resource_manager', 'Clear')}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- START GRID -->
+        <div class="slds-grid slds-gutters">
+            <!-- START LEFT COLUMN -->
+            <div class="slds-col">
+                <article class="slds-card js-slds-card">
+                    <isif condition="${pdict.selectedBundle}">
+                        <div class="slds-card__header slds-grid">
+                            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                <div class="slds-media__body">
+                                    <h2 class="slds-card__header-title"><span class="slds-text-heading_small slds-truncate">${Resource.msg('table.header', 'resource_manager', 'Resource Keys')}</span></h2>
+                                </div>
+                            </header>
+                        </div>
+                    </isif>
+
+                    <div class="slds-card__body slds-card__body_inner">
+                        <isif condition="${pdict.selectedBundle && pdict.selectedBundle === 'ALL'}">
+                            <div class="slds-text-body_regular slds-p-bottom_small js-toggle-show js-results" style="display: none;">
+                                ${Resource.msg('intro.results', 'resource_manager', null)}
+                            </div>
+                            <div class="slds-text-body_regular slds-p-bottom_small js-toggle-hide">
+                                ${Resource.msg('intro.start.search', 'resource_manager', null)}
+                            </div>
+                        <iselseif condition="${pdict.selectedBundle}"/>
+                            <div class="slds-text-body_regular slds-p-bottom_small js-results">${Resource.msg('intro.results', 'resource_manager', null)}</div>
+                        </isif>
+                        <div class="slds-text-body_regular slds-p-bottom_small js-no-results" style="display: none;">${Resource.msg('intro.noresults', 'resource_manager', null)}</div>
+
+                        <div class="js-table-wrapper ${pdict.selectedBundle === 'ALL' ? 'js-toggle-show' : 'js-results'}" id="resourcesOverview" style="${pdict.selectedBundle === 'ALL' ? 'display: none;' : ''}">
+                            <isif condition="${pdict.selectedBundle === 'ALL'}">
+                                <isloop items="${pdict.resourceBundles}" var="bundle">
+                                    <div class="js-bundle-wrapper">
+                                        <h2 class="slds-card__header-title slds-m-bottom_small js-bundle-heading" data-bundle-name="${bundle.displayName}">${bundle.displayName}</h2>
+
+                                        <table class="table slds-table slds-table_cell-buffer slds-table_bordered slds-m-bottom_medium js-bundle-table bundle-table" id="${bundle + '-bundle'}" role="grid" >
+                                            <thead>
+                                                <tr class="slds-line-height_reset">
+                                                    <th class="" scope="col" aria-sort="none" style="width: 25vw;">
+                                                        <div class="slds-truncate" title="Key" tabindex="-1" role="button">${Resource.msg('header.key', 'resource_manager', 'Key')}</div>
+                                                    </th>
+                                                    <th class="" scope="col" aria-sort="none">
+                                                        <div class="slds-truncate" title="Value" tabindex="-1" role="button">${Resource.msg('header.value', 'resource_manager', 'Value')} (${pdict.selectedLocale})</div>
+                                                    </th>
+                                                    <th class="" scope="col"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <isloop items="${bundle.keys}" var="resource">
+                                                    <tr data-resource-key="${resource.key}">
+                                                        <td tabindex="-1" class="js-resource-key">${resource.key}</td>
+                                                        <td tabindex="-1" class="slds-cell-wrap white-space-normal">
+                                                            <div class="slds-line-clamp js-resource-value">${empty(resource.value) ? '' : resource.value}</div>
+                                                        </td>
+                                                        <td class="no-order right">
+                                                            <button data-resource-key="${resource.key}" data-bundle="${bundle.name}" data-value="${resource.value}" data-locale="${pdict.selectedLocale}" type="button" class="js-edit-item slds-button slds-button_icon slds-button_icon-border-filled" title="${Resource.msg('button.edit', 'resource_manager', 'Edit')}">
+                                                            <svg class="slds-button__icon" aria-hidden="true">
+                                                                <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#edit"></use>
+                                                                </svg>
+                                                                <span class="slds-assistive-text">${Resource.msg('button.edit', 'resource_manager', 'Edit')}</span>
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                </isloop>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </isloop>
+                            <iselseif condition="${pdict.selectedBundle}"/>
+                                <table class="table slds-table slds-table_cell-buffer slds-table_bordered slds-m-bottom_medium bundle-table" id="resourcesTable" role="grid" >
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th class="" scope="col" aria-sort="none">
+                                                <div class="slds-truncate" title="Key" tabindex="-1" role="button">${Resource.msg('header.key', 'resource_manager', 'Key')}</div>
+                                            </th>
+                                            <th class="" scope="col" aria-sort="none">
+                                                <div class="slds-truncate" title="Value" tabindex="-1" role="button">${Resource.msg('header.value', 'resource_manager', 'Value')} (${pdict.selectedLocale})</div>
+                                            </th>
+                                            <th class="" scope="col"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <isloop items="${pdict.resources.keys}" var="resource">
+                                            <tr data-resource-key="${resource.key}">
+                                                <td tabindex="-1" class="js-resource-key">${resource.key}</td>
+                                                <td tabindex="-1" class="slds-cell-wrap white-space-normal">
+                                                    <div class="slds-line-clamp js-resource-value">${empty(resource.value) ? '' : resource.value}</div>
+                                                </td>
+                                                <td class="no-order right">
+                                                    <button data-resource-key="${resource.key}" data-bundle="${pdict.selectedBundle}" data-value="${resource.value}" data-locale="${pdict.selectedLocale}" type="button" class="js-edit-item slds-button slds-button_icon slds-button_icon-border-filled" title="${Resource.msg('button.edit', 'resource_manager', 'Edit')}">
+                                                        <svg class="slds-button__icon" aria-hidden="true">
+                                                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#edit"></use>
+                                                        </svg>
+                                                        <span class="slds-assistive-text">${Resource.msg('button.edit', 'resource_manager', 'Edit')}</span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </isloop>
+                                    </tbody>
+                                </table>
+                            <iselse/>
+                                <isinclude template="extensions/noBundleSelected" sf-toolkit="off" />
+                            </isif>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <!-- // END LEFT COLUMN -->
+
+        </div>
+        <!--// END GRID -->
+    </div>
+    <!--// END MAIN WRAPPER -->
+
+    <!-- START MODAL -->
+    <div id="modal-wrapper">
+        <section role="dialog" tabindex="-1" class="slds-modal slds-modal_small" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse js-modal-close" title="${Resource.msg('modal.close', 'resource_manager', null)}">
+                        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#close"></use>
+                        </svg>
+                        <span class="slds-assistive-text">
+                            ${Resource.msg('modal.close', 'resource_manager', null)}
+                        </span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">${Resource.msg('modal.edit', 'resource_manager', null)}</h2>
+                </header>
+                <form action="${URLUtils.url('ResourceManager-Edit')}" method="POST">
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-form-element">
+                            <label id="lbl-value" class="slds-form-element__label" for="value">${Resource.msg('modal.value', 'resource_manager', null)}</label>
+                            <div class="slds-form-element__control">
+                                <textarea name="value" id="value" class="slds-input" rows="5" style="width:100%; padding:4px 10px; margin-top: 5px;">
+                                    ${Resource.msg('modal.field.placeholder', 'resource_manager', null)}
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" class="js-csrf-token" name="${dw.web.CSRFProtection.getTokenName()}" value="${dw.web.CSRFProtection.generateToken()}" />
+                    <input type="hidden" class="js-save-url" value="${URLUtils.url('ResourceManager-Edit')}" />
+                    <input type="hidden" class="js-bundle" name="bundle" value="${pdict.selectedBundle}" />
+                    <input type="hidden" class="js-locale" name="locale" value="${pdict.selectedLocale}" />
+                    <input type="hidden" class="js-key" name="key" value="" />
+                    <input type="hidden" class="js-translation-style" name="translation-style" value="${pdict.translationStyle}" />
+
+                    <footer class="slds-modal__footer">
+                        <isif condition="${pdict.enableTranslation}">
+                            <button
+                                aria-describedby="tooltip-translate"
+                                aria-disabled="true"
+                                data-translate-url="${URLUtils.url('ResourceManager-TranslateValue')}"
+                                data-locale="${pdict.selectedLocale}"
+                                class="slds-button slds-button_neutral slds-float_left js-modal-translate" ${(pdict.selectedLocale === 'default') ? 'disabled' : ''}>${Resource.msg('button.translate', 'resource_manager', 'Translate')}
+                                <svg class="slds-button__icon slds-button__icon_right" aria-hidden="true">
+                                    <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#comments"></use>
+                                </svg>
+                            </button>
+                            <div class="slds-popover slds-popover_tooltip slds-nubbin_left slds-float_left slds-hide" role="tooltip" id="tooltip-translate" style="right: -16px;">
+                                <div class="slds-popover__body">${Resource.msgf('tooltip.translate.value', 'resource_manager', null, pdict.selectedLocale)} </div>
+                            </div>
+                        </isif>
+                        <button class="slds-button slds-button_neutral js-modal-close">${Resource.msg('modal.cancel', 'resource_manager', null)}</button>
+                        <button class="slds-button slds-button_brand js-modal-save" type="submit">${Resource.msg('modal.save', 'resource_manager', null)}</button>
+                    </footer>
+                </form>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_closed"></div>
+    </div>
+    <!--// END MODAL -->
+
+    <isinclude template="extensions/toast" />
+    <script src="${URLUtils.staticURL('/js/resourceManager.js')}"></script>
+</isdecorate>

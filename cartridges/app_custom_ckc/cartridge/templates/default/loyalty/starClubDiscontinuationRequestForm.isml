@@ -1,0 +1,60 @@
+<div class="form-group-wrapper row-container row justify-content-between">
+
+    <!-- TITLE + FIRST NAME -->
+    <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+        <div class="first-name-title-wrapper d-flex align-items-center fields-wrapper">
+
+            <div class="title-section">
+                <div class="custom-drop-down-section ckc-custom-loyalty-dropdown">
+                    <input type="hidden" class="discontinuation-title-code dropdown-selected-value"
+                        value="${pdict.customerTitlesList[0].code}" />
+                    <div class="custom-drop-down d-flex">
+                        <span class="selected-value">
+                            ${pdict.customerTitlesList[0].title}
+                        </span>
+                        <svg class="down-arrow sort-down">
+                            <use xlink:href="#dropdown-arrow-login"></use>
+                        </svg>
+                    </div>
+
+                    <div class="custom-option-values">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.customerTitlesList}" var="customerTitle" status="loopstatus">
+                                <li class="custom-option-value title-code-option
+                                           ${loopstatus.count == 1 ? 'selected' : ''}"
+                                    data-value="${customerTitle.code}" data-code="${customerTitle.code}"
+                                    data-title="${customerTitle.title}">
+                                    ${customerTitle.title}
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <input type="text" class="form-control discontinuation-first-name name-field"
+                placeholder="${Resource.msg('loyalty.label.firstName', 'loyalty', null)}"
+                data-missing-error="${Resource.msg('priceRequest.error.missing.fname', 'forms', null)}" />
+        </div>
+
+        <div class="invalid-feedback"></div>
+    </div>
+
+    <!-- LAST NAME -->
+    <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+        <input type="text" class="form-control discontinuation-last-name name-field"
+            placeholder="${Resource.msg('loyalty.label.lastName', 'loyalty', null)}"
+            data-missing-error="${Resource.msg('priceRequest.error.missing.lname', 'forms', null)}" />
+        <div class="invalid-feedback"></div>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="form-group col-12 col-md-6 col-lg-4 col-container">
+        <input type="text" class="form-control discontinuation-membership-number"
+            placeholder="${Resource.msg('loyalty.label.membershipNumber', 'loyalty', null)}"
+            data-missing-error="${Resource.msg('priceRequest.error.missing.membershipNumber', 'forms', null)}"
+            data-invalid-error="${Resource.msg('priceRequest.error.invalid.membershipNumber', 'forms', null)}" />
+        <div class="invalid-feedback"></div>
+    </div>
+
+</div>

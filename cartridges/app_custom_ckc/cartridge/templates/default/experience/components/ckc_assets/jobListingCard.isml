@@ -1,0 +1,29 @@
+<div class="job-card" id="${pdict.customId}">
+    <a href="${pdict.navigationLink}" class="job-card-link" target="_blank">
+        <div class="job-card-content">
+            <div class="job-card-header d-flex align-items-center">
+                <h3 class="job-card-heading m-0">${pdict.heading}</h3>
+                <div class="job-labels-container d-flex align-items-center">
+                    <isif condition="${pdict.labelText && pdict.labelText != ''}">
+                        <isloop items="${pdict.labelText.split(',')}" var="textItem">
+                            <p class="job-labels m-0">${textItem.trim()}</p>
+                        </isloop>
+                    </isif>
+                </div>
+            </div>
+
+            <p class="job-card-description">${pdict.description}</p>
+
+            <isif condition="${pdict.belowText && pdict.belowText != ''}">
+                <div class="job-card-footer d-flex">
+                    <isloop items="${pdict.belowText.split(',')}" var="textItem" status="loopStatus">
+                        <p class="ckc-job-card-footer-item m-0">
+                            ${textItem.trim()}<isif condition="${!loopStatus.last}"><span class="item-divider">|</span>
+                            </isif>
+                        </p>
+                    </isloop>
+                </div>
+            </isif>
+        </div>
+    </a>
+</div>

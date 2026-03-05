@@ -1,0 +1,129 @@
+<isset name="somPreferences" value="${require('*/cartridge/config/somPreferences')}" scope="page" />
+
+<isif condition="${pdict.apiResponseOk && typeof pdict.orders !== 'undefined' && pdict.orders.length > 0}">
+    <div class="dashboard-open-orders-cards-wrapper">
+        <div class="open-orders-header">
+            <p class="section-title">${Resource.msg('label.open.orders', 'account', null)}</p>
+        </div>
+        <div class="open-orders-container scroll-bar" id="online-orders">
+            <div class="order-list-wrapper">
+                <isif condition="${typeof pdict.orders !== 'undefined' && pdict.orders.length > 0}">
+                    <div class="order-list-container">
+                        <isloop items="${pdict.orders}" var="order" status="orderLoop">
+                            <div class="order-card m-0">
+                                <iscomment>Loop through all status groups</iscomment>
+                                <isset name="allGroupedItems" value="${[]}" scope="page" />
+                                <isif condition="${!empty(order.orderedStatusGroupItems)}">
+                                    <isset name="allGroupedItems" value="${order.orderedStatusGroupItems}"
+                                        scope="page" />
+                                </isif>
+                                <isif condition="${!empty(order.inProgressStatusGroupItems)}">
+                                    <isset name="allGroupedItems"
+                                        value="${allGroupedItems.concat(order.inProgressStatusGroupItems)}"
+                                        scope="page" />
+                                </isif>
+                                <isif condition="${!empty(order.shippedStatusGroupItems)}">
+                                    <isset name="allGroupedItems"
+                                        value="${allGroupedItems.concat(order.shippedStatusGroupItems)}" scope="page" />
+                                </isif>
+                                <isif condition="${!empty(order.returnInitiatedStatusGroupItems)}">
+                                    <isset name="allGroupedItems"
+                                        value="${allGroupedItems.concat(order.returnInitiatedStatusGroupItems)}"
+                                        scope="page" />
+                                </isif>
+                                <isif condition="${!empty(order.returnedStatusGroupItems)}">
+                                    <isset name="allGroupedItems"
+                                        value="${allGroupedItems.concat(order.returnedStatusGroupItems)}"
+                                        scope="page" />
+                                </isif>
+                                <isif condition="${!empty(order.canceledItemsGroup)}">
+                                    <isset name="allGroupedItems"
+                                        value="${allGroupedItems.concat(order.canceledItemsGroup)}" scope="page" />
+                                </isif>
+
+                                <div class="order-items-list">
+                                    <isloop items="${allGroupedItems}" var="groupedItem" status="groupLoop">
+                                        <isset name="orderItems" value="${groupedItem.orderItems.orderItems}"
+                                            scope="page" />
+
+                                        <isloop items="${orderItems}" var="orderItem" status="itemLoop">
+                                            <isif
+                                                condition="${!empty(orderItem.sfccProductId) && orderItem.productDisplay === true}">
+                                                <iscomment>Calculate quantity based on status</iscomment>
+                                                <isset name="quantity" value="${orderItem.quantityOrdered}"
+                                                    scope="page" />
+                                                <isif
+                                                    condition="${groupedItem.status === somPreferences.statusReturnInitiated}">
+                                                    <isset name="quantity" value="${orderItem.quantityReturnInitiated}"
+                                                        scope="page" />
+                                                    <iselseif
+                                                        condition="${groupedItem.status === somPreferences.statusReturned}" />
+                                                    <isset name="quantity" value="${orderItem.quantityReturned}"
+                                                        scope="page" />
+                                                    <iselseif
+                                                        condition="${groupedItem.status === somPreferences.statusCancelled}" />
+                                                    <isset name="quantity" value="${orderItem.quantityCancelled}"
+                                                        scope="page" />
+                                                </isif>
+
+                                                <iscomment>Get product status</iscomment>
+                                                <isset name="matchedProductStatus" value="${groupedItem.status}"
+                                                    scope="page" />
+                                                <isif
+                                                    condition="${!empty(order.productStatusList) && !empty(orderItem.sfccProductId)}">
+                                                    <isloop items="${order.productStatusList}" var="productStatus"
+                                                        status="psLoop">
+                                                        <isif
+                                                            condition="${productStatus.product == orderItem.sfccProductId}">
+                                                            <isset name="matchedProductStatus"
+                                                                value="${productStatus.status}" scope="page" />
+                                                            <isbreak/>
+                                                        </isif>
+                                                    </isloop>
+                                                </isif>
+
+                                                <div class="order-item-card d-flex align-items-center">
+                                                    <div class="img-container">
+                                                        <img class="product-image"
+                                                            src="${orderItem.images.small[0].url}"
+                                                            alt="${orderItem.images.small[0].alt}"
+                                                            title="${orderItem.images.small[0].title}" />
+                                                    </div>
+                                                    <div class="product-detail-wrapper">
+                                                        <p class="product-name">${orderItem.productName ? orderItem.productName : ""}</p>
+                                                        <div class="product-price-quantity-wrapper d-flex flex-wrap">
+                                                            <p class="price m-0">
+                                                                ${orderItem.getTotalPriceByStatus(groupedItem.status)}
+                                                            </p>
+                                                            <div
+                                                                class="quantity-store-wrapper d-flex align-items-center">
+                                                                <p class="quantity m-0">QTY:
+                                                                    <isprint value="${quantity}" encoding="on" style="INTEGER" />
+                                                                </p>
+                                                                <p class="in-store m-0">In Store</p>
+                                                            </div>
+                                                        </div>
+                                                        <div
+                                                            class="order-status-and-track-order-cta-wrapper d-flex justify-content-between align-items-center">
+                                                            <p class="order-status m-0">${matchedProductStatus}</p>
+                                                            <a href="${URLUtils.https('Order-Details', 'orderSummaryId', order.id, 'orderID', order.sfccOrderNumber)}"
+                                                                class="track-order-cta d-block">Track order</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </isif>
+                                        </isloop>
+                                    </isloop>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                <iselse/>
+                    <p class="empty-orders-msg m-0">
+                        ${Resource.msg('orderhistory.no.orders.to.display', 'account', null)}
+                    </p>
+                </isif>
+            </div>
+        </div>
+    </div>
+</isif>

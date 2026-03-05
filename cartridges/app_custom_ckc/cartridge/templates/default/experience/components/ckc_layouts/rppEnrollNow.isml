@@ -1,0 +1,61 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/experience/components/rppEnrollNow.js');
+</isscript>
+
+<div class="rppenroll-container">
+    <picture class="rppenrollimage-wrapper">
+        <source media="(min-width:1024px)" srcset="${pdict.enrolldesktopimage.src.desktop}" />
+        <img class="image" src="${pdict.enrollmobileimage.src.mobile}" alt="" />
+    </picture>
+    <div class="rpp-enroll-page-wrapper d-flex flex-lg-row flex-column">
+        <div class="rpp-enroll-page">
+            <p class="rpp-enroll-heading">${pdict.enrolltitle1}</p>
+            <p class="rpp-enroll-heading m-0">${pdict.enrolltitle2}</p>
+            <p class="rpp-enroll-subheading">${pdict.enrollsubtitle}</p>
+            <isif condition="${customer.authenticated}">
+                <a href="${URLUtils.url('Account-Show', 'page', 'protectionplans')}" target="_blank">
+                    <button type="button" class="rpp-view-plan-btn btn ckc-button ckc-button-secondary-white text-center">${pdict.viewplanbtn}</button>
+                </a>
+            <iselse/>
+                    <button type="button" class="rpp-view-plan-btn btn ckc-button ckc-button-secondary-white text-center rpp-view-link" data-url="${URLUtils.url('Account-Show', 'page', 'protectionplans')}">${pdict.viewplanbtn}</button>
+            </isif>
+        </div>
+        <div class="rpp-plan-card-section d-flex scroll-bar">
+            <div class="rpp-plan-card d-flex flex-column">
+            <picture class="rpp-enroll-img text-center">
+                <source media="(min-width:1024px)" srcset="${pdict.gsrpplandestopimage.src.desktop}" />
+                <img class="carousel-image" src="${pdict.gsrpplanmobileimage.src.mobile}" alt="RP Landing Page" />
+            </picture>
+                <p class="rpp-plancard-heanding text-center">${pdict.gsrpplanheading}</p>
+                <div class="rpp-plancard-address-field d-flex flex-column scroll-bar">
+                    <isprint value="${pdict.regions.rppLocationsGsrp.render()}" encoding="off" />
+                </div>
+                <isif condition="${customer.authenticated}">
+                    <a href="${URLUtils.url('RateProtection-Enrollment', 'planId', pdict.firstEnrollNowLink)}" target="_blank">
+                        <button type="button" class="enroll-now-btn ckc-button ckc-button-primary-red w-100">${pdict.gsrppplanbtn}</button>
+                    </a>
+                <iselse/>
+                    <button type="button" class="enroll-now-btn ckc-button ckc-button-primary-red w-100 first-rpp-enroll-link" data-url="${URLUtils.url('RateProtection-Enrollment', 'pageId', 'gstd')}">${pdict.gsrppplanbtn}</button>
+                </isif>
+            </div>
+            <div class="rpp-plan-card d-flex flex-column">
+            <picture class="rpp-enroll-img text-center">
+                <source media="(min-width:1024px)" srcset="${pdict.gaapplandestopimage.src.desktop}" />
+                <img class="carousel-image" src="${pdict.gaapplanmobileimage.src.mobile}" alt="RP Landing Page" />
+            </picture>
+                <p class="rpp-plancard-heanding text-center">${pdict.gaapplanheading}</p>
+                <div class="rpp-plancard-address-field d-flex flex-column scroll-bar">
+                    <isprint value="${pdict.regions.rppLocationsGaap.render()}" encoding="off" />
+                </div>
+                <isif condition="${customer.authenticated}">
+                    <a href="${URLUtils.url('RateProtection-Enrollment', 'planId', pdict.secondEnrollNowLink)}" target="_blank">
+                        <button type="button" class="enroll-now-btn ckc-button ckc-button-secondary w-100 ">${pdict.gaapplanbtn}</button>
+                    </a>
+                <iselse/>
+                    <button type="button" class="enroll-now-btn ckc-button ckc-button-secondary w-100 second-rpp-enroll-link" data-url="${URLUtils.url('RateProtection-Enrollment', 'pageId', 'gaap')}">${pdict.gaapplanbtn}</button>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

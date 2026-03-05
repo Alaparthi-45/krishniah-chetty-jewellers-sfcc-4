@@ -1,0 +1,230 @@
+<div class="account-sidebar-section d-flex flex-row justify-content-between">
+    <div class="account-sidebar">
+        <div class="account-sidebar-profile d-flex flex-row align-items-center">
+            <div class="account-sidebar-profile-avatar d-flex align-items-center justify-content-center position-relative">
+                <isset name="rawPath" value="${pdict.account.profile.custom.profileImage ? pdict.account.profile.custom.profileImage : ''}" scope="page" />
+                <isset name="profileImagePath" value="${rawPath.indexOf('customers/') > -1 ? rawPath.substring(rawPath.indexOf('customers/')) : rawPath}" scope="page" />
+                <img src="${profileImagePath ? URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY, null, profileImagePath) : ''}" alt="" class="account-profile-image w-100 h-100 ${profileImagePath ? '' : 'd-none'}" />
+                <span class="account-sidebar-profile-avatar-initials ${profileImagePath ? 'd-none' : ''}">${pdict.account.profile.firstName.substring(0, 1).toUpperCase()}.${pdict.account.profile.lastName.substring(0, 1).toUpperCase()}</span>
+
+                <button class="account-customer-profile-img-edit btn p-0 position-absolute d-lg-none">
+                    <svg class="account-edit-icon d-flex align-items-center w-100 h-100" type="button">
+                        <use xlink:href="#edit-icon"></use>
+                    </svg>
+                </button>
+                
+                <input type="file" id="profile-image-upload" class="d-none" data-url="${URLUtils.url('Account-UploadProfileImage')}" data-invalid-error="${Resource.msg('error.invalid.file.type', 'account', null)}" data-size-error="${Resource.msg('error.file.size.exceeds', 'account', null)}" data-duplicate-error="${Resource.msg('error.duplicate.file.upload', 'account', null)}"/>
+            </div>
+            <div class="account-customer-details p-0 d-flex flex-column">
+
+                <iscomment>Name Row</iscomment>
+                <div class="account-customer-name p-0 d-flex align-items-center">
+                    <span class="account-customer-name-content d-flex align-items-center justify-content-start">${pdict.account.profile.firstName}
+                        ${pdict.account.profile.lastName}</span>
+
+                    <button class="account-customer-profile-img-edit btn p-0 border-0 d-none d-lg-block">
+                        <svg class="account-edit-icon d-flex align-items-center" type="button">
+                            <use xlink:href="#edit-icon"></use>
+                        </svg>
+                    </button>
+                </div>
+
+                <iscomment>Email + City Rows</iscomment>
+                <div class="account-customer-mail-address p-0 d-flex flex-column">
+
+                    <iscomment>Email Row</iscomment>
+                    <div class="account-customer-email-row p-0 d-flex align-items-center">
+                        <div class="account-email-icon d-flex align-items-center justify-content-center">
+                            <svg>
+                                <use xlink:href="#mail-icon-acc"></use>
+                            </svg>
+                        </div>
+
+                        <span class="account-customer-email">${pdict.account.profile.email}</span>
+                    </div>
+
+                    <iscomment>City Row</iscomment>
+                    <isif condition="${pdict.account.profile && pdict.account.profile.city}">
+                        <isset name="customerCity" value="${pdict.account.profile.city}" scope="page" />
+                        <iselseif
+                            condition="${pdict.account.preferredAddress && pdict.account.preferredAddress.city}" />
+                        <isset name="customerCity" value="${pdict.account.preferredAddress.city}" scope="page" />
+                        <iselseif
+                            condition="${pdict.account.addresses && pdict.account.addresses.length > 0 && pdict.account.addresses[0].city}" />
+                        <isset name="customerCity" value="${pdict.account.addresses[0].city}" scope="page" />
+                    <iselseif condition="${session.custom && session.custom.geolocationCity}" />
+                        <isset name="customerCity" value="${session.custom.geolocationCity}" scope="page" />
+                    </isif>
+
+                    <isif condition="${!empty(customerCity)}">
+                        <div class="account-customer-city-row p-0 d-flex align-items-center">
+                            <div class="account-location-icon d-flex align-items-center justify-content-center">
+                                <svg>
+                                    <use xlink:href="#location-icon-city"></use>
+                                </svg>
+                            </div>
+                            <span class="account-customer-city">${customerCity}</span>
+                        </div>
+                    </isif>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="account-sidebar-navigation d-flex flex-column">
+
+            <iscomment>Dashboard Section</iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'dashboard')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'dashboard' ? 'primary' : ''}">
+                        ${Resource.msg('account.dashboard', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment>Profile Section</iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'profile')}" data-url="${URLUtils.url('Account-Profile')}"
+                class="account-nav-section p-0 d-flex flex-column profile-update-url">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'profile' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.profile', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment> Address Book Section </iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'addressbook')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'addressbook' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.addressbook', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment> Wishlist Section </iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'wishlist')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'wishlist' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.wishlist', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment>Manage Registry Section</iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'manageregistry')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'manageregistry' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.manageregistry', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment>My Account Section</iscomment>
+            <div class="account-nav-section-with-items p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading account-orders-appointments d-flex align-items-center cursor-auto ${(activePage === 'orders' || activePage === 'appointments') ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.myaccount', 'account', null)}</div>
+                </div>
+
+                <div class="account-nav-items-group p-0 d-flex flex-column">
+                    <a href="${URLUtils.url('Account-Show', 'page', 'orders')}"
+                        class="account-nav-item p-0 d-flex align-items-center ${activePage === 'orders' ? 'active' : ''}">
+                        <isif condition="${activePage === 'orders'}">
+                            <svg class="account-nav-item-icon">
+                                <use xlink:href="#ckc-acc-icon"></use>
+                            </svg>
+                        </isif>
+                        <div class="account-nav-item-text">${Resource.msg('account.nav.orders', 'account', null)}</div>
+                    </a>
+
+                    <a href="${URLUtils.url('Account-Show', 'page', 'appointments')}"
+                        class="account-nav-item p-0 d-flex align-items-center ${activePage === 'appointments' ? 'active' : ''}">
+                        <isif condition="${activePage === 'appointments'}">
+                            <svg class="account-nav-item-icon">
+                                <use xlink:href="#ckc-acc-icon"></use>
+                            </svg>
+                        </isif>
+                        <div class="account-nav-item-text">${Resource.msg('account.nav.appointments', 'account', null)}
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <iscomment>Shopping Section</iscomment>
+            <div class="account-nav-section-with-items p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading account-rewards-plans d-flex align-items-center ${(activePage === 'loyaltypoints' || activePage === 'protectionplans') ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.shopping', 'account', null)}</div>
+                </div>
+
+                <div class="account-nav-items-group p-0 d-flex flex-column">
+                    <a href="${URLUtils.url('Account-Show', 'page', 'loyaltypoints')}"
+                        class="account-nav-item p-0 d-flex align-items-center ${activePage === 'loyaltypoints' ? 'active' : ''}">
+                        <isif condition="${activePage === 'loyaltypoints'}">
+                            <svg class="account-nav-item-icon">
+                                <use xlink:href="#ckc-acc-icon"></use>
+                            </svg>
+                        </isif>
+                        <div class="account-nav-item-text">${Resource.msg('account.nav.loyaltypoints', 'account', null)}
+                        </div>
+                    </a>
+
+                    <a href="${URLUtils.url('Account-Show', 'page', 'protectionplans')}"
+                        class="account-nav-item p-0 d-flex align-items-center ${activePage === 'protectionplans' ? 'active' : ''}">
+                        <isif condition="${activePage === 'protectionplans'}">
+                            <svg class="account-nav-item-icon">
+                                <use xlink:href="#ckc-acc-icon"></use>
+                            </svg>
+                        </isif>
+                        <div class="account-nav-item-text">${Resource.msg('account.nav.protectionplans', 'account', null)}</div>
+                    </a>
+                </div>
+            </div>
+
+            <iscomment>Inspection Bills Section</iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'inspectionbills')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'inspectionbills' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.inspectionbills', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment>My Inspiration Board Section</iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'myinspirationboard')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'myinspirationboard' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.myinspirationboard', 'account', null)}</div>
+                </div>
+            </a>
+
+            <iscomment> Lifetime Benefit. </iscomment>
+            <a href="${URLUtils.url('Account-Show', 'page', 'lifetimebenefits')}"
+                class="account-nav-section p-0 d-flex flex-column">
+                <div class="account-nav-section-header p-0 d-flex align-items-center">
+                    <div class="account-nav-section-heading d-flex align-items-center ${activePage === 'lifetimebenefits' ? 'primary' : ''}">
+                        ${Resource.msg('account.nav.lifetimebenefits', 'account', null)}</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="account-sidebar-footer d-flex flex-column justify-content-end">
+            <div class="account-footer-links-container p-0 d-flex flex-column">
+                <a href="${URLUtils.url('Login-Logout')}"
+                    class="account-footer-link p-0 d-flex align-items-center">
+                    <span class="account-footer-link-text">${Resource.msg('account.footer.signout', 'account', null)}</span>
+                </a>
+
+                <iscomment> TODO: Update the link </iscomment>
+                <a href="${URLUtils.url('Home-Show')}" class="account-footer-link p-0 d-flex align-items-center">
+                    <span class="account-footer-link-text">${Resource.msg('account.footer.support', 'account', null)}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="account-sidebar-closeicon d-lg-none">
+        <img src="${URLUtils.staticURL('/images/svgIcons/close-icon.svg')}" alt="Close" class="sidebar-close-icon" width="20" height="20" />
+    </div>
+</div>

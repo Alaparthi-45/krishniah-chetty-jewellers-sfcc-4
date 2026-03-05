@@ -1,0 +1,15 @@
+{
+    "hooks": [
+       
+        {
+            "name": "app.payment.processor.default",
+            "script": "./cartridge/scripts/hooks/payment/processor/default"
+        },
+       
+        {
+            "name": "app.payment.processor.razorpay",
+            "script": "./cartridge/scripts/hooks/payment/processor/RazorPay"
+        }
+       
+    ]
+}

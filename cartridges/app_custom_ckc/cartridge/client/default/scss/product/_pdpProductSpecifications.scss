@@ -1,0 +1,562 @@
+.product-specifications {
+    .modile-model-container {
+        .scroll-bar {
+            padding-top: 0;
+            @include media-breakpoint-up(lg) {
+                overflow-y: hidden;
+                max-height: none;
+                margin: rem(8) 0 0 0;
+            }
+        }
+    }
+
+    .section-description {
+        flex-direction: column;
+
+        @include media-breakpoint-up(lg) {
+            flex-direction: row;
+            gap: rem(32);
+        }
+
+        .product-attribute {
+            flex-direction: row;
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: column;
+            }
+
+            .product-id {
+
+                @include media-breakpoint-up(lg) {
+                    margin-right: rem(6);
+                }
+            }
+
+            .gross-item-weight,
+            .net-metal-weight {
+
+                @include media-breakpoint-up(lg) {
+                    margin-right: rem(44);
+                }
+            }
+
+            .product-size {
+
+                @include media-breakpoint-up(lg) {
+                    margin-right: rem(118);
+                }
+            }
+        }
+
+        .product-attribute-label {
+            color: $ckc-black-17;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0;
+            margin-right: rem(2);
+
+            @include media-breakpoint-up(lg) {
+                font-weight: $ckc-semibold-font;
+                line-height: rem(20);
+                margin: 0;
+            }
+        }
+
+        .product-attribute-value {
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0;
+
+            @include media-breakpoint-up(lg) {
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(22);
+            }
+        }
+    }
+
+    .product-stone-data {
+        margin: 0 !important;
+        border-bottom: none !important;
+
+        @include media-breakpoint-up(lg) {
+            border-bottom: rem(1) solid $ckc-black-6 !important;
+        }
+
+        .section-title {
+            margin: rem(12) 0 rem(4);
+
+            @include media-breakpoint-up(lg) {
+                margin: 0 0 rem(8);
+            }
+        }
+
+        .stone-data {
+            &.ps-scroll {
+                display: flex;
+                flex-direction: column;
+                gap: rem(8);
+                padding-bottom: 0;
+                border-radius: 0;
+                @include media-breakpoint-up(lg) {
+                    flex-direction: column;
+                    gap: rem(8);
+                    max-height: rem(252);
+                    overflow-y: auto;
+                    padding: 0 rem(8) rem(12) 0 !important;
+
+                    &::-webkit-scrollbar {
+                        width: rem(4);
+                    }
+
+                    &::-webkit-scrollbar-thumb {
+                        border-radius: rem(16);
+                    }
+                }
+
+                // Mobile: hide all except first row by default
+                @include media-breakpoint-down(md) {
+                    .stone-row {
+                        display: none;
+                        flex-direction: column;
+
+                        &:first-child {
+                            display: flex;
+                            flex-direction: column;
+                        }
+                    }
+
+                    &.expanded .stone-row {
+                        display: flex; // show all when expanded
+                    }
+                }
+
+                .stone-row {
+                    background: $ckc-white-13;
+                    padding: rem(12);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(4) rem(12);
+                    }
+
+                    .stone-title {
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(24);
+                        letter-spacing: 0;
+                        margin-bottom: rem(8);
+
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(4);
+                        }
+                    }
+
+                    .stone-attributes {
+                        display: flex;
+                        row-gap: rem(8);
+                        flex-wrap: wrap;
+
+                        @include media-breakpoint-up(lg) {
+                            justify-content: space-between;
+                        }
+                    }
+
+                    .stone-attribute {
+                        display: flex;
+                        flex-direction: column;
+                        width: 33.33%;
+                        flex-shrink: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            width: unset;
+                        }
+
+                        .stone-label {
+                            color: $ckc-black-17;
+                            font-weight: $ckc-semibold-font;
+                            font-size: rem(12);
+                            line-height: rem(18);
+                            letter-spacing: 0;
+                        }
+
+                        .stone-value {
+                            color: $ckc-black-1;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(14);
+                            line-height: rem(22);
+                            letter-spacing: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(12);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Show toggle button
+    .show-toggle {
+        display: none;
+        font-weight: $ckc-semibold-font;
+        color: $ckc-black-1;
+        margin: rem(4) 0 rem(12);
+        font-size: rem(14);
+        line-height: rem(24);
+        letter-spacing: 0;
+        cursor: pointer;
+        text-decoration: underline;
+
+        @include media-breakpoint-down(md) {
+            display: block; // only show on mobile
+        }
+    }
+
+
+    .price-breakup-details {
+        &.section-title {
+            @include media-breakpoint-up(lg) {
+                line-height: rem(24);
+            }
+        }
+
+    }
+
+    .ps-metal-price {
+        background-color: $ckc-white-13;
+        display: flex;
+        justify-content: space-between;
+        padding: rem(12);
+        margin-bottom: rem(4);
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(72);
+            justify-content: unset;
+            padding: rem(4) rem(12);
+            margin-bottom: rem(8);
+        }
+
+        .price-rate,
+        .price-discount {
+            color: $ckc-black-17;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(12);
+            line-height: rem(20);
+            letter-spacing: 0;
+
+            .rate-value,
+            .discount-value {
+                color: $ckc-black-1;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(22);
+                letter-spacing: 0;
+                min-width: rem(162);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    min-width: unset;
+                }
+            }
+        }
+    }
+
+    .product-price-breakdown {
+        border-top: rem(1) solid $ckc-black-6;
+
+        @include media-breakpoint-up(lg) {
+            border: none;
+        }
+
+        .product-price {
+            color: $ckc-black-17;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(10);
+            line-height: rem(16);
+            letter-spacing: 0;
+            padding: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                color: $ckc-black-1;
+                font-size: rem(14);
+                line-height: rem(24);
+                padding: 0;
+            }
+
+            .product-price-item {
+                padding-top: rem(12);
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                    padding-right: rem(30);
+                }
+            }
+
+            .price-component {
+                padding: rem(12) 0 0 rem(12);
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 rem(30) 0 0;
+                }
+            }
+
+            .price-value {
+
+                @include media-breakpoint-up(lg) {
+                    padding-right: rem(30);
+                }
+            }
+        }
+    }
+
+    .table-row {
+        border-bottom: rem(1) solid $ckc-black-6;
+
+        @include media-breakpoint-up(lg) {
+            border-bottom: rem(1) solid $ckc-black-29;
+        }
+
+        .table-cell {
+            padding-top: rem(16);
+            padding-bottom: rem(12);
+            width: 25%;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(22) 0 rem(14) 0;
+            }
+        }
+
+        .component-heading {
+            color: $ckc-black-1;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0;
+            padding-left: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                color: $ckc-black-16;
+                font-weight: $ckc-semibold-font;
+                padding: rem(22) rem(82) rem(14) 0;
+                word-break: keep-all;
+            }
+        }
+
+        .metal-weight {
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0;
+        }
+
+        .value,
+        .final-value {
+            color: $ckc-black-1;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0;
+
+            @include media-breakpoint-up(lg) {
+                color: $ckc-black-17;
+                font-weight: $ckc-semibold-font;
+            }
+        }
+    }
+
+    .metal {
+        .table-cell {
+            padding-top: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                padding-top: rem(22);
+            }
+        }
+    }
+
+    .grand-total {
+        border-bottom: none;
+        margin-top: rem(4);
+        padding-left: rem(12);
+        gap: rem(4);
+
+        @include media-breakpoint-up(lg) {
+            margin: 0;
+            padding: rem(8) 0 rem(12) 0;
+            justify-content: end;
+            gap: rem(8);
+        }
+
+        .value,
+        .final-value {
+            color: $ckc-black-1;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(14);
+            line-height: rem(20);
+            letter-spacing: 0;
+            padding-top: rem(12);
+            padding-bottom: rem(10);
+            width: unset;
+
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(28);
+                justify-content: end;
+                padding: 0;
+            }
+        }
+    }
+
+    .features {
+        margin: 0 !important;
+
+        .section-title {
+            margin-top: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+                margin-bottom: rem(8);
+            }
+        }
+
+        .section-description {
+            padding-bottom: rem(14);
+
+            @include media-breakpoint-up(lg) {
+                padding-bottom: rem(12);
+            }
+        }
+    }
+
+    .product-details {
+        margin: 0 !important;
+
+        .section-title {
+            margin: rem(12) 0 rem(4);
+
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+                margin-bottom: rem(8);
+            }
+        }
+
+        .section-description {
+            padding-bottom: rem(12);
+            gap: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                justify-content: space-between;
+            }
+        }
+    }
+
+    .price-breakup-details {
+        margin: rem(12) 0 rem(4) !important;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 0 rem(8) !important;
+        }
+    }
+
+    .price-breakup {
+        word-break: break-word;
+
+        @include media-breakpoint-up(lg) {
+            border-bottom: rem(1) solid $ckc-black-29;
+            padding-right: rem(40);
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .amount-wrapper {
+            background: $ckc-white-13;
+            padding: 0 rem(12) rem(12);
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(5) rem(12) rem(17);
+            }
+
+            .table-row {
+                display: flex;
+                border-bottom: 1px solid $ckc-light-5;
+
+                .table-cell {
+                    width: 27%;
+                    padding: rem(12) 0 rem(19);
+
+                    @include media-breakpoint-up(lg) {
+                        width: 18%;
+                        padding: rem(12) 0 rem(12) rem(12);
+                    }
+
+                    &.label {
+                        margin-right: rem(66);
+                        color: $ckc-black-17;
+                        font-size: rem(14);
+                        line-height: rem(22);
+                        font-weight: $ckc-medium-font;
+
+                        @include media-breakpoint-up(lg) {
+                            margin-right: rem(60);
+                            font-size: rem(12);
+                            line-height: rem(19);
+                            font-weight: $ckc-semibold-font;
+                        }
+                    }
+
+                    &.value {
+                        font-size: rem(14);
+                        line-height: rem(22);
+                        font-weight: $ckc-medium-font;
+                        color: $ckc-black-1;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(12);
+                            line-height: rem(19);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .table-section {
+
+        @include media-breakpoint-up(lg) {
+            padding-left: rem(12);
+        }
+    }
+
+    .table {
+        margin: 0;
+    }
+
+    .table .thead-light th {
+        color: $ckc-black-17;
+        background: none;
+
+        @include media-breakpoint-up(lg) {
+            color: $ckc-black-1;
+        }
+    }
+
+    .table thead th {
+        border: none;
+    }
+
+    .table td {
+        padding: 0;
+        border-top: none;
+    }
+
+    .table th {
+        padding: 0;
+    }
+}

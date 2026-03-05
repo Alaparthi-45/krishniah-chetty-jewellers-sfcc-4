@@ -1,0 +1,305 @@
+#cancel-order-modal {
+    padding: 0 !important;
+
+    .modal-dialog {
+        transform: none;
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+
+        @include media-breakpoint-up(lg) {
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 100%;
+            border-radius: rem(8);
+            background: $ckc-white-1;
+            border: none;
+
+            @include media-breakpoint-up(lg) {
+                max-width: rem(600);
+                margin: 20px auto;
+                height: calc(100% - 40px);
+            }
+
+            .modal-header {
+                background-color: $ckc-grey-30;
+                color: $ckc-black-1;
+                border: none;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: rem(12);
+                border-radius: rem(8) rem(8) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(20) rem(20);
+                    background-color: $ckc-black-1;
+                    color: $ckc-white-1;
+                }
+
+                .modal-title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(22.4);
+                    text-transform: uppercase;
+                    margin: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(20);
+                        line-height: rem(22);
+                    }
+                }
+
+                .close-icon {
+                    font-size: rem(28);
+                    padding: 0;
+                    background: none;
+                    color: $ckc-black-1;
+                    border: none;
+                    cursor: pointer;
+                    opacity: 1;
+
+                    @include media-breakpoint-up(lg) {
+                        color: $ckc-white-1;
+                    }
+
+                    &:hover {
+                        opacity: 0.8;
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: 0;
+                max-height: rem(500);
+                overflow: auto;
+                border-radius: rem(12);
+                background-color: $ckc-white-1;
+                margin-top: rem(-10);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(40) rem(20) rem(118);
+                    max-height: 80%;
+                    margin-top: 0;
+                    border-radius: 0;
+                    background-color: none;
+                }
+
+                .modal-subtitle {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(18);
+                    line-height: rem(22);
+                    letter-spacing: 0;
+                    margin-bottom: rem(4);
+                    color: $ckc-black-1;
+                    padding: rem(12) rem(12) 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(24);
+                        line-height: rem(29);
+                        padding: 0;
+                    }
+                }
+
+                .modal-description {
+                    font-family: $ckc-quicksand-font;
+                    color: $ckc-black-10;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                    letter-spacing: 0;
+                    padding: 0 rem(12);
+                    margin-bottom: rem(12);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        margin-bottom: rem(20);
+                        padding: 0;
+                    }
+                }
+
+                #cancel-order-form {
+                    background-color: $ckc-grey-30;
+
+                    @include media-breakpoint-up(lg) {
+                        background-color: $ckc-white-1;
+                    }
+
+                    .reason-section {
+                        padding: 0 rem(12);
+                        margin-bottom: rem(16);
+                        border-radius: rem(12);
+                        background-color: $ckc-white-1;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: 0;
+                            border-radius: 0;
+                        }
+
+                        .reason-title {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(16);
+                            color: $ckc-black-1;
+                            line-height: rem(20);
+                            margin-bottom: rem(12);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-bottom: rem(20);
+                            }
+                        }
+
+                        .reason-options {
+                            display: flex;
+                            flex-direction: column;
+
+                            .reason-option {
+                                display: flex;
+                                align-items: center;
+                                border: rem(1) solid $ckc-grey-4;
+                                border-radius: rem(8);
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                                padding: rem(14) rem(8);
+                                margin-bottom: rem(12);
+
+                                @include media-breakpoint-up(lg) {
+                                    padding: rem(12) rem(20) rem(18);
+                                }
+
+                                input[type="radio"] {
+                                    ~.form-check-label .custom-radio {
+                                        &::before {
+                                            top: rem(-15);
+                                        }
+                                    }
+
+                                    &:checked {
+                                        ~.form-check-label .custom-radio {
+                                            &::after {
+                                                top: rem(-5);
+                                            }
+                                        }
+                                    }
+                                }
+
+
+                                .option-label {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(16);
+                                    line-height: rem(21);
+                                    cursor: pointer;
+                                    flex: 1;
+
+                                    @include media-breakpoint-up(lg) {
+                                        font-size: rem(20);
+                                        line-height: rem(21);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .feedback-section {
+                        margin-bottom: rem(30);
+                        padding: rem(12) rem(12) rem(80);
+                        background-color: $ckc-white-1;
+                        border-radius: rem(12);
+
+                        @include media-breakpoint-up(lg) {
+                            padding: 0;
+                            border-radius: 0;
+                        }
+
+                        .feedback-title {
+                            font-size: rem(14);
+                            font-weight: $ckc-medium-font;
+                            color: $ckc-black-1;
+                            margin-bottom: rem(15);
+                        }
+
+                        .customer-details-section {
+                            input {
+                                &:focus {
+                                    border-color: $ckc-black-42;
+                                }
+
+                                &:-webkit-autofill {
+                                    box-shadow: 0 0 0 rem(1000) $ckc-white-2 inset !important;
+                                }
+                            }
+
+                            .invalid-feedback {
+                                .error-messages {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(14);
+                                    line-height: rem(14);
+                                    letter-spacing: 0;
+                                    color: $ckc-red-1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .modal-footer {
+                padding: rem(16) rem(12);
+                border: none;
+                display: flex;
+                gap: rem(15);
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                z-index: 11;
+                background-color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(10) rem(20) rem(32);
+                    gap: rem(12);
+                    background-color: $ckc-white-1;
+                }
+
+                .btn {
+                    flex: 1;
+                    padding: rem(8.5) auto;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(18);
+                    line-height: rem(23);
+                    text-align: center;
+                    cursor: pointer;
+                    text-transform: uppercase;
+                    letter-spacing: rem(0.5);
+                }
+
+                .cancel-btn {
+                    border: rem(1) solid $ckc-white-6;
+                    color: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        color: $ckc-black-1;
+                        border: rem(1) solid $ckc-black-7;
+                    }
+
+                    &:hover,
+                    ::after {
+                        color: $ckc-white-1;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,121 @@
+  <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('free.pickup.drop.service', 'common', null)}</span>
+    </p>
+    <div class="storepickup-container">
+        <div class="store-pickup-details">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <div>
+                    <p class="title">${Resource.msg('label.appointment.summary.confirmation', 'common', null)}</p>
+                </div>
+                <div>
+                    <svg class="jewelry-editbtn d-none" width="31" height="29">
+                        <use xlink:href="#editbtn"></use>
+                    </svg>
+                </div>
+            </div>
+            <div class="pickup-progress-indicator">
+                <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+                <div class="fill-line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+                <div class="fill-line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+            </div>
+            <form class="w-100 pickup-address-page" id="pickup-address-forms">
+                <p class="pickup-details">${Resource.msg('label-customer-showroom-booked-at', 'common', null)}</p>
+                <div id="store-selected-map" class="store-selected-map d-flex">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/our-location.svg')}" class="pickup-icon" alt="">
+                    <p class="storename">${pdict.appointmentData.ShowroomName}</p>
+                </div>
+                <div class="customer-details-section service-base d-flex flex-column w-100">
+                    <div class="form-group required">
+                        <label for="customername" class="form-label">
+                            ${Resource.msg('label-customer-name', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control value-statement" id="customername"
+                            placeholder="${Resource.msg('label.Address1.details.Code', 'common', null)}"
+                            data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                            value="${pdict.appointmentData.salutation}  ${pdict.appointmentData.firstName} ${pdict.appointmentData.lastName}"
+                            readonly>
+                            <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="form-group required">
+                        <label for="phoneNumber" class="form-label">
+                           ${Resource.msg('label-customer-phone', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control value-statement" id="phoneNumber"
+                            placeholder="${Resource.msg('label.Address1.details.Code', 'common', null)}"
+                            data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                            value="${Resource.msg('label.country.INDNumber', 'common', null)} ${pdict.appointmentData.phone}"
+                            readonly>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+                <div class="customer-details-section service-base d-flex flex-column w-100">
+                    <isif condition="${pdict.category === 'Live-Video-Appointment'}">
+                        <div class="form-group required">
+                            <label for="dateliveVideo" class="form-label">
+                                ${Resource.msg('label-customer-date', 'common', null)}
+                            </label>
+                            <input type="text" class="form-control value-statement" id="dateliveVideo"
+                                value="${pdict.appointmentData.datepickerInput}"
+                                readonly />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group required">
+                            <label for="liveVideoTime" class="form-label">
+                                ${Resource.msg('label-customer-time', 'common', null)}
+                            </label>
+                            <input type="text" class="form-control value-statement" id="liveVideoTime"
+                                value="${pdict.appointmentData.slotInputTime}"
+                                readonly />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </isif>
+                </div>
+                <div class="customer-details-section service-base d-flex flex-column w-100">
+                    <isif condition="${pdict.category !== 'Live-Video-Appointment'}">
+                        <div class="form-group required">
+                        <label for="selectedDateTime" class="form-label">
+                           ${Resource.msg('label-selected-date-time', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control value-statement" id="selectedDateTime"
+                            placeholder="${Resource.msg('label.Address1.details.Code', 'common', null)}"
+                            data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                            value="${pdict.appointmentData.datepickerInput} - ${pdict.appointmentData.slotInputTime}"
+                            readonly>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </isif>
+                    <isif condition="${pdict.category == 'jewellery-valuation'}">
+                        <div class="form-group required">
+                            <label for="purposeOfValuation" class="form-label">
+                                ${Resource.msg('label-customer-purpose-of-valuation', 'common', null)}
+                            </label>
+                            <input type="text" class="form-control value-statement" id="purposeOfValuation"
+                                value="${pdict.appointmentData.dropdownTitle}"
+                                readonly />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </isif>
+                    <isif condition="${pdict.category === 'Live-Video-Appointment'}">
+                        <div class="form-group required">
+                            <label for="purposeOfValuation" class="form-label">
+                                ${Resource.msg('label-customer-purpose-of-valuation', 'common', null)}
+                            </label>
+                            <input type="text" class="form-control value-statement" id="purposeOfValuation"
+                                value="${pdict.appointmentData.optionalattribute}"
+                                readonly />
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </isif>
+                </div>
+                <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                    <a class="go-back style-go-back jewelry-go-back" id="backto-formPage" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                    <div class="pickup-section default-buttons">
+                        <button class="pickup-button astral-btn booking-text ckc-button-primary-red ckc-button" id="confirmation-bookking" data-url="${pdict.category == 'jewellery-stylish' ? URLUtils.url('JewelryStylish-ConfirmBooking') : pdict.category == 'jewellery-valuation' ? URLUtils.url('JewelryService-ConfirmBooking') : pdict.category == 'Live-Video-Appointment' ? URLUtils.url('LiveVideoAppointment-ConfirmBooking') : pdict.category == 'jewellery-maintaince' ? URLUtils.url('JewelryMaintainceCard-ConfirmBooking') : ''}">${Resource.msg('label-Confirm.Booking', 'common', null)}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <input type="hidden" name="appointmentID" id="appointmentID" value="${pdict.appointmentID}">

@@ -1,0 +1,264 @@
+.heritage-container {
+    background-color: $ckc-grey-48;
+    padding-bottom: rem(36);
+
+    @include media-breakpoint-up(lg) {
+        width: 100%;
+        padding: rem(60) rem(62);
+        gap: rem(72);
+    }
+
+    .heritage-text-block {
+        gap: rem(8);
+        padding: rem(18) rem(6);
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(18);
+            padding: 0 rem(140);
+        }
+
+        .heading {
+            font-size: rem(16);
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            line-height: rem(22);
+            color: $ckc-black-1;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: rem(0.32);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(44);
+                line-height: rem(70);
+                letter-spacing: rem(3.08);
+                margin-bottom: rem(18);
+            }
+        }
+
+        .description {
+            color: $ckc-black-1;
+            font-size: rem(12);
+            line-height: rem(16);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            padding: rem(0) rem(8);
+            letter-spacing: rem(0.24);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(28);
+                padding: 0 rem(74);
+                letter-spacing: rem(0.4);
+                margin: 0;
+            }
+        }
+    }
+
+    .heritage-image-block {
+        picture,
+        img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1.25; // heritage-image
+
+            @include media-breakpoint-up (lg) {
+                aspect-ratio: 2.12;
+            }
+        }
+    }
+
+    .heritage-slick-carousel {
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .slick-prev,
+        .slick-next {
+            width: rem(32);
+            height: rem(32);
+            top: 40%;
+            background: $ckc-black-11;
+
+            @include media-breakpoint-up(lg) {
+                width: rem(56);
+                height: rem(56);
+                top: 50%;
+            }
+        }
+
+        .slick-list {
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+                max-width: rem(816);
+            }
+        }
+
+        .slick-track {
+            padding: 0;
+            margin: 0;
+            margin-left: rem(30);
+
+            .slick-slide {
+                padding-right: rem(52);
+
+                @include media-breakpoint-up(lg) {
+                    margin-right: rem(72);
+                    padding: 0;
+                }
+            }
+        }
+
+        .slick-prev {
+
+            @include media-breakpoint-up(lg) {
+                left: 0;
+            }
+
+            @include media-breakpoint-up(xl) {
+                left: rem(224);
+            }
+        }
+
+        .slick-next {
+            right: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                right: 0;
+            }
+
+            @include media-breakpoint-up(xl) {
+                right: rem(226);
+            }
+        }
+
+        .item-container {
+            width: 100%;
+            height: 100%;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(10) rem(0);
+            }
+
+            .item {
+                gap: rem(26);
+                background-color: transparent;
+                padding: 0;
+
+                @include media-breakpoint-up(lg) {
+                    gap: rem(84);
+                }
+
+                picture,
+                img {
+                    object-fit: contain;
+                    background-color: transparent;
+
+                    @include media-breakpoint-up(lg) {
+                        object-fit: contain;
+                    }
+                }
+
+                img {
+                    aspect-ratio: 0.82;
+
+                    @include media-breakpoint-up(lg) {
+                        aspect-ratio: 0.831;
+                    }
+                }
+
+                .heritage-button {
+                    font-size: rem(12);
+                    line-height: rem(12);
+                    letter-spacing: rem(2.4);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        line-height: rem(22);
+                        letter-spacing: rem(3.6);
+                        padding-inline: rem(72);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.heritage-bottom-section {
+    width: 100%;
+    height: rem(466);
+    padding: rem(50) rem(18);
+    gap: rem(2);
+    background-color: $ckc-black-1;
+
+    @include media-breakpoint-up(lg) {
+        width: 100%;
+        height: rem(942);
+        padding: rem(60) rem(60) rem(80) rem(60);
+    }
+
+    .heritage-bottom-container {
+        gap: rem(52);
+        background-color: $ckc-black-1;
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(72);
+        }
+
+        .heritage-bottom-text-block {
+            width: rem(340);
+            gap: rem(28);
+
+            @include media-breakpoint-up(lg) {
+                width: rem(956);
+                gap: rem(18);
+            }
+
+            .heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(18);
+                line-height: rem(2.5);
+                letter-spacing: rem(2);
+                text-transform: uppercase;
+                color: $ckc-white-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(44);
+                    line-height: rem(7);
+                    letter-spacing: rem(2);
+                }
+            }
+
+            .description {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(12);
+                letter-spacing: rem(2);
+                color: $ckc-white-1;
+                width: rem(340);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(20);
+                    width: rem(956);
+                    letter-spacing: rem(2);
+                }
+            }
+        }
+
+        .heritage-bottom-image-block {
+            picture,
+            img {
+                width: rem(264);
+                height: rem(210);
+
+                @include media-breakpoint-up(lg) {
+                    width: rem(736);
+                    height: rem(586);
+                }
+            }
+        }
+    }
+}

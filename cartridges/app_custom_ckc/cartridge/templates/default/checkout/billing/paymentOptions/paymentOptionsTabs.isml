@@ -1,0 +1,30 @@
+<isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('isRazorPayEnabled')}">
+        <isif condition="${paymentOption.ID === 'RAZORPAY'}">
+            <isinclude template="checkout/billing/paymentOptions/razorpayTab" />
+        </isif>
+    </isif>
+    <isif condition="${paymentOption.ID === 'COD' && session.currency.currencyCode === 'INR'}">
+        <div class="nav-item mb-0 cod-tab ${pdict.showCOD ? '' : 'd-none'}">
+
+            <div class="ckc-radio">
+                <input class="custom-control-input" type="radio" name="paymentOption" id="codOption" value="COD" ${pdict.enableCOD ? '' : 'disabled'} />
+                <label class="spec-block-title form-check-label d-flex align-items-center" for="codOption"><span class="custom-radio"></span>
+
+                    <svg width="24" height="24" class="cod-img">
+                        <use xlink:href="#cod-img"></use>
+                    </svg>
+                    ${Resource.msg('payment.method.cod', 'checkout', null)}
+                </label>
+            </div>
+            
+            <div class="cod-content">
+                <input type="hidden" data-url="${URLUtils.url('COD-InitiatePayment')}" class="cod-service-call" value="" />
+                <input type="hidden" data-url="${URLUtils.url('CheckoutServices-UpdateCODCharge')}" class="cod-charge-service-call" value="" />
+                <p id="cod-not-available-label" class="${pdict.enableCOD ? 'd-none' : ''}">${Resource.msg('cod.not.available.label', 'checkout', null)}</p>
+                <p id="cod-available-label" class="${pdict.enableCOD ? '' : 'd-none'}">${Resource.msg('cod.available.label', 'checkout', null)}</p>
+                <p class="cod-desc-label">${Resource.msg('cod.desc.label', 'checkout', null)}</p>
+            </div>
+        </div>
+    </isif>
+</isloop>

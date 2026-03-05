@@ -1,0 +1,112 @@
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.why-ckc-section {
+    background-color: $ckc-white-1;
+
+    .section-heading {
+        font-size: rem(18);
+        margin-bottom: rem(16);
+        color: $ckc-black-1;
+        line-height: 1;
+        letter-spacing: rem(0.36);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(32);
+            letter-spacing: rem(0.64);
+        }
+    }
+
+    .ckc-scroll-wrapper {
+        overflow: hidden;
+        max-width: rem(1054);
+        z-index: 1;
+        margin: 0 auto;
+        padding-bottom: rem(16);
+        border-top: 1px solid $ckc-red-2;
+        position: relative;
+
+        &:hover {
+            .why-ckc-content {
+                animation-play-state: paused !important;
+            }
+        }
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: rem(80);
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+
+            @include media-breakpoint-up(lg) {
+                width: rem(500);
+            }
+        }
+
+        &::before {
+            left: 0;
+            background: linear-gradient( to right, $ckc-white-1 0%, $ckc-white-5 50%, $ckc-black-8 100%);
+        }
+
+        &::after {
+            right: 0;
+            background: linear-gradient( to left, $ckc-white-1 0%, $ckc-white-5 50%, $ckc-black-8 100% );
+        }
+    }
+
+    .why-ckc-inner {
+        margin: 0 rem(1);
+        overflow: hidden;
+    }
+
+    .why-ckc-content {
+        flex-wrap: nowrap;
+        width: max-content;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        .why-ckc-wrapper {
+            flex: 0 0 auto;
+            padding: 0 rem(16);
+            margin-top: rem(32);
+            text-align: center;
+
+            .ckc-fig-wrapper {
+                margin: 0;
+
+                .why-ckc-image {
+                    width: rem(60);
+                    height: rem(60);
+                    margin-bottom: rem(2);
+                    cursor: pointer;
+                }
+
+                .ckc-text {
+                    color: $ckc-black-1;
+                    font-size: rem(16);
+                    font-weight: $ckc-medium-font;
+                    width: rem(140);
+                    margin-bottom: 0;
+                    line-height: rem(19.2);
+                }
+            }
+        }
+    }
+
+    .second-row {
+        margin-bottom: rem(16);
+    }
+}
+ 

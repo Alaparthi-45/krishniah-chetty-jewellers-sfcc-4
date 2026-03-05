@@ -1,0 +1,21 @@
+<div class="pd-divider-banner ${!empty(pdict.imageUrl) && !empty(pdict.description) ? 'has-both' : 'has-single'}${pdict.reverse ? ' reverse' : ''}" style="${pdict.bottomMargin}">
+    <div class="divider-image text-center" style="${pdict.backgroundColor}">
+        <div class="divider-content">
+            <div class="content-wrapper">
+                <isif condition="${!empty(pdict.heading)}">
+                    <div class="divider-markup">
+                        <isprint value="${pdict.heading}" encoding="off" />
+                    </div>
+                </isif>
+                <isif condition="${!empty(pdict.description)}">
+                    <div class="divider-description">
+                        <p class="image-description" style="${pdict.descriptionStyle}"><isprint value="${pdict.description}" encoding="off" /></p>
+                    </div>
+                </isif>
+            </div>
+            <isif condition="${!empty(pdict.imageUrl)}">
+                <img class="logo-image" src="${pdict.imageUrl}" alt="Divider Image" />
+            </isif>
+        </div>
+    </div>
+</div>

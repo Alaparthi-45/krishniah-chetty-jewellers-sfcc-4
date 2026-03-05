@@ -1,0 +1,525 @@
+.address-modal-container {
+    padding: 0;
+
+    .ckc-co-modal-dialog {
+        margin: 0;
+        min-height: 100%;
+        max-width: unset;
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 auto;
+        }
+
+        .content-container {
+            width: 100%;
+            overflow: auto;
+            background-color: transparent;
+
+            @include media-breakpoint-up(lg) {
+                max-width: rem(890);
+                margin: rem(20) 0;
+            }
+
+            .header-container {
+                padding: rem(12);
+                background-color: $ckc-grey-30;
+                border-radius: rem(12) rem(12) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(20);
+                    background-color: $ckc-black-32;
+                    border-radius: 0;
+                }
+
+                .modal-title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    letter-spacing: 0;
+                    color: $ckc-black-1;
+                    margin: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(20);
+                        line-height: rem(22);
+                        color: $ckc-white-1;
+                    }
+                }
+
+                .btn-close {
+                    background-color: transparent;
+                    border: none;
+                    padding: 0;
+                    outline: none;
+                }
+            }
+
+            .modal-body {
+                padding: 0;
+                position: relative;
+
+                .address-form-container {
+                    margin: 0;
+                }
+
+                .content-wrapper {
+                    padding: rem(28) rem(12) rem(74);
+                    max-height: rem(500);
+                    overflow: auto;
+                    background-color: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(40) rem(32) rem(84);
+                    }
+
+                    &.single-shipping-content-wrapper {
+                        padding-bottom: rem(120);
+
+                        @include media-breakpoint-up(lg) {
+                            padding-bottom: rem(84);
+                        }
+                    }
+
+                    .input-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        gap: rem(16);
+                        margin-bottom: rem(16);
+                        padding: 0 rem(8);
+
+                        @include media-breakpoint-up(lg) {
+                            flex-direction: row;
+                            gap: rem(30);
+                            margin-bottom: rem(30);
+                            padding: 0;
+
+                            >* {
+                                flex: 0 0 calc(50% - rem(15));
+                            }
+
+                            &:last-child {
+                                margin-bottom: rem(12);
+                            }
+                        }
+
+                        .name-title-wrapper {
+                            align-items: start;
+
+                            .firstname-wrapper {
+                                border-bottom: rem(1) solid $ckc-black-5;
+                                width: 100%;
+                                margin-bottom: rem(-1);
+                            }
+
+                            &.firstname-error {
+                                align-items: end;
+
+                                .firstname-wrapper {
+                                    border-bottom: rem(1) solid $ckc-red-1 !important;
+                                }
+
+                                .invalid-feedback {
+                                    display: block;
+                                }
+                            }
+
+                            .title-section {
+                                .custom-drop-down {
+                                    padding: 0 rem(12) rem(14) 0;
+                                    border: none;
+                                    position: relative;
+
+                                    &::after {
+                                        content: '|';
+                                        position: absolute;
+                                        top: rem(-5);
+                                        right: rem(0);
+                                        color: $ckc-grey-78;
+                                    }
+
+                                    .selected-value {
+                                        width: 5ch;
+                                        white-space: nowrap;
+                                        overflow: hidden;
+                                        text-overflow: ellipsis;
+                                        font-size: rem(18);
+                                    }
+                                }
+
+                                .custom-option-values {
+                                    width: fit-content;
+                                    margin: 0;
+
+                                    .title-code-option {
+                                        padding-right: rem(10);
+                                    }
+                                }
+                            }
+                        }
+
+                        .form-group {
+                            width: 100%;
+                            margin: 0;
+
+                            .phone-input-wrapper {
+                                align-items: end;
+
+                                .country-select-wrapper {
+                                    position: relative;
+
+                                    &::after {
+                                        content: '|';
+                                        position: absolute;
+                                        top: 0;
+                                        right: rem(0);
+                                        color: $ckc-grey-78;
+                                        line-height: 100%;
+                                    }
+
+                                    .mobile-dialing-code {
+                                        padding: 0 0 rem(14) 0;
+                                        width: rem(65);
+                                        border: none;
+                                        border-bottom: rem(1) solid $ckc-black-5;
+                                    }
+                                }
+
+                                .phone-input {
+                                    flex: 1;
+                                    padding-left: rem(20) !important;
+                                }
+                            }
+
+                            .ckc-address-country-drop-down {
+                                .address-dropdown {
+                                    padding: 0 0 rem(14) 0;
+                                    border: none;
+                                    border-bottom: rem(1) solid $ckc-black-5;
+
+                                    .selected-value {
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-medium-font;
+                                        font-size: rem(18);
+                                        line-height: rem(23);
+                                        letter-spacing: 0;
+                                        color: $ckc-black-1;
+                                    }
+                                }
+                            }
+
+                            input {
+                                margin: 0;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(18);
+                                line-height: rem(23);
+                                letter-spacing: 0;
+                                color: $ckc-black-1;
+                                height: rem(37);
+
+                                &::placeholder {
+                                    color: $ckc-black-4;
+                                }
+
+                                &.form-firstname-field {
+                                    flex: 1;
+                                    border: none;
+                                    padding-left: rem(30);
+                                }
+                            }
+                        }
+
+                        .ckc-phone-group {
+                            &.phone-error {
+                                .mobile-dialing-code {
+                                    border-bottom: rem(1) solid $ckc-red-1 !important;
+                                }
+
+                                .invalid-feedback {
+                                    display: block;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .address-content-wrapper {
+                    padding: rem(16) rem(12) rem(74);
+                    max-height: rem(500);
+                    overflow: auto;
+                    background-color: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(20) rem(20) rem(84);
+                        max-height: rem(520);
+                    }
+
+                    input[type="radio"] {
+                        opacity: 0;
+                        z-index: -1;
+
+                        ~.address-label {
+                            .custom-radio {
+                                left: 0;
+                                width: rem(20);
+                                height: rem(20);
+                                display: inline-block;
+                                position: relative;
+                                cursor: pointer;
+
+                                &::before {
+                                    content: "";
+                                    width: rem(20);
+                                    height: rem(20);
+                                    position: absolute;
+                                    top: 0;
+                                    left: 0;
+                                    border: rem(2) solid $ckc-grey-45;
+                                    border-radius: 50%;
+                                    background-color: $ckc-white-1;
+                                    opacity: 0.5;
+                                    transition: all ease 0.3s;
+                                }
+
+                                &::after {
+                                    content: "";
+                                    width: rem(10);
+                                    height: rem(10);
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 50%;
+                                    transform: translate(-50%, -50%);
+                                    border-radius: 50%;
+                                    background-color: $ckc-grey-45;
+                                    opacity: 0;
+                                    transition: opacity 0.3s ease;
+                                }
+                            }
+
+                            .edit-address {
+                                cursor: pointer;
+                            }
+                        }
+
+                        &:checked {
+                            ~.address-label {
+                                .custom-radio {
+                                    &::before {
+                                        opacity: 1;
+                                    }
+
+                                    &::after {
+                                        opacity: 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .address-label {
+                        padding: rem(12) rem(12) rem(16);
+                        border-radius: rem(8);
+                        border: rem(1) solid $ckc-black-6;
+                        margin-bottom: rem(12);
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(16);
+                            border-color: $ckc-grey-4;
+                            margin-bottom: rem(16);
+                        }
+
+                        .name-wrapper {
+                            margin-bottom: rem(12);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-bottom: rem(8);
+                            }
+
+                            .address-fullname {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(16);
+                                line-height: rem(23);
+                                letter-spacing: 0;
+                                color: $ckc-black-1;
+                                text-transform: capitalize;
+                                margin: 0;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(18);
+                                }
+                            }
+
+                            .icons {
+                                gap: rem(20);
+
+                                @include media-breakpoint-up(lg) {
+                                    gap: rem(24);
+                                }
+                            }
+                        }
+
+                        .address-container {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(14);
+                            line-height: rem(22);
+                            letter-spacing: 0;
+                            color: $ckc-black-10;
+                            margin-bottom: rem(8);
+                            width: 70%;
+
+                            @include media-breakpoint-up(lg) {
+                                font-size: rem(16);
+                                width: 64%;
+                            }
+                        }
+
+                        .address-phone-default-wrapper {
+                            .address-phone {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(22);
+                                letter-spacing: 0;
+                                color: $ckc-black-10;
+                                margin: 0;
+                                text-decoration: none;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                }
+                            }
+
+                            .default-address-text {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-mediumbold-font;
+                                font-size: rem(14);
+                                line-height: rem(18);
+                                letter-spacing: 0;
+                                color: $ckc-black-10;
+                                margin: 0;
+
+                                @include media-breakpoint-up(lg) {
+                                    font-size: rem(16);
+                                    line-height: rem(22);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .modal-footer {
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    background-color: $ckc-black-1;
+                    padding: rem(12);
+                    gap: rem(16);
+                    border: none;
+                    flex-wrap: wrap;
+
+                    @include media-breakpoint-up(lg) {
+                        gap: rem(12);
+                        padding: rem(30) rem(32) rem(24);
+                        flex-wrap: nowrap;
+                        background-color: $ckc-white-1;
+                    }
+
+                    .same-as-shipping-checkbox {
+                        width: 100%;
+                        margin: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            flex: 1;
+                        }
+
+                        label {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(16);
+                            line-height: rem(21);
+                            letter-spacing: rem(1.5);
+                            text-transform: uppercase;
+                            color: $ckc-white-1;
+
+                            &::before {
+                                top: 50%;
+                                border-color: $ckc-white-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    border-color: $ckc-black-3;
+                                }
+                            }
+
+                            @include media-breakpoint-up(lg) {
+                                color: $ckc-black-1;
+                            }
+                        }
+                    }
+
+                    .action-btns {
+                        gap: rem(16);
+                        width: 100%;
+                        margin: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            gap: rem(12);
+                            flex: 1;
+                            justify-content: end;
+                        }
+
+                        .modal-btns {
+                            flex: 1;
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-medium-font;
+                            font-size: rem(18);
+                            line-height: rem(23);
+                            letter-spacing: rem(3.6);
+                            text-align: center;
+                            text-transform: uppercase;
+                            padding: rem(8) 0;
+                            margin: 0;
+
+                            @include media-breakpoint-up(lg) {
+                                flex: 0 0 rem(160);
+                            }
+                        }
+
+                        .ckc-button-secondary {
+                            border-color: $ckc-white-6;
+                            color: $ckc-white-1;
+
+                            @include media-breakpoint-up(lg) {
+                                border-color: $ckc-black-7;
+                                color: $ckc-black-1;
+
+                                &:active {
+                                    color: $ckc-white-1;
+                                    border-color: $ckc-red-3;
+                                }
+                            }
+
+                            @include media-breakpoint-up(xl) {
+                                &:hover {
+                                    color: $ckc-white-1;
+                                    border-color: $ckc-red-3;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .address-book-modal-container {
+            @include media-breakpoint-up(lg) {
+                max-width: rem(690);
+            }
+        }
+    }
+}

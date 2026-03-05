@@ -1,0 +1,64 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="/components/modules" />
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/rppConfirmation.css');
+    </isscript>
+    <div class="rpp-order-confimation-wrapper d-flex flex-column align-items-center" style="color: black">
+        <img class="spacer" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+        <div class="title text-center">
+            ${Resource.msg('rpp.confirmation.title','rpp',null)}
+        </div>
+        <div class="subtitle text-center">
+            ${Resource.msg('rpp.confirmation.subtitle','rpp',null)}
+        </div>
+
+        <isset name="selectedPlanTitle" value="${pdict.planType}" scope="page" />
+        <isset name="rppPlans" value="${dw.system.Site.current.preferences.custom.rppPlan}" scope="page" />
+        <isif condition="${rppPlans}">
+            <isloop items="${JSON.parse(rppPlans)}" var="planItem">
+                <isif condition="${planItem && planItem.planid == pdict.planType}">
+                    <isset name="selectedPlanTitle" value="${planItem.plan}" scope="page" />
+                </isif>
+            </isloop>
+        </isif>
+
+        <isset name="selectedPeriodTitle" value="${pdict.period}" scope="page" />
+        <isset name="planPeriods" value="${dw.system.Site.current.preferences.custom.planPeriod}" scope="page" />
+        <isif condition="${planPeriods}">
+            <isloop items="${JSON.parse(planPeriods)}" var="periodItem">
+                <isif condition="${periodItem.id == pdict.period}">
+                    <isset name="selectedPeriodTitle" value="${periodItem.name}" scope="page" />
+                </isif>
+            </isloop>
+        </isif>
+
+        <isset name="selectedDurationTitle" value="${pdict.duration}" scope="page" />
+        <isset name="planDurations" value="${dw.system.Site.current.preferences.custom.planDuration}" scope="page" />
+        <isif condition="${planDurations}">
+            <isloop items="${JSON.parse(planDurations)}" var="durationItem">
+                <isif condition="${durationItem && durationItem.id == pdict.duration}">
+                    <isset name="selectedDurationTitle" value="${durationItem.name}" scope="page" />
+                </isif>
+            </isloop>
+        </isif>
+
+        <div class="plan-details">
+            <div class="plan">${Resource.msg('rpp.confirmation.plan.label','rpp',null)} <span class="bold-text">${selectedPlanTitle}</span></div>
+            <div class="period">${Resource.msg('rpp.confirmation.period.label','rpp',null)} <span class="bold-text">${selectedPeriodTitle}</span></div>
+            <div class="duration">${Resource.msg('rpp.confirmation.duration.label','rpp',null)} <span class="bold-text">${selectedDurationTitle}</span></div>
+        </div>
+        <div class="other-offers-wrapper d-flex justify-content-center">
+            <div class="other-offers-header d-flex flex-column align-items-center">
+                <img class="spacer" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+                <div class="title-offer text-center text-uppercase">
+                    ${Resource.msg('rpp.confirmation.offers.title','rpp',null)}
+                </div>
+                <div class="subtitle-offer text-center text-uppercase">
+                    ${Resource.msg('rpp.confirmation.offers.subtitle','rpp',null)}
+                </div>
+            </div>
+        </div>
+        <iscontentasset aid="rpp-our-other-services" />
+    </div>
+</isdecorate>

@@ -1,0 +1,15 @@
+
+<div class="no-result-found-root d-flex flex-column align-items-center text-center">
+    <div class="no-result-found-main flex-column">
+        <div class="no-result-found-col-one w-100 d-flex flex-column align-items-center">
+            <h3 class="noresult-found tw2">
+                ${Resource.msg('label.noResults.msg', 'search', null)} </h3>
+            <span class="oops item-name tw2">
+                “<span class="search-keywords">${pdict.productSearch.searchKeywords.replace(/^[“”"]|[“”"]$/g, '')}</span>” ${Resource.msg('label.noresult.search.keywords', 'search', null,)}
+            </span>
+        </div>
+    </div>
+</div>
+<div class="inner-container">
+    <isslot id="no-search-results-recommendations" description="Recommendations for no result search" context="global" />
+</div>

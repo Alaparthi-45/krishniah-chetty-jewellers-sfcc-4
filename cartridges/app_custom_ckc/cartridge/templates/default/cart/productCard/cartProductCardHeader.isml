@@ -1,0 +1,25 @@
+<div class="d-flex line-item-header justify-content-between align-items-start">
+    <div class="line-item-name-and-price-section">
+        <a href="${URLUtils.url('Product-Show', 'pid', lineItem.id)}" class="line-item-name d-block">${lineItem.productName}</a>
+        <isinclude template="cart/productCard/cartProductCardProductPrice" />
+    </div>
+
+
+    <div class="remove-line-item">
+        <button type="button" class="remove-btn-lg remove-product btn btn-light" data-toggle="modal"
+            data-target="#removeProductModal" data-pid="${lineItem.id}" data-name="${lineItem.productName}"
+            data-action="${isListItem === 'true' ? pdict.actionUrls.removePLUrl : pdict.actionUrls.removeProductLineItemUrl}" 
+            data-uuid="${lineItem.UUID}"
+            aria-label="${Resource.msgf('text.remove.line.item', 'cart', null, lineItem.productName)}"
+            data-quantity="${StringUtils.formatInteger(lineItem.quantity ? lineItem.quantity : 1)}"
+            data-index="${lineItemStatus.index}"
+            title="${Resource.msg('tooltip.label.remove.cart', 'cart', null)}"
+        >
+            <svg class="close-icon d-block d-lg-none" width="16" height="16">
+                <use xlink:href="#cart-item-remove-icon-mobile"></use>
+            </svg>
+            <img class="close-icon d-none d-lg-block"
+                src="${URLUtils.staticURL('/images/svgIcons/cart-tile-close-icon-desktop.svg')}" alt="Close icon" />
+        </button>
+    </div>
+</div>

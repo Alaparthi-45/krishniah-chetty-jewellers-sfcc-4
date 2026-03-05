@@ -1,0 +1,15 @@
+
+[
+    { "id": "shape", "displayName": "Shape", "type": "checkbox", "values": ["Round", "Radiant", "Princess", "Pear", "Oval", "Marquise", "Heart", "Emerald", "Cushion", "Asscher"] },
+    { "id": "color", "displayName": "Color", "type": "checkbox", "values": ["D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "OP", "QR", "ST", "UV", "WX", "YZ"] },
+    { "id": "clarity", "displayName": "Clarity", "type": "checkbox", "values": ["FL", "IF", "VVS1", "VVS2", "VS1", "VS2", "SI1", "SI2", "SI3", "I1", "I2", "I3"] },
+    { "id": "cut", "displayName": "Cut", "type": "checkbox", "values": ["EX", "ID", "VG", "GD", "FR", "PR"] },
+    { "id": "polish", "displayName": "Polish", "type": "checkbox", "values": ["EX", "ID", "VG", "GD", "FR", "PR"] },
+    { "id": "symmetry", "displayName": "Symmetry", "type": "checkbox", "values": ["EX", "ID", "VG", "GD", "FR", "PR"] },
+    { "id": "fluorescence", "displayName": "Fluorescence", "type": "checkbox", "values": ["NON", "STG", "FNT", "MED", "SLT", "VST", "VSLT"] },
+    { "id": "lab", "displayName": "Lab", "type": "checkbox", "values": ["GIA", "HRD", "IGI", "AGS", "GCAL"] },
+    { "id": "fancy_color_diamond", "displayName": "Fancy Color Diamond", "type": "checkbox", "values": ["yes"] },
+    { "id": "fancy_intensity", "displayName": "Fancy Intensity", "type": "checkbox", "values": ["faint", "very light", "light", "fancy light", "fancy", "fancy dark", "fancy intense", "fancy vivid", "fancy deep"] },
+    { "id": "fancy_overtone", "displayName": "Fancy Overtone", "type": "checkbox", "values": ["none", "yellow", "yellowish", "pink", "pinkish", "blue", "blueish", "red", "reddish", "green", "greenish", "purple", "purplish", "orange", "orangy", "violet", "violetish", "gray", "grayish", "black", "brown", "brownish", "champagne", "cognac", "chameleon", "white"] },
+    { "id": "fancy_color", "displayName": "Fancy Color", "type": "checkbox", "values": ["yellow", "pink", "blue", "red", "green", "purple", "orange", "violet", "grey", "black", "brown", "champagne", "cognac", "chameleon", "white"] }
+]

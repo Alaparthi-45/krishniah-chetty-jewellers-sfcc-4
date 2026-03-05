@@ -1,0 +1,337 @@
+.minicart {
+    position: relative;
+
+    .popover {
+        display: none !important;
+        width: rem(432);
+        max-width: unset;
+        min-width: unset;
+        min-height: unset;
+        top: 100%;
+        left: unset;
+        right: 0;
+        cursor: auto;
+
+        &.show {
+            @include media-breakpoint-up (lg) {
+                display: block !important;
+            }
+        }
+    }
+
+    .cart {
+        background-color: $ckc-black-12;
+        padding: 0;
+
+        .minicart-header {
+            padding: rem(16) rem(12) rem(8);
+
+            .mini-cart-heading {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(18);
+                line-height: rem(21);
+                letter-spacing: rem(0.36);
+                color: $ckc-white-1;
+                margin-bottom: rem(20);
+            }
+
+            .sub-heading {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(21);
+                letter-spacing: rem(0.28);
+                margin-bottom: 0;
+                color: $ckc-white-1;
+            }
+        }
+
+        .minicart-body {
+            margin: rem(0) rem(12) rem(20);
+            max-height: rem(280);
+            overflow: auto;
+
+            .product-summary {
+                padding: 0;
+                margin: 0;
+                overflow: hidden;
+                max-height: unset;
+
+                .product-item {
+                    margin-bottom: rem(8);
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    .product-line-item-details {
+                        position: relative;
+                        background-color: $ckc-grey-25;
+                        overflow: unset;
+
+                        .item-image {
+                            width: rem(88);
+                            height: rem(88);
+                            margin: 0;
+                            flex-shrink: 0;
+
+                            .product-image {
+                                width: 100%;
+                                aspect-ratio: 1;
+                                max-height: unset;
+                            }
+                        }
+
+                        .item-info {
+                            padding: rem(10) rem(14) rem(10) rem(16);
+                            flex-grow: 1;
+                            overflow: hidden;
+
+                            .item-name {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(16);
+                                line-height: rem(20);
+                                letter-spacing: 0;
+                                color: $ckc-white-8;
+                                margin-bottom: rem(4);
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                                width: 90%;
+                            }
+
+                            .item-attributes {
+                                .attributes {
+                                    margin-bottom: rem(12);
+                                    gap: 0 rem(24);
+                                    display: flex;
+                                    flex-wrap: wrap;
+
+                                    p {
+                                        line-height: rem(18);
+                                        font-family: $ckc-quicksand-font;
+                                        font-weight: $ckc-normal-font;
+                                        font-size: rem(14);
+                                        letter-spacing: 0;
+                                        color: $ckc-white-3;
+                                        position: relative;
+                                        margin: 0;
+
+                                        &::after {
+                                            content: '|';
+                                            position: absolute;
+                                            right: rem(-12);
+                                            top: 0;
+                                            font-size: rem(14);
+                                            line-height: rem(18);
+                                            color: rgba(255, 255, 255, 0.4);
+                                        }
+
+                                        &:last-child {
+                                            &::after {
+                                                content: none;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .price {
+                                color: $ckc-white-1;
+                            }
+
+                            .display-price {
+                                gap: rem(5);
+
+                                .bonus-label {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(12);
+                                    line-height: rem(18);
+                                    letter-spacing: 0;
+                                    text-transform: capitalize;
+                                    color: $ckc-green-1;
+                                }
+
+                                .total-price {
+                                    font-family: $ckc-cinzel-font;
+                                    font-weight: $ckc-mediumbold-font;
+                                    font-size: rem(16);
+                                    line-height: rem(14);
+                                    letter-spacing: 0;
+                                    text-transform: capitalize;
+                                    color: $ckc-white-1;
+                                }
+
+                                .strike-through {
+                                    font-family: $ckc-quicksand-font;
+                                    font-size: rem(12);
+                                    font-weight: $ckc-medium-font;
+                                    line-height: rem(15);
+                                    letter-spacing: 0;
+                                    text-transform: capitalize;
+                                    color: $ckc-white-8;
+                                    margin: 0;
+                                }
+
+                                .discount-price {
+                                    color: $ckc-green-1;
+                                    font-family: $ckc-quicksand-font;
+                                    font-size: rem(12);
+                                    font-weight: $ckc-medium-font;
+                                    line-height: rem(15);
+                                    letter-spacing: 0;
+                                    text-transform: capitalize;
+
+                                    .off-text {
+                                        &::before {
+                                            content: '•';
+                                            color: $ckc-white-8;
+                                            margin-right: rem(3);
+                                        }
+                                    }
+                                }
+                            }
+
+                            .ckc-quantity-selector {
+                                margin: 0;
+
+                                .ckc-qty-minus {
+                                    width: rem(24);
+                                    height: rem(24);
+                                    border: rem(1) solid $ckc-white-12;
+                                    color: $ckc-white-12;
+                                    font-size: rem(18);
+                                    border-radius: rem(4);
+                                    background-color: transparent;
+                                    padding: 0;
+
+                                    &:disabled {
+                                        cursor: not-allowed;
+                                        border: rem(1) solid $ckc-grey-41;
+                                        color: $ckc-grey-41;
+                                    }
+                                }
+
+                                .ckc-qty-plus {
+                                    height: rem(24);
+                                    width: rem(24);
+                                    background-color: $ckc-black-1;
+                                    color: $ckc-white-1;
+                                    border: none;
+                                    font-size: rem(18);
+                                    border-radius: rem(4);
+                                    padding: 0;
+
+                                    &:disabled {
+                                        cursor: not-allowed;
+                                        background-color: $ckc-grey-41;
+                                    }
+                                }
+
+                                .ckc-qty-input {
+                                    height: rem(24);
+                                    width: rem(25);
+                                    margin: 0 rem(6);
+                                    text-align: center;
+                                    border: none;
+                                    padding: 0;
+                                    background-color: transparent;
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-semibold-font;
+                                    font-size: rem(14);
+                                    line-height: rem(18);
+                                    letter-spacing: 0;
+                                    min-width: unset;
+                                    color: $ckc-white-1;
+                                }
+                            }
+
+                            .max-limit-error {
+                                color: $ckc-red-1;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(12);
+                                line-height: rem(18);
+                                letter-spacing: 0;
+                                width: 100%;
+                                margin: rem(10) 0;
+                                text-align: end;
+                            }
+                        }
+
+                        .remove-line-item {
+                            position: absolute;
+                            right: rem(9);
+                            top: rem(7);
+                            text-align: center;
+
+                            button {
+                                background-color: transparent;
+                                border: none;
+                                outline: none;
+                                font-size: 0;
+                                box-shadow: none;
+                                padding: 0;
+                                width: rem(24);
+                                height: rem(24);
+                                vertical-align: middle;
+
+                                img {
+                                    width: rem(12);
+                                    height: rem(12);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .minicart-footer {
+            border: none;
+
+            .estimated-total {
+                background-color: $ckc-black-37;
+                padding: rem(10) rem(16);
+                margin: 0;
+
+                .sub-total-label {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(16);
+                    line-height: rem(21);
+                    letter-spacing: rem(1.28);
+                    text-transform: uppercase;
+                    color: $ckc-white-1;
+                    margin: 0;
+                }
+
+                .sub-total {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(20);
+                    line-height: rem(30);
+                    letter-spacing: 0;
+                    text-transform: capitalize;
+                    color: $ckc-white-1;
+                    margin: 0;
+                }
+            }
+
+            .mini-cart-btns {
+                padding: rem(20) rem(12) rem(16);
+                gap: rem(12);
+
+                a {
+                    flex: 1;
+                    text-transform: uppercase;
+                    line-height: rem(23);
+                    letter-spacing: rem(3.6);
+                }
+            }
+        }
+    }
+}

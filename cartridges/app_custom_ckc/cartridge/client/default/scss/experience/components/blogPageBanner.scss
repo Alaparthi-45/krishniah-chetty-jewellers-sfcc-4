@@ -1,0 +1,33 @@
+@import "../../variables";
+@import "../../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.ckc-blog-page-banner {
+    .image-with-page-container {
+        position: relative;
+    }
+
+    .badges-wrapper {
+        position: absolute;
+        top: 0;
+        z-index: 10;
+        padding: rem(20) 0  0 rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(28) 0  0 rem(60);
+        }
+
+        .blog-page-link {
+            text-decoration: none;
+        }
+
+        .see-all-txt {
+            font-weight: $ckc-semibold-font;
+            font-size: rem(14);
+            line-height: rem(20);
+            letter-spacing: rem(0);
+            color: $ckc-white-1;
+            padding-left: rem(8);
+        }
+    }
+}

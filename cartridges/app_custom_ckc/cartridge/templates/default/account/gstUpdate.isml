@@ -1,0 +1,61 @@
+<div class="customer-gst-section ${pdict.customer.profile.custom.gstnumber ? '' : 'd-none'}">
+    <form action="${URLUtils.url('Checkout-ValidateGSTN')}" method="POST" id="ckc-edit-gst-form">
+        <div class="d-flex justify-content-between">
+            <p class="ckc-register-form-heading">${Resource.msg('label.profile.gstn.identification','login',null)}</p>
+            <div class="ckc-gst-profile-edit-btn">
+                <svg width="24" height="24" class="gst-profile-edit-svg">
+                    <use xlink:href="#iconamoon_edit-thin"></use>
+                </svg>  
+            </div>
+        </div>
+        <div class="input-wrapper">
+            <div id="company-section" class="${pdict.customer.profile.companyName ? 'form-group' : 'd-none'} ${pdict.customer.profile.custom.gstHolderName ? 'gst-full-section' : ''}">
+                <input type="text"
+                        id="profile-company-name"
+                        name="companyname"
+                        readonly
+                        data-missing-error="${Resource.msg('label.profile.companyname.missing','login',null)}"
+                        value="${pdict.customer.profile.companyName ? pdict.customer.profile.companyName : ''}"
+                        class="form-control"
+                        placeholder="Company Name"
+                            <isprint value=${pdict.form.ckcProfile.companyname.attributes} encoding="off" /> />
+                    <p class="invalid-feedback d-block"></p>
+            </div>
+
+            <div id="gst-section" class="${pdict.customer.profile.custom.gstnumber ? 'form-group' : 'd-none'} ${pdict.customer.profile.custom.gstHolderName && pdict.customer.profile.companyName ? 'gst-full-section' : ''}">
+                <input type="text"
+                        id="profile-gst"
+                        name="gstinNumber"
+                        readonly
+                        data-missing-error="${Resource.msg('label.profile.gstn.missing','login',null)}"
+                        data-missmatch-error="${Resource.msg('label.profile.gstn.invalid','login',null)}"
+                        value="${pdict.customer.profile.custom.gstnumber ? pdict.customer.profile.custom.gstnumber : ''}"
+                        class="form-control"
+                        placeholder="Gst Number"
+                            <isprint value=${pdict.form.ckcProfile.gstnumber.attributes} encoding="off" /> />
+                    <p class="invalid-feedback d-block"></p>
+            </div>
+            <div id="gst-holder-name-section" class="${pdict.customer.profile.custom.gstHolderName ? 'form-group' : 'd-none'} ${pdict.customer.profile.companyName ? 'w-100 gst-full-section' : ''}">
+                <input type="text"
+                        id="profile-gst-holder"
+                        name="gstHolderName"
+                        readonly
+                        data-missing-error="${Resource.msg('label.profile.gstn.name.missing','login',null)}"
+                        value="${pdict.customer.profile.custom.gstHolderName ? pdict.customer.profile.custom.gstHolderName : ''}"
+                        class="form-control"
+                        placeholder="Enter Gst Holder Name"
+                            <isprint value=${pdict.form.ckcProfile.gstnumber.attributes} encoding="off" /> />
+                    <p class="invalid-feedback d-block"></p>
+            </div>
+        </div>
+
+
+        <div class="ckc-profile-button-container">
+            <div class="ckc-gst-edit-actions d-none">
+                <p class="ckc-gst-back-btn" data-url="${URLUtils.url('Account-GstDetails')}">${Resource.msg('button.profile.cancel','login',null)}</p>
+                <button type="submit" class="ckc-button ckc-button-primary ckc-gst-profile-save-btn">${Resource.msg('button.save','login',null)}</button> 
+            </div>
+        </div>
+        <input type="hidden" name="gstProfile" value="true"/>
+    </form>  
+</div>

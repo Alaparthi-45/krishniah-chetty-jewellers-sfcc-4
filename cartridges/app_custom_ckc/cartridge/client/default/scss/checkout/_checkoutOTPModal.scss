@@ -1,0 +1,185 @@
+#ckc-checkout-otp-modal {
+    padding: 0 !important;
+
+    .modal-dialog {
+        transition: all cubic-bezier(0, 1, 0.5, 1) 0.5s;
+        transform: none;
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        align-items: end;
+
+        @include media-breakpoint-up(lg) {
+            align-items: end;
+        }
+
+        .login-modal-panel {
+            display: block;
+            width: 100%;
+            border-radius: rem(8) rem(8) 0 0;
+            background: $ckc-white-2;
+            overflow-y: auto;
+            height: 91%;
+            padding-top: rem(89);
+
+            @include media-breakpoint-up (lg) {
+                width: 63%;
+                height: 100%;
+                border-radius: 0;
+                margin-left: auto;
+                top: 0;
+                animation: fade-right-left 0.5s ease-in-out forwards;
+                max-height: 100%;
+
+                &::-webkit-scrollbar {
+                    width: rem(5);
+                }
+
+                @keyframes fade-right-left {
+                    0% {
+                        right: -100%;
+                    }
+
+                    100% {
+                        right: 0;
+                    }
+                }
+            }
+
+            .login-modal-close {
+                position: absolute;
+                top: rem(30);
+                right: rem(20);
+                background: none;
+                border: none;
+                font-size: rem(24);
+                cursor: pointer;
+                z-index: 3;
+            }
+        }
+    }
+}
+
+.ckc-reset-login-password-otp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    .resend-otp-wrapper {
+        color: $ckc-black-2;
+        left: 0;
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-style: normal;
+        font-size: rem(14);
+        line-height: rem(14);
+        letter-spacing: 0;
+        text-align: center;
+        margin-top: rem(30);
+        text-decoration: underline;
+
+        #checkout-reset-otp-container{
+            cursor: pointer;
+        }
+    }
+}
+
+.checkout-otp-modal-content {
+    margin-top: rem(77);
+    padding: 0 rem(20);
+
+    @include media-breakpoint-up (lg) {
+        width: 100%;
+        max-width: rem(600);
+        padding: 0 rem(32);
+    }
+
+    .verification-modal-title {
+        font-family: $ckc-cinzel-font;
+        height: rem(42);
+        font-weight: $ckc-normal-font;
+        font-style: normal;
+        font-size: rem(30);
+        line-height: rem(42);
+        letter-spacing: rem(2.1);
+        text-align: center;
+        font-variant: small-caps;
+        color: $ckc-black-1;
+    }
+
+    .verification-modal-subtitle {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-style: normal;
+        font-size: rem(16);
+        line-height: 100%;
+        text-align: center;
+        color: $ckc-grey-3;
+        margin-bottom: rem(36);
+    }
+}
+
+#checkout-otp-verification-form {
+    .login-modal-field{
+        gap: rem(10);
+        margin-bottom: rem(30);
+        justify-content: center;
+
+        .otp-input-class {
+            width: rem(39);
+            height: rem(37);
+            border: rem(1) solid $ckc-black-4;
+            justify-content: center;
+
+            .active {
+                border-bottom: rem(1) solid $ckc-black-1;
+            }
+        }
+
+        .active {
+            border: rem(1) solid $ckc-black-1;
+        }
+
+        .otp-input {
+            border: none;
+            padding: 0;
+            background: none;
+            width: rem(14);
+            height: 75%;
+            border-bottom: rem(1) solid $ckc-light-11;
+            font-size: rem(14);
+            text-align: center;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            margin: rem(2) 0;
+        }
+    }
+
+    .login-verification-button {
+        padding: 0;
+
+        .checkout-otp-submit {
+            width: 100%;
+            background: $ckc-black-1;
+            color: $ckc-white-1;
+            border: none;
+            font-size: rem(16);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            cursor: pointer;
+            text-transform: uppercase;
+            line-height: rem(22);
+            height: rem(40);
+        }
+    }
+
+}
+
+.ckc-black-btn-unactive {
+    background-color: $ckc-grey-5 !important;
+    color: $ckc-grey-6 !important;
+    border: none !important;
+    pointer-events: none;
+}

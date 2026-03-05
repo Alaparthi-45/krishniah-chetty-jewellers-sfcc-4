@@ -1,0 +1,9 @@
+<div class="cart-recommendation-wrapper">
+<div class="cart-recommendation-section">
+    <h6 class="cart-recommendation-title">People also buy it with</h6>
+    <p class="cart-recommendation-sub-title">Pieces that pair perfectly with your choice.</p>
+</div>
+<div class="einstein-recommendations">
+    <isslot id="cart-recommendations-m" description="Recommended products" context="global" />
+</div>
+</div>

@@ -1,0 +1,124 @@
+<isinclude template="/components/modules" />
+<isinclude template="/common/layout/svgicons/commonSvgIcon" sf-toolkit="on" />
+<div class="modal-dialog d-flex w-100 justify-content-end m-0 cart-voucher-modal-container" role="document"
+    id="cart-voucher-modal">
+    <div class="modal-content border-0">
+        <div class="modal-header voucher-modal-header border-0 d-flex align-items-center justify-content-between">
+            <div class="voucher-modal-container">
+                <div class="modal-heading text-capitalize voucher-modal-title">
+                    ${Resource.msg('label.apply.vouchers', 'cart', null)}
+                </div>
+
+                <button type="button" class="modal-close close d-flex bg-transparent border-0" data-dismiss="modal"
+                    aria-label="Close" id="closeMyDayVoucherModal">
+                    <svg width="14" height="16" class="d-lg-none">
+                        <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                    <svg width="18" height="18" class="d-none d-lg-block">
+                        <use xlink:href="#vouchers-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="apply-voucher-terms w-100 text-center d-lg-none">
+                <p class="points-redeem-note">${Resource.msg('label.points.redeem.note', 'cart', null)}</p>
+                <span class="select-store-icon">
+                    <svg class="voc-information-icon" height="16" width="16">
+                        <use xlink:href="#vouchers-information-icon"></use>
+                    </svg>
+                </span>
+            </div>
+        </div>
+
+        <div class="modal-body voucher-modal-body scroll-bar d-flex flex-column">
+            <div class="modal-body-inner d-flex flex-column align-items-center justify-content-center">
+                <div class="apply-voucher-terms w-100 text-center d-none d-lg-block">
+                    <p class="points-redeem-note">${Resource.msg('label.points.redeem.note', 'cart', null)}</p>
+                    <iscontentasset aid="apply-voucher-terms" />
+                </div>
+                <isif condition="${pdict.isINR}">
+                    <div class="discount-voucher-container voucher-container">
+                        <div class="discount-voucher-wrapper">
+                            <div class="discount-voucher-section">
+                                <form class="discount-voucher-form voucher-form" id="discountVoucherForm"
+                                    action="${URLUtils.url('Cart-DiscountVoucher')}" method="post">
+                                    <div class="discount-voucher-title voucher-title">
+                                        <label for="discountVoucherCode" class="discount-voucher-label voucher-label">
+                                            <isprint value="${Resource.msg('label.discount-voucher', 'cart', null)}" />
+                                        </label>
+                                    </div>
+                                    <div class="discount-discount-value discount-value d-flex">
+                                        <input type="text" id="discountVoucherCode" name="discountVoucherCode"
+                                            class="myday-discount-input discount-input" maxlength="10"
+                                            placeholder="${Resource.msg('label.enter.discount.voucher.number', 'cart', null)}" />
+                                        <button type="submit"
+                                            class="btn ckc-button ckc-button-secondary-white my-day-add-btn promo-code-btn"
+                                            id="applyDiscountVoucherBtn">
+                                            <isprint value="${Resource.msg('label.apply', 'cart', null)}" />
+                                        </button>
+                                    </div>
+                                    <div class="coupon-error form-group mb-0">
+                                        <span class="discount-voucher-error d-none invalid-feedback" id="missingCouponCode" role="alert">
+                                            <isprint value="${Resource.msg('error.missing.discount.code', 'cart', null)}" />
+                                        </span>
+                                    </div>
+                                </form>
+
+                                <div class="discount-discount-row applied d-flex flex-column"
+                                    id="discountVouchersTailsSection">
+                                    <isloop items="${pdict.voucher}" var="voucher" status="loopstatus">
+                                        <div class="discount-voucher-card" data-code="${voucher.voucherID}" data-adjid="${voucher.adjustmentUUID}">
+                                            <!-- Discount Voucher Tiles -->
+
+                                            <div class="voucher-left">
+                                                <div class="left-circle position-absolute"></div>
+                                                <div class="voucher-icon">
+                                                    <svg class="discount-voucher-icon" height="20" width="20">
+                                                        <use xlink:href="#vouchers-discount-icon"></use>
+                                                    </svg>
+                                                </div>
+                                            </div>
+
+                                            <div class="voucher-middle">
+                                                <p class="voucher-code">${voucher.voucherID}</p>
+                                                <p class="voucher-label">${Resource.msg('label.discount-voucher', 'cart', null)}</p>
+                                            </div>
+
+                                            <div class="voucher-right">
+                                                <div class="right-circle position-absolute"></div>
+                                                <div class="voucher-value-section">
+                                                    <p class="voucher-value-label">${Resource.msg('lable.discount.value', 'cart', null)}</p>
+                                                    <p class="voucher-value">
+                                                        <span>${pdict.currencySymbol}</span><isprint value="${voucher.value}" />
+                                                    </p>
+                                                </div>
+                                                <button type="button" class="voucher-remove remove-discount-voucher" data-code="${voucher.voucherID}" data-adjid="${voucher.adjustmentUUID}" data-remove-url="Cart-RemoveDiscountVoucher">
+                                                    <svg class="tiles-close-icon d-lg-none" height="10" width="10">
+                                                        <use xlink:href="#discount-tiles-close-icon"></use>
+                                                    </svg>
+                                                    <svg class="tiles-close-icon d-none d-lg-block" width="10" height="13">
+                                                        <use xlink:href="#discount-tiles-close-icon-lg"></use>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </isloop>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+                <isif condition="${customer.authenticated && pdict.isINR && (!session.custom.localeSelected || session.custom.localeSelected === 'IN')}">
+                    <isinclude url="${URLUtils.url('Cart-MyDayDiscount')}" />
+                </isif>
+            </div>
+            <isinclude template="cart/cartPromoCode" />
+            <isinclude template="cart/cartRemoveCouponModal" />
+            <isif condition="${pdict.isINR}">
+                <div class="prepaid-gift-voucher-section">
+                    <isinclude template="cart/prepaidGiftVouchers" />
+                </div>
+            </isif>
+            <isinclude template="cart/removepPrepaidVoucher" />
+        </div>
+    </div>
+</div>

@@ -1,0 +1,160 @@
+<isinclude template="/components/modules" />
+<div class="try-at-showroom-modal-container at-showroom-modal">
+    <!-- Modal -->
+    <div class="modal" id="tryAtShowroomModal" tabindex="-1" aria-labelledby="tryAtShowroomModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+            <div class="modal-content tas-modal-content">
+
+                <!-- Header -->
+                <div class="modal-header">
+                    <div class="d-flex justify-content-between">
+                        <p class="modal-title">${Resource.msg('label.tryAt.title', 'product', null)}</p>
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span class="d-lg-none">
+                                <svg class="close-model-md-pis" height="10" width="10">
+                                    <use xlink:href="#close-icon-white-md-pis"></use>
+                                </svg>
+                            </span>
+                            <span class="d-none d-lg-block">
+                                <svg class="close-model-lg-pis" height="12" width="12">
+                                    <use xlink:href="#close-icon-white-lg-pis"></use>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body">
+                    <form id="tryAtShowroomForm" class="bopis-form try-at-showroom-form scroll-bar"> <!-- Added scroll-bar class -->
+                        <div class="bopis-form-container try-at-showroom-form-container">
+                            <div class="store-selection">
+                                <!-- Title Section -->
+                                <div class="tas-title-section mb-3 align-items-center">
+                                    <h5 class="tas-heading">
+                                        <isprint
+                                            value="${Resource.msgf('label.tryAt.greeting.text', 'product', null, pdict.customerName.firstName, pdict.customerName.lastName)}" />
+                                    </h5>
+                                    <iscontentasset aid="tas-subtext" />
+                                </div>
+
+                                <div class="select-showroom-txt">
+                                    <p class="select-txt">${Resource.msg('label.tryAt.section.heading', 'product', null)}</p>
+                                </div>
+
+                                <!-- Store List -->
+                                <div class="store-list scroll-bar">
+                                    <isloop items="${pdict.stores}" var="store">
+                                        <label class="store-item d-flex form-check-label form-check form-radio">
+                                            <img src="${store.getImage().getHttpsURL()}" alt="Store Image" class="rounded store-image">
+                                            <div class="store-item-container d-flex">
+                                                <div class="flex-fill store-details d-flex">
+                                                    <div class="store-name"><isprint value="${store.name}" encoding="on" /></div>
+                                                    <div class="store-address"><isprint value="${store.address1}" encoding="on" /></div>
+                                                    <div class="store-phone"><isprint value="${store.phone}" encoding="on" /></div>
+                                                    <isif condition="${pdict.product.custom.storeId == store.ID}">
+                                                        <div class="text-success">
+                                                            ${Resource.msg('label.tryAt.delivery.info', 'product', null)}
+                                                        </div>
+                                                    <iselse/>
+                                                        <isif condition="${store.custom.minimumTransitDays != null}">
+                                                            <div class="text-muted">${Resource.msgf('label.minimum.transit.days', 'cart', null, store.custom.minimumTransitDays)}</div>
+                                                        </isif>
+                                                    </isif>
+                                                </div>
+                                                <isif condition="${pdict.product.custom.storeId == store.ID}">
+                                                    <input type="radio" name="storeSelect" id="at-showroom-radio-btn" value="${store.ID}" class="ml-2 " checked>
+                                                <iselse/>
+                                                    <input type="radio" name="storeSelect" id="at-showroom-radio-btn" value="${store.ID}" class="ml-2">
+                                                </isif>
+                                                <span class="custom-radio"></span>
+                                            </div>
+                                        </label>
+                                    </isloop>
+                                </div>
+                            </div>
+
+                            <!-- Date & Time -->
+                            <div class="row d-flex date-time-slot form-group">
+                                <div class="pickup-datetime-wrapper d-lg-none">
+                                    <p class="select-date-time">${Resource.msg('label.tryAt.field', 'product', null)}
+                                    </p>
+                                </div>
+                                <div class="pickup-datetime-container d-flex">
+                                    <div class="date-slot-select form-group">
+                                        <label class="date-slot">${Resource.msg('label.tryAt.date', 'product', null)}</label>
+                                        <div class="date-picker d-flex align-items-center">
+                                            <svg width="24" height="24">
+                                                <use xlink:href="#calendar-icon" class="calendar-icon"></use>
+                                            </svg>
+                                            <input type="text" id="tryAtDate"
+                                                placeholder="${Resource.msg('lable.tryAt.place.holder', 'product', null)}"
+                                                class="bopis-form-date-input try-at-showroom-form-date-input w-100"
+                                                data-dismiss="${Resource.msg('tas.error.missing.tryAtDate', 'product', null)}"
+                                                value="${pdict.pickupDate != null ? pdict.pickupDate : ''}">
+                                        </div>
+                                        <div class="invalid-feedback invalid-tas-tryAtDate d-block"></div>
+                                    </div>
+
+                                    <div class="time-slot-select form-group">
+                                        <label class="time-slot">${Resource.msg('label.tryAt.time', 'product', null)}</label>
+                                        <div class="custom-drop-down-section">
+                                            <div class="custom-drop-down" id="tryAtShowRoomTimeDropdown" data-url="${URLUtils.url('TryAtShowRoom-GetTimeSlots')}">
+                                                <span class="selected-value tas-selected-value" data-slot="" data-alttext="${Resource.msg('label.tryAt.alttext', 'product', null)}">
+                                                    ${Resource.msg('label.tryAt.alttext', 'product', null)}
+                                                </span>
+
+                                                <svg class="down-arrow">
+                                                    <use xlink:href="#dropdown-arrow"></use>
+                                                </svg>
+                                            </div>
+
+                                            <div class="custom-option-values " style="display: none;">
+                                                <div class="pickup-slot-scroll scroll-bar">
+                                                    <ul class="custom-options d-flex flex-column" id="tryAtSlot">
+                                                        <!-- (content will be injected here) -->
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="invalid-feedback d-block">
+                                            <p class="invalid-tas-tryAtSlot d-none">
+                                                ${Resource.msg('tas.error.missing.tryAtSlot', 'product', null)}
+                                            </p>
+                                            <p class="not-available-tas-tryAtSlot d-none">
+                                                ${Resource.msg('tas.noavailable.tryAtSlot', 'product', null)}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Terms & Conditions Checkbox -->
+                                <div class="ckc-checkbox terms-conditions-checkbox d-flex">
+                                    <input type="checkbox" class="tryatshowroom-accept d-none" id="tryatshowroom-termsandconditions" >
+                                    <label class="form-check-label tryatshowroom-termsandconditions-label" for="tryatshowroom-termsandconditions">
+                                        <isprint value="${Resource.msg('tryatshowroom.termsandconditions.label', 'product', null)}" encoding="htmlcontent" />
+                                    </label>
+                                    <p class="tryatshowroom-readmore d-inline">
+                                        ${Resource.msg('tryatshowroom.readmore.label', 'product', null)}
+                                    </p>
+                                </div>
+                                <div class="invalid-feedback d-block m-0">
+                                    <p class="invalid-tas-term d-none">
+                                        ${Resource.msg('tas.error.missing.term', 'product', null)}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                     <!-- Footer -->
+                    <div class="showroom-modal-footer d-flex">
+                        <button type="button" class="btn ckc-button ckc-button-secondary cancel-selection">${Resource.msg('label.tryAt.cancel', 'product', null)}</button>
+                        <button type="button" class="btn ckc-button ckc-button-primary-red book-selection" data-pid="${pdict.product.ID}" data-url="${URLUtils.url('TryAtShowRoom-SaveSelection')}">${Resource.msg('label.tryAt.book', 'product', null)}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscontentasset aid="tryAtShowroomTermsModal" />

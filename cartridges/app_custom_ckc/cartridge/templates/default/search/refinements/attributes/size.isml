@@ -1,0 +1,36 @@
+<li class="refinement-item col-12
+    ${!refinementValue.selectable ? 'disabled' : ''}
+    ${loopstatus.count > 5 ? 'd-none filter-option' : ''}">
+    <button class="refinement-button refinement-checkbox js-filter-button gtm-filter-change
+            ${refinementValue.selected && refinementValue.selectable ? 'selected' : ''}
+            ${!refinementValue.selectable ? 'disabled' : ''}" data-filter-name="${refinement.displayName}"
+        data-filter-value="${refinementValue.displayValue}" data-href="${refinementValue.url}" ${!refinementValue.selectable ? 'disabled' : ''}
+        >
+        <iscomment>Checkbox</iscomment>
+        <i class="fa fa-square">
+            <i class="fa fa-check"></i>
+        </i>
+        <span class="refinement-text ${refinementValue.swatchId} ${refinementValue.selected && refinementValue.selectable ? 'selected' : ''}" aria-hidden="true">
+            <isprint value="${refinementValue.displayValue}" />
+            <span class="refinement-count">
+                <isprint value="${Resource.msgf('value.in.brackets', 'search', null, refinementValue.hitCount)}" />
+            </span>
+        </span>
+
+        <span class="sr-only selected-assistive-text" id="${refinementValue.displayValue}-assistive">
+            ${refinementValue.selected && refinementValue.selectable ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+            ${refinementValue.title}
+        </span>
+    </button>
+</li>
+<isif condition="${loopstatus.last == true && loopstatus.count > 5}">
+    <div class="fliter-show-toggle">
+        <isset name="remainingFilterCount" value="${refinement.values.length - 5}" scope="page" />
+        <span class="filter-more-options filter-more">
+            <isprint value="${Resource.msgf('label.refinement.more', 'search', null, remainingFilterCount.toString())}" />
+        </span>
+        <span class="filter-more-options filter-less filter-toggle">
+            <isprint value="${Resource.msg('label.refinement.less', 'search', null)}" />
+        </span>
+    </div>
+</isif>

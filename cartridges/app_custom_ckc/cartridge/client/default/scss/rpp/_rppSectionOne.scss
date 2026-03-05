@@ -1,0 +1,143 @@
+.section-one {
+    margin-top: rem(24);
+
+    @include media-breakpoint-up(lg) {
+        margin-top: rem(60);
+    }
+
+    .group {
+        width: 100%;
+        margin-bottom: rem(24);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(40);
+        }
+
+        .label {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(14);
+            line-height: rem(14);
+            letter-spacing: 0;
+            margin-bottom: rem(18);
+            color: $ckc-black-2;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(24);
+                letter-spacing: 0.32px;
+                margin-bottom: rem(24);
+                color: $ckc-black-1;
+            }
+        }
+
+        .wrapper {
+            .custom-drop-down-section {
+                .custom-drop-down {
+                    padding: 0 0 rem(14);
+                    border: none;
+                    border-bottom: rem(1) solid $ckc-black-5;
+
+                    .selected-value {
+                        font-size: rem(12);
+                        line-height: rem(18);
+                        letter-spacing: 0.24px;
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        color: $ckc-black-17;
+
+                        &.active {
+                            color: $ckc-black-1;
+                        }
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(24);
+                            letter-spacing: 0.32px;
+                        }
+                    }
+                }
+
+                .custom-option-values {
+                    .custom-options {
+                        .custom-option-value {
+                            color: $ckc-black-57;
+
+                            .store {
+                                color: $ckc-black-17;
+                            }
+
+                            &.disabled {
+                                pointer-events: none;
+                                opacity: 0.5;
+                            }
+
+                            &.selected {
+                                .store {
+                                    font-weight: $ckc-normal-font;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .custom-feedback {
+                display: none;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(14);
+                letter-spacing: 0;
+                color: $ckc-red-1;
+                margin-top: rem(16);
+            }
+
+            &.validation-error {
+                .custom-feedback {
+                    display: block;
+                }
+            }
+        }
+
+        input {
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0.24px;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(24);
+                letter-spacing: 0.32px;
+            }
+
+            &::placeholder {
+                color: $ckc-black-18;
+            }
+        }
+
+        .helper-text {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0.24px;
+            color: $ckc-black-56;
+            max-width: rem(458);
+        }
+    }
+
+    .group-wrapper {
+        @include media-breakpoint-up(lg) {
+            display: flex;
+            justify-content: space-between;
+            gap: rem(130)
+        }
+    }
+
+    .terms-and-conditions {
+        @include rpp-terms-and-conditions(rem(20), null, rem(40), 0);
+    }
+}

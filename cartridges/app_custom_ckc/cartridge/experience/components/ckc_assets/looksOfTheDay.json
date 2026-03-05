@@ -1,0 +1,70 @@
+{
+    "name": "[CKC] Looks of the day",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+        "id": "looksOfTheDay",
+        "name": "Looks Of the Day",
+        "attribute_definitions": [
+            {
+                "id": "sectionTitle",
+                "name": "Section Title",
+                "type": "string"
+            },
+            {
+                "id": "subtitle",
+                "name": "Section subtitle",
+                "type": "string"
+            },
+            {
+                "id": "bannerImageDesktop",
+                "name": "Banner Image For Desktop",
+                "type": "image"
+            },
+            {
+                "id": "bannerImageMobile",
+                "name": "Banner Image For Mobile",
+                "type": "image"
+            },
+            {
+                "id": "bannerBadges",
+                "name": "Banner Badges",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "bannerCTAText",
+                "name": "Banner CTA Text",
+                "type": "string"
+            },
+            {
+                "id": "bannerCTALink",
+                "name": "Banner CTA Link",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "rightSectionTitle",
+                "name": "Right Section Title",
+                "type": "string"
+            },
+            {
+                "id": "rightSectionCTAText",
+                "name": "Right Section CTA Text",
+                "type": "string"
+            },
+            {
+                "id": "rightSectionCTALink",
+                "name": "Right Section CTA Link",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "productIDs",
+                "name": "Product Ids",
+                "type": "string",
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}

@@ -1,0 +1,17 @@
+<div class="modal fade order-cancel-confirm-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0">
+            <div class="m-header d-flex justify-content-between justify-content-lg-center align-items-center">
+                <svg class="btn-close-svg position-absolute" width="16" height="16" data-dismiss="modal" type="button">
+                    <use xlink:href="#close-11"></use>
+                </svg>
+                <p class="modal-header-text text-center">${Resource.msg('heading.cancel.order', 'order', null)}</p>
+            </div>
+            <p class="modal-body-text text-center">${Resource.msg('msg.cancel.confirm.prefix', 'order', null)} <span class="cancel-item-type"></span>${Resource.msg('msg.cancel.confirm.suffix', 'order', null)}</p>
+            <div class="modal-actions d-flex">
+                <button type="button" class="btn-go-back btn ckc-button ckc-button-secondary-white w-100" data-dismiss="modal">${Resource.msg('button.go.back', 'order', null)}</button>
+                <button type="button" class="confirm-cancellation-btn btn ckc-button ckc-button-primary-red w-100">${Resource.msg('button.proceed', 'order', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>

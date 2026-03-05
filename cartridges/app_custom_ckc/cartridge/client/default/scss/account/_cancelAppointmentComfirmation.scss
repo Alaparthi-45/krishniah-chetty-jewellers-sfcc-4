@@ -1,0 +1,86 @@
+#cancelorder-confirmationmodal {
+    .cancel-order-confirmation-modal-content {
+        border-radius:0 !important;
+
+        .close-btn {
+            .cancel-order-close {
+                padding: rem(15) rem(15) 0 0;
+            }
+        }
+
+        .cancel-order-confirmation-header {
+            border: none;
+            padding-top: rem(40);
+
+            .modal-title {
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(24);
+                line-height: rem(31.2);
+                letter-spacing: rem(1.68);
+                text-align: center;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(26);
+                    line-height: rem(36);
+                    letter-spacing: 0;
+                }
+            }
+        }
+
+        .modal-body {
+            padding: rem(16) rem(36);
+            @include media-breakpoint-up(lg) {
+                padding: rem(12) rem(56) 0;
+            }
+
+            .confirmation-content {
+                .confirmation-message {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(14);
+                    letter-spacing: 0;
+                    text-align: center;
+                    color: $ckc-black-1;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(16);
+                    }
+                }
+            }
+        }
+
+        .modal-footer {
+            padding: 0 rem(12) rem(16) rem(12);
+            display: flex;
+            gap: rem(12);
+            border: none;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(40);
+                gap: rem(12);
+            }
+
+            .btn {
+                flex: 1;
+                padding: rem(8.5) auto;
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(15);
+                letter-spacing: rem(3.6);
+                text-align: center;
+                cursor: pointer;
+                text-transform: uppercase;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(18);
+                    line-height: rem(23);
+                }
+            }
+        }
+    }
+}

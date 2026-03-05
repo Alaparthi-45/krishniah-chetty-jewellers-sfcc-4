@@ -1,0 +1,44 @@
+{
+    "name": "[CKC] Blog Page Banner",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "blogBanner",
+            "name": "Blog Page Banner",
+            "attribute_definitions": [
+                {
+                    "id": "blogPageBannerImageDesktop",
+                    "name": "Blog Page Banner Image For Desktop",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "blogPageBannerImageMobile",
+                    "name": "Blog Page Banner Image For Mobile",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blogPageBannerImageAltText",
+                    "name": "Blog Page Banner Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blogPageButtonCTAText",
+                    "name": "Blog Page Button CTA Text",
+                    "type": "string",
+                    "required": false
+
+                },
+                {
+                    "id": "blogPageButtonCTALink",
+                    "name": "Blog Page Button CTA Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

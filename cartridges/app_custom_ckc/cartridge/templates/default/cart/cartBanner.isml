@@ -1,0 +1,5 @@
+<isif condition="${customer.isAuthenticated()}">
+    <iscontentasset aid="cart-banner-registered" />
+<iselse>
+    <iscontentasset aid="cart-banner-guest" />
+</isif>

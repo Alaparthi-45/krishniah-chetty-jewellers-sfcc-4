@@ -1,0 +1,242 @@
+<div
+    class="modal-dialog ckc-co-modal-dialog modal-dialog-centered modal-dialog-mobile-end align-items-end align-items-lg-center justify-content-center">
+    <div class="modal-content content-container">
+
+        <iscomment> Modal header </iscomment>
+        <div class="modal-header header-container d-flex justify-content-between align-items-center">
+            <p class="modal-title"> ${pdict.isEdit ? Resource.msg('label.checkout.edit.address', 'checkout', null) : Resource.msg(
+                                    'label.checkout.add.address', 'checkout', null)}</p>
+            <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                aria-label="Close">
+                <svg width="14" height="16" class="d-block d-lg-none">
+                    <use xlink:href="#checkout-modal-close-icon-mob"></use>
+                </svg>
+                <svg width="24" height="24" class="d-none d-lg-block">
+                    <use xlink:href="#checkout-modal-close-icon-desk"></use>
+                </svg>
+            </button>
+        </div>
+        <iscomment> Modal body </iscomment>
+        <div class="modal-body">
+            <isif condition="${pdict.addressLocked}">
+                <div class="content-wrapper scroll-bar single-shipping-content-wrapper">
+                    <p>${pdict.lockMessage}</p>
+                </div>
+            <iselse/>
+                <isset name="addressFields" value="${pdict.shippingForm.shippingAddress.addressFields}" scope="page" />
+                <isset name="shippingAddress" value="${pdict.shippingAddress}" scope="page" />
+                <isset name="authCustomerDetails" value="${pdict.authCustomerDetails}" scope="page" />
+
+                <iscomment> Shipping address form </iscomment>
+                <form data-action-url="${pdict.usingMultiShipping ? pdict.isAddressBookAddress ? URLUtils.url('CheckoutAddressServices-AddNewAddress',
+                                           'updateAddress', true) : URLUtils.url('CheckoutAddressServices-AddNewAddress') : pdict.isAddressBookAddress ?
+                                       URLUtils.url('CheckoutShippingServices-SubmitShipping', 'updateAddress', true) : URLUtils.url(
+                                           'CheckoutShippingServices-SubmitShipping')}" method="post"
+                    id="shippingAddressForm" class="address-form-container">
+
+                    <div
+                        class="content-wrapper scroll-bar ${pdict.usingMultiShipping ? '' : 'single-shipping-content-wrapper'}">
+                        <iscomment> First and Last Name fields </iscomment>
+                        <div class="input-wrapper flex-wrap">
+                            <div class="name-title-wrapper d-flex form-group required flex-wrap">
+                                <div class="firstname-wrapper d-flex">
+                                    <div class="title-section">
+                                        <input type="hidden" class="title-code"
+                                            value="${authCustomerDetails ? authCustomerDetails.customerTitle.value : shippingAddress ? shippingAddress.customerTitle.value :
+                                                   pdict.customerTitlesList[0].code}" <isprint
+                                            value="${addressFields.customerTitle.attributes}" encoding="off" />
+                                        />
+                                        <div class="custom-drop-down-section">
+                                            <div class="custom-drop-down d-flex">
+                                                <span class="selected-value">${(authCustomerDetails && authCustomerDetails.customerTitle && authCustomerDetails.customerTitle.displayValue != '') ?
+                                                                         authCustomerDetails.customerTitle.displayValue: (shippingAddress && shippingAddress.customerTitle && shippingAddress
+                                                                                 .customerTitle.displayValue != '') ? shippingAddress.customerTitle.displayValue : pdict.customerTitlesList[0]
+                                                                             .title}</span>
+                                                <svg class="down-arrow sort-down">
+                                                    <use xlink:href="#dropdown-arrow-login"></use>
+                                                </svg>
+                                            </div>
+                                            <div class="custom-option-values">
+                                                <ul class="custom-options scroll-bar">
+                                                    <isloop items="${pdict.customerTitlesList}" var="customerTitle"
+                                                        status="loopstatus">
+                                                        <li class="custom-option-value title-code-option ${authCustomerDetails ? (authCustomerDetails.customerTitle.value == customerTitle.code ? 'selected' : '') :
+                                                                                                         shippingAddress ? (shippingAddress.customerTitle.value == customerTitle.code ? 'selected' : '') : (loopstatus
+                                                                                                             .count == 1 ? 'selected' : '')}"
+                                                            data-code="${customerTitle.code}"
+                                                            data-title="${customerTitle.title}">${customerTitle.title}
+                                                        </li>
+                                                    </isloop>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control form-firstname-field"
+                                        id="regShippingFirstName"
+                                        value="${authCustomerDetails && authCustomerDetails.firstName ? authCustomerDetails.firstName : shippingAddress &&
+                                               shippingAddress.firstName ? shippingAddress.firstName : ''}"
+                                        placeholder="${Resource.msg('field.address.first.name', 'address', null)}"
+                                        data-missing-error="${Resource.msg('error.missing.first.name', 'address', null)}"
+                                        <isprint value="${addressFields.firstName.attributes}" encoding="off" /> />
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group required">
+                                <input type="text" class="form-control" id="regShippingLastName" value="${authCustomerDetails && authCustomerDetails.lastName ? authCustomerDetails.lastName : shippingAddress && shippingAddress
+                                                                                                        .lastName ? shippingAddress.lastName : ''}" placeholder="${Resource.msg('field.address.last.name', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.last.name', 'address', null)}"
+                                    <isprint value="${addressFields.lastName.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group ckc-phone-group required">
+                                <div class="phone-input-wrapper d-flex">
+                                    <div class="country-select-wrapper">
+                                        <input type="text" class="mobile-dialing-code" readonly
+                                            value="${shippingAddress ? shippingAddress.mobileDialingCode : (addressFields.mobileDialingCode.value ? addressFields
+                                                   .mobileDialingCode.value : '+91')}" <isprint
+                                            value="${addressFields.mobileDialingCode.attributes}" encoding="off" />
+                                        />
+                                    </div>
+                                    <input type="tel" class="form-control phone-input" id="regShippingPhone"
+                                        value="${shippingAddress ? shippingAddress.phone : ''}"
+                                        placeholder="${Resource.msg('field.address.enter.mobile.number', 'address', null)}"
+                                        data-missing-error="${Resource.msg('error.missing.mobile.number', 'address', null)}"
+                                        data-pattern-mismatch="${Resource.msg('error.invalid.mobile.number', 'address', null)}"
+                                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                                        data-format-error="${Resource.msg('error.invalid.mobile.number.format', 'address', null)}"
+                                        aria-describedby="form-phone-error" data-countrycode="${shippingAddress ? shippingAddress.mobileDialingCode : (addressFields.mobileDialingCode.value ? addressFields
+                                                                                              .mobileDialingCode.value : '+91')}" <isprint
+                                        value="${addressFields.phone.attributes}" encoding="off" />
+                                    />
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group required">
+                                <input type="email" class="form-control" id="regShippingEmail"
+                                    value="${shippingAddress ? shippingAddress.email : ''}"
+                                    placeholder="${Resource.msg('field.address.email.address', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.email.address', 'address', null)}"
+                                    data-pattern-mismatch="${Resource.msg('error.invalid.email.address', 'address', null)}"
+                                    <isprint value="${addressFields.email.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group required">
+                                <input type="text" class="form-control address-section" id="regShippingAddressLine1"
+                                    value="${shippingAddress ? shippingAddress.address1 : ''}"
+                                    placeholder="${Resource.msg('field.address.line.one', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.address.line1', 'address', null)}"
+                                    <isprint value="${addressFields.address1.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control address-section" id="regShippingAddressLine2"
+                                    value="${shippingAddress && shippingAddress.address2 ? shippingAddress.address2 : ''}"
+                                    placeholder="${Resource.msg('field.address.line.two', 'address', null)}" <isprint
+                                    value="${addressFields.address2.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group ${pdict.hidePostal ? 'd-none' : 'required'}">
+                                <input type="text" class="form-control pincode-section" id="regShippingPincode"
+                                    value="${shippingAddress && shippingAddress.postalCode != 'null' ? shippingAddress.postalCode : ''}"
+                                    data-group="reg" data-prefix="shipping"
+                                    placeholder="${Resource.msg('field.address.pincode', 'address', null)}"
+                                    data-invalid-error="${Resource.msg('error.invalid.pincode', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.pincode', 'address', null)}"
+                                    <isprint value="${addressFields.postalCode.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group required">
+                                <input type="text" class="form-control city-section" id="regShippingCity"
+                                    value="${shippingAddress ? shippingAddress.city : ''}"
+                                    placeholder="${Resource.msg('field.address.city', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.city', 'address', null)}" <isprint
+                                    value="${addressFields.city.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group ${pdict.hideState ? 'd-none' : 'required'}">
+                                <input type="text" class="form-control state-section" id="regShippingState" readonly
+                                    value="${shippingAddress && shippingAddress.stateCode != null && shippingAddress.stateCode != 'null' ? shippingAddress
+                                           .stateCode : (addressFields.stateCode.value ? addressFields.stateCode.value : '')}"
+                                    placeholder="${Resource.msg('field.address.state', 'address', null)}"
+                                    data-missing-error="${Resource.msg('error.missing.state', 'address', null)}"
+                                    <isprint value="${addressFields.stateCode.attributes}" encoding="off" /> />
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group required">
+                                <input id="regShippingCountry" class="custom-select d-none country-code" type="hidden"
+                                    data-missing-error="${Resource.msg('error.missing.country', 'address', null)}"
+                                    data-countryname="${shippingAddress ? shippingAddress.countryCode.displayValue : pdict.parsedCountries[0].countryName}"
+                                    value="${shippingAddress ? shippingAddress.countryCode.value : pdict.parsedCountries[0].countryCode}"
+                                    <isprint value="${addressFields.country.attributes}" encoding="off" />
+                                />
+                                <div
+                                    class="custom-drop-down-section ckc-address-country-drop-down ckc-country-drop-down-section">
+                                    <div class="custom-drop-down address-dropdown">
+                                        <span class="selected-value">
+                                            ${shippingAddress ? shippingAddress.countryCode.displayValue : pdict.parsedCountries[0].countryName}
+                                        </span>
+                                        <svg class="down-arrow">
+                                            <use xlink:href="#dropdown-arrow-login"></use>
+                                        </svg>
+                                    </div>
+
+                                    <div class="custom-option-values" style="display: none;">
+                                        <ul class="custom-options scroll-bar">
+                                            <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                                                <li class="custom-option-value country-value
+                            ${shippingAddress ? (shippingAddress.countryCode.value == country.countryCode ? 'selected' : '') : (loopstatus.count ==
+                            1 ? 'selected' : '')}" data-id="${country.countryCode}"
+                                                    data-regexp="${country.phoneRegExp}"
+                                                    data-pincoderegex="${country.regex}"
+                                                    data-countryname="${country.countryName}"
+                                                    data-countrycode="${country.phoneDialingCode}"
+                                                    data-phonelength="${country.phoneMaxLength}"
+                                                    data-hasstates="${country.state != false ? 'true' : 'false'}"
+                                                    data-haspostal="${country.postal != false ? 'true' : 'false'}">
+                                                    ${country.countryName}
+                                                </li>
+                                            </isloop>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input name="productLineItemUUID" type="hidden" value="" />
+                    <input name="originalShipmentUUID" type="hidden" value="" />
+                    <input name="shipmentUUID" type="hidden" value="" />
+
+                    <input type="hidden" name="addressId" value="${pdict.addressId ? pdict.addressId : ''}" />
+
+                    <input type="hidden" id="ckc-guest-address-form-token"
+                        name="${dw.web.CSRFProtection.getTokenName()}"
+                        value="${dw.web.CSRFProtection.generateToken()}" />
+
+                    <iscomment> Modal Footer </iscomment>
+                    <div
+                        class="modal-footer d-flex ${pdict.usingMultiShipping ? 'justify-content-end' : 'justify-content-between'} align-items-center">
+                        <div
+                            class="form-check ckc-checkbox same-as-shipping-checkbox ${pdict.usingMultiShipping ? 'd-none' : ''}">
+                            <input class="form-check-input" type="checkbox" value="" id="sameAsShippingAddress"
+                                name="billingSameAsShipping" />
+                            <label class="form-check-label" for="sameAsShippingAddress">
+                                ${Resource.msg('label.billing.same.as.shipping', 'checkout', null)}
+                            </label>
+                        </div>
+                        <div class="action-btns d-flex">
+                            <button type="button" class="btn ckc-button ckc-button-secondary cancel-btn modal-btns"
+                                data-dismiss="modal">
+                                ${Resource.msg('label.checkout.cancel', 'checkout', null)}
+                            </button>
+                            <button type="submit" class="btn ckc-button ckc-button-primary-red proceed-btn modal-btns"
+                                id="saveShippingAddressBtn">
+                                ${Resource.msg('label.checkout.save', 'checkout', null)}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </isif>
+        </div>
+    </div>
+</div>

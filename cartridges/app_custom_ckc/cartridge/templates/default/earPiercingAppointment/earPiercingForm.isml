@@ -1,0 +1,170 @@
+<isinclude template="/components/modules" />
+<p class="title-caption astral-caption">
+    | <span class="text">${Resource.msg('information.confidential', 'common', null)}</span>
+</p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title">${Resource.msg('get.to.know.you', 'common', null)}</p>
+        <div class="pickup-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/earpiercing-black.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/earpiercing-red.svg')}" class="pickup-icon" alt="">
+            <div class="line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/earpiercing-red.svg')}" class="pickup-icon" alt="">
+        </div>
+        <div class="pickup-subheading-text w-100">
+            <p class="pickup-details astral-subheading-text">${Resource.msg('label.who.can.call', 'common', null)}
+            </p>
+        </div>
+        <form class="w-100 earpiercing-formdata" id="earpiercing-formdata">
+            <div class="customer-details-section d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group required">
+                    <div class="firstname-input-field">
+                        <div class="custom-drop-down-section form-firstname-dropdown">
+                            <div class="custom-drop-down d-flex">
+                                    <span class="selected-value">${pdict.customerData.customerTitle}</span>
+                                    <svg class="down-arrow sort-down">
+                                        <use xlink:href="#dropdown-arrow-login"></use>
+                                    </svg>
+                            </div>
+
+                            <div class="custom-option-values">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.Salutation}" var="value" status="loopstatus">
+                                        <li class="custom-option-value ${loopstatus.first ? 'selected' : ''}"
+                                            data-code="${value.code}" data-title="${value.title}">
+                                            ${value.title}</li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                            <input type="hidden" name="title" id="catalogueTitle" value="${pdict.customerData.customerTitle}">
+                        </div>
+                        <input type="text" class="form-control firstname-input" id="firstName"
+                            placeholder="${Resource.msg('label.firstName.form', 'common', 'Enter First Name')}"
+                            value="${pdict.customerData.firstName}" readonly
+                            data-missing-error="${Resource.msg('error.firstName.required', 'common', null)}" <isprint
+                            value="${pdict.earpiercingForm.firstName.attributes}" encoding="off" />>
+                        <div class="invalid-feedback m-0"></div>
+                    </div>
+                </div>
+                <div class="form-group required">
+                    <input type="text" class="form-control" id="lastName"
+                        placeholder="${Resource.msg('label.lastName.form', 'common', null)}"
+                        value="${pdict.customerData.lastName}" readonly
+                        data-missing-error="${Resource.msg('error.lastName.required', 'common', null)}" <isprint
+                        value="${pdict.earpiercingForm.lastName.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <p class="pickup-details astral-subheading-text">${Resource.msg('label.age.subheading', 'common', null)}</p>
+            <div class="customer-details-section d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group form-group-inline required">
+                    <input type="text" class="form-control" id="ageofbirth" inputmode="numeric"
+                        placeholder="${Resource.msg('label.age.form', 'common', 'Enter Age')}"
+                        data-missing-error="${Resource.msg('error.age.required', 'common', null)}"
+                        data-invalid-error="${Resource.msg('error.age.invalid', 'common', null)}" <isprint
+                        value="${pdict.earpiercingForm.ageofbirth.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" id="month" inputmode="numeric"
+                        placeholder="${Resource.msg('label.month.form', 'common', 'Enter Month')}"
+                        data-missing-error="${Resource.msg('error.month.required', 'common', null)}"
+                        data-invalid-error="${Resource.msg('error.month.invalid', 'common', null)}" <isprint
+                        value="${pdict.earpiercingForm.month.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="customer-details-section d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group required">
+                    <label for="Piercingtype" class="form-label piercing-label">
+                        ${Resource.msg('label.Piercingtype', 'common', null)}
+                    </label>
+                    <div class="custom-drop-down-section w-100 salutation-dropdown piercing-type-dropdown">
+                        <div class="custom-drop-down d-flex">
+                            <span class="selected-value piercing-selected-value appointment-dropdown-placeholder">${Resource.msg('label.piercingtype.placeholder', 'common', null)}</span>
+                            <svg class="down-arrow sort-down">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+
+                        <div class="custom-option-values">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.piercing}" var="value" status="loopstatus">
+                                    <li class="custom-option-value"
+                                        data-code="${value}">${value}</li>
+                                </isloop>
+                            </ul>
+                        </div>
+                        <input type="hidden" class="piercing-type-input" name="title" id="catalogueTitle" value="${pdict.piercing[0]}" data-missing-error="${Resource.msg('error.Piercingtype.required', 'common', null)}" />
+                    </div>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="customer-details-section d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group form-group-inline required">
+                    <input type="email" class="form-control" id="email"
+                        value="${pdict.customerData.email}" readonly
+                        placeholder="${Resource.msg('label.Email.form', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.email.required', 'common', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.email.invalid', 'common', null)}" <isprint
+                        value="${pdict.earpiercingForm.email.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group required">
+                    <div class="phone-input-field">
+                        <div class="form-group country-code indian-number-code">
+                            <div class="mobile-border jewelry-border">
+                                <p class="country-code-text">${Resource.msg('label.country.INDNumber', 'common', null)}</p>
+                            </div>
+                        </div>
+                        <input type="tel" class="form-control phone-input" id="phone" maxlength="10" data-countrycode="+91"
+                            placeholder="${Resource.msg('label.phonenumber.form', 'common', null)}"
+                            value="${pdict.customerData.phone}" readonly
+                            data-missing-error="${Resource.msg('error.phone.required', 'common', null)}" <isprint
+                            value="${pdict.earpiercingForm.phone.attributes}" encoding="off" />>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pickup-subheading-text w-100">
+                <p class="pickup-details astral-subheading-text subtext">${Resource.msg('label.share.more.details', 'common', 'Please share a bit more details so our team can assist you better')}</p>
+            </div>
+            <div class="customer-details-section d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="Experience"
+                        placeholder="${Resource.msg('label.Experience.form', 'common', 'Help Us Personalize Your Experience')}"
+                        data-missing-error="${Resource.msg('error.Experience.required', 'common', null)}">
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="form-check form-group ckc-checkbox terms-condition termscondition-section required">
+                <input class="form-check-input" type="checkbox" value="" id="termsAccepted"
+                    data-missing-error="${Resource.msg('error.termscondition.required', 'common', null)}">
+                <label class="form-check-label termscondition termandcontrigger" for="termsAccepted">
+                    ${Resource.msg('label.agree.text', 'common', 'I agree to the')}
+                    <a href="#" class="condition-check" target="_blank">
+                         ${Resource.msg('label.terms.conditions', 'common', 'Terms & Conditions')}
+                    </a>
+                    &amp;
+                    <a href="#" class="condition-check" target="_blank">
+                       ${Resource.msg('label.privacy.policy', 'common', 'Privacy Policy')}
+                    </a>
+                </label>
+                <div class="invalid-feedback"></div>
+            </div>
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <a class="style-go-back gobackto-earPiercingStorepage" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                <div class="pickup-section">
+                    <button class="pickup-button piercingformsubmit-btn ckc-button-primary-red ckc-button"
+                        id="piercingformdetailsbtn"
+                        data-submit-url="${URLUtils.url('EarPiercingAppointment-SubmitForm')}">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<iscontentasset aid="termsModalAppointment" />
+<input type="hidden" name="appointmentID" id="appointmentID" value="">
+<input type="hidden" name="Showearpiercingpageurl" id="Showearpiercingpageurl"
+    value="${URLUtils.url('EarPiercingAppointment-ShowearPiercingPage')}">

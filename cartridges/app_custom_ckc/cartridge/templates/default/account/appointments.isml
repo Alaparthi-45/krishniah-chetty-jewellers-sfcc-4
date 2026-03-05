@@ -1,0 +1,125 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+
+<div class="appointments-wrapper" 
+     data-reschedule-url="${URLUtils.url('AppointmentAPI-Reschedule')}"
+     data-cancel-url="${URLUtils.url('AppointmentAPI-Cancel')}">
+    <h1>My Appointments</h1>
+    
+    <isif condition="${pdict.appointmentsError}">
+        <p>Error: ${pdict.appointmentsError}</p>
+    </isif>
+
+    <isif condition="${pdict.appointments && pdict.appointments.length > 0}">
+        <isloop items="${pdict.appointments}" var="appointment" status="loopStatus">
+            <div>
+                <p><strong>name:</strong> ${appointment.name}</p>
+                <p><strong>id:</strong> ${appointment.id}</p>
+                <p><strong>status:</strong> ${appointment.status}</p>
+                <p><strong>customerName:</strong> ${appointment.customerName}</p>
+                <p><strong>customerPhone:</strong> ${appointment.customerPhone}</p>
+                <p><strong>appointmentDate:</strong> ${appointment.appointmentDate}</p>
+                <p><strong>appointmentStartTime:</strong> ${appointment.appointmentStartTime}</p>
+                <p><strong>appointmentEndTime:</strong> ${appointment.appointmentEndTime}</p>
+                <p><strong>showroomName:</strong> ${appointment.showroomName}</p>
+                <p><strong>place:</strong> ${appointment.place}</p>
+                <p><strong>serviceName:</strong> ${appointment.serviceName}</p>
+                <p><strong>appointmentMode:</strong> ${appointment.appointmentMode}</p>
+                <p><strong>paymentStatus:</strong> ${appointment.paymentStatus}</p>
+                <p><strong>paymentAmount:</strong> ${appointment.paymentAmount}</p>
+                <p><strong>astroType:</strong> ${appointment.astroType}</p>
+                <p><strong>areaofintrest:</strong> ${appointment.areaofintrest}</p>
+                <p><strong>pickupstreet:</strong> ${appointment.pickupstreet}</p>
+                <p><strong>pickupcity:</strong> ${appointment.pickupcity}</p>
+                <p><strong>pickupstate:</strong> ${appointment.pickupstate}</p>
+                <p><strong>pickuppinCode:</strong> ${appointment.pickuppinCode}</p>
+                <p><strong>pickupcountryCode:</strong> ${appointment.pickupcountryCode}</p>
+                <p><strong>dropstreet:</strong> ${appointment.dropstreet}</p>
+                <p><strong>dropcity:</strong> ${appointment.dropcity}</p>
+                <p><strong>dropstate:</strong> ${appointment.dropstate}</p>
+                <p><strong>droppinCode:</strong> ${appointment.droppinCode}</p>
+                <p><strong>dropcountryCode:</strong> ${appointment.dropcountryCode}</p>
+                <p><strong>homeStreet:</strong> ${appointment.homeStreet}</p>
+                <p><strong>homeCity:</strong> ${appointment.homeCity}</p>
+                <p><strong>homeState:</strong> ${appointment.homeState}</p>
+                <p><strong>homePostalCode:</strong> ${appointment.homePostalCode}</p>
+                <p><strong>homeCountry:</strong> ${appointment.homeCountry}</p>
+                
+                <div class="button-wrapper">
+                    <button type="button" class="edit-appointment"
+                            data-appointment-id="${appointment.name}"
+                            data-appointment-name="${appointment.serviceName}"
+                            data-appointment-date="${appointment.appointmentDate}"
+                            data-appointment-start="${appointment.appointmentStartTime}"
+                            data-appointment-end="${appointment.appointmentEndTime}"
+                            data-location="${appointment.showroomName}"
+                            data-customer-phone="${appointment.customerPhone}"
+                            data-customer-email="${pdict.customerEmail}">Edit</button>
+                    <button type="button" class="cancel-appointment" data-appointment-id="${appointment.name}">Cancel</button>
+                    <div class="service-response-message"></div>
+                </div>
+                <hr/>
+            </div>
+        </isloop>
+    <iselse/>
+        <isif condition="${!pdict.appointmentsError}">
+            <p>No appointments found.</p>
+        </isif>
+    </isif>
+</div>
+
+<div class="modal fade" id="editAppointmentModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">×</button>
+                <h6>EDIT APPOINTMENT</h6>
+                <p class="subtitle">You can reschedule the Appointment below</p>
+            </div>
+            <div class="modal-body">
+                <form action="${URLUtils.url('AppointmentAPI-Reschedule')}" method="POST" class="edit-appointment-form">
+                    <div class="form-group">
+                        <label class="appointment-name-label"></label>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="DD/MM/YYYY" name="appointmentDate" class="form-control appointment-date" />
+                    </div>
+                    <div class="form-group">
+                        <label class="time-slot">${Resource.msg('label.tryAt.time', 'product', null)}</label>
+                        <div class="custom-drop-down-section">
+                            <div class="custom-drop-down" id="tryAtShowRoomTimeDropdown" data-url="${URLUtils.url('TryAtShowRoom-GetTimeSlots')}">
+                                <span class="selected-value tas-selected-value" data-slot="" data-alttext="${Resource.msg('label.tryAt.alttext', 'product', null)}">
+                                    ${Resource.msg('label.tryAt.alttext', 'product', null)}
+                                </span>
+
+                                <svg class="down-arrow">
+                                    <use xlink:href="#dropdown-arrow"></use>
+                                </svg>
+                            </div>
+
+                            <div class="custom-option-values " style="display: none;">
+                                <div class="pickup-slot-scroll scroll-bar">
+                                    <ul class="custom-options d-flex flex-column" id="tryAtSlot">
+                                        <!-- (content will be injected here) -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="showroom-location-label"></label>
+                        <input type="hidden" name="location" class="location-value" />
+                    </div>
+                    <input type="hidden" name="appointmentId" />
+                    <input type="hidden" name="selectedSlot" />
+                    <input type="hidden" name="showroomName" />
+                    <input type="hidden" name="customerPhone" />
+                    <input type="hidden" name="customerEmail" />
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary go-back">GO BACK</button>
+                        <button type="submit" class="btn btn-danger">RESCHEDULE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

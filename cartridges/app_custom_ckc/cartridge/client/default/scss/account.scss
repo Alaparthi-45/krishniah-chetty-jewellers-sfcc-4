@@ -1,0 +1,82 @@
+@import "./variables";
+@import "./mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+@import "./account/dashboard";
+@import "./account/loyaltyPointsClub";
+@import "./account/myInspirationBoard";
+@import "./profile";
+@import "./cart/cartModals";
+@import "./account/addressBook";
+@import "./checkout/checkoutModals";
+@import "./account/myOrders";
+@import "./account/lifeTimeBenefits";
+@import "./account/inspectionBillCard";
+@import "./account/manageRegistry";
+@import "./account/myappointment";
+@import "./account/cancelAppointmentComfirmation";
+@import "./account/cancelAppointmentModal";
+@import './account/productBillCard';
+@import "./account/accountDashboard";
+@import "./account/invoiceDownloadModal";
+
+.account-wrapper {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+ 
+    &.custom-container {
+        padding: 0 rem(9);
+        @include media-breakpoint-up(lg) {
+            max-width: rem(1440);
+            margin: auto;
+            padding: 0;          
+        }
+    }
+ 
+    .account-main-content {
+        width: 100%;
+        box-sizing: border-box;
+        color: $ckc-black-1;
+        padding-inline: 0;
+
+        @include media-breakpoint-up(lg) {
+            background: $ckc-white-22;
+            padding: rem(32) rem(60) 0;
+        }
+ 
+        .account-hamburger-icon {
+            margin-block: rem(12) rem(16);
+        }
+    }
+ 
+    // Mobile sidebar styles
+    .col-12.col-lg-3 {
+        @include media-breakpoint-down(md) {
+            position: fixed;
+            top: rem(112);
+            left: 0;
+            z-index: 1050;
+            height: calc(100vh - #{rem(112)});
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            background: $ckc-white-1;
+        }
+ 
+        &.account-sidebar-active {
+            @include media-breakpoint-down(md) {
+                padding: 0;
+                transform: translateX(0);
+            }
+        }
+    }
+}
+
+.page[data-action="Account-Show"] {
+    #maincontent {
+        @include media-breakpoint-up(lg) {
+            background: $ckc-white-22;
+        }
+    }
+}

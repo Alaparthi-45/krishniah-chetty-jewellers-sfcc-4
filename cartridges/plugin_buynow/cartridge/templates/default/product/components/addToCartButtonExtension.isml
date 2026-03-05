@@ -1,0 +1,4 @@
+<iscomment>Buy Now Button</iscomment>
+<isif condition="${pdict.isBuyNowEnabled}">
+    <isinclude template="product/components/buyNowButton" />
+</isif>

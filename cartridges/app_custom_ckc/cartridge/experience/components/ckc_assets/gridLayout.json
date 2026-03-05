@@ -1,0 +1,78 @@
+{
+    "name": " [CKC] Video or Image in Grid Layout",
+    "description": "Video or Image with Text in Grid Layout component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+        "id": "gridLayout",
+        "name": "Grid Layout Configurations",
+        "description": "Grid Layout Configurations",
+        "attribute_definitions": [
+            {
+                "id": "desktopImage",
+                "name": "Desktop Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "mobileImage",
+                "name": "Mobile Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "videoUrl",
+                "name": "Video URL",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "enableVideoUrl",
+                "name": "Enable Video URL",
+                "type": "boolean",
+                "default_value": false,
+                "required": false
+            },
+            {
+                "id": "customVideoDesktop",
+                "name": "Custom Video for Desktop",
+                "description": "Video from BM library",
+                "type": "file",
+                "required": false
+            },
+            {
+                "id": "customVideoMobile",
+                "name": "Custom Video for Mobile",
+                "description": "Video from BM library",
+                "type": "file",
+                "required": false
+            }
+        ]
+    }, {
+        "id": "controls",
+        "name": "Video controls",
+        "attribute_definitions": [
+            {
+                "id": "loop",
+                "name": "Looping",
+                "description": "Select if loop is required for the current video",
+                "type": "boolean",
+                "default_value": false
+            },
+            {
+                "id": "ratioControlOne",
+                "name": "[1:1] Aspect Ratio Control",
+                "type": "boolean",
+                "default_value": false,
+                "required": false
+            },
+            {
+                "id": "ratioControlTwo",
+                "name": "[2:3] Aspect Ratio Control",
+                "type": "boolean",
+                "default_value": false,
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}

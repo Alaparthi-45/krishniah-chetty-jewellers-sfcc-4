@@ -1,0 +1,48 @@
+<div class="container looks-of-the-day-section text-center">
+ 
+    <p class="section-title">${pdict.sectionTitle}</p>
+    <p class="subtitle">${pdict.subtitle}</p>
+ 
+    <div class="looks-of-the-day-content d-lg-flex">
+        <div class="col p-0 position-relative left-banner">
+            <a class="banner-wrap d-inline-flex" href="${pdict.bannerCTALink}" target="_blank">
+ 
+                <figure class="position-relative mb-0 w-100">
+                    <picture>
+                        <source media="(min-width:1024px)" srcset="${pdict.bannerImageDesktop.src.desktop}" />
+                        <img class="banner-img w-100" src="${pdict.bannerImageMobile.src.mobile}" alt="" />
+                    </picture>
+ 
+                    <figcaption class="linear-gradient position-absolute w-100 h-100 d-flex flex-column justify-content-end">
+                        <button class="banner-cta ckc-button-secondary-white align-self-lg-center">${pdict.bannerCTAText}</button>
+ 
+                    </figcaption>
+ 
+                </figure>
+ 
+            </a>
+            <ul class="badges-wrapper list-unstyled d-flex justify-content-end flex-wrap position-absolute">
+                <isloop items="${pdict.bannerBadges.split(',')}" var="textItem">
+                    <li class="badge-labels">${textItem.trim()}</li>
+                </isloop>
+            </ul>
+        </div>
+       
+ 
+        <div class="col p-0 text-left d-lg-flex flex-lg-column content-wrap">
+            <p class="right-section-title text-left">${pdict.rightSectionTitle}</p>
+            <a class="right-section-cta-wrap text-decoration-none" href="${pdict.rightSectionCTALink}" target="_blank">
+                <button class="right-section-cta ckc-button-secondary ">${pdict.rightSectionCTAText}</button>
+            </a>
+ 
+            <div class="d-flex products-wrap">
+                <isloop items="${pdict.productIDs.split(',')}" var="productID">
+                    <div class="col-6 p-0 clp-layout">
+                        <isinclude url="${URLUtils.url('Tile-Show', 'pid', productID.trim(), 'swatches', false, 'ratings', false)}" />
+                    </div>
+                </isloop>
+            </div>
+        </div>
+    </div>
+ 
+</div>

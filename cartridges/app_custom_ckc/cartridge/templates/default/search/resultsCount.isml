@@ -1,0 +1,62 @@
+<isobject object="${pdict.apiProductSearch}" view="none">
+    <isset name="PLPProductCount" value="${dw.util.StringUtils.formatNumber(pdict.productSearch.count, '###0')}" scope="page" />
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <isset name="itemCount" value="${pdict.productSearch.itemCount.toFixed(0)}" scope="page" />
+        <span class="product-count">
+            <isif condition="${pdict.productSearch.count > 0 && pdict.productSearch.count === 1}">
+                <span class="item-count-label count-2">
+                    ${Resource.msg('label.refinement.items', 'search', null)}
+                </span>
+                <span class="dynamic-count-display count-label">
+                    <isprint value="${itemCount}" /></span>
+                <span class="item-count-label count-label count-2">${Resource.msgf('label.search.of', 'search', null, PLPProductCount)}</span><span class="item-count-label">${Resource.msg('label.product', 'search', null)}</span>
+            <iselseif condition="${pdict.productSearch.count > 1}" />
+                <span class="item-count-label count-2">
+                    ${Resource.msg('label.refinement.items', 'search', null)}
+                </span>
+                <span class="dynamic-count-display count-label"><isprint value="${itemCount}"  /></span>
+                <span class="item-count-label count-label count-2">${Resource.msgf('label.search.of', 'search', null, PLPProductCount)}</span><span class="item-count-label">${Resource.msg('label.products', 'search', null)}</span>
+            </isif>
+        </span>
+        <isif condition="${pdict.productSearch.isSearchSuggestionsAvailable && pdict.productSearch.productIds.length === 0}">
+            <isloop items="${pdict.productSearch.suggestionPhrases}" alias="phrase" status="loopState" >
+                <isif condition="${loopState.first}">
+                    <p>
+                        <span>${Resource.msg('label.didyoumean', 'search', null)}</span>
+                        <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                    </p>
+                <iselseif condition="${!loopState.last}">
+                        <p>
+                            <span>${Resource.msg('label.ormaybe', 'search', null)}</span>
+                        <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                        </p>
+                <iselse>
+                        <p>
+                        <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                            ,&nbsp;
+                        </p>
+                </isif>
+            </isloop>
+        </isif>
+    </isif>
+    <isif condition="${pdict.productSearch.searchKeywords}">
+      <isset name="itemCount" value="${pdict.productSearch.itemCount.toFixed(0)}" scope="page" />
+        <span class="product-count">
+            <isif condition="${pdict.productSearch.count > 0 && pdict.productSearch.count === 1}">
+                <span class="item-count-label count-2">
+                    ${Resource.msg('label.refinement.items', 'search', null)}
+                </span>
+                <span class="dynamic-count-display count-label">
+                    <isprint value="${itemCount}" /></span>
+                <span class="item-count-label count-label count-2">${Resource.msgf('label.search.of', 'search', null, PLPProductCount)}</span><span class="item-count-label">${Resource.msg('label.product', 'search', null)}</span>
+            <iselseif condition="${pdict.productSearch.count > 1}" />
+                <span class="item-count-label count-2">
+                    ${Resource.msg('label.refinement.items', 'search', null)}
+                </span>
+                <span class="dynamic-count-display count-label"><isprint value="${itemCount}"  /></span>
+                <span class="item-count-label count-label count-2">${Resource.msgf('label.search.of', 'search', null, PLPProductCount)}</span><span class="item-count-label">${Resource.msg('label.products', 'search', null)}</span>
+            </isif>
+        </span>
+    </isif>
+
+</isobject>

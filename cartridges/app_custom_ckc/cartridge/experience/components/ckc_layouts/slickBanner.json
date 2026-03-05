@@ -1,0 +1,58 @@
+{
+    "name": "[CKC] Slick Banner",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [
+        {
+            "id": "ckcslickbanner",
+            "name": "ckcBanner",
+            "description": "First Task from CKC",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundimage",
+                    "name": "backgroundimage",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "primarycontent",
+                    "name": "Primary Content",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "secondarycontent",
+                    "name": "secondary Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "primarybtn",
+                    "name": "Primary Btn",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "secondarybtn",
+                    "name": "Secondary-Btn",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "redirectLnk",
+                    "name": "Redirect Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": [
+        {
+            "id":"slickImagetxt",
+            "name":"Slides Images",
+            "component_type_inclusions": [
+                { "type_id": "ckc_assets.slickImageText" }
+            ]
+        }
+    ]
+}

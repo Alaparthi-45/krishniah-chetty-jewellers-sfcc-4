@@ -1,0 +1,18 @@
+<div class="custom-drop-down-section">
+    <div class="custom-drop-down d-flex">
+        <span class="selected-value">${pdict.salutationOptions[0].title}</span>
+        <iscomment> <span class="selected-value">${pdict.customerTitle ? pdict.customerTitle : pdict.salutationOptions[0].title}</span> </iscomment>
+        <svg class="down-arrow sort-down">
+            <use xlink:href="#dropdown-arrow-login"></use>
+        </svg>
+    </div>
+    <div class="custom-option-values">
+        <ul class="custom-options scroll-bar">
+            <isloop items="${pdict.salutationOptions}" var="customerTitle" status="loopstatus">
+                <li class="custom-option-value title-code-option ${(loopstatus.count == 1 ? 'selected' : '')}"
+                    data-code="${customerTitle.code}" data-title="${customerTitle.title}">
+                    ${customerTitle.title}</li>
+            </isloop>
+        </ul>
+    </div>
+</div>

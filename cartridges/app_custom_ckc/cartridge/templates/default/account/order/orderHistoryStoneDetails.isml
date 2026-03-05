@@ -1,0 +1,60 @@
+<isset name="hasValidStoneDetails" value="${false}" scope="page" />
+<isif condition="${!empty(groupedItems)}">
+    <isloop items="${groupedItems}" var="checkGroup">
+        <isif condition="${checkGroup.productID === currentProductCode && !empty(checkGroup.stoneDetails)}">
+            <isloop items="${checkGroup.stoneDetails}" var="checkDetail">
+                <isif condition="${!empty(checkDetail.productName)}">
+                    <isset name="hasValidStoneDetails" value="${true}" scope="page" />
+                    <isbreak/>
+                </isif>
+            </isloop>
+        </isif>
+        <isif condition="${hasValidStoneDetails}">
+            <isbreak/>
+        </isif>
+    </isloop>
+</isif>
+
+<isif condition="${hasValidStoneDetails}">
+	<div class="stone-details-wrapper w-100">
+		<button type="button" class="btn w-100 accordion-button collapsed text-left d-flex align-items-center justify-content-between"
+			data-target="${'#id' + order.sfccOrderNumber + '_' + currentProductCode}"
+			data-toggle="collapse">
+			${Resource.msg('label.order.item.stonedetails.heading', 'orderDetails', null)}
+			<svg class="down-arrow" height="16" width="16">
+				<use xlink:href="#dropdown-arrow"></use>
+			</svg>
+		</button>
+		<div id="${'id' + order.sfccOrderNumber + '_' + currentProductCode}" class="collapse stone-details-content">
+			<isloop items="${groupedItems}" var="stoneGroup">
+				<isif condition="${stoneGroup.productID === currentProductCode}">
+				<div class="stone-group-block d-flex flex-column scroll-bar">
+					<isif condition="${!empty(stoneGroup.stoneDetails)}">
+						<table class="stone-detail-block table mb-0">
+							<thead>
+								<tr>
+									<th scope="col" class="border-0">${Resource.msg('label.order.item.stonedetails.stoneName', 'orderDetails', 'Stone Name')}:</th>
+								    <th scope="col" class="border-0">${Resource.msg('label.order.item.stonedetails.totalPieces', 'orderDetails', 'Total Pieces')}:</th>
+									<th scope="col" class="border-0">${Resource.msg('label.order.item.stonedetails.totalDiamondWeight', 'orderDetails', 'Total Diamond Weight In CTS')}:</th>
+								</tr>
+							</thead>
+							<tbody>
+								<isloop items="${stoneGroup.stoneDetails}" var="stoneDetail">
+									<tr>
+										<td class="border-0"><isprint value="${stoneDetail.productName}"/></td>
+										<td class="border-0"><isprint value="${stoneDetail.stoneNoOfPieces}"/></td>
+										<td class="border-0"><isprint value="${stoneDetail.stoneWeight}"/></td>
+									</tr>
+								</isloop>
+							</tbody>
+						</table>
+					<iselse>
+						<p class="stone-details-empty">${Resource.msg('label.order.item.stonedetails.empty', 'orderDetails', 'Stone information unavailable')}</p>
+					</isif>
+				</div>
+				</isif>
+			</isloop>
+		</div>
+	</div>
+<iselse>
+</isif>

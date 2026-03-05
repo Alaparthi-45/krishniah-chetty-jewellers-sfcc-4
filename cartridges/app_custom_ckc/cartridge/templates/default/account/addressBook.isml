@@ -1,0 +1,117 @@
+<iscomment> Address Book Isml </iscomment>
+<div class="address-book-page" id="addressBook">
+    <div class="address-book-header">
+        <h3 class="title">${Resource.msg('account.address.book.heading', 'account', null)}</h3>
+        <p class="description">${Resource.msg('account.address.book.description', 'account', null)}</p>
+    </div>
+
+    <div class="address-book-container">
+        <p class="address-book-title d-flex align-items-center">
+            <span>${Resource.msg('account.address.book.saved', 'account', null)}</span>
+            <svg class="icon icon--address-desk-edit-icon" width="25" height="32">
+                <use xlink:href="#address-book-location-icon"></use>
+            </svg>
+        </p>
+
+        <isif condition="${pdict.addressBook.length === 0}">
+            <p class="no-address-msg">${Resource.msg('msg.no.saved.addresses', 'account', null)}</p>
+        <iselse/>
+            <isloop items="${pdict.addressBook}" var="addressObject">
+                <isset name="address" value="${addressObject.address}" scope="page" />
+
+                <iscomment> Address container </iscomment>
+                <div class="address-list ${pdict.preferredAddress == address.ID ? 'preferred' : ''}"
+                    id="uuid-${address.UUID}">
+
+                    <iscomment> Default Address Label </iscomment>
+                    <isif condition="${pdict.preferredAddress == address.ID}">
+                        <p class="default-label">${Resource.msg('label.default', 'address', null)}</p>
+                    </isif>
+
+                    <iscomment> Address summary </iscomment>
+                    <isset name="fromAddressBook" value="true" scope="page" />
+                    <isinclude template="checkout/addressSummary" />
+
+                    <iscomment> Address action buttons </iscomment>
+                    <div
+                        class="address-action-btns align-items-center ${pdict.preferredAddress == address.ID && pdict.erpCustomerId ? 'd-none' : 'd-flex'}">
+                        <button class="action-icons address-edit-btn" data-address-id="${address.ID}"
+                            data-action-url="${URLUtils.url('Address-EditAddress', 'addressId', address.ID)}">
+                            <svg class="icon icon--address-mob-edit-icon d-block d-lg-none" width="20" height="20">
+                                <use xlink:href="#address-mob-edit-icon"></use>
+                            </svg>
+                            <svg class="icon icon--address-desk-edit-icon d-none d-lg-block" width="32" height="32">
+                                <use xlink:href="#address-desk-edit-icon"></use>
+                            </svg>
+                        </button>
+                        <button class="action-icons address-delete-btn" data-address-id="${address.ID}" data-action-url="${pdict.preferredAddress == address.ID ? URLUtils.url('Address-DeleteAddress', 'addressId', address.ID, 'isDefault',
+                                                                                                                         true) : URLUtils.url('Address-DeleteAddress', 'addressId', address.ID)}">
+                            <svg class="icon icon--address-mob-delete-icon d-block d-lg-none" width="20" height="20">
+                                <use xlink:href="#address-mob-delete-icon"></use>
+                            </svg>
+                            <svg class="icon icon--address-desk-delete-icon d-none d-lg-block" width="24" height="24">
+                                <use xlink:href="#address-desk-delete-icon"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </isloop>
+        </isif>
+
+        <div class="d-flex d-lg-none justify-content-end">
+            <button class="add-new-btn btn ckc-button ckc-button-secondary"
+                data-add-address-url="${URLUtils.url('Address-AddAddress')}">${Resource.msg('account.address.book.add.new', 'account', null)}</button>
+        </div>
+    </div>
+    <div class="d-none d-lg-flex justify-content-end">
+        <button class="add-new-btn btn ckc-button ckc-button-secondary"
+            data-add-address-url="${URLUtils.url('Address-AddAddress')}">${Resource.msg('account.address.book.add.new', 'account', null)}</button>
+    </div>
+
+    <iscomment> Address modal </iscomment>
+    <div class="modal address-modal-container p-0" id="customerAddressModal" data-backdrop="true" data-keyboard="true"
+        aria-modal="true"></div>
+
+    <iscomment> Deletion confirmation modal </iscomment>
+    <div class="modal fade remove-inspiration-image-modal" id="deleteAddressModal" tabindex="-1" role="dialog"
+        aria-labelledby="deleteAddressModalLabel">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <svg width="16" height="16" data-dismiss="modal" class="d-none d-lg-block">
+                    <use xlink:href="#close-11"></use>
+                </svg>
+                <div class="modal-header delete-confirmation-header">
+                    <h2 class="modal-title" id="deleteAddressModalLabel">
+                        ${Resource.msg('heading.remove.address.confirmation.modal', 'account', null)}
+                    </h2>
+                    <span class="d-lg-none">
+                        <svg class="close-model-md-add-wishlist-modal" data-dismiss="modal" height="10" width="10">
+                            <use xlink:href="#close-icon-white-md-pis"></use>
+                        </svg>
+                    </span>
+                </div>
+                <div class="modal-body delete-confirmation-body">
+                    <p class="body-text">${Resource.msg('msg.remove.address.confirmation.modal', 'account', null)}</p>
+                </div>
+                <div class="modal-footer d-flex">
+                    <button type="button" class="btn ckc-button-secondary ckc-button cart-delete-confirmation-btn"
+                        data-dismiss="modal">${Resource.msg('label.cancel', 'account', null)}</button>
+                    <button type="button" id="deleteAddress" data-delete-url=""
+                        class="btn ckc-button ckc-button-primary-red ckc-button move-to-wishlist-btn">
+                        ${Resource.msg('label.delete', 'account', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Hidden messages for address actions </iscomment>
+    <input type="hidden" id="added-successfully-msg"
+        value="${Resource.msg('msg.added.successfully', 'account', null)}" />
+    <input type="hidden" id="added-deleted-msg" value="${Resource.msg('msg.deleted.successfully', 'account', null)}" />
+    <input type="hidden" id="added-edited-msg" value="${Resource.msg('msg.edited.successfully', 'account', null)}" />
+    <input type="hidden" id="error-adding-msg" value="${Resource.msg('error.adding.address-msg', 'account', null)}" />
+    <input type="hidden" id="error-editing-msg" value="${Resource.msg('error.editing.address-msg', 'account', null)}" />
+    <input type="hidden" id="error-deleting-msg"
+        value="${Resource.msg('error.deleting.address-msg', 'account', null)}" />
+</div>

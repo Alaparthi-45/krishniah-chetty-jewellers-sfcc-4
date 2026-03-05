@@ -1,0 +1,10 @@
+<iscomment>
+Dashboard-only assets for Rate Protection Plan (RPP) section.
+Loaded on the main Account-Show response (not inside the remote include).
+</iscomment>
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/profileRateProtection.js');
+    assets.addCss('/css/profileRateProtection.css');
+</isscript>

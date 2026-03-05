@@ -1,0 +1,93 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addCss('/css/search.css');
+        assets.addCss('/css/dyoj.css');
+        assets.addJs('/js/search.js');
+    </isscript>
+
+    <isinclude template="/components/modules" />
+    <section class="dyoj-hero-banner">
+        <isif condition="${!empty(pdict.pageBannerAssetId)}">
+            <iscontentasset aid="${pdict.pageBannerAssetId}" />
+        </isif>
+    </section>
+    <div class="container search-results overflow-hidden dyoj-landing">
+        <div class="row">
+            <div class="tab-content col-12 p-lg-0">
+                <div class="tab-pane container active p-0" id="product-search-results" role="tabpanel"
+                    aria-labelledby="product-tab">
+                    <div class="dyoj-landing-row row m-lg-0">
+                        <div class="dyoj-landing-wrapper col-12">
+                            <isloop items="${pdict.categoriesData}" var="catData" status="catLoop">
+                                <isif condition="${catLoop.index < 5}">
+                                    <div class="category-section-with-tiles">
+                                        <div class="row align-items-center align-items-lg-start m-0">
+                                            <!-- Category Image/Banner on Left -->
+                                            <div class="sub-category-img col-12 col-lg-3 p-0">
+                                                <div class="category-banner">
+                                                    <img src="${catData.category.image}" alt="${catData.category.name}"
+                                                        class="img-fluid w-100"
+                                                        onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';" />
+                                                    <div class="category-placeholder text-white text-center">
+                                                        <h3 class="mb-0">${catData.category.name}</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Product Carousel on Right -->
+                                            <div class="sub-category-product-carousel col-12 col-lg-9 p-0">
+                                                <div class="dyoj-carousel-wrapper position-relative">
+                                                    <div class="dyoj-slick-carousel">
+                                                        <isloop items="${catData.productIds}" var="pid">
+                                                            <div class="carousel-item-wrapper">
+                                                                <isinclude
+                                                                    url="${URLUtils.url('DYOJProduct-Tile', 'pid', pid)}" />
+                                                            </div>
+                                                        </isloop>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- View All Button -->
+                                    <div class="text-center category-view-all-btn">
+                                        <button type="button"
+                                            class="btn ckc-button ckc-button-secondary view-all-btn"
+                                            data-url="${URLUtils.url('DYOJProduct-Category', 'cgid', catData.category.id)}">
+                                            ${Resource.msg('label.viewall', 'dyoj', null)}
+                                        </button>
+                                    </div>
+                                </isif>
+                            </isloop>
+                        </div>
+
+                        <div class="dyoj-categories-list col-12">
+                            <isif condition="${pdict.categoriesData}">
+                                <isloop items="${pdict.categoriesData}" var="categories" status="catListLoop">
+                                    <isif condition="${catListLoop.count > 5}">
+                                        <div class="category-banner dyoj-categories col-lg-2 p-lg-0" data-url="${URLUtils.url('DYOJProduct-Category', 'cgid', categories.category.id)}">
+                                            <img src="${categories.category.image}" alt="${categories.category.name}"
+                                                class="img-fluid w-100"
+                                                onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';" />
+                                            <div class="category-placeholder text-white text-center">
+                                                <h3 class="mb-0">${categories.category.name}</h3>
+                                            </div>
+                                        </div>
+                                    </isif>
+                                </isloop>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="dyoj-bottom">
+        <iscontentasset aid="be-a-part-of-it-section" />
+        <iscontentasset aid="find-us-section" />
+        <iscontentasset aid="homepage-our-locations" />
+        <iscontentasset aid="popular-searches" />
+    </section>
+</isdecorate>

@@ -1,0 +1,63 @@
+@charset "UTF-8";
+
+@import "variables";
+@import "~base/skin/skinVariables";
+@import "mixins/typographyMixin";
+
+@import "~base/bootstrap-custom-import";
+@import "~base/bootstrapOverrides";
+@import "~base/utilities/responsiveUtils";
+
+@import "components/fontAwesome";
+@import "flag-icons/sass/flag-icons";
+
+@import "./components/common";
+@import "./components/header";
+@import "./components/footer";
+@import "~base/components/hero";
+@import "~base/components/headers";
+@import "./components/customScrollBar";
+@import "~base/components/notification";
+@import "~base/components/pricing";
+@import "~base/components/productTiles";
+@import "~base/components/tabs";
+@import "./search/breadcrumb";
+@import "./components/spinner";
+@import "miniCart";
+@import "~base/components/tooltip";
+@import "./components/headerSearch";
+@import "./search/productTile";
+@import "./components/toastMessage";
+@import "common/typography";
+@import "ckcBootstrapOverrides";
+@import "./experience/components/findUsSection";
+@import "./experience/components/ourLocations";
+@import "./experience/components/whyCkcSection";
+@import "./components/requestPriceModal";
+@import "./components/formElements";
+@import "./product/components/datepicker";
+@import "./ckcLogin";
+@import "./components/cartPageFooter";
+@import "./components/recommendationsCarousel";
+@import "./cart/cartModals";
+@import "./product/requestCatalogue";
+@import "./errorPage";
+@import "./experience/components/weddingRegistry";
+@import "./experience/components/weddingRegistryStylings";
+@import "./experience/components/heroBanner";
+@import "./experience/components/beaPartofIt";
+@import "./experience/components/popularSearches";
+@import "./dyoj";
+@import "./product/components/responseModal";
+@import "./components/trackOrder";
+
+// button styles
+
+@import "components/buttons";
+
+@import "slick-carousel/slick/slick";
+@import "thirdParty/slick-theme";
+
+@import "./experience/components/slickCarousel";
+
+@import "./customDropDown/customDropDown";  // TODO: check whether the custom dropdown is required globally or not

@@ -1,0 +1,64 @@
+<form class="form-fields-enquire-form" id="pdp-enquire-form" data-pid="${pdict.product.id}"
+    data-url="${URLUtils.url('Product-EnquireForm')}">
+    <div class="input-wrapper">
+        <div class="form-group enquire-customer-firstname
+            ${pdict.pdpEnquiryForm.firstName.mandatory === true ? 'required' : ''}">
+            <div class="enquireform-customer-title-wrapper">
+                <input type="hidden" class="title-code" name="customerTitle" value="${pdict.salutationOptions[0].code}" data-customertitle="${pdict.customerRecord.customertitle}" />
+                <isinclude url="${URLUtils.url('Account-CustomerTitle')}" sf-toolkit="off" />
+            </div>
+            <input type="text"
+                class="form-control first-name-input pdp-enquiry-form-input ${pdict.pdpEnquiryForm.firstName.valid ? '' : 'is-invalid'}"
+                name="firstName"
+                data-missing-error="${Resource.msg('enquire.customer.missing.firstname', 'product', null)}"
+                value="<isprint value=" ${pdict.customerRecord.firstName}" encoding="off" />"
+            <isprint value="${pdict.pdpEnquiryForm.firstName.attributes}" encoding="off" />>
+            <div class="placeholder enq-fn-placeholder">${Resource.msg('enquire.customer.firstname', 'product', null)}<span class="${pdict.pdpEnquiryForm.firstName.mandatory === true ? 'required' : ''}">*</span></div>
+            <div class="invalid-feedback invalid-feedback-fn">${Resource.msg('enquire.customer.missing.firstname', 'product', null)}</div>
+        </div>
+        <div class="form-group enquire-customer-lastname
+            ${pdict.pdpEnquiryForm.lastName.mandatory === true ? 'required' : ''}">
+            <input type="text"
+                class="form-control last-name-input pdp-enquiry-form-input ${pdict.pdpEnquiryForm.lastName.valid ? '' : 'is-invalid'}"
+                name="lastName"
+                data-missing-error="${Resource.msg('enquire.customer.missing.lastname', 'product', null)}"
+                value="<isprint value=" ${pdict.customerRecord.lastName}" encoding="off" />"
+            <isprint value="${pdict.pdpEnquiryForm.lastName.attributes}" encoding="off" />>
+            <div class="placeholder">${Resource.msg('enquire.customer.lastname', 'product', null)}<span class="${pdict.pdpEnquiryForm.lastName.mandatory === true ? 'required' : ''}">*</span></div>
+            <div class="invalid-feedback">${Resource.msg('enquire.customer.missing.lastname', 'product', null)}</div>
+        </div>
+    </div>
+    <div class="form-group enquire-customer-phone
+            ${pdict.pdpEnquiryForm.phone.mandatory === true ? 'required' : ''}">
+        <isinclude url="${URLUtils.url('Account-CountryList')}" sf-toolkit="off" />
+        <input type="hidden" class="mobile-dialing-code" name="mobileDialingCode" value="${pdict.customerRecord.mobileDialingCode}" />
+        <input type="text" id="input-mobile"
+            class="form-control pdp-enquiry-form-input input-mobile ${pdict.pdpEnquiryForm.phone.valid ? '' : 'is-invalid'}"
+            name="phone"
+            data-missing-error="${Resource.msg('enquire.customer.missing.phone', 'product', null)}"
+            data-parse-error="${Resource.msg('enquire.customer.invalid.phonenumber', 'product', null)}"
+            value="<isprint value=" ${pdict.customerRecord.phone}" encoding="off" />"
+        <isprint value="${pdict.pdpEnquiryForm.phone.attributes}" encoding="off" /> autocomplete="tel" >
+        <div class="placeholder">${Resource.msg('enquire.customer.phone', 'product', null)}<span class="${pdict.pdpEnquiryForm.phone.mandatory === true ? 'required' : ''}">*</span></div>
+        <div class="invalid-feedback">${Resource.msg('enquire.customer.missing.phone', 'product', null)}</div>
+    </div>
+    <div class="form-group enquire-customer-message
+            ${pdict.pdpEnquiryForm.message.mandatory === true ? 'required' : ''}">
+        <input type="text"
+            class="form-control pdp-enquiry-form-input input-message ${pdict.pdpEnquiryForm.message.valid ? '' : 'is-invalid'}"
+            name="message"
+            data-missing-error="${Resource.msg('enquire.customer.missing.message', 'product', null)}" value="" <isprint
+            value="${pdict.pdpEnquiryForm.message.attributes}" encoding="off" />>
+        <div class="placeholder">${Resource.msg('enquire.customer.message', 'product', null)}<span class="${pdict.pdpEnquiryForm.message.mandatory === true ? 'required' : ''}">*</span></div>
+        <div class="invalid-feedback">${Resource.msg('enquire.customer.missing.message', 'product', null)}</div>
+    </div>
+    <input type="hidden" class="isAuthenticated" value="${pdict.isAuthenticated}" />
+    <div class="d-flex justify-content-center align-items-center enquire-form-btns buttons">
+        <button type="button"
+            class="close-pdp-enquiry-modal modal-cta btn ckc-button ckc-button-secondary">${Resource.msg('enquireform.customer.data.cancel', 'product', null)}
+        </button>
+        <button class="pdp-enquiry-form-submit modal-cta btn ckc-button ckc-button-primary-red"
+            type="submit">${Resource.msg('enquireform.customer.data.update', 'product', null)}
+        </button>
+    </div>
+</form>

@@ -1,0 +1,5 @@
+<isinclude template="/components/modules" />
+
+<div class="contentasset-component-container ${pdict.hideInMB ? 'd-none' : ''} ${pdict.hideInDT ? 'd-lg-none' : 'd-lg-block'} ${pdict.customClass ? pdict.customClass : ''}">
+    <iscontentasset aid="${pdict.assetId}" />
+</div>

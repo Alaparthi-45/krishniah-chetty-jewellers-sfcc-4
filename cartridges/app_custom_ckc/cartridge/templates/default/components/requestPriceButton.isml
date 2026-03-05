@@ -1,0 +1,7 @@
+<div class="request-btn-wrapper w-100">
+    <input type="hidden" name="isAuthenticated" value="${customer.authenticated}" />
+    <input type="hidden" class="validation-url" value="${URLUtils.url('Product-RequestPrice')}">
+    <input type="hidden" id="customerProfile" value="${JSON.stringify(pdict.customer || pdict.customerRecord)}" />
+    <input type="hidden" class="product-id" value="${product.id}">
+    <button class="btn ckc-button ckc-button-primary-red request-price-btn w-100 border-n text-uppercase">${Resource.msg('priceRequestModal.label.title', 'product', null)}</button>
+</div>

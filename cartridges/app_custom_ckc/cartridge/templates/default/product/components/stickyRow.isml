@@ -1,0 +1,40 @@
+<div class="col-12 sticky-row fade">
+    <isset name="itemValue" value="${pdict.product.price.sales.value}" scope="page" />
+    <isif condition="${pdict.registryId}">
+        <!-- show registry buttons -->
+        <div class="gift-registry-section w-100 mb-3">
+            <button type="button" class="ckc-button-primary-red btn-n ckc-button add-to-registry-btn w-100 ${pdict.isAlreadyRegister ? 'd-none' : ''}" data-pid="${product.id}" data-url="${URLUtils.https('GiftRegistry-AddToRegistry')}">
+                ${Resource.msg('label.add.to.registry.btn', 'giftRegistry', null)}
+            </button>
+            <!-- Remove Button -->
+            <div class="remove-registry-wrapper ${pdict.isAlreadyRegister ? '' : 'd-none'}">
+                <button type="button" class="ckc-button-primary-red btn-n ckc-button remove-to-registry-btn w-100" data-pid="${product.id}" data-url="${URLUtils.https('GiftRegistry-RemoveFromRegistry')}">
+                    ${Resource.msg('label.remove.to.registry.btn', 'giftRegistry', null)}
+                </button>
+            </div>
+        </div>
+    <iselse/>
+        <isif condition="${itemValue < pdict.priceRequestThreshold}">
+            <!-- Prices -->
+            <div class="prices">
+                <isset name="price" value="${pdict.product.price}" scope="page" />
+                <span class="price-label">${Resource.msg('label.product.price', 'common', null)}</span>
+                <isinclude template="product/components/pricing/main" />
+            </div>
+            <div class="pdp-button-wrapper  d-flex flex-row w-100">
+                <isset name="existsInCart" value="${pdict.productAvailabilityDetails.seeBagButton}" scope="page" />
+                <button class="seebag ckc-button-secondary pdp-btn cart-button ckc-button ${existsInCart ? '' : 'd-none'}" 
+                type="button">
+                    ${Resource.msg('btn.see.bag', 'productTile', null)}
+                </button>
+                <button type="button" 
+                    class="addtocart sticky-add-to-cart-btn ckc-button-secondary pdp-btn cart-button ckc-button ${existsInCart ? 'd-none' : ''}">${Resource.msg('button.addtocart', 'common', null)}
+                </button>
+                <button
+                    class="buynow-button ckc-button-primary-red pdp-btn buy ckc-button ${!product.price.sales.decimalPrice ? 'no-cursor' : ''}" data-action-url="${URLUtils.url('Cart-AddProduct')}">${Resource.msg('btn.buy.now', 'productTile', null)}</button>
+            </div>
+        <iselse/>
+            <isinclude template="components/requestPriceButton" />
+        </isif>
+    </isif>
+</div>

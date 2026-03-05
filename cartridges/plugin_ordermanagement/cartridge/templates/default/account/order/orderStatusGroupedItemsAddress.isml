@@ -1,0 +1,28 @@
+<isif condition="${fulfilledToAddress}">
+    <li class="order-shipping-address col-12 col-lg px-0">
+        <p class="order-info-title">${Resource.msg('label.order.details.shipping.shipto', 'orderDetails', null)}</p>
+        <div class="blue-color-wrap">
+            <p class="order-info-name"><isprint value="${fulfilledToAddress.title}" encoding="on" /> <isprint value="${fulfilledToAddress.deliverToName}" encoding="on" /></p>
+            <p class="order-info-address">
+                <isif condition="${fulfilledToAddress.street}"><isprint value="${fulfilledToAddress.street}" encoding="on" /></isif><isif condition="${fulfilledToAddress.city}">, <isprint value="${fulfilledToAddress.city}" encoding="on" /></isif><isif condition="${fulfilledToAddress.state}">, <isprint value="${fulfilledToAddress.state}" encoding="on" /></isif><isif condition="${fulfilledToAddress.country}">, <isprint value="${fulfilledToAddress.country}" encoding="on" /></isif><isif condition="${fulfilledToAddress.postalCode}">- <isprint value="${fulfilledToAddress.postalCode}" encoding="on" /></isif>
+            </p>
+            <isif condition="${fulfilledToAddress.phoneNumber}">
+                <p class="order-info-phone">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/telephone-icon.svg')}" alt="">
+                    <isprint value="${fulfilledToAddress.mobileDialingCode}" encoding="on" /> <isprint value="${fulfilledToAddress.phoneNumber}" encoding="on" />
+                </p>
+            </isif>
+        </div>
+    </li>
+</isif>
+
+<iscomment>
+<isif condition="${groupedItem.shipments.length > 0}">
+    <isloop items="${groupedItem.shipments}" var="shipment">
+        <isif condition="${shipment.trackingNumber}">
+            ${Resource.msg('label.order.details.shipping.trackingnumber', 'orderDetails', null)}
+            ${shipment.trackingNumber}<br/>
+        </isif>
+    </isloop>
+</isif>
+</iscomment>

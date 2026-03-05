@@ -1,0 +1,7 @@
+<input type="hidden" id="grandTotalValue" value="${pdict.order.totals.grandTotalNumeric}" />
+<input type="hidden" id="prepaidVoucherApplied" value="${pdict.order.totals.prepaidVoucherApplied}" />
+<input type="hidden" id="zeroAmountPrepaidVoucherPlaceOrderUrl" value="${URLUtils.url('CheckoutServices-PlaceZeroAmountOrderPrepaidVoucher')}" />
+<section class="payment-form ${pdict.order.totals.grandTotalNumeric === 0 && pdict.order.totals.prepaidVoucherApplied ? 'd-none' : ''}">
+    <p class="payment-form-heading">${Resource.msg('label.payment.method.header', 'checkout', null)}</p>
+    <isinclude template="checkout/billing/paymentOptions" />
+</section>

@@ -1,0 +1,92 @@
+.be-a-part-of-it-section {
+    color: $ckc-black-1;
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: rem(60);
+    }
+
+    .be-a-part-of-it-heading {
+        font-family: $ckc-cinzel-font;
+        font-size: rem(28);
+        line-height: rem(50);
+        margin-bottom: rem(32);
+        @include media-breakpoint-up(lg) {
+            margin: rem(60) 0 rem(80);
+            font-size: rem(40);
+            line-height: rem(56);
+        }
+    }
+
+    .ckc-scroll-wrapper {
+        overflow: hidden;
+        margin-bottom: rem(18);
+
+        &:hover {
+            .be-a-part-of-it-content {
+                animation-play-state: paused !important;
+            }
+        }
+
+        .be-a-part-of-it-content {
+            margin-bottom: 0;
+            width: max-content;
+            gap: rem(10);
+            @include media-breakpoint-up(lg) {
+                gap: rem(22);
+            }
+
+            .marquee-img {
+                width: rem(300);
+                aspect-ratio: 1;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .social-block-wrap {
+        gap: rem(6);
+        margin-bottom: rem(18);
+        flex-wrap: wrap;
+        @include media-breakpoint-up(lg) {
+            gap: rem(24);
+            margin-bottom: rem(32);
+        }
+
+        .social-media-text {
+            font-size: rem(16);
+            font-weight: $ckc-medium-font;
+            @include media-breakpoint-up(lg) {
+                font-size: rem(24);
+                line-height: rem(34);
+            }
+        }
+
+        .social-icons {
+            gap: rem(20);
+            align-items: center;
+            flex-wrap: wrap;
+
+            .social-icon {
+                height: rem(24);
+
+                &.linkedin {
+                    height: rem(20);
+                }
+            }
+        }
+    }
+
+    .follow-us-btn {
+        font-size: rem(18);
+        line-height: rem(22);
+        padding: rem(8) rem(30);
+        font-weight: $ckc-medium-font;
+        width: calc(100% + rem(-24));
+        margin-inline: rem(12);
+        @include media-breakpoint-up(lg) {
+            width: fit-content;
+            margin-inline: auto;
+            letter-spacing: rem(0.5);
+        }
+    }
+}

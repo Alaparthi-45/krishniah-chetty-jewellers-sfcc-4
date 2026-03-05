@@ -1,0 +1,452 @@
+@import "./chatBot";
+
+#footercontent {
+    color: $ckc-black-1;
+    padding: 0 0 rem(76);
+    border-top: rem(1) solid $ckc-grey-1;
+    @include media-breakpoint-up(lg) {
+        padding: rem(28) 0 rem(94);
+        border-color: $ckc-black-14;
+    }
+
+    &.extra-padd {
+        padding-bottom: rem(220);
+
+        @include media-breakpoint-up(lg) {
+            padding-bottom: rem(94);
+        }
+    }
+
+    .row {
+        margin: 0 rem(-12);
+        @include media-breakpoint-up(lg) {
+            margin: 0;
+        }
+    }
+
+    .footer-top-section {
+        @include media-breakpoint-up(lg) {
+            border-bottom: rem(1) solid $ckc-black-9;
+            margin-bottom: rem(28);
+        }
+
+        .footer-first-section {
+            @include media-breakpoint-up(lg) {
+                border-bottom: rem(1) solid $ckc-grey-7;
+                margin-bottom: rem(22);
+                gap: rem(30);
+
+
+                .title-wrap {
+                    .title-text {
+                        @include media-breakpoint-up(lg) {
+                            min-height: rem(54);
+                        }
+                    }
+                }
+            }
+
+            li {
+                &:first-of-type {
+                    padding-top: rem(12);
+ 
+                    @include media-breakpoint-up(lg) {
+                        border-top: none;
+                        padding-top: 0 ;
+                    }
+                }
+            }
+        }
+
+        .footer-middle-section-wrap .footer-item {
+            &:not(:last-child) .title-wrap {
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(40);
+                }
+            }
+        }
+
+        .menu-footer {
+            @include media-breakpoint-up(lg) {
+                margin: rem(22) 0 rem(30);
+            }
+
+            .footer-ctas-wrap {
+                &:not(:last-child) {
+                    margin-bottom: rem(20);
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(16);
+                    }
+                }
+
+                &:first-child {
+                    padding-top: rem(10);
+                    @include media-breakpoint-up(lg) {
+                        padding-top: 0;
+                    }
+                }
+
+                &:last-child {
+                    padding-bottom: rem(10);
+                    @include media-breakpoint-up(lg) {
+                        padding-bottom: rem(0);
+                    }
+                }
+
+                .footer-ctas {
+                    font-size: rem(16);
+                    color: $ckc-black-1;
+                    width: fit-content;
+
+                    &:hover {
+                        font-weight: $ckc-medium-font;
+                        text-decoration-skip-ink: none;
+                        text-underline-offset: rem(3);
+                    }
+                }
+            }
+        }
+
+        .entities-wrap {
+            margin: 0 rem(-4) rem(2);
+            @include media-breakpoint-up(lg) {
+                margin: rem(16) rem(6) rem(28);
+            }
+
+            .entities-img {
+                margin-bottom: rem(8);
+                padding: 0 rem(4);
+                text-align: center;
+                @include media-breakpoint-up(lg) {
+                    margin: rem(8) 0;
+                }
+            }
+        }
+
+        .donate-now-wrap {
+            background: $ckc-grey-9;
+            padding: rem(12);
+            margin-bottom: rem(16);
+            border-radius: rem(4);
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(40);
+                padding: rem(12) rem(12) rem(4) rem(8);
+            }
+
+            .foundation-content {
+                margin-bottom: rem(16);
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: 0;
+                }
+
+                .charitable-trust-img {
+                    margin-right: rem(12);
+                    @include media-breakpoint-up(lg) {
+                        margin-right: rem(8);
+                    }
+                }
+
+                .donate-now-text-wrap {
+                    font-size: rem(16);
+
+                    .donate-now-text {
+                        font-weight: $ckc-semibold-font;
+                    }
+
+                    .donate-now-desc {
+                        font-size: rem(12);
+                    }
+                }
+            }
+
+            .donate-now-btn {
+                line-height: rem(22);
+                padding: rem(8) rem(30);
+                font-size: rem(18);
+                font-weight: $ckc-medium-font;
+                letter-spacing: rem(3.15);
+            }
+        }
+    }
+
+    .footer-item {
+        border-bottom: rem(1) solid $ckc-grey-8;
+        width: 100%;
+        padding: 0 rem(12);
+        @include media-breakpoint-up(lg) {
+            border-bottom: none;
+            padding: 0 rem(1) 0 0;
+        }
+
+        .content-wrap {
+            @include media-breakpoint-up(lg) {
+                height: auto !important;
+                overflow: visible;
+            }
+        }
+
+        .title-wrap {
+            font-size: rem(18);
+            margin: rem(10) 0 rem(10);
+            font-family: $ckc-cinzel-font;
+
+            .title-text {
+                width: 78%;
+                @include media-breakpoint-up(lg) {
+                    width: 100%;
+                }
+            }
+
+            &.acc-header {
+                &::after {
+                    font-family: $ckc-font-icons;
+                    content: "\f106";
+                    transition: all 0.5s ease;
+                    margin-right: rem(4);
+                    @include media-breakpoint-up(lg) {
+                        display: none;
+                    }
+                }
+
+                &.collapsed::after {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+    }
+
+    .footer-middle-section-wrap {
+        margin: 0 rem(-12);
+        
+        @include media-breakpoint-up(lg) {
+            gap: rem(40);
+            margin: 0;
+        }
+
+        .footer-item {
+            @include media-breakpoint-up(lg) {
+                flex: 1 0 calc(28.30% - rem(46));
+
+                &:last-of-type {
+                    flex: 1 0 calc(43.38% - rem(40));
+                }
+            }
+        }
+
+        .payment-methods {
+            margin: rem(24) 0 rem(6);
+            @include media-breakpoint-up(lg) {
+                margin: rem(20) 0 0;
+            }
+
+            .payment-method-imgs {
+                margin: 0 rem(16) rem(12) 0;
+                height: rem(36);
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(20);
+                }
+            }
+        }
+
+        .social-media-text {
+            margin: rem(4) 0 rem(12);
+            font-size: rem(16);
+            @include media-breakpoint-up(lg) {
+                margin-top: rem(6);
+                font-weight: $ckc-medium-font;
+            }
+        }
+
+        .subscribe-text {
+            width: 70%;
+            @include media-breakpoint-up(lg) {
+                width: 100%;
+                margin-bottom: rem(20);
+            }
+        }
+
+        .email-input-subscribe {
+            font-size: rem(18);
+            line-height: rem(22);
+            border: rem(1) solid $ckc-black-1;
+            padding: rem(14) rem(12);
+            margin-bottom: rem(12);
+            font-weight: $ckc-medium-font;
+            border-radius: 0;
+
+            &::placeholder {
+                color: $ckc-black-1;
+            }
+
+            &.is-invalid {
+                border-color: $ckc-red-1;
+            }
+        }
+
+        .invalid-feedback {
+            margin-block: 0 rem(12);
+            
+            .error-img {
+                margin: 0 rem(4) rem(1) 0;
+            }
+        }
+
+        .subscribe-btn {
+            line-height: rem(22);
+            padding-block: rem(8);
+            margin-bottom: rem(22);
+            letter-spacing: rem(3.6);
+            font-size: rem(18);
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(38);
+            }
+        }
+
+        .social-icons {
+            margin: rem(28) rem(14) rem(26);
+            flex-wrap: wrap;
+            gap: rem(36);
+            @include media-breakpoint-up(lg) {
+                margin: rem(20) 0 rem(26);
+                gap: rem(28);
+            }
+
+            .social-icon {
+                height: rem(34);
+            }
+        }
+
+        .footer-item {
+            .footer-address-wrap {
+                .footer-address {
+                    font-size: rem(16);
+                    margin: 0 0 rem(10);
+
+                    @include media-breakpoint-up(lg) {
+                        margin: rem(12) 0 0;
+                    }
+
+                    .address-title {
+                        font-weight: $ckc-semibold-font;
+                        margin-bottom: rem(12);
+                        @include media-breakpoint-up(lg) {
+                            margin-bottom: rem(16);
+                        }
+                    }
+
+                    &:not(:last-child) {
+                        border-bottom: rem(1) solid $ckc-grey-8;
+                        padding-bottom: rem(16);
+                        @include media-breakpoint-up(lg) {
+                            padding-bottom: rem(28);
+                            border-bottom: none;
+                        }
+
+                        .address {
+                            @include media-breakpoint-up(lg) {
+                                min-height: rem(48);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .copyright-notice {
+        .logo-text {
+            font-size: rem(32);
+            font-family: $ckc-cinzel-font;
+            opacity: 0.08;
+            @include media-breakpoint-up(lg) {
+                font-size: rem(76);
+                line-height: rem(100);
+            }
+        }
+
+        .copyright {
+            font-size: rem(16);
+            margin: 0 rem(46);
+            line-height: rem(22);
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                position: relative;
+                bottom: rem(16);
+                line-height: rem(26);
+            }
+        }
+    }
+
+    #currency-or-locale-change-restricted {
+        .modal-content {
+            border-radius: rem(12);
+            padding: rem(27) rem(14) rem(46);
+            @include media-breakpoint-up(lg) {
+                padding: rem(46) rem(32) rem(46);
+            }
+
+            .currency-locale-change-msg {
+                font-size: rem(16);
+                color: $ckc-grey-3;
+                font-weight: $ckc-medium-font;
+                padding: 0 rem(18);
+                @include media-breakpoint-up(lg) {
+                    padding: 0 rem(57);
+                }
+            }
+        }
+    }
+}
+
+.safe-payment {
+    margin-top: rem(2);
+    @include media-breakpoint-up(lg) {
+        margin-top: rem(6);
+    }
+
+    .safe-payment-img {
+        height: rem(24);
+    }
+
+    .safe-text {
+        font-size: rem(16);
+        margin-left: rem(6);
+        font-weight: $ckc-medium-font;
+    }
+}
+
+footer {
+    .back-to-top {
+        cursor: pointer;
+        position: fixed;
+        right: rem(12);
+        bottom: rem(200);
+        z-index: 9;
+        background-color: $ckc-black-17;
+        backdrop-filter: blur(56px);
+        padding: rem(8);
+        border-radius: 50%;
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(12);
+            border-radius: rem(32);
+            bottom: rem(120);
+            right: rem(60);
+        }
+    }
+
+    .back-to-top-icon {
+        @include media-breakpoint-up(lg) {
+            margin: rem(8) 0;
+        }
+    }
+
+    .back-to-top-desc {
+        margin-bottom: rem(0);
+        color: $ckc-white-1;
+        font-size: rem(16);
+        line-height: rem(20);
+        letter-spacing: rem(0.32);
+        padding: rem(10) 0 rem(10) rem(8);
+    }
+}

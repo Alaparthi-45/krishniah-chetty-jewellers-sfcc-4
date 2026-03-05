@@ -1,0 +1,71 @@
+.carttile-container {
+    input[type="checkbox"]:disabled + .checkbox-label {
+        cursor: not-allowed;
+    }
+}
+
+.cart-select-items-heading {
+    padding: rem(7.5) rem(3) rem(7.5) rem(5);
+    margin-bottom: rem(24);
+    @include media-breakpoint-up(lg) {
+        padding: rem(7.5) rem(12) rem(7.5) rem(9);    
+        margin-bottom: rem(20);      
+    }
+
+    .global-checkbox {
+        position: relative;
+        margin-right: rem(8);
+
+        .select-item-checkbox {
+            position: static;
+
+            ~.checkbox-label {
+                top: 0;
+                left: 0;
+            }
+        }
+    }
+
+    .selected-item-count,
+    .total-item-count {
+        color: $ckc-black-1;
+        font-size: rem(14);
+        font-weight: $ckc-medium-font;
+        line-height: rem(18);
+    }
+
+    .global-delete-plis {
+        font-size: rem(14);
+        color: $ckc-red-1;
+        font-weight: $ckc-semibold-font;
+        text-decoration: underline;
+        line-height: rem(13);
+        padding: 0;
+        border: 0;
+        margin-left: rem(19);
+    }
+
+}
+
+.non-serviceable-label {
+    padding: rem(13.5) rem(12);
+    gap: 0 rem(7);
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+    }
+
+    .expected-date {
+        color: $ckc-red-1;
+        font-size: rem(16);
+        line-height: rem(24);
+        font-weight: $ckc-mediumbold-font;
+    }
+
+    .desc {
+        color: $ckc-black-9;
+        font-size: rem(12);
+        font-weight: $ckc-semibold-font;
+        line-height: rem(18);
+    }
+}

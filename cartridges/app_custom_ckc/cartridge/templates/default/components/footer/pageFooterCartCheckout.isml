@@ -1,0 +1,21 @@
+<footer class="cart-page-footer ${pdict.action === 'Checkout-Begin' ? 'checkout-page' : ''}">
+    <iscontentasset aid="cart-footer" />
+
+    <isinclude template="components/footer/backToTop"/>
+
+    <!-- globalNotification.isml -->
+    <div id="globalNotification" class="bag-notification d-flex align-items-center hidden">
+        <div class="bag-icon">
+            <svg class="toast-icon" width="32" height="32">
+                <use id="notif-icon" xlink:href=""></use>
+            </svg>
+        </div>
+        <div class="bag-message d-flex flex-column">
+            <strong id="notif-title" class="d-flex"></strong>
+            <span id="notif-msg"></span>
+        </div>
+    </div>
+    <input type="hidden" class="cart-merge-success-response" name="" value="${Resource.msg('cart.merge.success.response', 'common', null)}">
+    <iscontentasset aid="salesforceChatbot" />
+
+</footer>

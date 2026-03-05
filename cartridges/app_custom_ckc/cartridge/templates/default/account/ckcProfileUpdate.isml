@@ -1,0 +1,277 @@
+<form action="${URLUtils.url('Account-EditProfile')}" method="POST" id="ckc-edit-profile-form" enctype="multipart/form-data"
+    data-file-size-exceeds="${Resource.msg('error.file.size.exceeds.limit','checkout',null)}"
+    data-mandatory-error="${Resource.msg('mandatory.error','checkout',null)}"
+    data-max-file-size="${pdict.maxPanNForm60FileSize || 5242880}">
+
+    <isset name="preferredAddress" value="${pdict.customer.addressBook ? pdict.customer.addressBook.preferredAddress : null}" scope="page" />
+    <isset name="countryDisplayValue" value="${preferredAddress && preferredAddress.countryCode ? preferredAddress.countryCode.displayValue : null}" scope="page" />
+
+    <div class="d-flex justify-content-between">
+            <p class="ckc-register-form-heading">${Resource.msg('label.input.your.details','login',null)}</p>
+            <div class="ckc-black-edit-btn">
+                <svg width="24" height="24" class="profile-edit-icon">
+                    <use xlink:href="#iconamoon_edit-thin"></use>
+                </svg>
+            </div>
+        </div>
+    <div class="input-wrapper">
+        <div class="form-group required">
+            <div class="ckc-saluatation-wrapper">
+                <div class="salutation-name-wrapper d-flex align-items-center position-relative">
+                    <div class="custom-drop-down-section salutation-dropdown">
+                        <select class="custom-select d-none" name="salutation" id="profile-salutation">
+                            <option id="profile-salutation-selected" class="profile-salutation-selected" value="${pdict.customer.profile.custom.customerTitle ? pdict.customer.profile.custom.customerTitle.value : pdict.salutationOptions[0].code}"></option>
+                        </select>
+                        <div class="custom-drop-down guest-dropdown ckc-profile-dropdown">
+                            <span class="selected-value">${pdict.customer.profile.custom.customerTitle.displayValue ? pdict.customer.profile.custom.customerTitle.displayValue : pdict.salutationOptions[0].title}</span>
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow-login"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values salutation-option-values" style="display: none;">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.salutationOptions}" var="salutation" status="loopstatus">
+                                    <li class="custom-option-value session profile-dial-code-value ${loopstatus.first ? 'selected' : ''}" data-id="${salutation.code}">
+                                        ${salutation.title}
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="ckc-profile-firstname-wrapper">
+                        <input type="text" class="form-control"
+                            id="profile-firstname"
+                            value="${pdict.customer.profile.firstName}"
+                            readonly
+                            placeholder="${pdict.form.ckcProfile.firstname.label}"
+                            aria-describedby="profile-fname-error"
+                            data-missing-error="${Resource.msg('error.missing.first.name','address',null)}"
+                            <isprint value=${pdict.form.ckcProfile.firstname.attributes} encoding="off" /> />
+                    </div>
+                </div>
+            </div>
+            <p class="invalid-feedback mt-14 d-block"></p> 
+        </div>
+
+        <div class="form-group required">
+            <iscomment> <p class="section-heading">${Resource.msg('label.profile.last.name','login',null)}</p> </iscomment>
+            <input type="text" class="form-control"
+                id="profile-lastname"
+                value="${pdict.customer.profile.lastName}"
+                readonly
+                placeholder="${pdict.form.ckcProfile.lastname.label}"
+                aria-describedby="profile-lname-error"
+                data-missing-error="${Resource.msg('error.missing.last.name','address',null)}"
+                data-range-error="${Resource.msg('error.message.50orless','forms',null)}"
+                <isprint value=${pdict.form.ckcProfile.lastname.attributes} encoding="off" /> />
+            <p class="invalid-feedback"></p>
+        </div>      
+    </div>
+
+    <div class="input-wrapper">
+        <div class="form-group required ckc-phone-group">
+            <div class="ckc-phone-input-wrapper">
+                <div class="phone-input-wrapper d-flex">
+                    <div class="country-select-wrapper ckc-profile-country-code-wrapper position-relative">
+                        <div class="custom-drop-down-section profile-dialing-code-drop-section m-0">
+                            <div class="custom-drop-down guest-dropdown ckc-profile-dropdown">
+                                <span class="selected-value">${pdict.customer.profile.custom.mobileDialingCode}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="tel" class="form-control phone-input" readonly
+                        id="profile-phone"
+                        value="${pdict.customer.profile.phoneHome}"
+                        placeholder="${pdict.form.ckcProfile.phone.label}"
+                        name="${pdict.form.ckcProfile.phone.htmlName}"
+                        data-missing-error="${Resource.msg('error.missing.mobile.number','address',null)}"
+                        maxlength="${pdict.customer.profile.phoneHome.length}"
+                        data-countrycode="${pdict.customer.profile.custom.mobileDialingCode}"
+                        data-phonelength="${pdict.customer.profile.phoneHome.length}"
+                        <isprint value=${pdict.form.ckcProfile.phone.attributes} encoding="off" /> />
+                </div>
+            </div>
+            <p class="invalid-feedback d-block"></p>
+        </div>  
+
+        <div class="form-group ckc-email-group required">
+            <input type="text" class="form-control email-field" readonly
+                id="profile-email"
+                value="${pdict.customer.profile.email}"
+                placeholder="${pdict.form.ckcProfile.email.label}"
+                aria-describedby="profile-email-error"
+                data-pattern-mismatch="${Resource.msg('error.invalid.email.id', 'address', null)}"
+                data-missing-error="${Resource.msg('error.missing.email.address', 'address',null)}"
+                <isprint value=${pdict.form.ckcProfile.email.attributes} encoding="off" /> />
+            <p class="invalid-feedback d-block"></p>
+        </div>   
+    </div>
+
+    <div class="input-wrapper flex-wrap">
+        <div class="form-group custom-dropdown gender-dropdown">
+            <div class="gender-selected-value required fitspace">
+                <select name="${pdict.form.ckcProfile.gender.htmlName}" id="profile-gender" class="custom-select d-none">
+                    <option id="profile-gender-selected" class="profile-gender-selected" value="${pdict.customer.profile.gender}"></option>
+                </select>
+
+                <div class="custom-drop-down-section gender-dropdown-individual">
+                    <div class="custom-drop-down ckc-profile-dropdown">
+                        <span id="gender-selected-options" class="selected-value" name="dwfrm_ckcProfile_ckcProfile_gender">
+                            ${pdict.customer.profile.gender.displayValue}
+                        </span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow-login"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.genderOptions}" var="genderOption" status="loopstatus">
+                                <li class="custom-option-value profile-gender-dropdown-value ${genderOption === pdict.customer.profile.gender.displayValue ? 'selected': ''} ${genderOption.toLowerCase()}" data-value="${genderOption}">
+                                    ${genderOption}
+                                </li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+                <div class="invalid-feedback d-block">
+                    <p class="register-missing-gender d-none error-messages">
+                        ${Resource.msg('register.error.missing.gender', 'login', null)}
+                    </p>
+                    <p class="invalid-feedback" id="form-gender-error">
+                        ${pdict.form.ckcCustomer.gender.error}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group date-picker-dob ckc-profile-dropdown position-relative ${pdict.dateOfBirth ? '': 'd-none'}">
+            <svg width="24" height="24" class="profile-modal-dob">
+                <use xlink:href="#date-picker-icon" class="d-lg-block"></use>
+            </svg>
+            <input type="text" class="form-control profile-form-date-input"
+                id="profile-dob"
+                value="${pdict.dateOfBirth}"
+                data-missing-error="${Resource.msg('register.dob.missing','login',null)}"
+                placeholder="DD/MM/YYYY"
+                aria-describedby="profile-dob-error"
+                <isprint value=${pdict.form.ckcProfile.dateofbirth.attributes} encoding="off" /> />
+            <p class="invalid-feedback"></p>
+        </div>
+
+        <div class="custom-dropdown customer-type-dropdown w-100 ${pdict.dateOfBirth ? '' : 'form-group'}">
+            <div class="form-group required fitspace">
+                <select name="customerType" id="profile-customer-type" class="custom-select d-none">
+                    <option id="customer-type-selected" class="profile-customer-type-selected" value="${pdict.selectedCustomerType}"></option>
+                </select>
+
+                <div class="custom-drop-down-section customer-type-dropdown">
+                    <div class="custom-drop-down ckc-profile-dropdown">
+                        <span id="customer-type-selected-options" class="selected-value">
+                            ${pdict.selectedCustomerType}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </div>
+
+    <p class="ckc-register-form-heading">${Resource.msg('label.profile.your.address','login',null)}</p>
+    <div class="address-wrapper">
+        <div class="form-group mb-lg-5 required">
+            <input type="text" id="profile-address1"
+                readonly
+                data-missing-error="${Resource.msg('error.missing.address.line1','address',null)}"
+                class="form-control"
+                value="${preferredAddress && preferredAddress.address1 ? preferredAddress.address1 : ''}"
+                placeholder="${Resource.msg('field.address.line.one','address',null)}"
+                    <isprint value=${pdict.form.ckcProfile.address1.attributes} encoding="off" /> />
+            <p class="invalid-feedback"></p>
+        </div>
+        <div class="form-group mb-lg-5">
+            <input type="text"
+                id="profile-address2"
+                readonly
+                class="form-control"
+                value="${preferredAddress && preferredAddress.address2 ? preferredAddress.address2 : ''}"
+                placeholder="${Resource.msg('field.address.line.two','address',null)}"
+                    <isprint value=${pdict.form.ckcProfile.address2.attributes} encoding="off" /> />
+        </div>
+    </div>
+
+    <div class="input-wrapper">
+        <div class="form-group required">
+            <input type="text"
+                id="profilePincode"
+                readonly
+                data-missing-error="${Resource.msg('error.missing.pincode','address',null)}"
+                value="${preferredAddress && preferredAddress.postalCode ? preferredAddress.postalCode : ''}"
+                class="form-control"
+                placeholder="${Resource.msg('field.address.pincode','address',null)}"
+                    <isprint value=${pdict.form.ckcProfile.pincode.attributes} encoding="off" /> />
+            <p class="invalid-feedback"></p>
+        </div>
+        <div class="form-group required">
+            <input type="text" id="profileCity"
+                value="${preferredAddress && preferredAddress.city ? preferredAddress.city : ''}"
+                class="form-control "
+                data-missing-error="${Resource.msg('error.missing.city','address',null)}"
+                placeholder="${Resource.msg('field.address.city','address',null)}"
+                readonly
+                    <isprint value=${pdict.form.ckcProfile.city.attributes} encoding="off" /> />
+            <p class="invalid-feedback"></p>
+        </div>
+    </div>
+
+    <div class="input-wrapper">
+        <div class="form-group required">
+            <input type="text" id="profileState"
+                value="${preferredAddress && preferredAddress.stateCode ? preferredAddress.stateCode : ''}"
+                data-missing-error="${Resource.msg('error.missing.state','address',null)}"
+                class="form-control"
+                placeholder="${Resource.msg('field.address.state','address',null)}"
+                readonly
+                    <isprint value=${pdict.form.ckcProfile.state.attributes} encoding="off" /> />
+            <p class="invalid-feedback"></p>
+        </div>
+        <div class="form-group m-0 required">
+            <div class="custom-drop-down-section ckc-profile-country-drop-down-section ckc-profile-dropdown">
+                <div class="custom-drop-down guest-dropdown">
+                    <span class="selected-value">${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0].countryName}</span>
+                    <svg class="down-arrow">
+                        <use xlink:href="#dropdown-arrow-login"></use>
+                    </svg>
+                </div>
+                <div class="custom-option-values" style="display: none;">
+                    <ul class="custom-options scroll-bar">
+                        <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                            <li class="custom-option-value session country-value
+                                ${country.countryName == countryDisplayValue  ? 'selected' : ( !countryDisplayValue && loopstatus.first ? 'selected' : '' )}"
+                                data-id="${country.countryCode}"
+                                data-regexp="${country.phoneRegExp}"
+                                data-countrycode = "${country.phoneDialingCode}"
+                                data-name="${country.countryName}"
+                                data-phonelength="${country.phoneMaxLength}">
+                                ${country.countryName}
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+    <div class="ckc-profile-button-container justify-content-between d-none">
+        <p class="go-back-a-btn" data-url="${URLUtils.url('Account-PersonalDetails')}">${Resource.msg('button.profile.cancel','login',null)}</p>
+        <button type="submit" class="ckc-button ckc-button-primary ckc-black-btn-active">${Resource.msg('button.save','login',null)}</button> 
+    </div>
+
+    <div class="form-group required d-none">
+        <input id="profileCountry" class="custom-select d-none" data-value="${countryDisplayValue ? countryDisplayValue : pdict.parsedCountries[0]}" value="${countryDisplayValue ? preferredAddress.countryCode.value : pdict.parsedCountries[0].countryCode}"
+            data-missing-error="${Resource.msg('error.missing.country', 'address', null)}" <isprint
+            value="${pdict.form.ckcProfile.country.attributes}" encoding="off"> />
+
+        <input type="hidden" id="customerTitle" name="customerTitle" value="${pdict.customer.profile.custom.customerTitle.value ? pdict.customer.profile.custom.customerTitle.value : pdict.salutationOptions[0].code}"/>
+        <input type="hidden" id="customerDialingCode" name="phoneDialingCode" value="${pdict.customer.profile.custom.mobileDialingCode}"/>
+    </div>
+</form>

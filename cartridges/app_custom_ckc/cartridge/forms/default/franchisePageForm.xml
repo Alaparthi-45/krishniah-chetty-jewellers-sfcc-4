@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field formid="customerTitle"
+        label="franchisepage.label.customerTitle"
+        type="string"/>
+
+    <field formid="franchisepagefirstName"
+        label="franchisepage.label.fname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="franchisepage.error.missing.fname"/>
+
+    <field formid="franchisepagelastName"
+        label="franchisepagepage.label.lname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="franchisepage.error.missing.lname"/>
+
+    <field formid="franchisepagecityName"
+        label="franchisepage.label.city"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="franchisepage.error.missing.city"/>
+
+    <field formid="franchisepageemail"
+        label="franchisepage.label.email"
+        mandatory="true"
+        max-length="50"
+        missing-error="franchisepage.error.missing.email"
+        parse-error="franchisepage.error.parse.email"
+        regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+        value-error="ValueErrorText"
+        type="string"/>
+
+    <field formid="franchisepageLandlineNumber"
+        label="franchisepage.label.landlineNumber"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="15"
+        missing-error="franchisepage.error.missing.landlineNumber"
+        parse-error="franchisepage.error.parse.landlineNumber"
+        regexp="^[0-9]{10,15}$"/>        
+    
+    <field formid="franchisepagephone"
+        label="franchisepage.label.phone"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="10"
+        missing-error="franchisepage.error.missing.phone"
+        parse-error="franchisepage.error.parse.phone"
+        regexp="^(?!0{10})[0-9]{10}$"/>
+</form>

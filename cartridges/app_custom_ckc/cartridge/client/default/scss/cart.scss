@@ -1,0 +1,72 @@
+@import './variables';
+@import "~base/cart";
+@import "./mixins/typographyMixin";
+@import "./cart/cartProductTile";
+@import "./cart/pickUpAtShowroom";
+@import "./cart/cartBanner";
+@import "./cart/cartRecommendations";
+@import "./cart/inscriptionModal";
+@import "./product/components/termsAndConditionModal";
+@import "./product/components/checkAvailability";
+@import "./cart/emptyCart";
+@import "./cart/loyaltyRedemptionSection";
+@import "./cart/rateProtectionPlan";
+@import "./cart/cartTab";
+@import "./cart/cartordersummary";
+@import "./cart/vouchers";
+@import "./cart/selectiveCheckout";
+
+.page[data-action="Cart-Show"] {
+    #maincontent {
+        padding-top: rem(46);
+
+        @include media-breakpoint-up(lg) {
+            padding-top: rem(60);
+        }
+
+        @include media-breakpoint-up(xl) {
+            padding-top: rem(80);
+        }
+    }
+
+    .header {
+        position: fixed;
+    }
+
+    .delivery-check-section {
+        .delivery-check-form {
+            .btn-wrapper {
+                width: 100%;
+                padding: 0;
+                background-color: transparent;
+
+                @include media-breakpoint-up(lg) {
+                    width: auto;
+                }
+            }
+
+            .custom-drop-down-section {
+                padding-left: 0;
+            }
+
+            .delivery-check-input {
+                width: calc(70.5% - rem(5));
+                margin-right: 0;
+
+                @include media-breakpoint-up(lg) {
+                    width: 45%;
+                }
+            }
+        }
+    }
+}
+
+.cart-error-messaging {
+    &.cart-error {
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -20%);
+        width: calc(100% - 32px);
+        z-index: 20;
+    }
+}

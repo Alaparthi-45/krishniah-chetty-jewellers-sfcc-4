@@ -1,0 +1,6 @@
+<li class="nav-item" data-method-id="${paymentOption.ID}">
+    <a class="nav-link razorpay-card-content" data-toggle="tab" href="#razorpay-card-content" role="tab">
+        <img class="credit-card-option" src="${URLUtils.staticURL('/images/razorpayImg.png')}" height="32" width="75"
+            alt="${paymentOption.name}" title="${paymentOption.name}">
+    </a>
+</li>

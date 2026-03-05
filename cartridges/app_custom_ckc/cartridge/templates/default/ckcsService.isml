@@ -1,0 +1,672 @@
+<iscontent type="text/html" charset="utf-8" compact="true"/>
+<html>
+<iscomment>Materialize CSS/JS + Google Icons (CDN)</iscomment>
+<head>
+<title>CKCS / CKCJ SAP Service Tester</title>
+<meta name="robots" content="noindex, nofollow" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="watermark" aria-hidden="true" data-text="Balasubramaniyam Palanichamy">Bala Palanichamy</div>
+    <h4 class="header">CKCS / CKCJ SAP Service Tester</h4>
+    <p class="flow-text">Use this form to send ad-hoc JSON payloads to SAP via the storefront. Response will be returned as raw JSON.</p>
+
+    <form id="ckcsForm" method="post" action="${pdict.actionUrl}" accept-charset="utf-8">
+        <div class="row">
+            <div class="input-field col s12 m6">
+                <!-- Hidden select keeps form submission compatible with existing controller logic; the visible typeahead below provides searchable UX -->
+                <select id="serviceName" name="serviceName" aria-hidden="true" style="display:none;">
+                    <optgroup label="Generic">
+                        <option value="">Select a service</option>
+                    </optgroup>
+
+                    <optgroup label="Customer - create / update">
+                        <option value="createCustomer">Create customer (ZCUST_CREATE)</option>
+                        <option value="updateCustomer">Update customer (ZCUST_UPDATE)</option>
+                        <option value="createCustomerCkcj">Create customer (CKCJ)</option>
+                        <option value="updateCustomerCkcj">Update customer (CKCJ)</option>
+                        <option value="checkCustomer">Check customer (zmob_email_app)</option>
+                        <option value="checkGstNumber">Check GST number (zGST_check)</option>
+                    </optgroup>
+
+                    <optgroup label="Vouchers / Gift">
+                        <option value="validateGiftVoucher">Validate Gift Voucher (ZGIFT_VOUCHER)</option>
+                        <option value="validateGiftVoucherCkcj">Validate Gift Voucher (ZGIFT_VOUCHER CKCJ)</option>
+                        <option value="validateDiscountVoucherCkcpl">Validate Discount Voucher (ZDISCOUNT_VOUCH)</option>
+                        <option value="validateDiscountVoucherCkcj">Validate Discount Voucher (ZDISCOUNT_VOUCH CKCJ)</option>
+                        <option value="createGiftOrderCkcj">Create Gift Order (ZWS_GIFT_ORDER CKCJ)</option>
+                        <option value="createGiftOrderCkcpl">Create Gift Order (ZWS_GIFT_ORDER)</option>
+                    </optgroup>
+
+                    <optgroup label="Loyalty / MyDay / Points">
+                        <option value="getLosPointsCkcj">Get Loyalty points (CKCJ)</option>
+                        <option value="getLosPointsCkcpl">Get Loyalty points (CKCPL)</option>
+                        <option value="getLoyaltyPointsTier">Get Loyalty points & tier (ZLOS_POINTSTIER)</option>
+                        <option value="getMyDayDetailsCkcj">Get MyDay details (CKCJ)</option>
+                        <option value="getMyDayDetailsCkcpl">Get MyDay details (CKCPL)</option>
+                        <option value="enrollLoyaltyCkcj">Enroll loyalty (CKCJ)</option>
+                        <option value="updateLoyaltyProfileCkcj">Update loyalty profile (CKCJ)</option>
+                    </optgroup>
+
+                    <optgroup label="Orders / Advance / Payments">
+                        <option value="createAdvanceOrderCkcj">Create advance order (ZAPP_ADV_ORD CKCJ)</option>
+                        <option value="createAdvanceOrderCkcpl">Create advance order (ZAPP_ADV_ORD)</option>
+                        <option value="getCustOrderTotalsCkcj">Get customer order totals (ZCL_CUST_ORDER CKCJ)</option>
+                        <option value="getCustOrderTotalsCkcpl">Get customer order totals (ZCL_CUST_ORDER)</option>
+                        <option value="getCustomerOrderSimulationCkcj">Order simulation (CKCJ)</option>
+                        <option value="getCustomerOrderSimulationCkcpl">Order simulation (CKCPL)</option>
+                        <option value="payGstdDueCkcj">Pay GSTD due (CKCJ)</option>
+                        <option value="payGstdDueCkcpl">Pay GSTD due (CKCPL)</option>
+                    </optgroup>
+
+                    <optgroup label="Reports / Product / Batch">
+                        <option value="updateProductBatches">Update product batches (ZPRODUCT_UPD)</option>
+                        <option value="getZfngProductReportCkcj">ZFNG product report (CKCJ)</option>
+                        <option value="getZfngProductReportCkcpl">ZFNG product report (CKCPL)</option>
+                        <option value="getAccessoryReportCkcj">Accessory report (CKCJ)</option>
+                        <option value="getAccessoryReportCkcpl">Accessory report (CKCPL)</option>
+                        <option value="getGemReportCkcj">Gemstone report (CKCJ)</option>
+                        <option value="getGemReportCkcpl">Gemstone report (CKCPL)</option>
+                        <option value="getStoneProductReportCkcj">Stone product report (CKCJ)</option>
+                        <option value="getStoneProductReportCkcpl">Stone product report (CKCPL)</option>
+                        <option value="getDiamondReportCkcj">Diamond report (CKCJ)</option>
+                        <option value="getDiamondReportCkcpl">Diamond report (CKCPL)</option>
+                        <option value="getDiamondPriceReportCkcj">Diamond price report (CKCJ)</option>
+                        <option value="getDiamondPriceReportCkcpl">Diamond price report (CKCPL)</option>
+                        <option value="getPriceSyncEcommCkcj">Price sync (CKCJ)</option>
+                        <option value="getPriceSyncEcommCkcpl">Price sync (CKCPL)</option>
+                        <option value="getProductStatusBySiteCkcj">Product status by site (CKCJ)</option>
+                        <option value="getProductStatusBySiteCkcpl">Product status by site (CKCPL)</option>
+                        <option value="getPrcSyncReportCkcj">Price sync report (CKCJ)</option>
+                        <option value="getPrcSyncReportCkcpl">Price sync report (CKCPL)</option>
+                        <option value="getPriceSyncEcommCkcj">Price ecomm (CKCJ)</option>
+                        <option value="getPriceSyncEcommCkcpl">Price ecomm (CKCPL)</option>
+                    </optgroup>
+
+                    <optgroup label="GAAP / Plan / Enrol">
+                        <option value="enrollGstdCkcj">Enroll GAAP/GSTD (CKCJ)</option>
+                        <option value="enrollGstdCkcpl">Enroll GAAP/GSTD (CKCPL)</option>
+                        <option value="extendGaapPlanCkcj">Extend GAAP plan (CKCJ)</option>
+                        <option value="extendGaapPlanCkcpl">Extend GAAP plan (CKCPL)</option>
+                        <option value="getMatOpenGaapCkcj">GAAP Open/Matured (CKCJ)</option>
+                        <option value="getMatOpenGaapCkcpl">GSTD Open/Matured (CKCPL)</option>
+                    </optgroup>
+
+                    <optgroup label="Handling / Charges / Cart">
+                        <option value="simulateHandlingChargesCkcj">Simulate handling charges (CKCJ)</option>
+                        <option value="createHandlingChargesCkcj">Create handling charges (CKCJ)</option>
+                        <option value="simulateHandlingChargesCkcpl">Simulate handling charges (CKCPL)</option>
+                        <option value="createHandlingChargesCkcpl">Create handling charges (CKCPL)</option>
+                        <option value="getProdCartPointsCkcj">Product cart points (CKCJ)</option>
+                        <option value="getProdCartPointsCkcpl">Product cart points (CKCPL)</option>
+                    </optgroup>
+
+                    <optgroup label="Misc / Utilities">
+                        <option value="getMetalRatesCkcpl">Get Metal Rates (ZWS_SHOW_METAL)</option>
+                        <option value="uploadPanCardCkcj">Upload PAN (CKCJ)</option>
+                        <option value="getDiscountBreakupCkcj">Discount breakup (CKCJ)</option>
+                        <option value="getDiscountBreakupCkcpl">Discount breakup (CKCPL)</option>
+                        <option value="getGstdContactsCkcj">GSTD contacts (CKCJ)</option>
+                        <option value="getGstdContactsCkcpl">GSTD contacts (CKCPL)</option>
+                        <option value="getCustomerBillDetailsCkcj">Customer bill details (CKCJ)</option>
+                        <option value="createNomineeCkcj">Create nominee (CKCJ)</option>
+                        <option value="createNomineeCkcpl">Create nominee (CKCPL)</option>
+                        <option value="checkGstNumber">Check GST number</option>
+                    </optgroup>
+                </select>
+
+                <!-- Visible searchable input (typeahead). Selecting an item sets the hidden select's value for form submission. -->
+                <input id="serviceSearch" type="text" class="autocomplete" placeholder="Search service by name or method (e.g. getLosPointsCkcj)" aria-label="Service search" autocomplete="off" />
+                <ul id="serviceSuggestions" class="autocomplete-results"></ul>
+
+                <label>Service Name</label>
+                <input id="rawServiceId" name="rawServiceId" type="text" class="hide" placeholder="Enter full service id (e.g. int.sap.zapp_adv_ord)" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="file-field input-field col s12 m6">
+                <div class="btn">
+                    <span>Upload</span>
+                    <input id="jsonFile" type="file" accept="application/json" />
+                </div>
+                <div class="file-path-wrapper">
+                    <input class="file-path validate" type="text" placeholder="Upload JSON file to populate payload">
+                </div>
+            </div>
+
+            <div class="col s12 m6 btn-action-group">
+                <button id="clearJsonBtn" type="button" class="btn grey lighten-2">Clear</button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="input-field col s12">
+                <textarea id="jsonPayload" name="jsonPayload" class="materialize-textarea json-editor" placeholder='Place JSON payload here'></textarea>
+                <label for="jsonPayload">JSON Payload</label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col s12">
+                <button type="submit" class="btn waves-effect waves-light">Send</button>
+            </div>
+        </div>
+    </form>
+
+    <div id="ckcs-response" class="section">
+        <h5>Response</h5>
+        <div class="card-panel white">
+            <pre id="ckcs-response-pre" class="ckcs-response-pre"></pre>
+        </div>
+    </div>
+
+    <style>
+        .ckcs-response-pre {
+            max-height: 60vh;
+            overflow: auto;
+            background: #fff;
+            padding: 12px;
+            border-radius: 2px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: monospace;
+        }
+        .json-key { color: #9f1a1a; }
+        .json-string { color: #0b6a0b; }
+        .json-number { color: #1a57a1; }
+        .json-boolean { color: #a15600; }
+        .json-null { color: #808080; }
+
+        /* Fullscreen editor state */
+        .fullscreen-editor {
+            position: fixed !important;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            z-index: 2000;
+            background: #fff;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        /* Watermark styling: diagonal across the page, repeated lines */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-18deg);
+            transform-origin: center;
+            width: 200%;
+            text-align: center;
+            pointer-events: none;
+            z-index: 1500;
+            user-select: none;
+            font-weight: 600;
+            color: rgba(0,0,0,0.015);
+            font-size: 6vw;
+            white-space: nowrap;
+        }
+
+        /* Autocomplete suggestions */
+        .autocomplete-results {
+            list-style: none;
+            margin: 4px 0 0 0;
+            padding: 0;
+            max-height: 260px;
+            overflow: auto;
+            border: 1px solid rgba(0,0,0,0.08);
+            background: #fff;
+            position: relative;
+            z-index: 2500;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            border-radius: 2px;
+        }
+        .autocomplete-results li {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+        .autocomplete-results li:last-child { border-bottom: none; }
+        .autocomplete-results li.highlight { background: #f1f1f1; }
+
+        /* Visible input when a service is selected */
+        .autocomplete.autocomplete-selected {
+            color: #0b6a0b; /* green text to indicate selection */
+            border-bottom: 1px solid #0b6a0b;
+            font-weight: 600;
+        }
+
+    </style>
+
+    <script>
+        (function () {
+            var form = document.getElementById('ckcsForm');
+            var pre = document.getElementById('ckcs-response-pre');
+            var formatBtn = document.getElementById('formatJsonBtn');
+            var clearBtn = document.getElementById('clearJsonBtn');
+            var toggleBtn = document.getElementById('toggleExpandBtn');
+            var fileInput = document.getElementById('jsonFile');
+            var ta = document.getElementById('jsonPayload');
+            var sendBtn = form && form.querySelector('button[type="submit"]');
+            var serviceSelect = document.getElementById('serviceName');
+            var serviceSearch = document.getElementById('serviceSearch');
+            var rawServiceInput = document.getElementById('rawServiceId');
+
+            function syntaxHighlight(json) {
+                if (typeof json !== 'string') json = JSON.stringify(json, undefined, 2);
+                json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                return json.replace(/("(\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g, function (match) {
+                    var cls = 'number';
+                    if (/^"/.test(match)) {
+                        if (/:$/.test(match)) {
+                            cls = 'key';
+                        } else {
+                            cls = 'string';
+                        }
+                    } else if (/true|false/.test(match)) {
+                        cls = 'boolean';
+                    } else if (/null/.test(match)) {
+                        cls = 'null';
+                    }
+                    return '<span class="json-' + cls + '">' + match + '</span>';
+                });
+            }
+
+            // Remove controller/request metadata fields from service response when displaying
+            function sanitizeResponse(resp) {
+                try {
+                    if (!resp || typeof resp !== 'object') return resp;
+                    // deep clone to avoid mutating original
+                    var copy = JSON.parse(JSON.stringify(resp));
+                    // remove common controller metadata keys
+                    delete copy.action;
+                    delete copy.queryString;
+                    delete copy.locale;
+                    return copy;
+                } catch (e) {
+                    return resp;
+                }
+            }
+
+            // Initialize Materialize components
+            document.addEventListener('DOMContentLoaded', function () {
+                if (window.M && M.FormSelect) {
+                    var elems = document.querySelectorAll('select');
+                    M.FormSelect.init(elems);
+                }
+                if (window.M && M.textareaAutoResize && ta) {
+                    M.textareaAutoResize(ta);
+                }
+
+                // Re-evaluate send button after Materialize init and event wiring
+                try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e6) {}
+
+                // Poll briefly after load to catch any timing/race conditions where programmatic changes
+                // don't fire events we listen for. Stops after ~5 seconds.
+                try {
+                    var pollCount = 0;
+                    var poll = setInterval(function () {
+                        try { updateSendButtonState(); } catch (e) {}
+                        pollCount += 1;
+                        if (pollCount > 20) clearInterval(poll);
+                    }, 250);
+                } catch (e7) { /* ignore */ }
+
+                // Show/hide raw service id input when 'call' is selected
+                try {
+                    var serviceSelect = document.getElementById('serviceName');
+                    var rawServiceInput = document.getElementById('rawServiceId');
+                    var serviceSearch = document.getElementById('serviceSearch');
+                    if (serviceSelect && rawServiceInput) {
+                        serviceSelect.addEventListener('change', function () {
+                            var v = serviceSelect.value;
+                            // If visible search input exists, mirror the selected label
+                            try {
+                                if (serviceSearch) {
+                                    var opt = serviceSelect.querySelector('option[value="' + v + '"]');
+                                    if (opt) {
+                                        serviceSearch.value = opt.textContent.trim();
+                                        serviceSearch.classList.add('autocomplete-selected');
+                                    }
+                                }
+                            } catch (e2) { /* ignore */ }
+
+                            if (v === 'call') {
+                                rawServiceInput.classList.remove('hide');
+                                rawServiceInput.focus();
+                            } else {
+                                rawServiceInput.value = '';
+                                rawServiceInput.classList.add('hide');
+                            }
+                            try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e3) {}
+                        });
+                    }
+                } catch (e) {
+                    // ignore
+                }
+            });
+
+            // Update preview from textarea (debounced) and helper
+            function updatePreviewFromText() {
+                var v = ta.value.trim();
+                if (!v) {
+                    pre.textContent = '';
+                    return;
+                }
+                try {
+                    var parsed = JSON.parse(v);
+                    // beautify textarea content and update preview
+                    var pretty = JSON.stringify(parsed, null, 2);
+                    if (ta.value !== pretty) {
+                        ta.value = pretty;
+                        if (window.M && M.textareaAutoResize) M.textareaAutoResize(ta);
+                    }
+                    pre.innerHTML = '<p><b>Input Payload Preview</b></p>\n' + syntaxHighlight(parsed);
+                } catch (err) {
+                    pre.textContent = 'Invalid JSON: ' + err.message;
+                }
+            }
+
+            function debounce(fn, delay) {
+                var t = null;
+                return function () {
+                    var self = this; var args = arguments;
+                    clearTimeout(t);
+                    t = setTimeout(function () { fn.apply(self, args); }, delay);
+                };
+            }
+
+            // Live-preview while typing (debounced) and on paste/change/blur
+            if (ta) {
+                var debouncedPreview = debounce(function () { updatePreviewFromText(); }, 500);
+                ta.addEventListener('input', debouncedPreview);
+                ta.addEventListener('paste', function () { setTimeout(debouncedPreview, 250); });
+                ta.addEventListener('change', debouncedPreview);
+                ta.addEventListener('blur', debouncedPreview);
+                ta.addEventListener('keyup', function (e) { if (e.key === 'Enter') debouncedPreview(); });
+            }
+
+            // Form submit via AJAX
+            function isServiceProvided() {
+                // raw service id takes precedence
+                if (rawServiceInput && rawServiceInput.value && rawServiceInput.value.trim()) return true;
+                if (serviceSelect && serviceSelect.value && String(serviceSelect.value).trim()) return true;
+                if (serviceSearch && serviceSearch.value && serviceSearch.value.trim()) return true;
+                return false;
+            }
+
+            function isPayloadProvided() {
+                return ta && ta.value && ta.value.trim();
+            }
+
+            function updateSendButtonState() {
+                try {
+                    // ensure we have a reference to the send button (in case DOM changed)
+                    if (!sendBtn) sendBtn = form && form.querySelector('button[type="submit"]');
+                    if (!sendBtn) return;
+                    var svcProvided = !!(rawServiceInput && rawServiceInput.value && rawServiceInput.value.trim()) || !!(serviceSelect && serviceSelect.value && String(serviceSelect.value).trim()) || !!(serviceSearch && serviceSearch.value && serviceSearch.value.trim());
+                    var payloadProvided = !!(ta && ta.value && ta.value.trim());
+                    // Debug: log the state so we can diagnose why the button remains disabled
+                    if (window.console && window.console.log) {
+                        console.log('updateSendButtonState', { svcProvided: svcProvided, payloadProvided: payloadProvided, serviceSelectValue: (serviceSelect && serviceSelect.value), serviceSearchValue: (serviceSearch && serviceSearch.value), rawServiceValue: (rawServiceInput && rawServiceInput.value), payloadLength: (ta && ta.value ? ta.value.length : 0) });
+                    }
+                    // update both property and attributes/classes (Materialize sometimes relies on class)
+                    var shouldEnable = svcProvided && payloadProvided;
+                    sendBtn.disabled = !shouldEnable;
+                    if (shouldEnable) {
+                        sendBtn.removeAttribute('disabled');
+                        sendBtn.setAttribute('aria-disabled', 'false');
+                        sendBtn.classList.remove('disabled');
+                    } else {
+                        sendBtn.setAttribute('disabled', 'disabled');
+                        sendBtn.setAttribute('aria-disabled', 'true');
+                        sendBtn.classList.add('disabled');
+                    }
+                } catch (e) {
+                    // ignore
+                }
+            }
+
+            // initialize button state
+            updateSendButtonState();
+
+            // keep send button state in sync while user types
+            if (serviceSearch) serviceSearch.addEventListener('input', updateSendButtonState);
+            if (rawServiceInput) rawServiceInput.addEventListener('input', updateSendButtonState);
+            if (ta) ta.addEventListener('input', updateSendButtonState);
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (!isServiceProvided()) {
+                    var msg = 'Please provide a service name or raw service id before submitting.';
+                    if (window.M && M.toast) M.toast({ html: msg }); else alert(msg);
+                    return;
+                }
+                if (!isPayloadProvided()) {
+                    var msg2 = 'Please provide a JSON payload before submitting.';
+                    if (window.M && M.toast) M.toast({ html: msg2 }); else alert(msg2);
+                    return;
+                }
+
+                var action = form.getAttribute('action');
+                var formData = new FormData(form);
+
+                fetch(action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                }).then(function (resp) {
+                    return resp.json();
+                }).then(function (json) {
+                    try {
+                        var displayJson = sanitizeResponse(json);
+                        pre.innerHTML = syntaxHighlight(displayJson);
+                    } catch (err) {
+                        try {
+                            var displayJson2 = sanitizeResponse(json);
+                            pre.textContent = JSON.stringify(displayJson2, null, 2);
+                        } catch (e) {
+                            pre.textContent = String(json);
+                        }
+                    }
+                }).catch(function (err) {
+                    pre.textContent = 'Error: ' + String(err);
+                });
+            });
+
+            // Format JSON button
+            if (formatBtn) {
+                formatBtn.addEventListener('click', function () {
+                    var v = ta.value.trim();
+                    if (!v) return;
+                    try {
+                        var parsed = JSON.parse(v);
+                        ta.value = JSON.stringify(parsed, null, 2);
+                        if (window.M && M.textareaAutoResize) M.textareaAutoResize(ta);
+                        // update preview after formatting
+                        updatePreviewFromText();
+                        try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e) {}
+                    } catch (err) {
+                        if (window.M && M.toast) M.toast({ html: 'Invalid JSON: ' + err.message });
+                        else alert('Invalid JSON: ' + err.message);
+                    }
+                });
+            }
+
+            // Clear JSON
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function () {
+                    ta.value = '';
+                    if (window.M && M.textareaAutoResize) M.textareaAutoResize(ta);
+                    try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e) {}
+                });
+            }
+
+            // Expand / Collapse editor
+            if (toggleBtn) {
+                var expanded = false;
+                toggleBtn.addEventListener('click', function () {
+                    var container = ta.parentElement;
+                    if (!expanded) {
+                        container.classList.add('fullscreen-editor');
+                        toggleBtn.textContent = 'Collapse';
+                        expanded = true;
+                    } else {
+                        container.classList.remove('fullscreen-editor');
+                        toggleBtn.textContent = 'Expand';
+                        expanded = false;
+                    }
+                    if (window.M && M.textareaAutoResize) M.textareaAutoResize(ta);
+                });
+            }
+
+            // File upload -> populate textarea
+            if (fileInput) {
+                fileInput.addEventListener('change', function (e) {
+                    var f = e.target.files && e.target.files[0];
+                    if (!f) return;
+                    var reader = new FileReader();
+                    reader.onload = function (ev) {
+                        ta.value = ev.target.result;
+                        if (window.M && M.textareaAutoResize) M.textareaAutoResize(ta);
+                        // show the uploaded file as beautified JSON in the response preview
+                        updatePreviewFromText();
+                        try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e) {}
+                    };
+                    reader.readAsText(f);
+                });
+            }
+
+            // --- Autocomplete/typeahead for service selection ---
+            (function () {
+                var select = document.getElementById('serviceName');
+                var search = document.getElementById('serviceSearch');
+                var list = document.getElementById('serviceSuggestions');
+                if (!select || !search || !list) return;
+
+                // build options array from the hidden select
+                var options = [];
+                Array.prototype.forEach.call(select.querySelectorAll('option'), function (opt) {
+                    var txt = opt.textContent.trim();
+                    if (!txt) return;
+                    options.push({ value: opt.value, label: txt });
+                });
+
+                var currentIndex = -1;
+
+                function renderResults(matches) {
+                    list.innerHTML = '';
+                    if (!matches || matches.length === 0) { list.style.display = 'none'; return; }
+                    list.style.display = 'block';
+                    matches.forEach(function (m, idx) {
+                        var li = document.createElement('li');
+                        li.setAttribute('data-value', m.value);
+                        li.textContent = m.label;
+                        li.addEventListener('click', function () {
+                            select.value = m.value;
+                            // mirror into visible input
+                            search.value = m.label;
+                            // mark visible input as selected (changes color)
+                            search.classList.add('autocomplete-selected');
+                            // close list
+                            list.innerHTML = '';
+                            list.style.display = 'none';
+                            // trigger change so existing rawServiceId logic runs
+                            select.dispatchEvent(new Event('change'));
+                            try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e4) {}
+                        });
+                        list.appendChild(li);
+                    });
+                    currentIndex = -1;
+                }
+
+                function highlightAt(i) {
+                    var items = list.querySelectorAll('li');
+                    items.forEach(function (it) { it.classList.remove('highlight'); });
+                    if (i >= 0 && items[i]) items[i].classList.add('highlight');
+                    currentIndex = i;
+                }
+
+                function chooseHighlighted() {
+                    var items = list.querySelectorAll('li');
+                    if (currentIndex >= 0 && items[currentIndex]) items[currentIndex].click();
+                }
+
+                search.addEventListener('input', function () {
+                    var qRaw = search.value.trim();
+                    var q = qRaw.toLowerCase();
+
+                    // detect exact match (label or value) and auto-select
+                    var exact = options.find(function (o) {
+                        return o.label.toLowerCase() === q || o.value.toLowerCase() === q;
+                    });
+                    if (exact) {
+                        select.value = exact.value;
+                        search.classList.add('autocomplete-selected');
+                        list.innerHTML = '';
+                        list.style.display = 'none';
+                        select.dispatchEvent(new Event('change'));
+                        try { if (typeof updateSendButtonState === 'function') updateSendButtonState(); } catch (e5) {}
+                        return;
+                    } else {
+                        // remove selected styling if user changed input
+                        search.classList.remove('autocomplete-selected');
+                    }
+
+                    // if empty, show full list so user can pick from dropdown
+                    if (!q) { renderResults(options); return; }
+                    var matches = options.filter(function (o) {
+                        return o.label.toLowerCase().indexOf(q) !== -1 || o.value.toLowerCase().indexOf(q) !== -1;
+                    }).slice(0, 50);
+                    renderResults(matches);
+                });
+
+                // show full list on focus when empty
+                search.addEventListener('focus', function () {
+                    var q = search.value.trim();
+                    if (!q) renderResults(options);
+                });
+
+                search.addEventListener('keydown', function (e) {
+                    var items = list.querySelectorAll('li');
+                    if (!items || items.length === 0) return;
+                    // cross-browser key detection
+                    var key = e.key || (e.which ? String.fromCharCode(e.which) : null);
+                    var keyCode = e.keyCode || e.which || 0;
+
+                    // ArrowDown (40), ArrowUp (38), Enter (13), Escape (27)
+                    if (key === 'ArrowDown' || keyCode === 40) {
+                        e.preventDefault();
+                        highlightAt(Math.min(currentIndex + 1, items.length - 1));
+                    } else if (key === 'ArrowUp' || keyCode === 38) {
+                        e.preventDefault();
+                        highlightAt(Math.max(currentIndex - 1, 0));
+                    } else if (key === 'Enter' || keyCode === 13) {
+                        e.preventDefault();
+                        // if nothing highlighted, choose the first match
+                        if (currentIndex < 0 && items.length > 0) {
+                            highlightAt(0);
+                        }
+                        chooseHighlighted();
+                    } else if (key === 'Escape' || keyCode === 27) {
+                        list.innerHTML = ''; list.style.display = 'none';
+                    }
+                });
+
+                // hide suggestions when clicking outside
+                document.addEventListener('click', function (ev) {
+                    if (!search.contains(ev.target) && !list.contains(ev.target)) { list.innerHTML = ''; list.style.display = 'none'; }
+                });
+            }());
+        }());
+    </script>
+</div>
+</body>
+</html>

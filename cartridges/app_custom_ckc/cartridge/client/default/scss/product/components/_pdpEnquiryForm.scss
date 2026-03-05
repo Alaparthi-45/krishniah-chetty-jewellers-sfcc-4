@@ -1,0 +1,365 @@
+.pdp-enquire-section {
+    .ckc-enquire-section {
+        margin: rem(16) 0;
+
+        @include media-breakpoint-up(lg) {
+            margin: rem(16) 0 rem(28);
+        }
+
+        .enquiry-text {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(14);
+            line-height: rem(21);
+            letter-spacing: rem(0.28);
+            text-transform: capitalize;
+            color: $ckc-black-1;
+            margin: 0;
+
+            span {
+                font-weight: $ckc-mediumbold-font;
+                text-transform: capitalize;
+                cursor: pointer;
+                border-bottom: rem(1) solid $ckc-black-1;
+            }
+        }
+    }
+}
+
+.product-gallery-pdp {
+    #productenquireform {
+        padding: 0 !important;
+
+        .modal-dialog {
+            width: 100%;
+            margin: 0 auto;
+
+            &.modal-dialog-mobile-end {
+                min-height: 100%;
+                max-width: 100%;
+                align-items: end;
+
+                @include media-breakpoint-up(lg) {
+                    align-items: center;
+                }
+            }
+
+            @include media-breakpoint-up(lg) {
+                width: 41%;
+            }
+
+            .content-container {
+                border-top-left-radius: rem(12);
+                border-top-right-radius: rem(12);
+                border: none;
+                background-color: $ckc-white-2;
+
+                @include media-breakpoint-up(lg) {
+                    border-radius: 0;
+                }
+
+                .header-container {
+                    padding: rem(16) rem(12);
+                    background-color: $ckc-grey-30;
+                    border-top-left-radius: rem(12);
+                    border-top-right-radius: rem(12);
+                    border: none;
+
+                    @include media-breakpoint-up(lg) {
+                        border-radius: 0;
+                        padding: rem(24) rem(32) rem(12);
+                        background-color: transparent;
+                    }
+
+                    p {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(16);
+                        line-height: rem(22);
+                        letter-spacing: 0;
+                        margin: 0;
+                        text-transform: capitalize;
+                    }
+
+                    button {
+                        border: none;
+                        outline: none;
+                        background-color: transparent;
+                        padding: 0;
+                        font-size: 0;
+                    }
+                }
+
+                .modal-body {
+                    padding: rem(0);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(0) rem(32) rem(46);
+                        max-height: calc(90vh - rem(135));
+                        overflow-y: scroll;
+
+                        &::-webkit-scrollbar {
+                            width: rem(4);
+                        }
+
+                        &::-webkit-scrollbar-thumb {
+                            border-radius: rem(32);
+                        }
+
+                    }
+
+                    .heading-text {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(26);
+                        line-height: rem(36);
+                        letter-spacing: 0;
+                        color: $ckc-black-1;
+                        margin-bottom: rem(16);
+                        text-transform: uppercase;
+                    }
+
+                    .subheading-text {
+                        padding: rem(24);
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(14);
+                        line-height: rem(18);
+                        letter-spacing: 0;
+                        color: $ckc-grey-3;
+                        margin: 0;
+
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(0) rem(24);
+                            font-size: rem(16);
+                            line-height: rem(20);
+                            margin-bottom: rem(36);
+                        }
+                    }
+
+                    .form-fields-enquire-form {
+                        padding: 0;
+                        
+                        @include media-breakpoint-up(lg) {
+                            padding: rem(12) 0;
+                        }
+
+                        .form-group {
+                            margin-bottom: rem(28);
+                            display: flex;
+                            flex-direction: column;
+
+                            @include media-breakpoint-up(lg) {
+                                margin-bottom: rem(20);
+                            }
+
+                            input {
+                                background-color: transparent;
+                            }
+                        }
+
+                        .input-wrapper {
+                            display: grid;
+                            grid-template-columns: repeat(1, 1fr);
+                            padding: rem(0) rem(28);
+
+                            .form-group {
+                                margin-bottom: rem(12);
+
+                                @include media-breakpoint-up(lg) {
+                                    margin-bottom: rem(18);
+                                }
+                            }
+
+                            @include media-breakpoint-up(lg) {
+                                padding: 0;
+                                gap: rem(34);
+                                grid-template-columns: repeat(2, 1fr);
+                            }
+
+                            .enquire-customer-firstname {
+                                display: flex;
+                                flex-flow: row wrap;
+
+                                .enquireform-customer-title-wrapper {
+                                    .custom-drop-down-section {
+                                        border-bottom: rem(1) solid $ckc-black-5;
+                                        height: rem(46);
+
+                                        &.is-invalid {
+                                            border-color: $ckc-red-1 !important;
+                                        }
+
+                                        &::before {
+                                            content: '|';
+                                            color: $ckc-black-4;
+                                            position: absolute;
+                                            margin-bottom: rem(0);
+                                            top: rem(4);
+                                            left: rem(72);
+                                        }
+
+                                        .custom-drop-down {
+                                            padding-left: 0;
+                                            border: none;
+
+                                            .selected-value {
+                                                width: 5ch;
+                                                overflow: hidden;
+                                                text-overflow: ellipsis;
+                                                white-space: nowrap;
+                                            }
+                                        }
+
+                                        .custom-options {
+                                            width: fit-content;
+                                            background: $ckc-white-2;
+
+                                            .custom-option-value {
+                                                padding-right: rem(10);
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .first-name-input {
+                                    flex: 1;
+                                    padding-left: rem(10);
+                                }
+
+                                .enq-fn-placeholder {
+                                    left: rem(84);
+                                }
+
+                            }
+                        }
+
+                        .enquire-customer-message,
+                        .enquire-customer-phone {
+                            margin: rem(0) rem(28) rem(14);
+
+                            @include media-breakpoint-up(lg) {
+                                margin: 0 0 rem(18);
+                            }
+                        }
+
+                        .enquire-customer-phone {
+                            flex-flow: row wrap;
+
+                            .custom-drop-down-section {
+                                max-width: fit-content;
+                                border-bottom: rem(1) solid $ckc-black-5;
+                                height: rem(46);
+
+                                &::before {
+                                    content: '|';
+                                    color: $ckc-black-4;
+                                    position: absolute;
+                                    margin-bottom: rem(0);
+                                    top: rem(4);
+                                    left: rem(72);
+
+                                    @include media-breakpoint-up(lg) {
+                                        left: rem(78);
+                                    }
+                                }
+
+
+                                .custom-drop-down {
+                                    border: none;
+                                    gap: rem(6);
+                                    padding-left: rem(0);
+                                }
+
+                                .selected-value {
+                                    width: 5ch;
+                                }
+
+                                &.is-invalid {
+                                    border-color: $ckc-red-1 !important;
+                                }
+
+                                .custom-options {
+                                    background-color: $ckc-white-2;
+                                }
+                            }
+
+                            .input-mobile {
+                                flex: rem(1);
+                                padding-left: rem(10);
+                            }
+
+                            .placeholder {
+                                left: rem(90);
+                            }
+                        }
+
+
+                        .enquire-customer-message {
+                            &.form-group {
+                                @include media-breakpoint-up(lg) {
+                                    margin-bottom: rem(30) !important;
+                                }
+                            }
+                        }
+
+                        .enquire-form-btns {
+                            gap: rem(16);
+                            padding: rem(12);
+                            background: $ckc-black-1;
+
+                            @include media-breakpoint-up(lg) {
+                                padding: 0;
+                                background: $ckc-white-2;
+                            }
+
+                            button {
+                                flex: 1;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                text-align: center;
+                                text-transform: uppercase;
+                                font-size: rem(18);
+                                line-height: rem(23);
+                                letter-spacing: rem(3.6);
+
+                                &.pdp-enquiry-form-submit {
+                                    font-size: rem(16);
+                                    line-height: rem(23);
+                                    letter-spacing: rem(3.2);
+
+                                    @include media-breakpoint-up(lg) {
+                                        font-size: rem(18);
+                                        letter-spacing: rem(1.44);
+                                    }
+                                }
+                            }
+
+                            .ckc-button-secondary {
+                                border-color: $ckc-white-6;
+                                color: $ckc-white-1;
+
+                                @include media-breakpoint-up(lg) {
+                                    border-color: $ckc-black-7;
+                                    color: $ckc-black-1;
+
+                                    &:active {
+                                        color: $ckc-white-1;
+                                        border-color: $ckc-red-3;
+                                    }
+                                }
+
+                                @include media-breakpoint-up(xl) {
+                                    &:hover {
+                                        color: $ckc-white-1;
+                                        border-color: $ckc-red-3;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

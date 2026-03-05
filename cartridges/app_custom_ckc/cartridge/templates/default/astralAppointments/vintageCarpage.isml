@@ -1,0 +1,81 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="vintage-carpage scroll-bar" id="VintageCarpage">
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('vintage.car.appointment.bangalore', 'common', null)}</span>
+    </p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title">${Resource.msg('tell.us.when.time', 'common', null)}</p>
+        <div class="pickup-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/sportscar4.svg')}" class="pickup-icon" alt="">
+            <div class="line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sportscar4.svg')}" class="pickup-icon" alt="">
+            <div class="line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sportscar4.svg')}" class="pickup-icon" alt="">
+        </div>
+        <div class="bottom-content astral-bottom-content">
+            <div class="date-slot-select-group datepicker-container position-relative">
+                <p class="date-slot">${Resource.msg('label.pickup.holder', 'common', null)}</p>
+                <div class="d-flex date-picker-input">
+                    <div class="date-picker-icon">
+                        <svg width="24" height="24">
+                            <use xlink:href="#calendar-icon"></use>
+                        </svg>
+                    </div>
+                    <div class="form-group m-0 w-100">
+                        <input type="text" class="form-control ckc-pickup-appointment-date"
+                            id="ckc-astral-appointment-date" placeholder="DD/MM/YYYY" encoding="off" />
+                    </div>
+                </div>
+                <div class="invalid-feedback d-block">
+                    <p class="select-date-picker error-messages d-none">
+                        ${Resource.msg('label.error.missing.datepicker', 'common', null)}</p>
+                </div>
+            </div>
+            <div class="time-slot-select date-slot-select-group" id="vintagecartimeslot"  data-url="${URLUtils.url('TryAtShowRoom-GetAvailableSlots')}">
+                <p class="time-slot">${Resource.msg('label-pickup-slot', 'common', null)}</p>
+                <div class="custom-drop-down-section slot-dropdown-section" id="slot-dropdown-section">
+                    <div class="custom-drop-down slot-dropdown disabledstate">
+                        <span class="selected-value astral-selected-value" data-slot=""
+                            data-alttext="${Resource.msg('label-pickup-choose', 'common', null)}">
+                            ${Resource.msg('label-pickup-choose', 'common', null)}
+                        </span>
+
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+
+                    <div class="custom-option-values " style="display: none;">
+                        <div class="pickup-slot-scroll scroll-bar">
+                            <ul class="custom-options d-flex flex-column" id="vintagecartimeslotplaced">
+                                <!-- Dynamic Slot Values -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="invalid-feedback d-block">
+                    <p class="pickup-slots slot-timepicker error-messages d-none">
+                        ${Resource.msg('label.error.missing.slottiming', 'common', null)}
+                    </p>
+                    <p class="noslots-available error-messages d-none">
+                        ${Resource.msg('label.error.no.slots.available', 'common', null)}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+            <div class="pickup-section">
+                <button class="pickup-button ckc-button-primary-red ckc-button" id="vintagepageShowbtn" data-url="${URLUtils.url('VintageCar-VintageFormdata')}">${Resource.msg('label-next', 'common', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<div class="vintagecar-formdata scroll-bar d-none" id="vintagecar-formdata"></div>
+<div class="vintagecar-focus-page scroll-bar d-none" id="vintagecarfocuspage"></div>
+<iscontentasset aid="appointment-confirmation-divider-image" />
+<div class="vintage-comfirmationpage scroll-bar d-none" id="vintageComfirmationPage"></div>
+<input type="hidden" name="SelectedDate" id="SelectedDate" value="">
+<input type="hidden" name="SelectedTimer" id="SelectedTimer" value="">
+<input type="hidden" name="vintageCarpagedateHolidays" value="${pdict.vintageCarpagedateHolidays}" id="vintageCarpagedateHolidays">

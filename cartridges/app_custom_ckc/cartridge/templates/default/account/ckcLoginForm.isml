@@ -1,0 +1,105 @@
+<div class="login-modal-container scroll-bar d-flex">
+    <div class="login-modal-content">
+        <div class="login-modal-content-container">
+            <div class="login-modal-heading d-flex">
+                <div class="login-modal-title">${Resource.msg('label.login.welcome', 'login', null)}</div>
+                <div class="login-modal-subtitle">${Resource.msg('label.login.subtitle', 'login', null)}</div>
+            </div>
+            <form id="login-modal-form" method="post" action="${URLUtils.https('OtpVerification-CheckUser')}">
+                <div class="login-modal-field d-flex input-group ckc-login-input-group form-group m-0">
+                    <div class="country-select-wrap ckc-login-countrycode-drop-down w-25 d-none">
+                        <isinclude url="${URLUtils.url('Account-CountryList')}" />
+                    </div>
+                    <input id="loginInput" name="login" type="text" placeholder="${Resource.msg('label.login.enter.email.phone', 'login', null)}" class="login-modal-input m-0 w-100" />
+                    <input type="hidden" name="countryCode" id="selected-country-code" value="" />
+                </div>
+                <div class="form-group m-0">
+                    <div class="invalid-feedback d-block">
+                        <p class="login-modal-result d-none">
+                            ${Resource.msg('error.login.invalid.missing.email', 'login', null)}</p>
+                        <p class="login-modal-missing-error d-none">
+                            ${Resource.msg('error.login.missing', 'login', null)}</p>
+                        <p class="login-modal-customer-exists-error d-none">
+                            ${Resource.msg('ckc.error.message.login.form', 'login', null)}</p>
+                        <p class="login-mobile-country-miss-match-error d-none">
+                            ${Resource.msg('error.login.invalid.phone', 'login', null)}</p>
+                    </div>
+                </div>
+                <button type="submit" class="login-modal-submit ckc-button-primary ckc-hover-change-btn" data-type="otp">${Resource.msg('label.login.otp', 'login', null)}</button>
+                <button type="button" class="password-validation-link d-none" data-url="${URLUtils.https('OtpVerification-EmailForm')}">
+                    ${Resource.msg('label.signin.password', 'login', null)}
+                </button>
+            </form>
+        </div>
+        <div class="login-modal-content-links-group">
+            <a href="javascript:void(0);"
+                class="login-modal-register-links"
+                role="button"
+                data-toggle="modal"
+                data-target="#ckc-register-modal"
+                title="Register with CKC">
+                    <span class="login-modal-register-link">${Resource.msg('label.login.new.to.ckc', 'login', null)}</span>
+                    <span class="login-modal-register-now">${Resource.msg('label.login.register.now', 'login', null)}</span>
+            </a>
+            <p class="quick-signin-link">${Resource.msg('label.login.quick', 'login', null)}</p>
+            <hr class="login-modal-separator" />
+            <div class="login-modal-social-icons d-flex">
+                    <a href="${URLUtils.url('Login-OAuthLogin', 'oauthProvider', 'googleLogin', 'oauthLoginTargetEndPoint', '1')}" class="google-icon" aria-label="Google" role="button" aria-pressed="true">
+                        <img src="${URLUtils.staticURL('/images/svgIcons/google-icon.svg')}" alt="google"/>
+                    </a>
+                    <iscomment> <a href="${URLUtils.url('Login-OAuthLogin', 'oauthProvider', 'facebookLogin', 'oauthLoginTargetEndPoint', '1')}" class="facebook-icon" aria-label="Facebook" role="button" aria-pressed="true">
+                        <img src="${URLUtils.staticURL('/images/svgIcons/facebook-icon.svg')}" alt="facebook"/>
+                    </a> </iscomment>
+            </div>
+        </div>
+    </div>
+
+    <div class="verification-modal-content d-none">
+        <h3 class="verification-modal-title">${Resource.msg('label.verfication.form', 'login', null)}</h3>
+        <p class="verification-modal-subtitle">${Resource.msg('label.verfication.form.subtitle', 'login', null)}</p>
+        <form id="otp-verification-form" method="post" action="${URLUtils.https('Account-Login')}" class="otp-verification-form">
+            <div class="form-group m-0">
+            <div class="login-modal-field d-flex input-group">
+                <div class="otp-input-class d-flex">
+                    <input type="text" inputmode="numeric" id="otpInput1" class="otp-input" maxlength="1" />
+                </div>
+                 <div class="otp-input-class d-flex">
+                    <input type="text" inputmode="numeric" id="otpInput2" class="otp-input" maxlength="1" />
+                </div>
+                <div class="otp-input-class d-flex">
+                    <input type="text" inputmode="numeric" id="otpInput3" class="otp-input" maxlength="1" />
+                </div>
+                <div class="otp-input-class d-flex">
+                    <input type="text" inputmode="numeric" id="otpInput4" class="otp-input" maxlength="1" />
+                </div>
+                <div class="otp-input-class d-flex">
+                    <input type="text" inputmode="numeric" id="otpInput5" class="otp-input" maxlength="1" />
+                </div>
+                <div class="otp-input-class d-flex">
+                    <input type="text" inputmode="numeric" id="otpInput6" class="otp-input" maxlength="1" />
+                </div>
+                <div class="error-otp-message d-none invalid-feedback" id="error-otp-message">
+                    ${Resource.msg('error.otp.verfication.form', 'login', null)}</div>
+                <div class="invalid-feedback d-flex justify-content-center">
+                    <div class="otp-missing-error d-none">
+                        ${Resource.msg('error.otp.missing.form', 'login', null)}</div>
+                </div>
+            </div>
+
+            <div class="login-verification-button">
+                <button type="submit" class="login-modal-submit ckc-button-primary ckc-hover-change-btn">${Resource.msg('label.verfication.form.verify', 'login', null)}</button>
+            </div>
+
+            <input type="hidden" name="otp" id="otpHidden" value=""/>
+            <input type="hidden" name="" id="formCheck" value="" />
+            <isinclude url="${URLUtils.url('Account-GetToken')}" sf-toolkit="on" />
+            </div>
+        </form>
+         <div class="resend-otp-wrapper">
+            <span id="resend-otp-container">${Resource.msg('login.otp.message', 'login', null)}</span>
+            <span class="otp-timer mr-1 d-none" id="otpTimer">${Resource.msg('resend.otp.label', 'login', null)}</span><span class="timer d-none" data-otp-timer="${dw.system.Site.current.preferences.custom.otptimelimit}"></span>
+        </div>
+    </div>
+    <input type="hidden" id="loginFormRegisterationSubmit" name="" value=""/>
+    <input type="hidden" id="ckc-guest-login-checkout" value=""/>
+</div>

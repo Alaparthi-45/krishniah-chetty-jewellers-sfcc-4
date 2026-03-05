@@ -1,0 +1,9 @@
+<!--- applicable RazorPay--->
+<div class="tab-pane razorpay-card-content" id="razorpay-card-content" role="tabpanel">
+    <fieldset class="payment-form-fields">
+        <!--- payment method is RAZORPAY --->
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+            value="RAZORPAY">
+        <isinclude template="checkout/billing/razorPayForm" />
+    </fieldset>
+</div>

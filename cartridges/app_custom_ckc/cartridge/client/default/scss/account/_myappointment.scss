@@ -1,0 +1,996 @@
+.myapponintment-parent {
+    background-color: $ckc-white-2;
+
+    @include media-breakpoint-up(lg) {
+        padding: rem(24) rem(56);
+        background-color: $ckc-white-1;
+    }
+
+    .appointment-filter-page {
+        padding: 12px;
+        background-color: $ckc-white-1;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(24);
+            padding: 0;
+        }
+
+        .custom-drop-down {
+            gap: rem(28);
+            background-color: $ckc-grey-86;
+            border: none;
+            border-radius: rem(24);
+            width: rem(94);
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(63);
+                width: rem(150);
+            }
+
+            .selected-value {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(15);
+                width: 5ch;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                color: $ckc-black-59;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(14);
+                    line-height: rem(18);
+                }
+            }
+        }
+
+        .custom-option-values {
+            width: rem(260);
+            right: 0;
+
+            .custom-options {
+                width: fit-content;
+
+                .custom-option-value {
+                    white-space: nowrap;
+                    padding: 0 rem(12);
+                    margin: rem(12) 0;
+                }
+            }
+        }
+
+        .search-location-input-wrap {
+            border-bottom: rem(1) solid $ckc-black-1;
+            width: rem(200);
+            height: rem(40);
+
+            @include media-breakpoint-up(lg) {
+                width: rem(300);
+            }
+
+            .search-location-input {
+                margin-left: rem(12);
+                background-color: $ckc-white-1;
+
+                &::placeholder {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: rem(14);
+                    color: $ckc-black-58;
+                    letter-spacing: rem(0.24);
+                }
+            }
+        }
+    }
+
+    .my-appointments-page,
+    .my-appointments-paymentpage {
+        .appointment-card {
+            max-width: rem(1150);
+            margin: rem(20) auto;
+            background: $ckc-white-1;
+            border: rem(1) solid $ckc-grey-4;
+            border-radius: rem(8);
+            overflow: hidden;
+            box-shadow: 0 rem(2) rem(8) $ckc-white-1;
+
+            @include media-breakpoint-up(lg) {
+                margin: rem(20) 0;
+            }
+        }
+
+        .appointment-header {
+            padding: rem(12) 0;
+            border-bottom: rem(1) solid $ckc-grey-4;
+            display: flex;
+            margin: 0 rem(12);
+            flex-direction: column;
+            justify-content: start;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(16) 0;
+                flex-direction: row;
+                margin: 0 rem(16);
+                justify-content: space-between;
+            }
+
+            .appointment-title {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(18);
+                line-height: rem(27);
+                margin-bottom: rem(14);
+                color: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(36);
+                    margin-bottom: 0;
+                }
+            }
+
+            .appointment-meta {
+                display: flex;
+                align-items: center;
+                gap: rem(8);
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                color: $ckc-black-10;
+                font-size: rem(12);
+                line-height: rem(18);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(16);
+                    gap: rem(12);
+                    line-height: rem(24);
+                }
+
+                .appointment-date,
+                .appointment-time,
+                .appointment-location {
+                    display: flex;
+                    align-items: center;
+                    gap: rem(6);
+                }
+
+                .appointment-divider {
+                    color: $ckc-black-10;
+                }
+            }
+        }
+
+        .appointment-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: rem(8);
+            padding: rem(4);
+            background: $ckc-white-1;
+            border-bottom: rem(1) solid $ckc-grey-4;
+
+            @include media-breakpoint-up(lg) {
+                grid-template-columns: repeat(2, 1fr);
+                gap: rem(8);
+                padding: rem(8);
+            }
+
+            &.astro-appointment-details {
+                display: flex !important;
+            }
+
+            .customer-details {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                padding: rem(8);
+                background-color: $ckc-grey-75;
+                justify-content: space-between;
+
+                &.astro-customer-details {
+                    background-color: $ckc-white-1;
+                }
+
+                .detail-section {
+                    &.astro-detail-section {
+                        gap: rem(24);
+                        width: 100%;
+                        flex-direction: column;
+
+                        @include media-breakpoint-up(lg) {
+                            flex-direction: row;
+                        }
+                    }
+
+                    .detail-title {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        color: $ckc-black-10;
+                        margin-bottom: rem(8);
+                    }
+
+                    .detail-name,
+                    .detail-contact {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        color: $ckc-black-1;
+                        font-size: rem(14);
+                        margin-bottom: rem(8);
+                        line-height: rem(20);
+                    }
+                }
+            }
+
+            .picklocation-details {
+                background-color: $ckc-grey-75;
+                padding: rem(8);
+
+                .detail-title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(14);
+                    color: $ckc-black-10;
+                    margin-bottom: rem(4);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(6);
+                    }
+
+                    &.drop-space {
+                        margin-top: rem(12);
+                    }
+                }
+
+                .detail-address {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    color: $ckc-black-1;
+                    font-size: rem(14);
+                    margin-bottom: rem(4);
+                    line-height: rem(20);
+                    @include media-breakpoint-up(lg) {
+                        width: 76%;
+                        margin-bottom: rem(6);
+                    }
+                }
+            }
+        }
+
+        .appointmentpaid-details {
+            background: $ckc-white-1;
+            border-bottom: rem(1) solid $ckc-grey-4;
+
+            .appointment-details {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: rem(8);
+                padding: rem(4);
+                @include media-breakpoint-up(lg) {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .customer-details {
+                    padding: rem(8);
+
+                    .paid-title {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(16);
+                        line-height: rem(18);
+                        color: $ckc-black-1;
+                        margin-bottom: rem(6);
+                    }
+
+                    .paid-name {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(21);
+                        color: $ckc-black-10;
+                    }
+
+                    .detail-section {
+                        .info-label {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(14);
+                            line-height: rem(14);
+                            color: $ckc-black-10;
+
+                            &.label-space {
+                                margin-bottom: rem(6);
+                            }
+
+                            .info-value {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(14);
+                                line-height: rem(14);
+                                color: $ckc-black-1;
+                            }
+                        }
+                    }
+                }
+
+                .paidlocation-details {
+                    flex: 1;
+
+                    .area-title {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        letter-spacing: 0;
+                        color: $ckc-black-1;
+                        margin-bottom: rem(6);
+                    }
+
+                    .category-list {
+                        &.astro-category-list {
+                            gap: rem(8);
+                        }
+
+                        .category-item {
+                            font-family: $ckc-quicksand-font;
+                            font-weight: $ckc-normal-font;
+                            font-size: rem(14);
+                            border-radius: rem(40);
+                            background: $ckc-grey-9;
+                            padding: rem(8) rem(12);
+                            color: $ckc-black-10;
+                            line-height: rem(14);
+                            letter-spacing: 0;
+                        }
+
+                        .separator {
+                            color: $ckc-black-1;
+                            padding: 0 rem(8);
+
+                            @include media-breakpoint-up(lg) {
+                                padding: 0 rem(20);
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+
+        .appointment-infodetails {
+            background-color: $ckc-grey-75;
+
+            .appointment-info {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0;
+
+                @include media-breakpoint-up(lg) {
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 0;
+                    width: 65.63%;
+                }
+
+                .info-appionitem,
+                .info-statusitem,
+                .info-paymentitem,
+                .info-typeitem {
+                    display: flex;
+                    flex-direction: column;
+                    gap: rem(8);
+                    padding: rem(14) rem(20);
+
+                    .info-label {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-normal-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        color: $ckc-black-10;
+                    }
+
+                    .info-value {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        color: $ckc-black-1;
+                        display: flex;
+                        align-items: center;
+                        gap: rem(6);
+
+                        &.status-confirmed,
+                        &.payment-paid {
+                            color: $ckc-green-6;
+                        }
+
+                        &.cancelled {
+                            color: $ckc-red-11;
+                        }
+
+                        &.payment-unpaid,
+                        &.astro-type {
+                            color: $ckc-black-10;
+                        }
+                    }
+                }
+
+                .info-appionitem {
+                    width: 29%;
+                    @include media-breakpoint-up(lg) {
+                        width: auto;
+                    }
+                }
+
+                .info-statusitem {
+                    width: 46%;
+                    @include media-breakpoint-up(lg) {
+                        width: auto;
+                    }
+                }
+
+                .info-paymentitem,
+                .info-typeitem {
+                    width: 27%;
+                    @include media-breakpoint-up(lg) {
+                        width: auto;
+                    }
+                }
+
+                .in-voice {
+                    flex: 1;
+                }
+            }
+
+            .download-inline {
+                text-decoration: underline;
+                color: $ckc-black-10;
+                padding: rem(8) rem(16);
+                font-size: rem(14);
+                font-weight: $ckc-mediumbold-font;
+                letter-spacing: 0;
+                cursor: pointer;
+            }
+        }
+
+        .appointment-footer {
+            background: $ckc-black-1;
+            color: $ckc-white-1;
+            padding: rem(12) rem(20);
+            display: flex;
+            flex-direction: column;
+            gap: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: rem(20) rem(32);
+            }
+
+            .footer-info {
+                .session-link-wrapper {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    letter-spacing: rem(0);
+                    margin-bottom: rem(8);
+                    color: $ckc-white-1;
+
+                    .session-link-url {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-semibold-font;
+                        font-size: rem(14);
+                        line-height: rem(20);
+                        letter-spacing: rem(0);
+                        color: $ckc-blue-3;
+
+                        @include media-breakpoint-up(lg) {
+                            font-weight: $ckc-medium-font;
+                        }   
+                    }
+                }
+
+                .footer-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    margin-bottom: rem(8);
+                    color: $ckc-white-1;
+                }
+
+                .footer-track {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(21);
+                    color: $ckc-white-1;
+
+                    .track-link {
+                        text-decoration: none;
+                        color: $ckc-white-1;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+
+            .footer-actions {
+                display: flex;
+                gap: rem(16);
+                margin-left: auto;
+
+                .btn-edit,
+                .btn-cancel {
+                    display: flex;
+                    align-items: center;
+                    gap: rem(8);
+                    border: none;
+                    background: transparent;
+                    color: $ckc-white-1;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(14);
+                    line-height: rem(21);
+                    padding: 0;
+                    cursor: pointer;
+                    transition: opacity 0.2s;
+
+                    &.cancel {
+                        color: $ckc-red-1;
+                    }
+                }
+
+                .cancel-icon,
+                .edit-icon {
+                    width: rem(20);
+                    height: rem(20);
+                }
+            }
+        }
+    }
+}
+
+.title-sectionappoinments {
+    background-color: $ckc-white-1;
+    margin-bottom: rem(20);
+    padding: rem(12);
+
+    @include media-breakpoint-up(lg) {
+        padding: rem(32) rem(56);
+    }
+
+    .title-message {
+        font-family: $ckc-cinzel-font;
+        font-weight: $ckc-normal-font;
+        font-size: rem(18);
+        line-height: rem(21.6);
+        color: $ckc-black-1;
+        margin-bottom: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(28);
+            line-height: rem(32);
+        }
+    }
+
+    .subtitle-message {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-normal-font;
+        color: $ckc-black-1;
+        font-size: rem(12);
+        line-height: rem(16.8);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(18);
+            line-height: rem(23);
+        }
+    }
+}
+
+.appointment-modal {
+    padding-right: 0 !important;
+
+    .modal-dialog {
+        max-width: unset;
+        margin: 0;
+        min-height: 100%;
+        align-items: end;
+
+        @include media-breakpoint-up(lg) {
+            margin: auto;
+            max-width: rem(600);
+            align-items: center;
+        }
+    }
+
+    .modal-content {
+        border: none;
+        box-shadow: 0 rem(8) rem(32) $ckc-black-6;
+        border-radius: rem(12) rem(12) 0 0;
+
+        @include media-breakpoint-up(lg) {
+            // border-radius: rem(12);
+            border-radius: 0;
+        }
+    }
+
+    .modal-header {
+        border-bottom: none;
+        padding: rem(13) rem(12);
+        background-color: $ckc-grey-30;
+        border-radius: rem(12) rem(12) 0 0;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(20) rem(20) 0;
+            margin-left: auto;
+            border-radius: 0;
+            background-color: $ckc-white-1;
+        }
+
+        .close-icon {
+            width: rem(10);
+            height: rem(10);
+            cursor: pointer;
+
+            @include media-breakpoint-up(lg) {
+                width: rem(14);
+                height: rem(14);
+            }
+        }
+
+        .modal-title {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(16);
+            line-height: rem(22.4);
+
+            @include media-breakpoint-up(lg) {
+                text-align: center;
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(26);
+                line-height: rem(36);
+                margin-bottom: rem(6);
+            }
+        }
+    }
+
+    .modal-body {
+        height: rem(279);
+        overflow: auto;
+        padding: rem(24) rem(12) rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(44) rem(40);
+            height: 100%;
+        }
+
+        .modal-subtitle {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(14);
+            line-height: rem(18.2);
+            margin-bottom: rem(20);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                color: $ckc-grey-3;
+                line-height: rem(20);
+                text-align: center;
+                margin-bottom: rem(56);
+            }
+        }
+
+        .modal-title {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(16);
+            line-height: rem(22.4);
+
+            @include media-breakpoint-up(lg) {
+                text-align: center;
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(26);
+                line-height: rem(36);
+                margin-bottom: rem(6);
+            }
+        }
+
+        .appointment-name {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(16);
+            line-height: rem(24);
+            text-transform: capitalize;
+            color: $ckc-black-10;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                font-weight: rem(24);
+                line-height: rem(24);
+            }
+        }
+
+        .form-group {
+            margin-bottom: rem(4);
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(16);
+            }
+
+            .custom-drop-down {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(16);
+                line-height: rem(16);
+                letter-spacing: 0;
+                padding: 0 0 rem(14);
+                border: 0;
+                border-radius: 0;
+                border-bottom: 1px solid $ckc-black-5;
+                color: $ckc-black-1;
+                background: transparent !important;
+                caret-color: $ckc-black-1;
+
+                &.is-invalid {
+                    border-color: $ckc-red-1 !important;
+                }
+
+                .slot-selected-value {
+                    color: $ckc-black-4;
+
+                    &.timeslot-selected-value {
+                        color: $ckc-black-1;
+                    }
+                }
+
+                &::placeholder {
+                    color: $ckc-black-4;
+                }
+
+                margin-bottom: rem(12);
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(16);
+                }
+
+                .invalid-feedback {
+                    .error-messages {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(14);
+                        line-height: rem(14);
+                        letter-spacing: 0;
+                        color: $ckc-red-1;
+                    }
+                }
+            }
+
+            .slot-time-dropdown {
+                .custom-option-values {
+                    padding-right: rem(22);
+                    margin-top: rem(20);
+                    background: $ckc-white-1;
+                    border: rem(1) solid $ckc-black-36;
+                    box-shadow: 0 rem(4) rem(4) 0 $ckc-black-6;
+
+                    .pickup-slot-scroll {
+                        &.scroll-bar {
+                            overflow-y: auto;
+                            max-height: rem(252);
+
+                            &::-webkit-scrollbar {
+                                width: rem(2);
+                            }
+
+                            &::-webkit-scrollbar-thumb {
+                                border-radius: rem(14);
+                            }
+                        }
+
+                        .time-slot-session {
+                            border-bottom: rem(1) solid $ckc-black-29;
+                            margin: 0 rem(58) 0 rem(8);
+                            padding-bottom: rem(30);
+
+                            &:last-of-type {
+                                border: none;
+                                padding-bottom: rem(18);
+                            }
+                        }
+
+                        .session-name {
+                            font-family: $ckc-quicksand-font;
+                            color: $ckc-black-1;
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(16);
+                            line-height: rem(24);
+                            letter-spacing: rem(0.32);
+                            padding-left: rem(8);
+                            margin-bottom: rem(6);
+                        }
+
+                        .session-time-slots {
+                            padding: 0;
+                            padding-left: rem(8);
+                            flex-direction: column;
+                            gap: rem(4);
+
+                            .custom-option-value {
+                                padding: 0;
+                                margin: 0;
+
+                                &.time-slot-value-highlight {
+                                    font-weight: $ckc-mediumbold-font;
+                                }
+                            }
+
+                            .strick-out {
+                                color: $ckc-black-5;
+                                font-weight: $ckc-medium-font;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .input-icon {
+                right: 0;
+
+                .calendar-icon,
+                .clock-icon {
+                    width: rem(24);
+                    height: rem(24);
+                }
+            }
+        }
+
+        .appointment-details {
+            margin-bottom: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(24);
+                line-height: rem(24);
+            }
+        }
+
+        .appointment-summary {
+            background: $ckc-white-1;
+
+            .appointment-name {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(16);
+                line-height: rem(24);
+                color: $ckc-black-10;
+            }
+
+            .summary-item {
+                margin-bottom: rem(20);
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(34);
+                }
+
+                .summary-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(18);
+                    line-height: rem(23);
+                }
+
+                .summary-icon {
+                    width: rem(24);
+                    height: rem(24);
+                    padding-right: rem(3);
+                }
+            }
+
+            .vintage-car-location {
+                display: none !important;
+            }
+        }
+    }
+
+    .modal-footer {
+        border-top: none;
+        display: flex;
+        justify-content: center;
+        gap: rem(16);
+        padding: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(32) rem(46);
+
+        }
+
+        .custombtn {
+            flex: 1;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(20);
+            letter-spacing: rem(3.6);
+            text-align: center;
+            text-transform: uppercase;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(23);
+            }
+        }
+    }
+}
+
+.appointment-status-modal {
+    .modal-dialog {
+        max-width: rem(600);
+        margin: rem(28) auto;
+    }
+
+    .modal-content {
+        padding: 50px 10px;
+        position: relative;
+        border-radius: 0;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: rem(12);
+            padding: rem(56) rem(32) rem(46);
+        }
+    }
+
+    .close-icon {
+        position: absolute;
+        top: rem(20);
+        right: rem(20);
+        background: transparent;
+        border: none;
+        font-size: rem(28);
+        line-height: 1;
+        color: $ckc-black-1;
+        cursor: pointer;
+        padding: 0;
+        width: rem(30);
+        height: rem(30);
+        z-index: 10;
+    }
+
+    .modal-body {
+        .status-title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(23.4);
+            color: $ckc-black-1;
+            text-align: center;
+            margin-bottom: rem(16);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(26);
+                line-height: rem(36.4);
+                margin-bottom: rem(16);
+            }
+        }
+
+        .status-message {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            text-align: center;
+            font-size: rem(14);
+            line-height: rem(18.2);
+            color: $ckc-grey-3;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(20);
+            }
+        }
+    }
+}

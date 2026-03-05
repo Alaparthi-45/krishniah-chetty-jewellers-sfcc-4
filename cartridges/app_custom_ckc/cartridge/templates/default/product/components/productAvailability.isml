@@ -1,0 +1,13 @@
+<!-- Availability -->
+<isif condition="${!product.giftVoucher && !product.paperGold && !product.paperSilver}">
+    <div class="availability row product-availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+    <isif condition="${!empty(pdict.productAvailabilityMessage) && !empty(pdict.storeName) && (pdict.currencyCode === 'INR')}">
+        <div class="available-location">
+            <span>
+                ${Resource.msgf('msg.available.location', 'common', null, pdict.productAvailabilityMessage, pdict.storeName)}
+            </span>
+        </div>
+    </isif>
+    <iscontentasset aid="pdp-values-properties" />
+    </div>
+</isif>

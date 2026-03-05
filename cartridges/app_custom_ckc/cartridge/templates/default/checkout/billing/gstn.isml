@@ -1,0 +1,15 @@
+<form id="gstn-form" action="${URLUtils.url('Checkout-ValidateGSTN')}" method="post" data-required-field="${Resource.msg('label.gstin.verification.required', 'checkout', null)}" class="${pdict.showGstnForm ? '' : 'd-none'}">
+    <p class="spec-block-title">${Resource.msg('label.gst.information', 'checkout', null)}</p>
+    <section class="form-group mb-0">
+        <input type="text" id="gstnHolderName" name="gstnHolderName" placeholder="${Resource.msg('label.gstn.holder.name', 'checkout', null)}" maxlength="100" value="${pdict.gstnData && pdict.gstnData.gstHolderName ? pdict.gstnData.gstHolderName : ''}"/>
+        <span class="invalid-feedback js-gstn-holder-name-error" data-required-field="${Resource.msg('error.gstn.holder.name.required', 'checkout', null)}" data-invalid-field="${Resource.msg('error.gstn.holder.name.invalid', 'checkout', null)}"></span>
+    </section>
+
+    <section class="form-group mb-0">
+        <input type="text" id="gstinNumber" name="gstinNumber" maxlength="15" placeholder="${Resource.msg('label.gstin.number', 'checkout', null)}" value="${pdict.gstnData && pdict.gstnData.gstnumber ? pdict.gstnData.gstnumber : ''}"/>
+        <span class="invalid-feedback js-gstin-number-error mb-0" data-invalid-field="${Resource.msg('error.gstin.number.invalid', 'checkout', null)}"></span>
+    </section>
+    <button id="submit-gstn" type="submit" class="required-form-submit d-flex btn ckc-button ckc-button-primary-red" disabled>
+        ${Resource.msg('button.submit', 'checkout', null)}
+    </button>
+</form>

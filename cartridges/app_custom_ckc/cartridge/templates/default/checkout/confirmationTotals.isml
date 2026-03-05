@@ -1,0 +1,98 @@
+<div class="order-summary-bottom">
+    <iscomment> <div class="order-summary-subtotal d-flex justify-content-between">
+        <span class="label col-6 p-0">${Resource.msg('label.sub.total', 'cart', null)}</span>
+        <span class="value col-6 p-0"><isprint value="${pdict.totals.subTotal}" /></span>
+    </div> </iscomment>
+
+<div class="row order-summary-item m-0">
+    <div class="col-6 label p-0">
+        <p class="remove-space">${Resource.msg('label.shipping.cost','cart',null)}</p>
+    </div>
+    <div class="col-6 value p-0 ${pdict.totals.totalShippingCost && pdict.totals.totalShippingCost.value > 0 ? '' : 'confirmation-shipping-value'}">
+        <p class="text-right shipping-cost remove-space">
+            <isif condition="${pdict.totals.totalShippingCost && pdict.totals.totalShippingCost.value > 0}">
+                <isprint value="${pdict.totals.totalShippingCost}" />
+            </isif>
+            <isif condition="${!pdict.totals.totalShippingCost || pdict.totals.totalShippingCost.value <= 0}">
+                ${Resource.msg('label.free','cart',null)}
+            </isif>
+        </p>
+    </div>
+</div>
+
+<isif condition="${totals.inscriptionCharges.replace(/[^0-9.-]/g, '') > 0}">
+    <div class="order-summary-item loyalty-ckcj">
+        <span class="col-6 label p-0">${Resource.msg('label.inscription.charges','cart',null)}</span>
+        <span class="col-6 value p-0">${totals.inscriptionCharges}</span>
+    </div>
+</isif>
+
+<isif condition="${pdict.totals.codCharge && pdict.totals.codCharge.value > 0}">
+    <div class="row order-summary-item m-0">
+        <div class="col-6 label p-0">
+            <p class="remove-space">${Resource.msg('label.cod.charges','cart',null)}</p>
+        </div>
+        <div class="col-6 value p-0">
+            <p class="text-right remove-space">
+                <isprint value="${pdict.totals.codCharge}" />
+            </p>
+        </div>
+    </div>
+    <isinclude template="cart/codGst" />
+</isif>
+
+<!-- Sales Tax -->
+<div class="row order-summary-item m-0">
+    <div class="col-6 label p-0">
+        <p class="remove-space">${Resource.msg('label.sales.tax', 'cart', null)}</p>
+    </div>
+    <div class="col-6 value p-0">
+        <p class="text-right tax-total remove-space">
+            <isprint value="${pdict.totals.totalTax}" />
+        </p>
+    </div>
+</div>
+
+<!-- Prepaid Gift Voucher Discount -->
+<isif condition="${totals.prepaidGiftVoucherAdjustments}">
+    <isloop items="${totals.prepaidGiftVoucherAdjustments}" var="adjustment">
+        <div class="order-summary-item ppa-remove prepaid-voucher" id="voucher-${adjustment.externalAdjustmentId}">
+            <span class="col-6 label p-0">${adjustment.description}
+                <p class="sub-label m-0">${Resource.msg('label.voucher.no', 'cart', null)} ${adjustment.externalAdjustmentId}</p>
+            </span>
+            <span class="col-6 value p-0"><span class="minus p-1">${Resource.msg('amount.minus', 'cart', null)}</span><isprint value="${dw.value.Money(adjustment.amountApplied, session.currency.currencyCode)}" /></span>
+        </div>
+    </isloop>
+</isif>
+
+<!--- Order Discount --->
+<isif condition=" ${pdict.totals.orderLevelDiscountTotal.value > 0}">
+<div class="row order-discount order-summary-item m-0 d-none">
+    <div class="col-6 label p-0">
+        <p class="remove-space">${Resource.msg('label.order.discount', 'common', null)}</p>
+    </div>
+    <div class="col-6 value p-0">
+        <p class="text-right order-discount-total remove-space"> - ${pdict.totals.orderLevelDiscountTotal.formatted}</p>
+    </div>
+</div>
+</isif>
+<isif condition="${pdict.action !== 'RazorpayOrder-Confirm'}">
+<div class="row order-summary-item m-0 d-none d-lg-flex">
+    <div class="col-6 checktotal p-0">
+        <p class="m-0">${Resource.msg('label.estimatedtotal', 'cart', null)}</p>
+    </div>
+    <div class="col-6 checktotal p-0">
+        <p class="text-right grand-total remove-space text-nowrap">${pdict.totals.grandTotal}</p>
+    </div>
+</div>
+<iselse/>
+    <div class="row order-summary-item m-0 d-none d-lg-flex confiramtion-total-wrapper">
+        <div class="col-6 order-checktotal p-0">
+            <p class="m-0">${Resource.msg('label.confirmation.total.amount', 'checkout', null)}</p>
+        </div>
+        <div class="col-6 checktotal p-0">
+            <p class="text-right order-grand-total remove-space text-nowrap">${pdict.totals.grandTotal}</p>
+        </div>
+    </div>
+</isif>
+</div>

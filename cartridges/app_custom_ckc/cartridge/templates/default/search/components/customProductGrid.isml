@@ -1,0 +1,35 @@
+<isloop items="${pdict.productSearch.products}" var="product" status="loopstatus">
+    <div class="${loopstatus.count % 7 ? 'col-6 col-lg-4 tile-space' : 'col-12 seventh-tile tile-space'}">
+        <isinclude template="search/components/customProductTile" />
+    </div>
+</isloop>
+
+<div class="col-12 grid-footer"
+     data-sort-options="${JSON.stringify(pdict.productSearch.productSort)}"
+     data-page-size="${pdict.productSearch.pageSize}"
+     data-page-number="${pdict.productSearch.page}"
+>
+    <input type="hidden" class="item-count-dynamic" name="item-count" value="${pdict.productSearch.count}" />
+    <div class="spacer-icon d-flex justify-content-center">
+        <img class="spacer" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}"
+            alt="${Resource.msg('spacer.icon', 'common', null)}" />
+    </div>
+    <div class="row grid-header plp-product-count">
+        <div class="result-count text-center col-12 col-md-9 col-sm-6 order-sm-2 bottom-count">
+            <span class="text-uppercase">
+                ${Resource.msgf('label.results.count', 'search', null, pdict.productSearch.count)}
+            </span>
+        </div>
+    </div>
+    <iscomment> More button </iscomment>
+    <isif condition="${pdict.productSearch.showMoreUrl}">
+        <div class="show-more">
+            <div class="text-center">
+                <button class="btn ckc-button-secondary ckc-button seemore-button col-12 col-sm-4 more"
+                    data-url="${pdict.productSearch.showMoreUrl}">
+                    ${Resource.msg('button.see.more', 'common', null)}
+                </button>
+            </div>
+        </div>
+    </isif>
+</div>

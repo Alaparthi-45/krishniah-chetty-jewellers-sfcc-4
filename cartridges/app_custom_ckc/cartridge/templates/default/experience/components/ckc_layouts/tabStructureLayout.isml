@@ -1,0 +1,41 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<div class="tab-structure-wrapper">
+    <iscontentasset aid="tab-section" encoding="off" />
+    <div class="container tab-structure-section">
+        <ul class="nav nav-tabs ${pdict.useSVGHeadings ? 'use-svg-headings' : ''}" role="tablist">
+            <isloop items="${pdict.headings}" var="heading" status="loopstatus">
+                <isif condition="${pdict.renderSize >= loopstatus.count}">
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center justify-content-center ${loopstatus.count == 1 ? 'active' : ''}"
+                           data-toggle="tab"
+                           href="${'#' + pdict.headingAnchor + loopstatus.count}"
+                           role="tab"
+                           aria-selected="${loopstatus.count == 1 ? 'true' : 'false'}">
+                            <isif condition="${pdict.useSVGHeadings}">
+                                <!-- Desktop -->
+                                <svg class="tab-svg-icon d-none d-lg-block"
+                                     aria-hidden="true"
+                                     width="${pdict.svgWidths[loopstatus.index] || 'auto'}"
+                                     height="${pdict.svgHeights[loopstatus.index] || 'auto'}">
+                                    <use xlink:href="${'#' + heading.desktop}" />
+                                </svg>
+                                <!-- Mobile -->
+                                <svg class="tab-svg-icon d-block d-lg-none"
+                                     aria-hidden="true"
+                                     width="${pdict.svgWidthsMobile[loopstatus.index] || 'auto'}"
+                                     height="${pdict.svgHeightsMobile[loopstatus.index] || 'auto'}">
+                                    <use xlink:href="${'#' + heading.mobile}" />
+                                </svg>
+                            <iselse/>
+                                ${heading.desktop}
+                            </isif>
+                        </a>
+                    </li>
+                </isif>
+            </isloop>
+        </ul>
+
+        <isprint value="${pdict.regions.tabs.render()}" encoding="off" />
+    </div>
+</div>

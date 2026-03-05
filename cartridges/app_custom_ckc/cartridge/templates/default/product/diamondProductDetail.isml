@@ -1,0 +1,415 @@
+<isinclude template="/components/modules" />
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/productDetail.js');
+        assets.addCss('/css/product/detail.css');
+        assets.addCss('/css/shareOption.css');
+        assets.addCss('/css/product/moreSwatchModal.css');
+        assets.addJs('/js/shareopt.js');
+        assets.addJs('/js/login.js');
+        var customer = { authenticated: pdict.isAuthenticated };
+    </isscript>
+
+    <isinclude template="/common/layout/svgicons/commonPDPIcon" sf-toolkit="on" />
+
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isset name="isQuickView" value="${false}" scope="page" />
+    <isset name="isProductSet" value="${false}" scope="page" />
+
+    <isobject object="${product.raw}" view="detail">
+        <div class="container product-detail product-wrapper normal-product" data-pid="${product.id}"
+            data-carttitle="${Resource.msg('Cart.title', 'common', null)}"
+            data-cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+            data-wishlisttile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+            data-removelabel="${Resource.msg('wishlist.remove', 'common', null)}"
+            data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+
+            <div class="row">
+                <div class="col-12">
+                    <nav aria-label="breadcrumb"
+                        class="breadcrumb-main plp-breadcrumb-main d-none d-lg-flex align-items-center">
+                        <ol class="breadcrumb border-0">
+                            <isloop items="${pdict.breadcrumbs}" var="breadcrumb" status="loopState">
+                                <isif condition="${loopState.last}">
+                                    <li class="bread-styling active beard-style" aria-current="page">
+                                        <isif condition="${loopState.count == 1}">
+                                            <a class="style text-decoration-none shadow-none"
+                                                title="${breadcrumb.htmlValue}" href="${breadcrumb.url}">
+                                                <isif condition="${breadcrumb.htmlValue}">
+                                                    <isprint value="${breadcrumb.htmlValue}" encoding="on" />
+                                                </isif>
+                                            </a>
+                                        <iselse/>
+                                            <span class="style text-decoration-none shadow-none"
+                                                title="${breadcrumb.htmlValue.charAt(0).toUpperCase() + breadcrumb.htmlValue.slice(1)}">
+                                                <isprint
+                                                    value="${breadcrumb.htmlValue.charAt(0).toUpperCase() + breadcrumb.htmlValue.slice(1)}"
+                                                    encoding="on" />
+                                            </span>
+                                        </isif>
+                                    </li>
+                                <iselse/>
+                                    <li class="bread-styling beard-style-1" aria-current="page">
+                                        <a class="style-1 btn-outline-primary bg-transparent shadow-none"
+                                            title="${breadcrumb.htmlValue}" href="${breadcrumb.url}">
+                                            <isprint value="${breadcrumb.htmlValue}" encoding="on" /></a>
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="row product-gallery-pdp">
+                <iscomment> Product Images Carousel </iscomment>
+                <div class="image-carousel-wrapper col-lg-6 ">
+                    <div class="primary-images product-media list-unstyled d-lg-flex flex-lg-wrap align-self-lg-start">
+                        <isif
+                            condition="${pdict.product.images && pdict.product.images.large && pdict.product.images.large[0]}">
+                            <div class="product-main-image product-media-items d-flex position-relative">
+                                <img class="d-block w-100" src="${pdict.product.images.large[0].url}"
+                                    alt="${pdict.product.images.large[0].alt}"
+                                    title="${pdict.product.images.large[0].title}" itemprop="image" />
+                            </div>
+                        </isif>
+
+                        <isif condition="${pdict.product.video}">
+                            <div class="product-video product-media-items d-flex position-relative">
+                                <div class="embed-responsive embed-responsive-1by1">
+                                    <iframe class="embed-responsive-item overflow-hidden"
+                                        src="${pdict.product.video.url}" allowfullscreen scrolling="no"></iframe>
+                                </div>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+
+                <iscomment> Product Details </iscomment>
+                <div class="product-details-right col-lg-6">
+                    <iscomment> Product Name </iscomment>
+                    <div class="row align-items-start">
+                        <div class="col">
+                            <p class="product-name product-first-name">${product.productName}</p>
+                            <div class="product-child d-flex align-items-center">
+                                <p class="product-childthemedescription text-uppercase">
+                                    ${pdict.product.diamondSpecs.lab} ${Resource.msg('label.certified', 'product', null)}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="share-btn d-flex align-items-center">
+                            <button type="button" class="btn" data-toggle="modal" data-target="#staticBackdrop">
+                                <svg width="15" height="17">
+                                    <use xlink:href="#share-icon" class="d-lg-block"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <iscomment> Price </iscomment>
+                    <div class="prices price-and-pricebreakup align-items-center p-0 d-flex d-lg-flex">
+                        <div class="price">
+                            <span class="sales">
+                                <span class="value" content="${pdict.product.price.sales.value}">
+                                    ${pdict.product.price.sales.formatted}
+                                </span>
+                            </span>
+                            <span class="price-inc-label">${Resource.msg('label.price.inclusive', 'product', null)}</span>
+                        </div>
+                        <div class="price-per-carat ml-3">
+                            <small>${Resource.msgf('label.price.per.carat', 'product', null, pdict.product.pricePerCarat.formatted)}</small>
+                        </div>
+                        <div class="pricedetails-section d-lg-inline d-none ml-3">
+                            <span id="price-details" class="price-details d-flex align-items-center">
+                                <span>${Resource.msg('label.product.details', 'product', null)}</span>
+                                <svg width="16" height="16">
+                                    <use xlink:href="#caret-right"></use>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                    <iscomment> Availability </iscomment>
+                    <div class="availability product-availability">
+                        <div class="available-location d-flex">
+                            <span class="availability-msg mr-2">${pdict.product.availabilityMessage}</span>
+                            <isif condition="${pdict.product.shippingDays}">
+                                <span class="shipping-info">
+                                    -
+                                    ${Resource.msgf('label.ships.in.days', 'product', null, pdict.product.shippingDays)}
+                                </span>
+                            </isif>
+                        </div>
+                    </div>
+
+                    <div class="availability row product-availability" data-ready-to-order="true" data-available="true">
+                        <isinclude template="product/components/availability" />
+                    </div>
+                    <iscomment> Action Buttons </iscomment>
+                    <div class="product-actions mt-4 prices-add-to-cart-actions">
+                        <div class="row action-btns justify-content-between">
+                            <button type="button"
+                                class="btn ckc-button ckc-button-secondary col-6 desktop-ntmobile add-to-cart-diamond"
+                                data-create-url="${URLUtils.url('Product-CreateDiamondProduct')}"
+                                data-action-url="${URLUtils.url('Product-AddDiamondToCart')}"
+                                data-cart-url="${URLUtils.url('Cart-Show')}" data-stock-id="${pdict.stockId}"
+                                data-product-name="${pdict.product.productName}"
+                                data-price="${pdict.product.price.sales.value || 0}"
+                                data-image="${pdict.product.images.large[0].url || ''}">
+                                ${Resource.msg('button.add.to.cart', 'product', null)}
+                            </button>
+                            <isinclude template="product/components/buyNowButton" />
+                        </div>
+                    </div>
+
+                    <iscomment> Description and Details (Accordion) </iscomment>
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <div class="product-detail-accordion question-accordion">
+                                <iscomment> MAIN ACCORDION </iscomment>
+                                <div class="accordion" id="accordionExample">
+                                    <iscomment> Product Specifications </iscomment>
+                                    <div class="card-accordion product-specifications">
+                                        <div class="card-header-accordion" id="headingOne">
+                                            <p class="btn-block title-text collapsed d-flex justify-content-between align-items-center accordion-modal-trigger"
+                                                data-toggle="modal" data-target="#collapseOne" aria-expanded="false"
+                                                aria-controls="collapseOne"
+                                                data-title="${Resource.msg('label.product.specifications', 'product', null)}"
+                                                data-content-id="collapseOneContent">
+                                                ${Resource.msg('label.product.specifications', 'product', null)}
+                                                <span>
+                                                    <svg class="dropdown-arrow-mobile" height="16" width="16">
+                                                        <use xlink:href="#dropdown-arrow-mobile"></use>
+                                                    </svg>
+                                                    <svg class="down-arrow" height="16" width="16">
+                                                        <use xlink:href="#dropdown-arrow"></use>
+                                                    </svg>
+                                                </span>
+                                            </p>
+                                        </div>
+
+                                        <div id="collapseOne" class="collapse modal desktop-accordian"
+                                            aria-labelledby="headingOne" data-parent="#accordionExample">
+                                            <div class="card-body got-questions" id="collapseOneContent">
+                                                <div class="mobile-model-title">
+                                                    ${Resource.msg('label.product.specifications', 'product', null)}
+                                                    <button type="button"
+                                                        class="close mobile-modal-close ps-modal-close"
+                                                        data-dismiss="modal" aria-label="Close">
+                                                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M9.73344 1.51623C9.81678 1.43555 9.88327 1.33904 9.92903 1.23232C9.97479 1.12559 9.9989 1.01079 9.99996 0.89462C10.001 0.778447 9.97901 0.663225 9.93521 0.555678C9.8914 0.44813 9.82668 0.350411 9.74483 0.268222C9.66298 0.186033 9.56562 0.12102 9.45845 0.0769764C9.35128 0.0329328 9.23644 0.0107411 9.12063 0.0116955C9.00482 0.0126499 8.89036 0.0367314 8.78393 0.0825352C8.6775 0.128339 8.58122 0.194948 8.50072 0.278475L5.00494 3.78407L1.51031 0.278475C1.43047 0.192512 1.33417 0.123564 1.22718 0.0757437C1.1202 0.0279229 1.0047 0.00220894 0.887589 0.000136164C0.770478 -0.00193661 0.65415 0.0196743 0.545546 0.0636792C0.436941 0.107684 0.338285 0.173182 0.255462 0.256265C0.17264 0.339348 0.107347 0.438313 0.0634798 0.547259C0.0196127 0.656204 -0.00193055 0.772898 0.000135738 0.890377C0.00220202 1.00786 0.0278355 1.12371 0.0755065 1.23104C0.123178 1.33836 0.19191 1.43496 0.277603 1.51506L3.7699 5.02182L0.275277 8.52742C0.121211 8.69328 0.0373362 8.91266 0.041323 9.13933C0.0453098 9.366 0.136847 9.58226 0.29665 9.74257C0.456452 9.90287 0.672043 9.9947 0.898003 9.9987C1.12396 10.0027 1.34265 9.91856 1.50799 9.76401L5.00494 6.25841L8.49956 9.76517C8.6649 9.91972 8.88359 10.0039 9.10955 9.99986C9.33551 9.99586 9.5511 9.90404 9.7109 9.74374C9.8707 9.58343 9.96224 9.36716 9.96623 9.14049C9.97021 8.91382 9.88634 8.69445 9.73227 8.52859L6.23998 5.02182L9.73344 1.51623Z"
+                                                                fill="black" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                                <div class="mobile-modal-body">
+                                                    <div class="modile-model-container">
+                                                        <div class="scroll-bar">
+                                                            <div class="policy-section product-details">
+                                                                <p class="section-title" id="product-specs">
+                                                                    ${Resource.msg('label.product.details', 'product', null)}</p>
+                                                                <div class="section-description price-breakup">
+                                                                    <div class="amount-wrapper">
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.shape', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.shape}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.carat', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.carat}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.color', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.color}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.clarity', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.clarity}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.cut', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.cut}</div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.polish', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.polish}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.symmetry', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.symmetry}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.fluorescence', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.fluorescence}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.growth.type', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.growthType}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.treatment', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.treatment}
+                                                                            </div>
+                                                                        </div>
+                                                                        <isif
+                                                                            condition="${pdict.product.diamondSpecs.fancyIntensity}">
+                                                                            <div class="table-row">
+                                                                                <div class="table-cell label">
+                                                                                    <strong>${Resource.msg('label.fancy.intensity', 'product', null)}</strong></div>
+                                                                                <div class="table-cell value">
+                                                                                    ${pdict.product.diamondSpecs.fancyIntensity}
+                                                                                </div>
+                                                                            </div>
+                                                                        </isif>
+                                                                        <isif
+                                                                            condition="${pdict.product.diamondSpecs.shade}">
+                                                                            <div class="table-row">
+                                                                                <div class="table-cell label">
+                                                                                    <strong>${Resource.msg('label.shade', 'product', null)}</strong></div>
+                                                                                <div class="table-cell value">
+                                                                                    ${pdict.product.diamondSpecs.shade}
+                                                                                </div>
+                                                                            </div>
+                                                                        </isif>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.milky', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.milky}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.girdle', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.girdle}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.culet', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.culet}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.length', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.length} mm
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.width', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.width} mm
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.depth', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.depth} mm
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.depth.percent', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.depthPercent}%
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.table.percent', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.tablePercent}%
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-row">
+                                                                            <div class="table-cell label">
+                                                                                <strong>${Resource.msg('label.ratio', 'product', null)}</strong></div>
+                                                                            <div class="table-cell value">
+                                                                                ${pdict.product.diamondSpecs.ratio}
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <iscontentasset aid="delivery-and-returns" />
+                                    <iscontentasset aid="got-question" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <isinclude template="product/shareOptions" sf-toolkit="on" />
+
+            </div>
+
+            <isloop items="${[1]}" var="dummyItem" status="loopState">
+                <isinclude template="product/components/productRecommendations" />
+            </isloop>
+        </div>
+    </isobject>
+
+    <div class="col-12 custom-sticky-row fade">
+        <!-- Prices -->
+        <div class="prices">
+            <span class="price-label">${Resource.msg('label.product.price', 'common', null)}</span>
+            <div class="price">
+                <span class="display-price d-flex align-items-center flex-wrap">
+                    <span class="sales"><span class="value" content="${pdict.product.price.sales.value}">
+                        </span>${pdict.product.price.sales.formatted}</span>
+                </span>
+            </div>
+        </div>
+        <div class="pdp-button-wrapper  d-flex flex-row w-100">
+            <button type="button"
+                class="diamond-pdp-addtocart sticky-add-to-cart-btn ckc-button-secondary pdp-btn cart-button ckc-button">${Resource.msg('button.addtocart', 'common', null)}
+            </button>
+            <button class="buynow-button ckc-button-primary-red pdp-btn buy ckc-button"
+                data-action-url="${URLUtils.url('Cart-AddProduct')}">${Resource.msg('btn.buy.now', 'productTile', null)}</button>
+        </div>
+    </div>
+</isdecorate>

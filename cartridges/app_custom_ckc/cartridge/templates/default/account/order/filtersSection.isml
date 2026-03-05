@@ -1,0 +1,45 @@
+<div class="my-orders-filters d-flex flex-wrap align-items-center justify-content-end position-relative">
+    <div class="date-range-wrapper input-daterange position-relative">
+      <input type="text" readonly class="my-orders-datepicker" id="myOrdersStartDate" />
+      <input type="text" readonly class="my-orders-datepicker" id="myOrdersEndDate" />
+
+      <svg class="calendar-icon" width="56" height="32" type="button" data-toggle="datepicker">
+        <use xlink:href="#icon-calendar"></use>
+      </svg>
+
+      <div class="date-range-display d-none justify-content-between">
+        <button class="btn btn-date-start" type="button">${Resource.msg('account.filter.startwith', 'account', null)}</button>
+        <button class="btn btn-date-end" type="button">${Resource.msg('account.filter.endwith', 'account', null)}</button>
+      </div>
+    </div>
+    <div class="my-orders-date-filter">
+      <button class="my-orders-date-filter-btn btn d-flex align-items-center collapsed active" data-toggle="collapse" data-target="#collapseOne">
+        <p class="my-orders-filter-label mb-0">${Resource.msg('account.filter.last3months', 'account', null)}</p>
+        <svg class="arrow-icon" width="15" height="8">
+            <use xlink:href="#arrow-icon"></use>
+        </svg>
+      </button>
+      <ul id="collapseOne" class="my-orders-filter-dropdown collapse list-unstyled mb-0">
+        <li class="my-orders-filter-option d-inline-flex" data-filter="this-month" type="button">${Resource.msg('account.filter.thismonth', 'account', null)}</li>
+        <li class="my-orders-filter-option d-inline-flex" data-filter="last-month" type="button">${Resource.msg('account.filter.lastmonth', 'account', null)}</li>
+        <li class="my-orders-filter-option d-inline-flex active" data-filter="last-3-months" type="button">${Resource.msg('account.filter.last3months', 'account', null)}</li>
+        <li class="my-orders-filter-option d-inline-flex" data-filter="last-6-months" type="button">${Resource.msg('account.filter.last6months', 'account', null)}</li>
+        <li class="my-orders-filter-option d-inline-flex" data-filter="this-year" type="button">${Resource.msg('account.filter.thisyear', 'account', null)}</li>
+        <li class="my-orders-filter-option d-inline-flex" data-filter="last-year" type="button">${Resource.msg('account.filter.lastyear', 'account', null)}</li>
+      </ul>
+    </div>
+
+    <div class="my-orders-type-filter d-none">
+      <button class="my-orders-type-filter-btn btn d-flex align-items-center collapsed active" data-toggle="collapse" data-target="#collapseTwo">
+        <p class="my-orders-filter-label mb-0">${Resource.msg('account.filter.customorders', 'account', null)}</p>
+        <svg class="arrow-icon" width="15" height="8">
+            <use xlink:href="#arrow-icon"></use>
+        </svg>
+      </button>
+      <ul id="collapseTwo" class="my-orders-filter-dropdown collapse list-unstyled mb-0">
+        <li class="my-orders-filter-option d-inline-flex active" data-filter="custom-orders" type="button">${Resource.msg('account.filter.customorders', 'account', null)}</li>
+        <li class="my-orders-filter-option d-inline-flex" data-filter="design-orders" type="button">${Resource.msg('account.filter.designorders', 'account', null)}</li>
+      </ul>
+    </div>
+
+</div>

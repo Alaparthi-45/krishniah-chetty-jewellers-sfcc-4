@@ -1,0 +1,20 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isdecorate template="common/layout/pdStorePage">
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('js/experience/storePage.js');
+    assets.addCss('css/experience/storePage.css');
+    assets.addJs('/js/razorpay.js');
+</isscript>
+    <div class="storepage" id="${pdict.page.ID}">
+        <h1 data-title="${pdict.page.ID}" class="d-none">${pdict.page.name}</h1>
+        <div class="container-fluid px-0">
+            <div class="row mx-0">
+                <isprint value="${pdict.regions.main.setClassName(" col-12 px-0").render()}" encoding="off" />
+            </div>
+            <div class="row mx-0">
+                <isprint value="${pdict.regions.legalnotice.setClassName(" col-12 px-0").render()}" encoding="off" />
+            </div>
+        </div>
+    </div>
+</isdecorate>

@@ -1,0 +1,6 @@
+<div class="back-to-top d-none">
+    <svg class="back-to-top-icon" width="24" height="24">
+        <use xlink:href="#back-to-top" data-icon="light"></use>
+    </svg>
+    <p class="d-none d-lg-block back-to-top-desc">${Resource.msg('back.to.top', 'common', null)}</p>
+</div>

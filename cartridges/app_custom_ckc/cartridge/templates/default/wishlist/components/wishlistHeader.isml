@@ -1,0 +1,4 @@
+<div class="wishlist-header-section ${pdict.wishlist && pdict.wishlist.items && pdict.wishlist.items.length > 0 ? '' : 'd-flex flex-column align-items-center'}">
+    <p class="wishlist-heading w-100 ${pdict.wishlist && pdict.wishlist.items && pdict.wishlist.items.length > 0 ? '' : 'wishlist-heading-lg'}">${Resource.msg('wishlist.heading', 'wishlist', null)}</p>
+    <p class="wishlist-subheading mb-0 w-100 ${pdict.wishlist && pdict.wishlist.items && pdict.wishlist.items.length > 0 ? '' : 'wishlist-subheading-lg'}">${Resource.msg('wishlist.description', 'wishlist', null)}</p>
+</div>

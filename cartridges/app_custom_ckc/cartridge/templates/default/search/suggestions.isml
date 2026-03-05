@@ -1,0 +1,195 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/suggestion.js');
+</isscript>
+<div class="suggestions-container">
+    <div class="container suggestions" role="listbox" id="search-results">
+        <isif condition="${pdict.suggestions.product && pdict.suggestions.product.phrases.length > 0}">
+            <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex">
+                <isif condition="${!phrase.exactMatch}">
+                    <div class="suggestion">
+                        <isset name="linkUrl" value="${URLUtils.url('Search-Show', 'q', phrase.value)}" scope="page" />
+                        <isset name="message" value="${Resource.msgf('label.suggest.doyoumean.withresult', 'search', null, phrase.value)}" scope="page" />
+
+                        <div class="do-you-mean">
+                            ${message} <a href="${URLUtils.url('Search-Show', 'q', phrase.value)}">"${phrase.value}"</a>
+                        </div>
+                    </div>
+                    <div class="row d-none items" id="phrase-1-${listindex.index}" role="option">
+                        <div class="col-12 item term">
+                            <div class="row justify-content-end">
+                                <div class="col-xs-12 col-sm-10">
+                                    <a href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
+                                        "${phrase.value}"
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <iselse/>
+                    <div class="showing-results text-left">
+                        <div class="do-you-mean">${Resource.msgf('label.suggest.showing.result','search', null, phrase.value)}</div>
+                        <iscomment> ${Resource.msg('label.suggest.showing.result', 'search', null)} ${phrase.value} </iscomment>
+                    </div>
+                </isif>
+            </isloop>
+        </isif>
+        <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
+            <h4 class="suggested-heading">
+                <div>
+                    ${Resource.msg('label.suggest.categories.suggested', 'search', null)}
+                </div>
+            </h4>
+            <div class="row suggested-items items">
+                <ul class="col-12 suggested-list d-flex flex-wrap p-0 list">
+                <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex">
+                    <li class="suggested-category item text-left d-flex align-items-center" id="category-${listindex.index}" role="option">
+                        <a href="${category.url}" class="link d-flex">
+                                <isif condition="${category.imageUrl != ''}">
+                                    <img class="swatch-circle hidden-xs-down" alt="${category.name}" src="${category.imageUrl}" />
+                                    <span class="name">${category.name}</span>
+                                    <iselse/>
+                                    <svg width="20" height="20">
+                                            <use xlink:href="#ai-magic"></use>
+                                    </svg>
+                                    <span class="name">${category.name}</span>
+                                </isif>
+                        </a>
+                    </li>
+                </isloop>
+                </ul>
+            </div>
+        </isif>
+        <isif condition="${pdict.suggestions.product.products.length > 0 && pdict.suggestions.product.available}">
+            <div class="row trending-products-container justify-content-end items">
+                <ul class="col-12 list p-0">
+                    <!-- If more than 2 products, show See All link -->
+                    <isif condition="${pdict.suggestions.product.products.length > 0}">
+                        <li class="col-12 item text-right trending-products-wrapper d-flex justify-content-between ">
+                            <span class="trending-products-title">${Resource.msg('label.suggest.trending.products', 'search', null)}</span>
+                            <isif condition="${pdict.suggestions.product.products.length > 2}">
+                                <a class="see-all" href="${URLUtils.url('Search-Show', 'q', pdict.suggestions.product.phrases[0].value, 'trendingProduct', true)}">
+                                    ${Resource.msg('label.suggest.seeall', 'search', null)}
+                                </a>
+                            </isif>
+                        </li>
+                    </isif>
+                    <!-- Loop and display only first 2 products -->
+                    <li class="trending-product d-flex">
+                        <isloop items="${pdict.suggestions.product.products}" var="product" status="listindex">
+                                <isif condition="${listindex.index < 2}">
+                                    <a href="${product.url}" aria-label="${product.name}" class="link">
+                                        <div class="trending-product-img col-xs-12 ellipsis">
+                                            <img class="swatch-circle hidden-xs-down"
+                                                alt="${Resource.msg('label.suggest.imagethumb', 'search', null)} ${product.name}"
+                                                src="${product.imageUrl}" />
+                                            <span class="name">${product.name}</span>
+                                        </div>
+                                    </a>
+                                </isif>
+                        </isloop>
+                    </li>
+                </ul>
+            </div>
+        </isif>
+        <isif condition="${pdict.suggestions.recent && pdict.suggestions.recent.available}">
+            <li class="recent-suggestions">
+                <div class="searched-before">
+                    ${Resource.msg('label.suggest.recent.searched.before', 'search', null)}
+                </div>
+            </li>
+            <li class="recent-suggestions-phrases">
+                <isloop items="${pdict.suggestions.recent}" var="phrase" status="listindex">
+                    <div class="name text-left">
+                        <a href="">${phrase.recentValues}</a>
+                    </div>
+                </isloop>
+            </li>
+        </isif>
+        <isif condition="${pdict.suggestions.content && pdict.suggestions.content.available}">
+            <li class="looking-for-more text-left">
+                <div class="looking-for-more-heading">
+                    ${Resource.msg('label.suggest.content.looking.more', 'search', null)}
+                </div>
+            </li>
+            <li class="look-for-more-content-container items">
+                <isloop items="${pdict.suggestions.content.contents}" var="content" status="listindex">
+                    <div class="item" id="content-${listindex.index}" role="option">
+                        <div class="look-for-more-content name text-left">
+                            <a class="content-name" href="${content.url}">${content.name}</a>
+                            <p class="content-date">${content.date}</p>
+                        </div>
+                    </div>
+                </isloop>
+            </li>
+        </isif>
+        <isif condition="${pdict.suggestions.popular && pdict.suggestions.popular.available}">
+            <li class="row justify-content-end header">
+                <div class="col-xs-12 col-sm-10">
+                    ${Resource.msg('label.suggest.popular', 'search', null)}
+                </div>
+            </li>
+            <li class="row items">
+                <isloop items="${pdict.suggestions.popular.phrases}" var="phrase" status="listindex">
+                    <div class="col-12 item" id="phrase-3-${listindex.index}" role="option">
+                        <div class="row">
+                            <div class="col-xs-12 offset-sm-2 col-sm-10 name">
+                                <a href="${phrase.url}">${phrase.value}</a>
+                            </div>
+                        </div>
+                    </div>
+                </isloop>
+            </li>
+        </isif>
+        <li class="d-none more-below">
+            <i class="fa fa-long-arrow-down" aria-hidden="true"></i>
+        </li>
+         <div class="suggestion-search-all text-right">
+           <span class="search-all-text">${Resource.msg('label.serch.all', 'search', null)}
+               <svg width="16" height="16">
+                    <use xlink:href="#down-arrow-search-all"></use>
+               </svg>
+           </span>
+        </div>
+        <div id="suggestsearchall" class="suggestsearchall text-left d-none">
+            <div class="search-dropdown-section">
+                <div class="search-content">
+                    <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex">
+                        <div class="search-faq-section">
+                            <p class="need-help"> ${Resource.msg('search.need.help', 'search', null)}</p>
+                            <p class="faqs"> ${Resource.msg('search.faqs', 'search', null)}</p>
+                            <p class="request-message d-flex justify-content-between">
+                            <isprint value="${Resource.msgf('label.search.faq.first', 'search', null, pdict.suggestions.product.phrases[0].value)}" encoding="on" />
+                            <isprint value="${Resource.msgf('label.search.faq.second', 'search', null, pdict.suggestions.product.phrases[1].value)}" encoding="on" />
+                                <a href="${URLUtils.url('Page-Show', 'cid', 'allfaqscontent')}" class="all-faqs">
+                                    ${Resource.msg('search.all.faqs', 'search', null)}
+                                     <svg width="22" height="22" class="ml-2">
+                                        <use xlink:href="#right-arrow-faq"></use>
+                                    </svg>
+                                </a>
+                            </p>
+                        </div>
+                    </isloop>
+                </div>
+                <ul class="resources-container">
+                    <li class="resources">
+                        <span class="resources-text">
+                            ${Resource.msg('label.resourse.msg', 'search', null)}
+                        </span>
+                    </li>
+                    <li class="return-n-exchange">
+                        ${Resource.msg('return.exchange.policy', 'search', null)}
+                    </li>
+                    <li class="guarantee-n-warranty">
+                        ${Resource.msg('guarantee.warranty', 'search', null)}
+                    </li>
+                </ul>
+                <div class="text-right search-show-less">
+                    <span class="show-less">${Resource.msg('search.show.less', 'search', null)}
+                     <img src="${URLUtils.staticURL('/images/svgIcons/up-arrow-show-less.svg')}" alt="">
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

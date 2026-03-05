@@ -1,0 +1,70 @@
+.page-not-found-wrapper,
+.page-error-wrapper {
+    margin: rem(180) auto;
+    color: $ckc-black-1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .error-page-title {
+        line-height: rem(66);
+        letter-spacing: 0.8px;
+        margin-bottom: rem(24);
+
+        @include media-breakpoint-up(lg) {
+            line-height: rem(100);
+            margin-bottom: rem(16);
+
+        }
+    }
+
+    .error-page-subtitle {
+        font-size: rem(24);
+        letter-spacing: 0.48px;
+        margin-bottom: rem(6);
+        text-transform: capitalize;
+        font-family: $ckc-cinzel-font;
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(36);
+            letter-spacing: 0.72px;
+            margin-bottom: rem(20);
+        }
+    }
+
+    .error-page-message {
+        font-size: rem(16);
+        line-height: rem(22);
+        letter-spacing: 0.32px;
+        font-weight: $ckc-medium-font;
+        margin-bottom: rem(34);
+        font-family: $ckc-quicksand-font;
+        text-transform: capitalize;
+        padding: 0 rem(24);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(24);
+            letter-spacing: 0.48px;
+            margin-bottom: rem(34);
+        }
+    }
+
+    .error-go-back {
+        min-width: rem(262);
+        color: $ckc-black-1 !important;
+        height: rem(40);
+        line-height: rem(22);
+
+        &:hover,
+        &:active {
+            @include media-breakpoint-up(lg) {
+                color: $ckc-white-1 !important;
+            }
+        }
+
+        &:active {
+            color: $ckc-white-1 !important
+        }
+    }
+}

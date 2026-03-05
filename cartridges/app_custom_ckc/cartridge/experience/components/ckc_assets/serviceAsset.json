@@ -1,0 +1,164 @@
+{
+    "name": "[CKC] Services Asset",
+    "description": "Image with Text and CTA component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "servicesAssetGeneral",
+            "name": "Services General Configurations",
+            "description": "Services General Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundColor",
+                    "name": "Background color",
+                    "type": "custom",
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "desktopImage",
+                    "name": "Desktop Image",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "mobileImage",
+                    "name": "Mobile Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "alt",
+                    "name": "Alt Text",
+                    "description": "The image alt text shown by the component.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "buttonName",
+                    "name": "Button Name",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "servicesImageLink",
+                    "name": "Services Image Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "servicesAssetItems",
+            "name": "Services Item Configurations",
+            "description": "Services Item Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "subHeadingOne",
+                    "name": "Sub Heading One",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionOne",
+                    "name": "Description One",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "isServiceAppointmentOne",
+                    "name": "Is Service Appointment for One",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "urlOne",
+                    "name": "URL One",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "subHeadingTwo",
+                    "name": "Sub Heading Two",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionTwo",
+                    "name": "Description Two",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "isServiceAppointmentTwo",
+                    "name": "Is Service Appointment for Two",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "urlTwo",
+                    "name": "URL Two",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "subHeadingThree",
+                    "name": "Sub Heading Three",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionThree",
+                    "name": "Description Three",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "isServiceAppointmentThree",
+                    "name": "Is Service Appointment for Three",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "urlThree",
+                    "name": "URL Three",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "subHeadingFour",
+                    "name": "Sub Heading Four",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionFour",
+                    "name": "Description Four",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "isServiceAppointmentFour",
+                    "name": "Is Service Appointment for Four",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "urlFour",
+                    "name": "URL Four",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

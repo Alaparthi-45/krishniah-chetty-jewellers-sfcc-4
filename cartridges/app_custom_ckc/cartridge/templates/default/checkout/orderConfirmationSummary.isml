@@ -1,0 +1,14 @@
+<isset name="miniCart" value="${false}" scope="page" />
+<div class="confirmation-card">
+    <div class="order-confirmation-body">
+        <div class="confirmation-body d-flex flex-column">
+            <isloop items="${pdict.order.shipping}" var="shippingModel">
+                <isset name="address" value="${shippingModel.shippingAddress}" scope="page" />
+                <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+                    <isinclude template="checkout/productCard/productCardOrderConfirmation" sf-toolkit="off" />
+                </isloop>
+            </isloop>
+        </div>
+    </div>
+</div>
+

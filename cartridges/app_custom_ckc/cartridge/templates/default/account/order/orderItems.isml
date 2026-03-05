@@ -1,0 +1,664 @@
+<isloop items="${orderItems}" var="orderItem" status="itemsLoopState">
+    <isif condition="${!empty(orderItem.sfccProductId) && orderItem.productDisplay === true}">
+        <isif condition="${pdict.orderCardContext === 'account' && itemsLoopState.count > 5}">
+            <isbreak/>
+        </isif>
+
+        <isset name="quantity" value="${orderItem.quantityOrdered}" scope="page"/>
+        <isif condition="${groupedItem.status === somPreferences.statusReturnInitiated}">
+            <isset name="quantity" value="${orderItem.quantityReturnInitiated}" scope="page"/>
+        <iselseif condition="${groupedItem.status === somPreferences.statusReturned}">
+            <isset name="quantity" value="${orderItem.quantityReturned}" scope="page"/>
+        <iselseif condition="${groupedItem.status === somPreferences.statusCancelled}">
+            <isset name="quantity" value="${orderItem.quantityCancelled}" scope="page"/>
+        </isif>
+        <isset name="totalPrice" value="${new dw.value.Money(quantity * orderItem.price, orderItem.currencyCode).toFormattedString()}" scope="page"/>
+        <isset name="orderInvoiceModalId" value="${'orderInvoiceModal' + order.id + '_' + orderItem.sfccProductId}" scope="page"/> 
+
+        <isset name="orderInvoiceButton" value="${false}" scope="page" />
+        <isif condition="${!empty(order.invoiceDetails) && order.invoiceDetails.length > 0}">
+             <isloop items="${order.invoiceDetails}" var="invoiceDetail" status="loopstatus">
+                <isif condition="${invoiceDetail.sfccProductId == orderItem.sfccProductId}">
+                    <isset name="orderInvoiceButton" value="${true}" scope="page" />
+                    <isbreak/>
+                </isif>
+            </isloop>
+        </isif>
+
+        <div class="main-order-card w-100">
+        <isif condition="${order.sfccOrderNumber && pdict.action == 'Order-History'}">
+            <p class="order-id mb-0">${Resource.msg('label.details.order.id','account',null)} <isprint value="${order.sfccOrderNumber}" encoding="on" /></p>
+        </isif>
+        <iscomment> <isif condition="${pdict.action === 'Order-History'}">
+        </isif> </iscomment>
+            <iscomment> <isif condition="${orderInvoiceButton && order.sfccOrderNumber}">
+                <button type="button" class="btn ckc-button order-invoice-options-trigger"
+                    data-toggle="modal" data-target="${'#' + orderInvoiceModalId}">
+                    ${Resource.msg('label.download.invoice','account',null)}
+                </button>
+            </isif> </iscomment>
+        <iscomment> <isif condition="${pdict.action === 'Order-Details'}">
+            <isif condition="${!empty(pdict.invoiceDetails) && pdict.invoiceDetails.length > 0 && order.sfccOrderNumber}">
+                <button type="button" class="btn ckc-button order-invoice-options-trigger"
+                    data-toggle="modal" data-target="${'#' + orderInvoiceModalId}">
+                    ${Resource.msg('label.download.invoice','account',null)}
+                </button>
+            </isif>
+        </isif> </iscomment>
+
+        <li class="bill-card w-100 ${pdict.action === 'Order-History' ? 'track-order-card' : ''}"
+            <isif condition="${pdict.action === 'Order-History'}">
+                data-href="${URLUtils.https('Order-Details', 'orderSummaryId', order.id, 'orderID', order.sfccOrderNumber)}"
+            </isif>
+        >
+            <isif condition="${pdict.action !== 'Order-History' && (groupedItem.status === 'Ordered' || groupedItem.status === 'InProgress' || groupedItem.status === 'Shipped')}">
+                <div class="order-tracking-timeline">
+                    <isloop items="${shipmentStatus}" var="" status="loopstatus">
+                        <isloop items="${shipmentStatus}" var="shipmentOrGroup" status="loopstatus">
+                            <isif condition="${!empty(shipmentOrGroup.shipments)}">
+                                <isloop items="${shipmentOrGroup.shipments}" var="shipment" status="shipmentLoop">
+                                    <isif condition="${shipment.EstimatedDeliveryDate}">
+                                            <span>${Resource.msg('label.order.estimateddeliverydate','orderReturn',null)}:</span> <isprint value="${shipment.EstimatedDeliveryDate}"/>
+                                    </isif>
+                                </isloop>
+                            <iselse/>
+                                <isif condition="${!empty(shipmentOrGroup.EstimatedDeliveryDate)}">
+                                    <p class="delivery-estimate d-flex align-items-center ml-auto">
+                                        <img class="estimated-delivery-date-icon" src="${URLUtils.staticURL('/images/svgIcons/delivery-truck.svg')}" alt=""/>
+                                        <span class="bill-meta-value">${Resource.msg('confirmation.order.est.text','checkout',null)} <isprint value="${shipmentOrGroup.EstimatedDeliveryDate}"/></span>
+                                    </p>
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </isloop>
+                    
+                    <isset name="inProgressItemOrderStatus" value="${!empty(groupedItem.inProgressItemOrderStatus) ? groupedItem.inProgressItemOrderStatus : pdict.orderedItemOrderStatus}" scope="page"/>
+                    <ul class="order-status-timeline list-unstyled row mx-0 justify-content-between">
+                        
+                        <isloop items="${inProgressItemOrderStatus}" var="orderstatus" status="loopstatus">
+                            <input type="hidden" class="order-confirm-status" value="${orderstatus.id}">
+
+                            <li class="order-status-item d-flex flex-column align-items-center px-0">
+
+                                <span class="d-flex ${orderstatus.completed ? 'success' : 'to-be-executed'} ${orderstatus.active ? 'inprogress' : ''}">
+                                    <isif condition="${orderstatus.id === 'Order Confirmed'}">
+                                        <isset name="matchedOrderStatus" value="${orderstatus.id}" scope="page" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-confirmed"></use>
+                                        </svg>
+                                    <iselseif condition="${orderstatus.id === 'Order Picked'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-picked"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'In Transit'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#in-transit"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Out for Delivery'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#out-of-delivery"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Delivered'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#delivered"></use>
+                                        </svg>
+                                        
+                                    </isif>
+
+                                </span>
+
+                                <p class="order-status-label"><isprint value="${orderstatus.id}"/></p>
+                                <p class="order-status-label"><isprint value="${orderstatus.date}"/></p>
+            
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+            </isif>
+
+            <isif condition="${pdict.action !== 'Order-History' && groupedItem.status === 'Canceled'}">
+                <div class="order-tracking-timeline">
+                    <isset name="cancelItemOrderStatus" value="${!empty(groupedItem.cancelItemOrderStatus) ? groupedItem.cancelItemOrderStatus : pdict.cancelItemOrderStatus}" scope="page"/>
+                    <ul class="order-status-timeline list-unstyled row mx-0 justify-content-between">
+                        <isloop items="${cancelItemOrderStatus}" var="orderstatus" status="loopstatus">
+
+                            <li class="order-status-item d-flex flex-column align-items-center px-0">
+                            
+                                <span class="d-flex ${orderstatus.completed ? 'success' : 'to-be-executed'} ${orderstatus.active ? 'inprogress' : ''}">
+                                    <isif condition="${orderstatus.id === 'Canceled'}">
+                                    
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-confirmed"></use>
+                                        </svg>
+                                    <iselseif condition="${orderstatus.id === 'Refund Initiated'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-picked"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Succeed'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#in-transit"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Refund Failed'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#out-of-delivery"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Cancel Failed'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#delivered"></use>
+                                        </svg>
+                                        
+                                    </isif>
+
+                                </span>
+
+                                <p class="order-status-label"><isprint value="${orderstatus.id}"/></p>
+
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+                    
+            </isif>
+
+            <isif condition="${pdict.action !== 'Order-History' && groupedItem.status === 'Return Initiated'}">
+                <div class="order-tracking-timeline">
+                    <isset name="returnItemOrderStatus" value="${!empty(groupedItem.returnItemOrderStatus) ? groupedItem.returnItemOrderStatus : pdict.returnItemOrderStatus}" scope="page"/>
+                    <ul class="order-status-timeline list-unstyled row mx-0 justify-content-between">
+                        <isloop items="${returnItemOrderStatus}" var="orderstatus" status="loopstatus">
+                            <li class="order-status-item d-flex flex-column align-items-center px-0">
+                                <span class="d-flex ${orderstatus.completed ? 'success' : 'to-be-executed'} ${orderstatus.active ? 'inprogress' : ''}">
+                                    <isif condition="${orderstatus.id === 'Return'}">
+                                    
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-confirmed"></use>
+                                        </svg>
+                                    <iselseif condition="${orderstatus.id === 'Refund Initiated'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#order-picked"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Return completed'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#in-transit"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Refund initiated'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#out-of-delivery"></use>
+                                        </svg>
+
+                                    <iselseif condition="${orderstatus.id === 'Refund done'}" />
+                                        <svg class="" width="30" height="30">
+                                            <use xlink:href="#delivered"></use>
+                                        </svg>
+                                        
+                                    </isif>
+
+                                </span>
+
+                                <p class="order-status-label"><isprint value="${orderstatus.id}"/></p>
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+            </isif>
+            <div class="row order-history-card-details bill-product mx-0 align-items-center">
+                <img class="bill-product-image img-fluid" src="${orderItem.images.small[0].url}"
+                    alt="${orderItem.images.small[0].alt}"
+                    title="${orderItem.images.small[0].title}">
+                <div class="col item-details bill-product-details">
+                    <div class="bill-product-summary d-flex align-items-center justify-content-between">
+                        <div class="">
+                            <p class="bill-title"><isprint value="${orderItem.productName}"/></p>
+                            <p class="bill-value d-flex mb-0"> 
+                                <span class="bill-amount">${orderItem.getTotalPriceByStatus(groupedItem.status)}</span>
+                            </p>
+                        </div>
+                        <isif condition="${pdict.action === 'Order-Details'}">
+                            <isif condition="${orderInvoiceButton && order.sfccOrderNumber}">
+                                <button type="button" class="btn ckc-button order-invoice-options-trigger order-invoice-link btn ckc-button d-none d-lg-block"
+                                    data-toggle="modal" data-target="${'#' + orderInvoiceModalId}">
+                                    ${Resource.msg('label.download.invoice','account',null)}
+                                </button>
+                            </isif>
+                        </isif>
+                    </div>
+                    <div class="bill-weight d-flex flex-wrap">
+                        <isset name="matchedProductStatus" value="" scope="page"/>
+                        <isif condition="${!empty(order.productStatusList)}">
+                            <isif condition="${!empty(orderItem.sfccProductId)}">
+                                <isloop items="${order.productStatusList}" var="productStatus" status="psLoop">
+                                    <isif condition="${productStatus.product == orderItem.sfccProductId}">
+                                        <isset name="matchedProductStatus" value="${productStatus.status}" scope="page"/>
+                                        <isbreak/>
+                                    </isif>
+                                </isloop>
+                            </isif>
+                        </isif>
+                        <isif condition="${quantity > 0}">
+                            <p class="bill-weight-item position-relative">
+                                <span class="bill-weight-label">${Resource.msg('label.showroom.qty','account',null)}</span>
+                                <span class="bill-weight-value"><isprint value="${quantity}" formatter="#"/></span>
+                            </p>
+                        </isif>
+
+                        <isif condition="${!empty(orderItem.Size)}">
+                            <p class="bill-weight-item position-relative">
+                                <span class="bill-weight-label">${Resource.msg('label.order.size','orderReturn',null)}:</span>
+                                <span class="bill-weight-value"><isprint value="${orderItem.Size}"/></span>
+                                <span class="bill-weight-value">${Resource.msg('label.order.size.milimeter','orderReturn',null)}</span>
+                            </p>
+                        </isif>
+                        <isif condition="${!empty(orderItem.Purity)}">
+                            <p class="bill-weight-item position-relative">
+                                <span class="bill-weight-label">${Resource.msg('label.order.purity','orderReturn',null)}:</span>
+                                <span class="bill-weight-value"><isprint value="${orderItem.Purity}"/></span>
+                            </p>
+                        </isif>
+                        <isif condition="${!empty(orderItem.grossWeight)}">
+        
+                            <p class="bill-weight-item position-relative">
+                                <span class="bill-weight-label">${Resource.msg('label.order.gross.weight','orderReturn',null)}:</span>
+                                <span class="bill-weight-value"><isprint value="${Number(orderItem.grossWeight).toFixed(3)}"/></span>
+                                <span class="bill-weight-value"> ${Resource.msg('label.grams','orderReturn',null)}</span>
+                            </p>
+                        </isif>
+                        <isif condition="${!empty(orderItem.netWeight)}">
+                            <p class="bill-weight-item position-relative">
+                                <span class="bill-weight-label">${Resource.msg('label.order.net.weight','orderReturn',null)}:</span>
+                                <span class="bill-weight-value"><isprint value="${Number(orderItem.netWeight).toFixed(3)}"/></span>
+                                <span class="bill-weight-value"> ${Resource.msg('label.grams','orderReturn',null)}</span>
+                            </p>
+                        </isif>
+                    </div>
+                        <isset name="displayReturnCancel" value="${pdict.displayReturnCancel}" scope="page" />
+                        <input type="hidden" class="order-cancel-url" value="${URLUtils.https('Order-CancelConfirm')}" />
+                        <isif condition="${groupedItem.orderItems.orderItems.length > 0 && pdict.action !== 'Order-History'}">
+                            <isif condition="${(pdict.orderedItemCurrentStatus.id === 'Order Confirmed') && (displayReturnCancel.domesticCustomer === true && displayReturnCancel.coinOrBar === false && displayReturnCancel.inScribedProduct === false && displayReturnCancel.appliedAdjustments === false)}">
+                                    <button type="button" class="order-item-cancel btn p-0 d-flex border-0 align-self-end align-self-lg-center"
+                                            data-toggle="modal" data-target="#cancelOrderModal"
+                                            data-order-id="${order.sfccOrderNumber}"
+                                            data-order-summary-id="${order.id}"
+                                            data-line-item-id="${orderItem.ID}">
+                                        ${Resource.msg('button.cancel.item', 'order', null)}
+                                    </button>
+                            </isif>
+
+                            <isif condition="${(groupedItem.status === 'Shipped') && (displayReturnCancel.domesticCustomer === true && displayReturnCancel.coinOrBar === false && displayReturnCancel.inScribedProduct === false && displayReturnCancel.appliedAdjustments === false)}">
+                                    <button type="button" class="btn order-item-return p-0"
+                                        data-toggle="modal" data-target="#returnOrderModal"
+                                        data-order-id="${order.sfccOrderNumber}"
+                                        data-order-summary-id="${order.id}"
+                                        data-product-id="${orderItem.sfccProductId}"
+                                        data-line-item-id="${orderItem.orderItemSummaryId}"
+                                        data-quantity="${orderItem.quantityOrdered || 1}"
+                                        data-price="${orderItem.price}"
+                                        data-currency-code="${orderItem.currencyCode}"
+                                        data-return-url="${URLUtils.https('Order-ReturnAccept')}">
+                                        ${Resource.msg('order.return.item.btn', 'orderDetails', null)}
+                                    </button>
+                            </isif>
+                        </isif>
+
+
+                    <isloop items="${orderItem.variationAttributes}" var="attribute">
+                        <p class="line-item-attributes item-details">${attribute.displayName}: ${attribute.displayValue}</p>
+                    </isloop>
+                </div>
+                <iscomment>
+                    The following section is only displayed in the return flow.
+                </iscomment>
+                <isif condition="${orderItemsOptions}">
+                    <div class="col-12">
+                        <div class="return-quantity"><span>${Resource.msg('label.order.return.number','orderReturn',null)}:</span> ${orderItem.quantity} of ${orderItem.qMax}</div>
+                        <div class="return-reason"><span>${Resource.msg('label.order.return.reason','orderReturn',null)}:</span> ${orderItem.reason} </div>
+                        <div class="return-amount"><span>${Resource.msg('label.order.return.amount','orderReturn',null)}:</span> ${orderItem.totalPrice}</div>
+                    </div>
+                </isif>
+            </div>
+            <isif condition="${pdict.action === 'Order-Details'}">
+                <div class="row bill-meta-info mx-0 d-lg-none">
+                    <isif condition="${orderInvoiceButton && order.sfccOrderNumber}">
+                        <button type="button" class="btn ckc-button order-invoice-options-trigger order-invoice-link btn ckc-button d-lg-block"
+                            data-toggle="modal" data-target="${'#' + orderInvoiceModalId}">
+                            ${Resource.msg('label.download.invoice','account',null)}
+                        </button>
+                    </isif>
+                </div>
+            </isif>
+            <div class="row bill-meta-info mx-0">
+                <isif condition="${!empty(order.invoiceDetails) && order.invoiceDetails.length > 0}">
+                    <div class="invoice-header col-12">${Resource.msg('label.invoice.number','account',null)}</div>
+                    <isloop items="${order.invoiceDetails}" var="invoiceOption" status="loopstatus">
+                        <isif condition="${invoiceOption.sfccProductId === orderItem.sfccProductId}">
+                            <isif condition="${!empty(invoiceOption.billID)}">
+                                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                                    <span class="bill-meta-label">${Resource.msg('label.product.download.invoice','account',null)}:</span>
+                                    <span class="bill-meta-value"><isprint value="${invoiceOption.billID}"/></span>
+                                </div>
+                            </isif>
+                            <isif condition="${!empty(invoiceOption.customizedBillID)}">
+                                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                                    <span class="bill-meta-label">${Resource.msg('label.customized.download.invoice','account',null)}:</span>
+                                    <span class="bill-meta-value"><isprint value="${invoiceOption.customizedBillID}"/></span>
+                                </div>
+                            </isif>
+                            <isif condition="${!empty(invoiceOption.inscribeBillID)}">
+                                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                                    <span class="bill-meta-label">${Resource.msg('label.inscription.charges','account',null)}:</span>
+                                    <span class="bill-meta-value"><isprint value="${invoiceOption.inscribeBillID}"/></span>
+                                </div>
+                            </isif>
+                            <isif condition="${!empty(invoiceOption.linkedShippingBillID) || (!empty(invoiceOption.shippingInvoiceBillID) && invoiceOption.itemType === 'SHIPPING_CHARGE')}">
+                                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                                    <span class="bill-meta-label">${Resource.msg('label.shipping.download.invoice','account',null)}:</span>
+                                    <span class="bill-meta-value"><isprint value="${invoiceOption.linkedShippingBillID ? invoiceOption.linkedShippingBillID : invoiceOption.shippingInvoiceBillID}"/></span>
+                                </div>
+                            </isif>
+                            <isif condition="${!empty(invoiceOption.linkedVchcBillID) || (!empty(invoiceOption.shippingInvoiceBillID) && invoiceOption.itemType === 'VCHC_CHARGE')}">
+                                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                                    <span class="bill-meta-label">${Resource.msg('label.vchc.invoice','account',null)}:</span>
+                                    <span class="bill-meta-value"><isprint value="${invoiceOption.linkedVchcBillID ? invoiceOption.linkedVchcBillID : invoiceOption.shippingInvoiceBillID}"/></span>
+                                </div>
+                            </isif>
+                        </isif>
+                    </isloop>
+                <iselseif condition="${orderItem.billID}">
+                    <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                        <span class="bill-meta-label">${Resource.msg('label.order.number','orderReturn',null)}:</span>
+                        <span class="bill-meta-value"><isprint value="${orderItem.billID}"/></span>
+                    </div>
+                </isif>
+                <isif condition="${orderItem.orderSerialNumber}">
+                    <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                        <span class="bill-meta-label">${Resource.msg('label.order.serial.number','orderReturn',null)}:</span>
+                        <span class="bill-meta-value"><isprint value="${orderItem.orderSerialNumber}"/></span>
+                    </div>
+                </isif>
+
+                <isif condition="${orderItem.showroomName}">
+                    <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-3">
+                        <span class="bill-meta-label">${Resource.msg('label.order.showroom.name','orderReturn',null)}:</span>
+                        <span class="bill-meta-value"><isprint value="${orderItem.showroomName}"/></span>
+                    </div>
+                </isif>
+
+                <isif condition="${pdict.action == 'Order-Details'}">
+                    <isloop items="${shipmentStatus}" var="" status="loopstatus">
+                        <isinclude template="account/order/shippementstatus"/>
+                    </isloop>
+                </isif>
+            </div>
+
+            <isif condition="${pdict.action == 'Order-History'}">
+            <div class="row bill-meta-info mx-0 align-items-center">
+                <isif condition="${pdict.action === 'Order-History'}">
+                    <isif condition="${!empty(matchedProductStatus)}">
+                        <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                            <span class="bill-meta-label">${Resource.msg('label.order.status','orderReturn',null)}:</span>
+                            <span class="bill-meta-value"><isprint value="${matchedProductStatus}"/></span>
+                        </div>
+                    </isif>
+                </isif>
+                
+                <isif condition="${order.orderedDate}">
+                    <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-2">
+                        <span class="bill-meta-label">${Resource.msg('label.order.date','orderReturn',null)}:</span>
+                        <span class="bill-meta-value"><isprint value="${order.orderedDate}" formatter="dd MMM yyyy"/></span>
+                    </div>
+                </isif>
+
+                <isloop items="${shipmentStatus}" var="" status="loopstatus">
+                    <isloop items="${shipmentStatus}" var="shipmentOrGroup" status="loopstatus">
+                        <isif condition="${!empty(shipmentOrGroup.shipments)}">
+                            <isloop items="${shipmentOrGroup.shipments}" var="shipment" status="shipmentLoop">
+                                <isif condition="${shipment.EstimatedDeliveryDate}">
+                                    <span>${Resource.msg('label.order.estimateddeliverydate','orderReturn',null)}:</span> <isprint value="${shipment.EstimatedDeliveryDate}"/>
+                                </isif>
+                            </isloop>
+                        <iselse/>
+                            <isif condition="${!empty(shipmentOrGroup.EstimatedDeliveryDate)}">
+                                <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-3">
+                                    <span class="bill-meta-label">
+                                        <svg width="19" height="19" class="">
+                                            <use xlink:href="#delivery-truck-grey"></use>
+                                        </svg>
+                                        ${Resource.msg('label.order.estimateddeliverydate','orderReturn',null)}:
+                                    </span> 
+                                    <span class="bill-meta-value"> <isprint value="${shipmentOrGroup.EstimatedDeliveryDate}"/></span>
+                                </div>
+                            </isif>
+                        </isif>
+                    </isloop>
+                </isloop>
+
+                <div class="bill-meta-actions d-flex ml-auto">
+                    
+                    <isif condition="${pdict.action === 'Order-History'}">
+
+                        <a class="track-order ml-auto" href="${URLUtils.https('Order-Details', 'orderSummaryId', order.id,
+                                'orderID', order.sfccOrderNumber)}">
+                                ${Resource.msg('label.orderhistory.track.orders','account',null)}
+                        </a>
+                    </isif>
+                    <isif condition="${orderInvoiceButton && order.sfccOrderNumber}">
+                        <button type="button" class="btn ckc-button order-invoice-options-trigger order-invoice-link btn ckc-button d-lg-block"
+                            data-toggle="modal" data-target="${'#' + orderInvoiceModalId}">
+                            ${Resource.msg('label.download.invoice','account',null)}
+                        </button>
+                    </isif>
+                </div>
+            </div>
+            </isif>
+
+            <isif condition="${pdict.action === 'Order-History'}">
+                <isset name="groupedItems" value="${order.stoneDetails}" scope="page"/>
+                <isset name="currentProductCode" value="${orderItem.sfccProductId}" scope="page"/>
+                <isinclude template="account/order/orderHistoryStoneDetails"/>
+            </isif>
+
+            <isif condition="${pdict.stoneDetails}">
+                <isloop items="${pdict.stoneDetails}" var="stoneGroup" status="loopstatus">
+                <isif condition="${stoneGroup.productID === orderItem.sfccProductId}">
+                    <isset name="hasValidStoneDetails" value="${false}" scope="page" />
+                    <isif condition="${!empty(stoneGroup.stoneDetails)}">
+                            <isloop items="${stoneGroup.stoneDetails}" var="checkDetail">
+                            <isif condition="${!empty(checkDetail.productName)}">
+                                <isset name="hasValidStoneDetails" value="${true}" scope="page" />
+                                <isbreak/>
+                            </isif>
+                        </isloop>
+                    </isif>
+
+                    <isif condition="${hasValidStoneDetails}">
+                    <div class="stone-details-wrapper">
+                        <button type="button" class="btn w-100 accordion-button collapsed text-left d-flex align-items-center justify-content-between"
+                            data-target="${'#id' + loopstatus.index + order.id}"
+                            data-toggle="collapse">
+                            ${Resource.msg('label.order.item.stonedetails.heading', 'orderDetails', null)}
+                            <svg class="down-arrow" height="16" width="16">
+                                <use xlink:href="#dropdown-arrow"></use>
+                            </svg>
+                        </button>
+                        <div id="${'id' + loopstatus.index + order.id}" class="collapse stone-details-content scroll-bar">
+                             <table class="stone-detail-block table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="border-0">${Resource.msg('label.order.item.stonedetails.stoneName', 'orderDetails', 'Stone Name')}:</th>
+                                        <th scope="col" class="border-0">${Resource.msg('label.order.item.stonedetails.totalPieces', 'orderDetails', 'Total Pieces')}:</th>
+                                        <th scope="col" class="border-0">${Resource.msg('label.order.item.stonedetails.totalDiamondWeight', 'orderDetails', 'Total Diamond Weight In CTS')}:</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <isloop items="${stoneGroup.stoneDetails}" var="stoneDetail">
+                                        <tr>
+                                            <td class="border-0"><isprint value="${stoneDetail.productName}"/></td>
+                                            <td class="border-0"><isprint value="${stoneDetail.stoneNoOfPieces}"/></td>
+                                            <td class="border-0"><isprint value="${stoneDetail.stoneWeight}"/></td>
+                                        </tr>
+                                    </isloop>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    </isif>
+                </isif>
+                </isloop>
+            </isif>
+            <isif condition="${pdict.action == 'Order-Details'}">
+                <ul class="order-address-payment row mx-0 list-unstyled">
+
+                    <isset name="billing" value="${pdict.order.billing}" scope="page" />
+                    <isinclude template="account/order/billingAddress"/>
+
+                    <isinclude template="account/order/orderStatusGroupedItemsAddress" scope="page" />
+
+                    <isset name="payment" value="${billing.payment}" scope="page" />
+                    <isinclude template="account/order/paymentSummary"/>
+                </ul>
+            </isif>
+        </li>
+        </div>
+        <isif condition="${!empty(order.invoiceDetails) && order.invoiceDetails.length > 0}">
+            <div class="modal fade invoice-options-modal" id="${orderInvoiceModalId}" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">${Resource.msg('label.download.invoice','account',null)}</h5>
+                            <button type="button" class="close ml-auto" data-dismiss="modal">
+                                <span class="d-lg-none">
+                                    <svg class="close-model-md-pis" height="10" width="10">
+                                        <use xlink:href="#close-icon-white-md-pis"></use>
+                                    </svg>
+                                </span>
+                                <span class="d-none d-lg-block">
+                                    <svg class="close-model-lg-pis" height="12" width="12">
+                                        <use xlink:href="#close-icon-white-lg-pis"></use>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <isloop items="${order.invoiceDetails}" var="invoiceOption" status="invoiceLoop">
+                                <isif condition="${invoiceOption.sfccProductId === orderItem.sfccProductId}">
+                                    <isif condition="${!empty(invoiceOption.billID)}">
+                                        <div class="invoice-download-wrapper d-flex">
+                                            <div class="invoice-option-meta">
+                                                <isif condition="${!empty(invoiceOption.itemType)}">
+                                                    <p class="invoice-download-label m-0">
+                                                        <isprint value="${Resource.msg('label.product.download.invoice', 'account', null)}" encoding="off" />
+                                                    </p>
+                                                </isif>
+                                            </div>
+                                            <button type="button" class="order-invoice-link btn invoice-dw-btn ckc-button"
+                                                data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                                                data-ordersummary-id="${order.id}"
+                                                data-order-number="${order.sfccOrderNumber}"
+                                                data-order-filter="${pdict.orderFilter}"
+                                                data-bill-id="${invoiceOption.billID}"
+                                                data-product-id="${invoiceOption.sfccProductId}">
+                                                ${Resource.msg('label.download.invoice', 'account', null)}
+                                            </button>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(invoiceOption.customizedBillID)}">
+                                        <div class="invoice-download-wrapper d-flex">
+                                            <div class="invoice-option-meta">
+                                                <isif condition="${!empty(invoiceOption.itemType)}">
+                                                    <p class="invoice-download-label m-0">
+                                                        <isprint value="${Resource.msg('label.product.download.invoice', 'account', null)}" encoding="off" />
+                                                    </p>
+                                                </isif>
+                                            </div>
+                                            <button type="button" class="order-invoice-custom-order invoice-dw-btn btn ckc-button"
+                                                data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                                                data-ordersummary-id="${order.id}"
+                                                data-order-number="${order.sfccOrderNumber}"
+                                                data-order-filter="${pdict.orderFilter}"
+                                                data-advance-id="${invoiceOption.customizedBillID}"
+                                                data-product-id="${invoiceOption.sfccProductId}">
+                                                ${Resource.msg('label.custom.order.invoice', 'account', null)}
+                                            </button>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(invoiceOption.inscribeBillID)}">
+                                        <div class="invoice-download-wrapper d-flex">
+                                            <div class="invoice-option-meta">
+                                                <isif condition="${!empty(invoiceOption.itemType)}">
+                                                    <p class="invoice-download-label m-0">
+                                                        <isprint value="${Resource.msg('label.inscription.download.invoice', 'account', null)}" encoding="off" />
+                                                    </p>
+                                                </isif>
+                                            </div>
+                                            <button type="button" class="order-invoice-inscribe-order invoice-dw-btn btn ckc-button"
+                                                data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                                                data-ordersummary-id="${order.id}"
+                                                data-order-number="${order.sfccOrderNumber}"
+                                                data-order-filter="${pdict.orderFilter}"
+                                                data-inscribe-id="${invoiceOption.inscribeBillID}"
+                                                data-product-id="${invoiceOption.sfccProductId}">
+                                                ${Resource.msg('label.inscription.invoice', 'account', null)}
+                                            </button>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(invoiceOption.linkedShippingBillID) || (!empty(invoiceOption.shippingInvoiceBillID) && invoiceOption.itemType === 'SHIPPING_CHARGE')}">
+                                        <div class="invoice-download-wrapper d-flex">
+                                            <div class="invoice-option-meta">
+                                                <p class="invoice-download-label m-0">
+                                                    <isprint value="${Resource.msg('label.shipping.download.invoice', 'account', null)}" encoding="off" />
+                                                </p>
+                                            </div>
+                                            <button type="button"
+                                                class="order-invoice-shipping-charge btn past-txn-bill-download-btn invoice-dw-btn ckc-button"
+                                                data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                                                data-ordersummary-id="${order.id}"
+                                                data-order-number="${order.sfccOrderNumber}"
+                                                data-order-filter="${pdict.orderFilter}"
+                                                data-shipping-id="${invoiceOption.linkedShippingBillID ? invoiceOption.linkedShippingBillID : invoiceOption.shippingInvoiceBillID}"
+                                                data-product-id="${invoiceOption.sfccProductId}">
+                                                ${Resource.msg('label.download.invoice', 'account', null)}
+                                            </button>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${!empty(invoiceOption.linkedVchcBillID) || (!empty(invoiceOption.shippingInvoiceBillID) && invoiceOption.itemType === 'VCHC_CHARGE')}">
+                                        <div class="invoice-download-wrapper d-flex">
+                                            <div class="invoice-option-meta">
+                                                <p class="invoice-download-label m-0">
+                                                    <isprint value="${Resource.msg('label.vchc.download.invoice', 'account', null)}" encoding="off" />
+                                                </p>
+                                            </div>
+                                            <button type="button"
+                                                class="order-invoice-vchc-charge btn past-txn-bill-download-btn invoice-dw-btn ckc-button"
+                                                data-invoice-endpoint="${URLUtils.https('Order-Invoice')}"
+                                                data-ordersummary-id="${order.id}"
+                                                data-order-number="${order.sfccOrderNumber}"
+                                                data-order-filter="${pdict.orderFilter}"
+                                                data-vchc-id="${invoiceOption.linkedVchcBillID ? invoiceOption.linkedVchcBillID : invoiceOption.shippingInvoiceBillID}"
+                                                data-product-id="${invoiceOption.sfccProductId}">
+                                                ${Resource.msg('label.download.invoice', 'account', null)}
+                                            </button>
+                                        </div>
+                                    </isif>
+                                    <isif condition="${empty(invoiceOption.billID) && empty(invoiceOption.customizedBillID) && empty(invoiceOption.inscribeBillID) && empty(
+                                                   invoiceOption.shippingInvoiceBillID) && empty(invoiceOption.linkedShippingBillID) && empty(invoiceOption
+                                                   .linkedVchcBillID)}">
+                                        <isset name="noInvoiceAvailable" value="true" scope="page" />
+                                    </isif>
+                                </isif>
+                            </isloop>
+                            <isif condition="${noInvoiceAvailable}">
+                                <p class="no-invoice-available m-0">${Resource.msg('label.no.invoice.available','account',null)}</p>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+    </isif>
+</isloop>

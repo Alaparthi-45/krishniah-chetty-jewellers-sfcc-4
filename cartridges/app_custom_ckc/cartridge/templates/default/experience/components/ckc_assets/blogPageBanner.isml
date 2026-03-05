@@ -1,0 +1,21 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/blogPageBanner.css');
+</isscript>
+<isinclude template="/common/layout/svgicons/commonSvgIcon" sf-toolkit="on" />
+<div class="ckc-blog-page-banner">
+    <div class="blog-page-content-wrapper d-flex flex-wrap flex-column flex-lg-row justify-content-lg-between align-items-lg-end">
+        <div class="image-with-page-container position-relative w-100">
+            <picture>
+                <source media="(min-width:1024px)" srcset="${pdict.blogPageBannerImageDesktop.src.desktop}" />
+                <img class="image w-100" src="${pdict.blogPageBannerImageMobile.src.mobile}"
+                    alt="${pdict.blogPageBannerImageAltText}" />
+            </picture>
+            <div class="badges-wrapper d-flex flex-wrap position-absolute">
+                <a href="${pdict.blogPageButtonCTALink}" class="blog-page-link" target="_blank">
+                    <svg class="blog-page-left-icon" width="18" height="14"><use xlink:href="#blog-page-left-icon"></use></svg><span class="see-all-txt">${pdict.blogPageButtonCTAText}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

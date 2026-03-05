@@ -1,0 +1,80 @@
+.section-two {
+    margin-top: rem(24);
+
+    @include media-breakpoint-up(lg) {
+        margin-top: rem(60);
+    }
+
+    .address-card {
+        width: 100%;
+        padding: rem(12);
+        border: rem(1) solid $ckc-grey-4;
+        border-radius: rem(8);
+        margin-bottom: rem(16);
+        background: $ckc-white-1;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(16);
+            margin-bottom: rem(40);
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .name-check-wrapper {
+            margin-bottom: rem(8);
+
+            .card-name {
+                @include rpp-card-name-typography;
+            }
+
+            .card-radio {
+                @include rpp-custom-radio;
+            }
+        }
+
+        .card-address {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(16);
+            letter-spacing: 0;
+            color: $ckc-black-10;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(21);
+            }
+        }
+
+        .contact-default-wrapper {
+            margin-top: rem(8);
+
+            .card-contact,
+            .card-default,
+            a {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(12);
+                line-height: rem(16);
+                letter-spacing: 0;
+                color: $ckc-black-10 !important;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(16);
+                    line-height: rem(21);
+                }
+            }
+
+            .card-default {
+                font-weight: $ckc-bold-font;
+            }
+        }
+    }
+
+    .no-nominee-section,
+    .no-address-section {
+        @include rpp-empty-state;
+    }
+}

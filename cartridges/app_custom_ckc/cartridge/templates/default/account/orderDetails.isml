@@ -1,0 +1,232 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/account/orderTrack.css');
+        assets.addCss('/css/account/profile.css');
+        assets.addCss('/css/orderCancel.css');
+        assets.addJs('/js/orderCancel.js');
+    </isscript>
+
+    <isset name="somPreferences" value="${require('*/cartridge/config/somPreferences')}" scope="page"/>
+
+    <isset name="order" value="${pdict.order}" scope="page"/>
+        <section class="order-tracking-wrapper">
+
+                <div class="order-details-header d-flex flex-column flex-lg-row justify-content-between">
+                    <button class="btn order-header-bar d-flex align-items-center p-0">
+                        <svg class="" type="button" width="10" height="20">
+                            <use xlink:href="#less-than-vector"></use>
+                        </svg>
+
+                        <p class="order-id-label mb-0">${Resource.msg('label.details.order.id','account',null)} ${order.sfccOrderNumber}</p>
+                    </button>
+                </div>
+                <isset name="groupedItems" value="${order.orderedStatusGroupItems}" scope="page"/>
+                <isinclude template="account/order/orderStatusGroupedItems"/>
+
+                <isset name="groupedItems" value="${order.inProgressStatusGroupItems}" scope="page"/>
+                <isinclude template="account/order/orderInProgressGroupedItems"/>
+
+                <isset name="groupedItems" value="${order.shippedStatusGroupItems}" scope="page"/>
+                <isinclude template="account/order/orderShippedGroupedItems"/>
+
+                <iscomment> 
+                <isset name="groupedItems" value="${order.canceledStatusGroupItems}" scope="page"/>
+                <isinclude template="account/order/orderStatusGroupedItems"/>
+
+                <isset name="groupedItems" value="${order.returnInitiatedStatusGroupItems}" scope="page"/>
+                <isinclude template="account/order/orderStatusGroupedItems"/>
+
+                <isset name="groupedItems" value="${order.returnedStatusGroupItems}" scope="page"/>
+                <isinclude template="account/order/orderStatusGroupedItems"/> 
+                </iscomment>
+
+                <isset name="groupedItems" value="${order.canceledItemsGroup}" scope="page"/>
+                <isinclude template="account/order/orderCancelStatusGroupedItems"/>
+
+                <isset name="groupedItems" value="${order.returnItemsGroup}" scope="page"/>
+                <isinclude template="account/order/orderReturnStatusGroupedItems"/>
+
+        </section>
+
+
+    <!-- Cancel Order Modal -->
+    <div class="modal fade cancel-order-modal" id="cancelOrderModal" role="dialog">
+        <div class="modal-dialog w-100 m-0 position-fixed">
+            <div class="modal-content border-0">
+                <div class="cancel-m-header d-flex align-items-center justify-content-between">
+                    <p class="modal-title">${Resource.msg('modal.cancel.title', 'order', null)}</p>
+                    <svg class="close-icon-btn" type="button" data-dismiss="modal" width="38" height="24">
+                        <use xlink:href="#cancel-order-close-icon" class="d-lg-none"></use>
+                        <use xlink:href="#close-white" class="d-none d-lg-block"></use>
+                    </svg>
+                </div>
+
+                <div class="cancel-m-intro">
+                    <p class="modal-subtitle-text">${Resource.msg('modal.cancel.warning', 'order', null)}</p>
+                    <p class="cancel-reason-text">${Resource.msg('modal.cancel.reason.description', 'order', null)}</p>
+                    <p class="select-reason-text">${Resource.msg('modal.cancel.reason.title', 'order', null)}</p>
+                </div>
+                <div class="cancel-m-body-scrollable scroll-bar">
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason1" value="Order Created by Mistake">
+                        <label class="form-check-label d-flex align-items-center" for="reason1"><span class="custom-radio"></span>${Resource.msg('cancel.reason.created.mistake', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason2" value="Item Price Too High">
+                        <label class="form-check-label d-flex align-items-center" for="reason2"><span class="custom-radio"></span>${Resource.msg('cancel.reason.price.too.high', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason3" value="Found Cheaper Somewhere Else/Price Too High">
+                        <label class="form-check-label d-flex align-items-center" for="reason3"><span class="custom-radio"></span>${Resource.msg('cancel.reason.found.cheaper', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason4" value="Need to Change Shipping Address">
+                        <label class="form-check-label d-flex align-items-center" for="reason4"><span class="custom-radio"></span>${Resource.msg('cancel.reason.change.shipping.address', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason5" value="Need to Change Billing Address">
+                        <label class="form-check-label d-flex align-items-center" for="reason5"><span class="custom-radio"></span>${Resource.msg('cancel.reason.change.billing.address', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason6" value="Need to Change Payment Method">
+                        <label class="form-check-label d-flex align-items-center" for="reason6"><span class="custom-radio"></span>${Resource.msg('cancel.reason.change.payment.method', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason7" value="Change of Mind">
+                        <label class="form-check-label d-flex align-items-center" for="reason7"><span class="custom-radio"></span>${Resource.msg('cancel.reason.change.of.mind', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input cancel-reason-radio" type="radio" name="cancelReason" id="reason8" value="Want to Change Design">
+                        <label class="form-check-label d-flex align-items-center" for="reason8"><span class="custom-radio"></span>${Resource.msg('cancel.reason.change.design', 'order', null)}</label>
+                    </div>
+                </div>
+                <div class="comments-section form-group mb-0">
+                    <p class="section-description">${Resource.msg('modal.cancel.comments.description', 'order', null)}</p>
+                    <input class="form-control additional-comments" type="text" placeholder="${Resource.msg('modal.cancel.comments.placeholder', 'order', null)}" />
+                </div>
+                <div class="cancel-m-footer d-flex">
+                    <button type="button" class="cancel-modal-btn btn ckc-button ckc-button-secondary-white w-100" data-dismiss="modal">${Resource.msg('button.cancel', 'order', null)}</button>
+                    <button type="button" class="btn ckc-button ckc-button-primary-red w-100 cancel-confirm-btn"
+                            data-order-id="${pdict.orderID}"
+                            data-order-summary-id="${pdict.orderSummaryId}"
+                            data-line-item-id="${pdict.lineItemID}">
+                        ${Resource.msg('button.proceed', 'order', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <isinclude template="account/order/cancelOrderConfirmModal"/>
+
+    <!-- Return Order Modal -->
+    <div class="modal fade return-order-modal" id="returnOrderModal" role="dialog">
+        <div class="modal-dialog w-100 m-0 position-fixed">
+            <div class="modal-content border-0">
+                <div class="cancel-m-header d-flex align-items-center justify-content-between">
+                    <p class="modal-title">${Resource.msg('modal.return.title', 'order', null)}</p>
+                    <svg class="close-icon-btn" type="button" data-dismiss="modal" width="38" height="24">
+                        <use xlink:href="#cancel-order-close-icon" class="d-lg-none"></use>
+                        <use xlink:href="#close-white" class="d-none d-lg-block"></use>
+                    </svg>
+                </div>
+
+                <div class="cancel-m-intro">
+                    <p class="modal-subtitle-text">${Resource.msg('modal.return.subtitle', 'order', null)}</p>
+                    <p class="cancel-reason-text">${Resource.msg('modal.return.reason.description', 'order', null)}</p>
+                    <p class="select-reason-text">${Resource.msg('modal.cancel.reason.title', 'order', null)}</p>
+                </div>
+                <div class="cancel-m-body-scrollable scroll-bar">
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason1" value="${Resource.msg('label.order.return.reason.Defective', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason1"><span class="custom-radio"></span>${Resource.msg('label.order.return.reason.Defective', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason2" value="${Resource.msg('label.order.return.reason.WrongItem.received', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason2"><span class="custom-radio"></span>${Resource.msg('label.order.return.reason.WrongItem.received', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason3" value="${Resource.msg('return.reason.mismatch', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason3"><span class="custom-radio"></span>${Resource.msg('return.reason.mismatch', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason4" value="${Resource.msg('label.order.return.reason.incomplete.order', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason4"><span class="custom-radio"></span>${Resource.msg('label.order.return.reason.incomplete.order', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason5" value="${Resource.msg('label.order.return.reason.changed.mind.no.longer.needed', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason5"><span class="custom-radio"></span>${Resource.msg('label.order.return.reason.changed.mind.no.longer.needed', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason6" value="${Resource.msg('label.order.return.reason.size.fit.design.issue', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason6"><span class="custom-radio"></span>${Resource.msg('label.order.return.reason.size.fit.design.issue', 'order', null)}</label>
+                    </div>
+                    <div class="ckc-radio">
+                        <input class="form-check-input return-reason-radio" type="radio" name="returnReason" id="returnReason7" value="${Resource.msg('label.order.return.reason.packaging.tampered.not.sealed', 'order', null)}">
+                        <label class="form-check-label d-flex align-items-center" for="returnReason7"><span class="custom-radio"></span>${Resource.msg('label.order.return.reason.packaging.tampered.not.sealed', 'order', null)}</label>
+                    </div>
+                </div>
+                <!-- Optional Comments -->
+                <div class="comments-section form-group mb-0">
+                    <p class="section-description">${Resource.msg('modal.cancel.comments.description', 'order', null)}</p>
+                    <input class="form-control additional-comments" type="text" placeholder="${Resource.msg('modal.cancel.comments.placeholder', 'order', null)}" />
+                </div>
+                 <div class="cancel-m-footer d-flex">
+                    <button type="button" class="cancel-modal-btn btn ckc-button ckc-button-secondary-white w-100" data-dismiss="modal">${Resource.msg('button.cancel', 'order', null)}</button>
+                    <button type="button" class="btn ckc-button ckc-button-primary-red w-100 return-confirm-btn"
+                    data-reason-required-msg="${Resource.msg('label.order.return.reason.incomplete.order', 'order', null)}">
+                        ${Resource.msg('button.proceed', 'order', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Confirmation Modal -->
+    <div class="modal fade return-confirm-modal" id="returnConfirmModal" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="m-header d-flex justify-content-between justify-content-lg-center align-items-center">
+                    <p class="modal-header-text text-lg-center">${Resource.msg('modal.return.title', 'order', null)}</p>
+                    <svg class="btn-close-svg" width="16" height="16" data-dismiss="modal" type="button">
+                        <use xlink:href="#close-11"></use>
+                    </svg>
+                </div>
+                 <p class="modal-body-text text-center">${Resource.msg('modal.return.confirm.body', 'order', null)}</p>
+                 <div class="modal-actions d-flex">
+                    <button type="button" class="cancel-modal-btn btn ckc-button ckc-button-secondary-white w-100" data-dismiss="modal">${Resource.msg('button.go.back', 'order', null)}</button>
+                    <button type="button" class="submit-return-request-btn btn ckc-button ckc-button-primary-red w-100">
+                        ${Resource.msg('button.proceed', 'order', null)}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Success Modal -->
+     <div class="modal fade return-success-modal" id="returnSuccessModal" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="m-header d-flex justify-content-between justify-content-lg-center align-items-center">
+                    <p class="modal-header-text text-center">${Resource.msg('modal.return.success.title', 'order', null)}</p>
+                    <svg class="btn-close-svg" width="20" height="20" data-dismiss="modal" type="button">
+                        <use xlink:href="#icon-cross" class="d-lg-none"></use>
+                        <use xlink:href="#icon-x" class="d-none d-lg-block"></use>
+                    </svg>
+                 </div>
+                 <p class="modal-body-text text-center">${Resource.msg('modal.return.success.body', 'order', null)}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include order cancellation JS -->
+    <script>
+        $(document).ready(function() {
+            // Load order cancellation functionality
+            if (typeof orderCancel !== 'undefined') {
+                orderCancel.init();
+            }
+        });
+    </script>
+</isdecorate>

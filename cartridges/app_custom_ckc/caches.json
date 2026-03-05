@@ -1,0 +1,20 @@
+{
+  "caches": [
+    {
+      "id": "OCAPIAdminToken",
+      "expireAfterSeconds": 1700
+    },
+    {
+      "id": "OCIAdminToken",
+      "expireAfterSeconds": 82800
+    },
+    {
+      "id": "CRMAUTHToken",
+      "expireAfterSeconds": 82800
+    },
+    {
+      "id": "DiamondAPITokenCache",
+      "expireAfterSeconds": 1740
+    }
+  ]
+}

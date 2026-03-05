@@ -1,0 +1,171 @@
+@import "../../variables";
+@import "../../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+
+.jewelry-section {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    .info-link{
+        text-decoration: none;
+        display: block;
+
+        @include media-breakpoint-up(lg){
+            padding: rem(55) rem(32);
+        };
+    }
+
+    .jewelry-wrapper {
+        position: relative;
+        margin: 0 rem(-12);
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(20);
+            margin: 0;
+        }
+
+        .content-details {
+            position: absolute;
+            z-index: 1;
+            padding: 0 rem(18);
+
+            @include media-breakpoint-up(lg) {
+                position: static;
+                flex: 1 0 calc(50% - 20px);
+                padding: 0;
+            }
+
+            .content-top {
+                @include media-breakpoint-up(lg) {
+                    width: 97%;
+                }
+
+                .content-heading {
+                    line-height: rem(34);
+                    font-family: $ckc-cinzel-font;
+                    color: $ckc-white-1;
+                    padding-top: rem(33);
+                    letter-spacing: rem(2);
+                    margin-bottom: rem(13);
+
+                    @include media-breakpoint-up(lg) {
+                        line-height: rem(61);
+                        font-weight: $ckc-normal-font;
+                        text-transform: uppercase;
+                        margin-bottom: rem(12);
+                        padding-top: 0;
+                    }
+                }
+
+                .content-discription {
+                    font-size: rem(16);
+                    line-height: rem(22);
+                    color: $ckc-white-4;
+                    margin-bottom: 0;
+                    font-weight: $ckc-normal-font;
+                    font-family: $ckc-quicksand-font;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(20);
+                        line-height: rem(28);
+                        width: 83%;
+                        letter-spacing: 0;
+                        padding-bottom: rem(30);
+                    }
+                }
+            }
+
+            .content-bottom {
+                width: 100%;
+                @include media-breakpoint-up(lg) {
+                    width: 88%;
+                }
+
+                .content-heading {
+                    line-height: rem(34);
+                    font-family: $ckc-cinzel-font;
+                    color: $ckc-white-1;
+                    letter-spacing: rem(2);
+                    margin-bottom: rem(14);
+
+                    @include media-breakpoint-up(lg) {
+                        line-height: rem(56);
+                        font-weight: $ckc-normal-font;
+                        text-transform: uppercase;
+                        margin-bottom: rem(12);
+                    }
+                }
+
+                .content-discription {
+                    font-size: rem(16);
+                    line-height: rem(22);
+                    color: $ckc-white-4;
+                    margin-bottom: rem(30);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(20);
+                        line-height: rem(28);
+                        width: 100%;
+                        letter-spacing: 0;
+                        font-weight: $ckc-normal-font;
+                        font-family: $ckc-quicksand-font;
+                    }
+                }
+            }
+
+            .first-btn {
+                width: 100%;
+                margin-bottom: rem(18);
+                font-size: rem(18);
+                line-height: rem(23);
+                padding: rem(8);
+                letter-spacing: rem(1);
+                min-width: rem(280);
+                text-align: center;
+
+                @include media-breakpoint-up(lg) {
+                    letter-spacing: rem(3.5);
+                    width: auto;
+                    max-width: rem(280);
+                    margin-bottom: 0;
+                }
+            }
+
+            .second-btn {
+                width: 100%;
+                margin-bottom: rem(36);
+                font-size: rem(18);
+                line-height: rem(23);
+                padding: rem(8);
+                letter-spacing: rem(1);
+                text-align: center;
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(18);
+                    letter-spacing: rem(3.5);
+                    width: auto;
+                    max-width: rem(280);
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .content-image {
+            padding-left: 0;
+            padding-right: 0;
+
+            @include media-breakpoint-up (lg) {
+                flex: 1 0 calc(50% - 20px);
+            }
+
+            .non-slick-img{
+                aspect-ratio: 0.52;
+                @include media-breakpoint-up(lg) {
+                    aspect-ratio: 1;
+                }
+            }
+        }
+    }
+}

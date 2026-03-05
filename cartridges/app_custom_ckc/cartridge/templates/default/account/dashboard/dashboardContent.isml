@@ -1,0 +1,363 @@
+<iscomment>Dashboard Content - Personalized Dashboard</iscomment>
+
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<div class="dashboard-container d-flex flex-wrap">
+
+    <iscomment> Dashboard Left Section </iscomment>
+    <div class="dashboard-left-section">
+
+        <iscomment> Dashboard Banner with content Section </iscomment>
+        <div class="dashboard-banner-section">
+            <div class="content-section">
+                <iscomment> Dashboard heading content </iscomment>
+                <div class="dashboard-header-banner">
+                    <isif condition="${pdict.birthDate}">
+                        <p class="dashboard-title">${Resource.msgf('label.dashboard.title.birthday.message', 'account', null, pdict.customerName)}</p>
+                        <p class="subtitle">${Resource.msg('label.dashboard.subtitle.birthday', 'account', null)}</p>
+                    <iselse/>
+                        <p class="dashboard-title">${Resource.msg('label.dashboard.title.nonbirthday', 'account', null)}
+                        </p>
+                        <p class="subtitle">${Resource.msg('label.dashboard.subtitle.nonbirthday', 'account', null)}</p>
+                    </isif>
+                    <iscontentasset aid="dashboard-shop-now-cta" />
+                </div>
+
+                <iscomment> Dashboard cards </iscomment>
+                <div class="d-flex flex-wrap flex-lg-nowrap dashboard-details-section justify-content-between">
+                    <iscomment> Online Orders </iscomment>
+                    <a href="${URLUtils.url('Account-Show', 'page', 'orders')}"
+                        class="my-order-count dashboard-tile-section d-flex flex-column justify-content-between">
+                        <div class="dashboard-tile online-orders-tile d-flex align-items-center">
+                            <h3 class="heading">${Resource.msg('label.online.orders', 'account', null)}</h3>
+                            <svg class="dashboard-arrow" height="16" width="16">
+                                <use xlink:href="#dashboard-arrow"></use>
+                            </svg>
+                        </div>
+                        <div class="tile-content">
+                            <p class="count">
+                                <isprint value="${!empty(pdict.openOrdersCount) ? pdict.openOrdersCount : 0}"
+                                    encoding="on" style="INTEGER" />
+                            </p>
+                        </div>
+                    </a>
+
+                    <iscomment> Open Appointments </iscomment>
+                    <a href="${URLUtils.url('Account-Show', 'page', 'appointments')}"
+                        class="dashboard-tile-section d-flex flex-column justify-content-between">
+                        <div class="dashboard-tile online-orders-tile d-flex align-items-center">
+                            <h3 class="heading">${Resource.msg('label.appointments.open', 'account', null)}
+                            </h3>
+                            <svg class="dashboard-arrow" height="16" width="16">
+                                <use xlink:href="#dashboard-arrow"></use>
+                            </svg>
+                        </div>
+                        <div class="tile-content">
+                            <p class="count">
+                                <isprint value="${pdict.openServiceAppointments.openAppointmentsCount}" style="INTEGER"
+                                    encoding="on" />
+                            </p>
+                            <isif condition="${pdict.openServiceAppointments.openAppointmentsCount > 0}">
+                                <p class="tile-text">Upcoming: Astral Appointment in
+                                    <isif condition="${pdict.openServiceAppointments.nearestAppointmentLabel}">
+                                        ${pdict.openServiceAppointments.nearestAppointmentLabel}
+                                    </isif>
+                                    days</p>
+                            <iselse/>
+                                <p class="tile-text">${Resource.msg('label.no.upcoming.appointments', 'account', null)}
+                                </p>
+                            </isif>
+                        </div>
+                    </a>
+
+                    <iscomment> Redeemable points </iscomment>
+                    <a href="${URLUtils.url('Account-Show', 'page', 'loyaltypoints')}"
+                        class="dashboard-tile-section d-flex flex-column justify-content-between">
+                        <isif condition="${true}">
+
+                            <div class="dashboard-tile loyalty-tile d-flex align-items-center">
+                                <h3 class="heading">${Resource.msg('label.redeemable.points', 'account', null)}</h3>
+                                <svg class="dashboard-arrow" height="16" width="16">
+                                    <use xlink:href="#dashboard-arrow"></use>
+                                </svg>
+                            </div>
+                            <div class="tile-content d-flex flex-column">
+                                <div class="loyalty-entity d-flex justify-content-between align-items-end">
+                                    <div class="d-flex flex-column align-items-start">
+                                        <p class="count">${pdict.loyaltyClubData && pdict.loyaltyClubData.ckcjNearestExpiry.points !== 'N/A' ? pdict.loyaltyClubData
+                                                         .ckcjNearestExpiry.points : '0'}</p>
+                                        <p class="entity-name">${Resource.msg('label.list.of.stars', 'account', null)}<sup class="tm">TM</sup></p>
+                                    </div>
+                                    <isif
+                                        condition="${pdict.loyaltyClubData.ckcjNearestExpiry.expiryDate && pdict.loyaltyClubData.currentTier !== 'N/A'}">
+                                        <p class="entity-expire">${Resource.msg('label.expires.on', 'account', null)}
+                                            ${pdict.loyaltyClubData.ckcjNearestExpiry.expiryDate}</p>
+                                    </isif>
+                                </div>
+                                <div class="loyalty-entity d-flex justify-content-between align-items-end">
+                                    <div class="d-flex flex-column align-items-start">
+                                        <p class="count">${pdict.loyaltyClubData && pdict.loyaltyClubData.ckcsNearestExpiry.points !== 'N/A' ? pdict.loyaltyClubData
+                                                         .ckcsNearestExpiry.points : '0'}</p>
+                                        <p class="entity-name">${Resource.msg('label.the.star.club', 'account', null)}<sup class="tm">TM</sup></p>
+                                    </div>
+                                    <isif
+                                        condition="${pdict.loyaltyClubData.ckcsNearestExpiry.expiryDate && pdict.loyaltyClubData.currentTier !== 'N/A'}">
+                                        <p class="entity-expire">${Resource.msg('label.expires.on', 'account', null)}
+                                            ${pdict.loyaltyClubData.ckcsNearestExpiry.expiryDate}</p>
+                                    </isif>
+                                </div>
+                            </div>
+                        </isif>
+                    </a>
+
+                    <iscomment> My Day Discount </iscomment>
+                    <isif condition="${!pdict.isCorporateCustomer}">
+                        <a href="#" data-toggle="modal" data-target="#showroom-overlay"
+                            class="dashboard-tile-section d-flex flex-column justify-content-between">
+                            <div class="dashboard-tile myday-tile d-flex align-items-center">
+                                <h3 class="heading">${Resource.msg('account.loyaltypoints.showroom.modal.title', 'account', null)}</h3>
+                                <svg class="dashboard-arrow" height="16" width="16">
+                                    <use xlink:href="#dashboard-arrow"></use>
+                                </svg>
+                            </div>
+                            <div class="tile-content">
+                                <isif condition="${pdict.birthDate}">
+                                    <isif
+                                        condition="${pdict.loyaltyClubData && pdict.loyaltyClubData.eligibleStores && pdict.loyaltyClubData.eligibleStores.length > 0}">
+                                        <isloop items="${pdict.loyaltyClubData.eligibleStores}" var="eligbleStore"
+                                            status="loopstatus">
+                                            <div class="myday-store">
+                                                <p class="count">
+                                                    <strong>${pdict.loyaltyClubData.discountPercentage}%</strong></p>
+                                                <p class="tile-text">${eligbleStore.name}</p>
+                                            </div>
+                                        </isloop>
+                                    <iselse/>
+                                        <p class="tile-text">${Resource.msg('label.no.myday.discount', 'account', null)}
+                                        </p>
+                                    </isif>
+                                <iselse/>
+                                    <p class="tile-text">${Resource.msg('msg.specialday.coming', 'account', null)}</p>
+                                </isif>
+                            </div>
+                        </a>
+                    </isif>
+                </div>
+
+                <iscomment> Dashboard RPP </iscomment>
+                <div class="dashboard-rpp-section">
+                    <isinclude template="account/dashboard/rppDashboardAsset" />
+                    <section class="dashboard-rpp-section">
+                        <isif condition="${empty(pdict.erpCustomerId)}">
+                            <iscontentasset aid="rpp-existing-plan-cards" />
+                        <iselse/>
+                            <isinclude url="${URLUtils.url('Account-GetCustomerRateProtectionPlansDashboard')}" />
+                        </isif>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <iscomment> Dashboard Right Section </iscomment>
+    <div class="dashboard-right-section">
+
+        <iscomment> Loyalty Tier Card </iscomment>
+        <div class="dashboard-loyalty-tier-card-wrapper">
+            <isif condition="${pdict.loyaltyClubData.currentTier !== 'N/A'}">
+                <isset name="loyaltyData" value="${pdict.loyaltyClubData}" scope="page" />
+
+                <div class="dashboard-loyalty-tier-card d-flex flex-column justify-content-between">
+                    <div class="loyalty-tier-uppercard d-flex justify-content-between align-items-center">
+                        <div class="tier-container">
+                            <h5 class="current-tier">${loyaltyData.currentTier}</h5>
+                            <p class="tier-since-date">${Resource.msg('account.loyaltypoints.tier.since.label', 'account', null)} ${loyaltyData.tierSince}</p>
+                        </div>
+                        <img src="${URLUtils.staticURL('/images/svgIcons/ckc-acc-icon-white.svg')}" alt="CKC Icon"
+                            class="tier-icon" />
+                    </div>
+                    <div class="loyalty-tier-lowercard">
+                        <div
+                            class="available-card-content align-items-center justify-content-between ${loyaltyData.nextTier && loyaltyData.nextTier === 'N/A' ? 'd-none' : 'd-flex'}">
+                            <span
+                                class="upgrade-text">${StringUtils.format(Resource.msg('account.loyaltypoints.upgrade.text', 'account', null), '₹' + loyaltyData
+                                                     .amountPurchased, loyaltyData.nextTier)}</span>
+                            <svg class="dashboard-arrow" height="16" width="16">
+                                <use xlink:href="#dashboard-arrow"></use>
+                            </svg>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <span data-progress="${loyaltyData.tierUpgradeProgress}"
+                                style="width: ${loyaltyData.tierUpgradeProgress}%;"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="loyalty-benefits-summary d-flex justify-content-end align-items-center">
+                    <a href="${URLUtils.url('Account-Show', 'page', 'loyaltypoints')}"
+                        class="all-benefits-link">${Resource.msg('label.all.benefits', 'account', null)}</a>
+                </div>
+            <iselse/>
+                <iscomment>Case B: Customer Not Enrolled</iscomment>
+                <div class="dashboard-loyalty-tier-empty">
+                    <div class="loyalty-tier-uppercard d-flex justify-content-between align-items-center">
+                        <div class="tier-container">
+                            <h5 class="current-tier">${Resource.msg('label.loyalty.club', 'account', null)}</h5>
+                            <p class="message">${loyaltyCard.notEnrolledMessage}</p>
+                        </div>
+                        <img src="${URLUtils.staticURL('/images/svgIcons/ckc-acc-icon-white.svg')}" alt="CKC Icon"
+                            class="tier-icon" />
+                    </div>
+                    <a href="${URLUtils.url('Page-Show', 'cid', 'ckcstaticloyalityrewardenrolmentform')}"
+                        class="btn ckc-button ckc-button-secondary-white">${Resource.msg('account.rpp.enroll.no.button', 'account', null)}</a>
+                </div>
+            </isif>
+        </div>
+
+        <iscomment> Lifetime Benefit Card </iscomment>
+        <div class="dashboard-lifetime-benefit-card">
+            <div class="lifetime-benefit-header d-flex justify-content-between align-items-center">
+                <div class="">
+                    <h3 class="lifetime-benefit-title">${Resource.msg('label.lifetime.benefit', 'account', null)}</h3>
+                    <p class="lifetime-benefit-subtitle m-0">${Resource.msg('label.purchases.benefits.ckc', 'account', null)}</p>
+                </div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/ckc-acc-icon-black.svg')}" alt="CKC Icon"
+                    class="tier-icon" />
+            </div>
+            <div class="lifetime-benefit-amount">
+                <isif condition="${pdict.lifetimeBenefitsData.totalAmount > 0}">
+                    <a href="${URLUtils.url('Account-Show', 'page', 'lifetimebenefits')}"
+                        class="d-flex justify-content-between align-items-center">
+                        <p class="savings-label m-0">You saved <span
+                                class="bold-text">₹${pdict.lifetimeBenefitsData.totalAmount}</span> with CKC Benefits
+                        </p>
+                        <svg class="dashboard-arrow" height="16" width="16">
+                            <use xlink:href="#dashboard-carat-arrow-black"></use>
+                        </svg>
+                    </a>
+                <iselse/>
+                    <p class="savings-label m-0">${Resource.msg('label.no.benefits.earned', 'account', null)}</p>
+                </isif>
+            </div>
+        </div>
+
+        <iscomment> Open Online Orders </iscomment>
+        <isinclude url="${URLUtils.url('Order-History', 'openOrders', true)}" sf-toolkit="on" />
+
+        <iscomment> Open Appointments </iscomment>
+        <isif condition="${pdict.openServiceAppointments.openAppointmentsCount > 0}">
+            <div class="dashboard-open-appointments-cards-wrapper">
+                <p class="section-title">${Resource.msg('label.appointments.open', 'account', null)}</p>
+                <div class="appointments-wrapper scroll-bar">
+                    <isloop items="${pdict.openServiceAppointments.openAppointments}" var="openappointment"
+                        status="loopstatus">
+                        <a href="${URLUtils.url('Account-Show', 'page', 'appointments')}" class="open-appointment-card">
+                            <div class="appointment-info d-flex justify-content-between align-items-center">
+                                <span class="service-name">${openappointment.serviceName}</span>
+                                <svg class="dashboard-arrow" height="16" width="16">
+                                    <use xlink:href="#dashboard-carat-arrow-black"></use>
+                                </svg>
+                            </div>
+                            <div class="appointment-date-time-location flex-wrap d-flex align-items-center">
+                                <div class="appointment-detail d-flex align-items-center">
+                                    <svg class="dashboard-calendar-icon" height="14" width="14">
+                                        <use xlink:href="#dashboard-calendar-icon"></use>
+                                    </svg>
+                                    <span
+                                        class="appointment-date info">${openappointment.formattedAppointmentDate}</span>
+                                </div>
+                                <div class="appointment-detail d-flex align-items-center">
+                                    <svg class="dashboard-clock-icon" height="14" width="14">
+                                        <use xlink:href="#dashboard-clock-icon"></use>
+                                    </svg>
+                                    <span class="appointment-time info">${openappointment.appointmentStartTime}</span>
+                                </div>
+                                <div class="appointment-detail d-flex align-items-center">
+                                    <svg class="dashboard-location-icon" height="13" width="13">
+                                        <use xlink:href="#dashboard-location-icon"></use>
+                                    </svg>
+                                    <span class="info">${openappointment.showroomName}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </isloop>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>
+
+<iscomment> Showroom Overlay Modal </iscomment>
+<div class="modal fade" id="showroom-overlay" tabindex="-1" role="dialog" aria-labelledby="showroomModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column align-items-start">
+                <div class="modal-header-content d-flex flex-row justify-content-between align-items-center w-100">
+                    <span class="modal-title"
+                        id="showroomModalLabel">${Resource.msg('account.loyaltypoints.showroom.modal.title', 'account', null)}</span>
+                    <button type="button" class="close" data-dismiss="modal"
+                        aria-label="${Resource.msg('button.close', 'account', null)}">
+                        <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <use href="#modal-close-white-icon" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body d-flex flex-column">
+                <div class="modal-info-block d-flex flex-column align-items-start">
+                    <span class="modal-info-heading">${Resource.msg('account.loyaltypoints.modal.info.heading', 'account', null)}</span>
+                    <span class="modal-info-description">${Resource.msg('account.loyaltypoints.modal.info.description', 'account', null)}</span>
+                </div>
+                <div class="modal-eligibility-block d-flex flex-column align-items-start">
+                    <span class="eligibility-title">${Resource.msg('account.loyaltypoints.modal.eligibility.title', 'account', null)}</span>
+                    <div
+                        class="eligibility-badge d-flex flex-row justify-content-center align-items-center ${pdict.loyaltyClubData.eligible === true ? 'eligible' : 'not-eligible'}">
+                        <span class="eligibility-status">${pdict.loyaltyClubData.eligible === true ? 'Eligible' : 'Not Eligible yet'}</span>
+                    </div>
+                    <isif condition="${pdict.loyaltyClubData.lastUsedDate != 'N/A'}">
+                        <div class="eligibility-last-used d-flex flex-row align-items-center">
+                            <span
+                                class="last-used-text">${Resource.msg('account.loyaltypoints.modal.eligibility.lastused.label', 'account', null)} ${pdict.loyaltyClubData.lastUsedStoreName},
+                                ${Resource.msg('account.loyaltypoints.modal.eligibility.lastused.on', 'account', null)}
+                                ${pdict.loyaltyClubData.lastUsedDate}</span>
+                        </div>
+                    </isif>
+                    <isif condition="${pdict.loyaltyClubData.nextEligibleDate != 'N/A'}">
+                        <span
+                            class="next-date-label">${Resource.msg('account.loyaltypoints.modal.eligibility.nextdate.label', 'account', null)}</span>
+                        <span class="next-date-value">${pdict.loyaltyClubData.nextEligibleDate}</span>
+                    </isif>
+                </div>
+                <iscomment>Showrooms List Block</iscomment>
+                <div class="modal-showrooms-block d-flex flex-column">
+                    <div class="showrooms-container d-flex flex-column align-items-center">
+                        <isloop items="${pdict.loyaltyClubData.eligibleStores}" var="showroom" status="loopStatus">
+                            <div class="showroom-tile d-flex flex-row align-items-center w-100">
+                                <div
+                                    class="showroom-image d-flex flex-column justify-content-center align-items-center">
+                                    <isif condition="${showroom.image && showroom.image.url}">
+                                        <img src="${showroom.image.url}" alt="${showroom.name}" />
+                                    <iselse/>
+                                        <img src="${URLUtils.staticURL('/images/showroom-placeholder.jpg')}"
+                                            alt="${showroom.name}" />
+                                    </isif>
+                                </div>
+                                <div
+                                    class="showroom-details d-flex flex-column justify-content-center align-items-start">
+                                    <div class="showroom-info d-flex flex-column align-items-start">
+                                        <span
+                                            class="showroom-offer">${StringUtils.format(Resource.msg('account.loyaltypoints.showroom.offer', 'account', null), pdict.loyaltyClubData
+                                                                   .discountPercentage)}</span>
+                                        <span class="showroom-name">${showroom.name}</span>
+                                        <span class="showroom-address">${showroom.address1}</span>
+                                        <span class="showroom-phone">${showroom.phone}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

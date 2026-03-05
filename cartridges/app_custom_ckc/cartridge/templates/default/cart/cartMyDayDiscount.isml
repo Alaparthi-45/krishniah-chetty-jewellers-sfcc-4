@@ -1,0 +1,52 @@
+<isif condition="${pdict.myDayDiscount.hasDiscount}">
+    <div class="myday-discount-section voucher-container">
+        <div class="cart-myday-discount-section">
+            <form class="cart-myday-discount-form voucher-form">
+                <div class="cart-myday-discount-title voucher-title">
+                    <label for="myDayDiscountCode" class="cart-myday-discount-label voucher-label">
+                        <isprint value="${Resource.msg('label.myday.discount', 'cart', null)}" />
+                    </label>
+                </div>
+
+                <div class="cart-myday-discount-value discount-value d-flex">
+                    <input type="text" id="myDayDiscountCode" class="myday-discount-input discount-input"
+                        value="${pdict.myDayDiscount.totalDiscountAmount}" readonly />
+
+                    <button type="button"
+                        class="btn ckc-button ckc-button-secondary-white promo-code-btn my-day-add-btn ${!pdict.myDayDiscountApplied ? '' : 'd-none'}"
+                        id="applyMyDayVoucherBtn" data-url="${URLUtils.url('Cart-ApplyMyDayVoucher')}"
+                        data-success-msg="${Resource.msg('msg.myday.voucher.success', 'cart', null)}"
+                        data-error-msg="${Resource.msg('msg.myday.voucher.error', 'cart', null)}">
+                        <isprint value="${Resource.msg('label.apply', 'cart', null)}" />
+                    </button>
+
+                    <button type="button"
+                        class="btn ckc-button ckc-button-secondary-white promo-code-btn my-day-remove-btn ${pdict.myDayDiscountApplied ? '' : 'd-none'}"
+                        id="removeMyDayVoucherBtn" data-url="${URLUtils.url('Cart-RemoveMyDayPriceAdjustments')}">
+                        <isprint value="${Resource.msg('label.remove.myday.voucher', 'cart', null)}" />
+                    </button>
+                </div>
+            </form>
+
+            <div class="discount-section-img-wrapper position-relative overflow-hidden">
+                <!-- my day discount image -->
+                <picture class="discount-section-picture position-absolute h-100 w-100">
+                    <img src="${URLUtils.staticURL('/images/discount-img-m.jpg')}" alt="img"
+                        class="object-cover h-100 w-100 discount-section-mobile-img d-lg-none">
+                    <img src="${URLUtils.staticURL('/images/discount-img-d.jpg')}" alt="img"
+                        class="object-cover h-100 w-100 discount-section-desktop-img d-none d-lg-block">
+                </picture>
+                <div class="discount-section-content position-relative">
+                    <h6 class="discount-section-title">
+                        <isprint
+                            value="${Resource.msgf('label.myday.happybirthday', 'cart', null, customer.profile ? customer.profile.firstName : '')}" />
+                    </h6>
+                    <p class="discount-section-text">
+                        <isprint
+                            value="${Resource.msgf('label.myday.description', 'cart', null, pdict.validityDate)}" />
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</isif>

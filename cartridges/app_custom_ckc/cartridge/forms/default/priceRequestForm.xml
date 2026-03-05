@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+   <field formid="customerTitle"
+        label="req.label.customerTitle"
+        type="string"/>
+
+    <field formid="reqfirstName"
+        label="priceRequest.label.fname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="priceRequest.error.missing.fname"/>
+
+    <field formid="reqlastName"
+        label="priceRequest.label.lname"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        missing-error="priceRequest.error.missing.lname"/>
+
+    <field formid="reqphone"
+        label="priceRequest.label.phone"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="10"
+        missing-error="priceRequest.error.missing.phone"
+        parse-error="priceRequest.error.parse.phone"
+        />
+
+    <field formid="reqemail"
+        label="priceRequest.label.email"
+        mandatory="true"
+        max-length="50"
+        missing-error="priceRequest.error.missing.email"
+        parse-error="priceRequest.error.parse.email"
+        regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+        value-error="ValueErrorText"
+        type="string"/>
+
+</form>

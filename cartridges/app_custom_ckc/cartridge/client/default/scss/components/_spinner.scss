@@ -1,0 +1,35 @@
+.veil {
+    position: absolute;
+    z-index: 1051;
+    text-align: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    .underlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.7;
+        background-color: $black;
+    }
+}
+
+$spinner-size: 300px;
+
+.spinner {
+    width: $spinner-size;
+    height: $spinner-size;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url('../../images/logo-spinner.gif');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}

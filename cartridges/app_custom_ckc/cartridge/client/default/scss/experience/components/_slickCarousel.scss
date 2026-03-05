@@ -1,0 +1,131 @@
+.ckc-slick-carousel.arrows-position-top {
+    .slick-prev,
+    .slick-next {
+        top: rem(10);
+    }
+}
+
+.ckc-slick-carousel.arrows-position-center {
+    .slick-prev,
+    .slick-next {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+.ckc-slick-carousel.arrows-position-bottom {
+    .slick-prev,
+    .slick-next {
+        top: auto;
+        bottom: rem(10);
+    }
+}
+
+
+.slick-arrow {
+    z-index: 1;
+    background: $ckc-black-11;
+    border-radius: 50%;
+    backdrop-filter: blur(rem(6));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: rem(40);
+    width: rem(40);
+
+    @include media-breakpoint-up(lg) {
+        height: rem(56);
+        width: rem(56);
+    }
+
+    &:hover {
+        background: $ckc-black-11;
+    }
+
+    &::before {
+        font-family: $ckc-font-icons;
+        opacity: 1;
+        position: absolute;
+        top: 50%;
+        left: 45%;
+        transform: translate(-45%, -50%);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(38);
+        }
+    }
+
+    &.slick-disabled {
+        cursor: not-allowed;
+
+        &::before {
+            opacity: 0.3;
+        }
+    }
+
+    &.slick-prev,
+    &.slick-next {
+        &::before {
+            height: rem(16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            @include media-breakpoint-up(lg) {
+                height: rem(24);
+            }
+        }
+    }
+
+    &.slick-prev {
+        left: rem(10);
+
+        &::before {
+            content: "\f104";
+        }
+    }
+
+    &.slick-next {
+        &::before {
+            content: "\f105";
+            position: absolute;
+            left: 55%;
+            transform: translate(-55%, -50%);
+        }
+    }
+}
+
+.slick-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: rem(6);
+    padding: 0;
+    margin-top: rem(20);
+    list-style: none;
+    height: rem(4);
+    position: unset;
+
+    li {
+        width: rem(6);
+        height: rem(6);
+        background-color: $ckc-grey-35;
+        border-radius: rem(24);
+        margin: 0;
+        transition: all 0.3s ease;
+
+        &.slick-active {
+            width: rem(71);
+            height: rem(6);
+            background-color: $ckc-grey-1;
+            margin: 0;
+        }
+
+        button {
+            opacity: 0;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}

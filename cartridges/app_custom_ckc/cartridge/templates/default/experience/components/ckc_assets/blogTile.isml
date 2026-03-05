@@ -1,0 +1,43 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/blogTile.css');
+    assets.addJs('/js/experience/components/blogTile.js');
+</isscript>
+
+<div class="ckc-blog-tile blog-page-tile">
+    <div class="tile d-flex justify-content-between ${pdict.borderBottomCheckbox ? ' tile-border-bottom' : ''}">
+        <div class="blog-image">
+            <a href="${pdict.blogUrl}" target="_blank">
+                <picture>
+                    <source media="(min-width:1024px)" srcset="${pdict.blogImageDesktop.src.desktop}" />
+                    <img class="image w-100" src="${pdict.blogImageMobile.src.mobile}"
+                        alt="${pdict.blogImageAltText}" />
+                </picture>
+            </a>
+        </div>
+        <div class="blog-content-wrapper">
+            <div
+                class="date-badge-wrapper d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between">
+                <p class="date">${pdict.date}</p>
+                <div class="badges-wrapper d-flex flex-wrap">
+                    <isloop items="${pdict.blogBadges.split(',')}" var="textItem">
+                        <p class="badge-labels">${textItem.trim()}</p>
+                    </isloop>
+                </div>
+            </div>
+            <a href="${pdict.blogUrl}" class="blog-title" target="_blank">${pdict.blogTitle}</a>
+            <div class="blog-description-wrapper">
+                <p class="blog-description">${pdict.blogDescription}</p>
+                <a href="${pdict.blogUrl}" class="read-more" target="_blank">${Resource.msg('text.read.more', 'common', null)}</a>
+            </div>
+
+            <svg class="share-icon blog-share-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                data-blog-url="${pdict.blogUrl}"
+                data-blog-title="${pdict.blogTitle}">
+                <path
+                    d="M15.8182 14.3333C15.1055 14.3333 14.479 14.7036 14.0806 15.2687L10.1964 12.895C10.3034 12.6192 10.3636 12.3173 10.3636 12C10.3636 11.6827 10.3034 11.3808 10.1964 11.1051L14.0806 8.7313C14.479 9.29637 15.1055 9.66667 15.8182 9.66667C17.0231 9.66667 18 8.62192 18 7.33334C18 6.04475 17.0231 5 15.8182 5C14.6127 5 13.6364 6.04475 13.6364 7.33334C13.6364 7.65062 13.6966 7.95255 13.8036 8.22829L9.91937 10.602C9.52096 10.037 8.8945 9.66667 8.1818 9.66667C6.97636 9.66667 6 10.7114 6 12C6 13.2886 6.97636 14.3333 8.1818 14.3333C8.8945 14.3333 9.52096 13.963 9.91937 13.398L13.8036 15.7717C13.6966 16.0475 13.6364 16.3494 13.6364 16.6667C13.6364 17.9552 14.6127 19 15.8182 19C17.0231 19 18 17.9552 18 16.6667C18 15.3781 17.0231 14.3333 15.8182 14.3333ZM15.8182 5.58332C16.7205 5.58332 17.4546 6.36832 17.4546 7.33334C17.4546 8.29835 16.7205 9.08333 15.8182 9.08333C14.9158 9.08333 14.1818 8.29835 14.1818 7.33334C14.1818 6.36832 14.9158 5.58332 15.8182 5.58332ZM8.1818 13.75C7.27947 13.75 6.54545 12.965 6.54545 12C6.54545 11.035 7.27947 10.25 8.1818 10.25C9.08415 10.25 9.81818 11.035 9.81818 12C9.81818 12.965 9.08415 13.75 8.1818 13.75ZM15.8182 18.4167C14.9158 18.4167 14.1818 17.6317 14.1818 16.6667C14.1818 15.7017 14.9158 14.9167 15.8182 14.9167C16.7205 14.9167 17.4546 15.7017 17.4546 16.6667C17.4546 17.6317 16.7205 18.4167 15.8182 18.4167Z"
+                    fill="black" />
+            </svg>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="custom-drop-down-section phone-input-field">
+    <div class="custom-drop-down custom-drop-down-login d-flex">
+        <isif condition="${!empty(pdict.parsedCountries.length)}">
+            <span class="selected-value active" id="select-country-code">${pdict.parsedCountries[0].phoneDialingCode}</span>
+        <iselse/>
+            <span class="selected-value">${Resource.msg('placeholder.input.product.length','forms',null)}</span>
+        </isif>
+        <svg class="down-arrow sort-down">
+            <use xlink:href="#dropdown-arrow-login"></use>
+        </svg>
+    </div>
+    <div class="custom-option-values">
+        <ul class="custom-options scroll-bar">
+            <isloop items="${pdict.parsedCountries}" var="countryList" status="loopstatus">
+                <li class="custom-option-value custom-option-login ${loopstatus.first ? 'selected' : ''} ${countryList.phoneDialingCode}" data-id="${countryList.phoneDialingCode}" data-phonelength="${countryList.phoneMaxLength}" ${countryList.selected === pdict.parsedCountries.length ? 'selected="selected"' : ''}>${countryList.phoneDialingCode}</li>
+            </isloop>
+        </ul>
+    </div>
+</div>

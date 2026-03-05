@@ -1,0 +1,307 @@
+<isinclude template="/components/modules" />
+
+<isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/cart.css');
+         assets.addCss('/css/product/giftWrap.css');
+        assets.addJs('/js/cart.js');
+        assets.addJs('/js/cart/inscription.js');
+    </isscript>
+    <isinclude template="/common/layout/svgicons/commonCartIcons" sf-toolkit="on" />
+
+    <input type="hidden" class="toggle-pli-unselect-url" data-url="${URLUtils.url('Cart-MovePLIsToProductlist')}" />
+    <input type="hidden" class="toggle-pli-select-url" data-url="${URLUtils.url('Cart-MoveProductlistToPLIs')}" />
+    <input type="hidden" class="move-plis-to-wishlist" data-actionurl="${URLUtils.url('Wishlist-AddProducts')}" />
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <isset name="miniCart" value="${false}" scope="page" />
+    <isset name="currencyCode" value="${pdict.currencyCode}" scope="page"/>
+
+    <div class="cart-error-messaging cart-error">
+        <isif condition="${pdict.valid.error && pdict.items.length !== 0}">
+            <div class="alert alert-danger alert-dismissible valid-cart-error fade show" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                ${pdict.valid.message}
+            </div>
+        </isif>
+    </div>
+
+    <iscomment> <div class="container">
+        <h1 class="page-title1" style=" font-size: 14px; margin: unset; padding: 0px; width: 87px; height: 77px;">${Resource.msg('title.cart','cart',null)}</h1>
+        <div class="row cart-header">
+            <div class="col-sm-4 hidden-xs-down">
+                <a class="continue-shopping-link" href="${URLUtils.url('Home-Show')}" title="${Resource.msg('link.continue.shopping','cart',null)}">
+                    ${Resource.msg('link.continue.shopping','cart',null)}
+                </a>
+            </div>
+            <div class="col-sm-3 text-center">
+                <h2 class="number-of-items">${Resource.msgf('label.number.items.in.cart','cart', null, pdict.numItems)}</h2>
+            </div>
+            <div class="col-sm-5 text-right hidden-xs-down">
+                <div>
+                    <span>${Resource.msg('info.need.help','cart',null)}</span>
+                    <span><a class="help-phone-number" href="tel:${Resource.msg('info.phone.number','common',null)}">${Resource.msg('info.phone.number','common',null)}</a></span>
+                </div>
+            </div>
+        </div>
+        <hr class="no-margin-top">
+    </div> </iscomment>
+
+    <isif condition="${pdict.items.length === 0 && pdict.listItems.length === 0 && pdict.productListOOS.length === 0 && pdict.productListSold.length === 0}">
+        <div class="cart-empty">
+            <div class="row empty-cart-start d-block m-0">
+                <isinclude url="${URLUtils.url('Wishlist-EmptyCart')}" sf-toolkit="on" />
+            </div>
+        </div>
+    <iselse/>
+        <div class="cart cart-page p-0 m-0">
+            <div class="row cartdetails m-0 justify-content-between">
+                <!---product cards--->
+                <div class="col-lg-4 col-12 carttile-container p-0">
+                <div class="customer-details">
+                    <isif condition="${customer.authenticated}">
+                        <isif condition="${pdict.lineItemsCount === 0}">
+                            <p class="customer-detail">
+                                <isprint value="${Resource.msgf('bag.greeting.zero.authenticated', 'cart', null, customer.profile.firstName)}" encoding="off" />
+                            </p>
+                        <iselseif condition="${pdict.lineItemsCount === 1}" />
+                            <p class="customer-detail">
+                                <isprint value="${Resource.msgf('bag.greeting.single', 'cart', null, customer.profile.firstName, '<span class=\"line-item-count\">' + pdict.lineItemsCount + '</span>')}" encoding="off" />
+                            </p>
+                        <iselse/>
+                            <p class="customer-detail">
+                                <isprint value="${Resource.msgf('bag.greeting.multiple', 'cart', null, customer.profile.firstName, '<span class=\"line-item-count\">' + pdict.lineItemsCount + '</span>')}" encoding="off" />
+                            </p>
+                        </isif>
+                    <iselse/>
+                        <isif condition="${pdict.lineItemsCount === 0}">
+                            <p class="customer-detail">
+                                <isprint value="${Resource.msg('bag.greeting.zero.unauthenticated', 'cart', null)}" encoding="off" />
+                            </p>
+                        <iselseif condition="${pdict.lineItemsCount === 1}" />
+                            <p class="customer-detail">
+                                <isprint value="${Resource.msgf('bag.greeting.single', 'cart', null, 'User', '<span class=\"line-item-count\">' + pdict.lineItemsCount + '</span>')}" encoding="off" />
+                            </p>
+                        <iselse/>
+                            <p class="customer-detail">
+                                <isprint value="${Resource.msgf('bag.greeting.multiple', 'cart', null, 'User', '<span class=\"line-item-count\">' + pdict.lineItemsCount + '</span>')}" encoding="off" />
+                            </p>
+                        </isif>
+                    </isif>
+                    <p class="sub-text">
+                        <isif condition="${pdict.lineItemsCount === 0}">
+                            <isprint value="${Resource.msg('bag.subtext.product.size.zero', 'cart', null)}" encoding="on" />
+                        <iselse/>
+                            <isprint value="${Resource.msg('bag.subtext', 'cart', null)}" />
+                        </isif>
+                    </p>
+                </div>
+                <!-- Check Delivery availability-->
+                <isif condition="${(!empty(pdict.items) || !empty(pdict.listItems))}">
+
+                    <!-- Step 1: Assume we can show the section -->
+                    <isset name="showDeliveryCheck" value="${true}" scope="page" />
+                    <isset name="allRestricted" value="${true}" scope="page" />
+
+                    <!-- Step 2: Loop through all cart items -->
+                    <isloop items="${pdict.items}" var="lineItem">
+                        <isif condition="${!(lineItem.paperGold || lineItem.paperSilver || lineItem.giftVoucher)}">
+                            <isset name="allRestricted" value="${false}" scope="page" />
+                        </isif>
+                    </isloop>
+        
+                    <isif condition="${allRestricted}">
+                        <isset name="showDeliveryCheck" value="${false}" scope="page" />
+                    <iselse/>
+                        <isset name="showDeliveryCheck" value="${true}" scope="page" />
+                    </isif>
+
+                    <iscomment> Step 3: show on list items also</iscomment>
+                    <isif condition="${pdict.listItems.length > 0}">
+                        <isset name="showDeliveryCheck" value="${true}" scope="page" />
+                    </isif>
+
+                    <!-- Step 4: Show the section only if no restricted product exists -->
+                    <isif condition="${showDeliveryCheck}">
+                        <div class="delivery-check-section ${pdict.isCustomizable ? 'd-none' : ''}">
+                            <isinclude url="${URLUtils.url('Serviceability-Show')}" sf-toolkit="on" />
+                        </div>
+                    </isif>
+                    <div class="cart-select-items-heading d-flex align-items-center">
+                        <span class="global-checkbox">
+                            <input id="cart-global-check-box" type="checkbox" class="global-toggle-pli-select select-item-checkbox" autocomplete="off" ${pdict.pliCount.selected > 0 ? 'checked' : ''} />
+                            <label class="checkbox-label" for="cart-global-check-box"></label>
+                        </span>
+                        <span class="selected-item-count"><isprint value="${pdict.items.length}" /></span>
+                        <span class="total-item-count">${Resource.msgf('label.total.number.items.cart', 'cart', null, pdict.pliCount.inStock, pdict.pliCount.selected)} </span>
+
+                        <isif condition="${pdict.items.length !== 0}">
+                            <div class="global-move-plis-to-wishlist ml-auto" title="${Resource.msg('tooltip.label.move.wishlist', 'cart', null)}">
+                                <svg width="26" height="25" type="button"
+                                    data-successmsg="${Resource.msg('message.global.wishlist.success.message', 'cart', null)}"
+                                    data-actionmsg="${Resource.msg('message.global.wishlist.confirm.message', 'cart', null)}"
+                                    data-errormsg="${Resource.msg('message.global.wishlist.error.message', 'cart', null)}">
+                                    <use xlink:href="#bulk-move-to-wishlist"></use>
+                                </svg>
+                            </div>
+
+                            <button class="global-delete-plis btn"
+                                data-actionurl="${URLUtils.url('Cart-RemoveProductLineItems')}"
+                                data-actionmsg="${Resource.msg('message.global.delete.confirm.message','cart',null)}"
+                                data-successmsg="${Resource.msg('message.global.delete.success.message', 'selectiveCheckout', null)}"
+                                data-single-item-action-msg="${Resource.msg('label.delete.message', 'cart', null)}"
+                                data-single-item-success-msg="${Resource.msg('message.global.delete.success.message', 'selectiveCheckout', null)}"
+                            >
+                            ${Resource.msg('label.remove.all', 'cart', null)}
+                            </button>
+                        </isif>
+                    </div>
+                </isif>
+                    <div class="basket-line-items">
+                        <isset name="isListItem" value="false" scope="page" />
+                        <isloop items="${pdict.items}" var="lineItem">
+                            <isif condition="${lineItem.productType === 'bundle'}">
+                                <isinclude template="cart/productCard/cartBundleCard" />
+                            <iselse/>
+                                <isif condition="${lineItem.noProduct === true}">
+                                    <isinclude template="cart/productCard/uncategorizedCartProductCard" />
+                                <iselse/>
+                                    <isinclude template="cart/productCard/cartProductCard" />
+                                </isif>
+                            </isif>
+                        </isloop>
+                    </div>
+                    <div class="product-list-items">
+                        <isset name="isListItem" value="true" scope="page" />
+                        <isloop items="${pdict.listItems}" var="lineItem" status="lineItemStatus">
+                            <isif condition="${(pdict.isRegistryCart && lineItem.giftRegistry && !lineItem.selectedItem) || (!pdict.isRegistryCart && !lineItem.giftRegistry)}">
+                                <isinclude template="cart/productCard/cartProductCard" />
+                            </isif>
+                        </isloop>
+                    </div>
+                    <isif condition="${!empty(pdict.productListOOS) && pdict.productListOOS.length}">
+                        <div class="oos-item-list">
+                            <p class="oos-heading">${Resource.msg('heading.label.oos', 'cart', null)}</p>
+                            <p class="oos-desc">${Resource.msg('desc.label.oos', 'cart', null)}</p>
+                            <isloop items="${pdict.productListOOS}" var="lineItem" status="loopstatus">
+                                <isinclude template="cart/productCard/cartProductCard" />
+                            </isloop>
+                        </div>
+                    </isif>
+                    <isloop items="${pdict.productListSold}" var="lineItem" status="loopstatus">
+                        <div class="sold-item-list">
+                            <isinclude template="cart/productCard/cartProductCard" />
+                        </div>
+                    </isloop>
+                    <isremove name="isListItem" scope="page" />
+                    <isinclude template="cart/cartApproachingDiscount" />
+                    <div class="d-lg-none">
+                        <div class="protection-plan-heading">
+                            <p class="rate-protection-plan-heading text-capitalize">${Resource.msg('label.rate.protection.plan', 'cart', null)}</p>
+                        </div>
+                        <isinclude template="cart/cartBanner" />
+                    </div>
+                    <div class="rate-protection d-lg-none ${pdict.rppPlans && pdict.rppPlans.totalPlans > 0 ? '' : 'd-none'}">
+                        <button class="btn ckc-button w-100 rate-protection-btn p-0 d-lg-none" data-pid="${product.id}" data-url="${URLUtils.url('RateProtection-GetRateProtectionPlans')}" data-rate-error-msg="${Resource.msg('msg.rate.protection.load.error', 'cart', null)}">
+                            ${Resource.msg('label.rate.protection.btn', 'common', null)}<sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                            <span>${Resource.msgf('label.points.with.parentheses', 'common', null, pdict.rppPlans.totalPlans)}</span>
+                        </button>
+                        <div class="see-rate-protection d-lg-none">
+                            <svg class="open-rate-protections" width="11" height="11" data-pid="${product.id}" data-url="${URLUtils.url('RateProtection-GetRateProtectionPlans')}" data-rate-error-msg="${Resource.msg('msg.rate.protection.load.error', 'cart', null)}">
+                                <use xlink:href="#open-applyvouchers"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="applyvoucher-section d-lg-none" id="cartVoucherSection" data-url="${URLUtils.url('Cart-Vouchers')}" data-cart-vouchers-error-msg="${Resource.msg('msg.failed.load.vouchers', 'cart', null)}">
+                        <div class="voucher-title d-lg-none d-flex align-items-center">
+                            <isprint value="${Resource.msg('label.apply.vouchers', 'cart', null)}" />
+                        </div>
+                        <div class="see-apply-vouchers">
+                            <svg class="open-applyvouchers" width="11" height="11">
+                                <use xlink:href="#open-applyvouchers"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <isif condition="${pdict.wishlistCount!=0}">
+                        <div class="wishlist-container">
+                            <div class="wishlist-details">
+                                <p class="customer-detail  m-0 wishliststyle"><isprint value="${Resource.msgf('wishlist.title', 'cart', null, pdict.wishlistCount)}" /></p>
+                                <p class="sub-text m-0 d-lg-block d-none"><isprint value="${Resource.msg('wishlist.subtitle', 'cart', null)}" /></p>
+                            </div>
+                        </div>
+                        <div class="einstein-recommendations">
+                            <div class="einstein-slick-carousel cart-slicker" id="test-one">
+                                <isloop items="${pdict.productIds}" var="productIds" status="loopstatus">
+                                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', productIds)}" sf-toolkit="on" />
+                                </isloop>
+                            </div>
+                        </div>
+                    </isif>
+                    <isinclude template="cart/components/cartRecommendations" />
+                </div>
+                <!---totals, and checkout actions--->
+                <div class="col-12 col-lg-4 totals cartbannner-container">
+                    <div class="d-none d-lg-block">
+                        <isinclude template="cart/cartBanner" />
+                    </div>
+                    <div class="row m-0">
+                        <isif condition="${customer.authenticated && customer.profile && customer.profile.custom.erpCustomerId && currencyCode === 'INR' && (!session.custom.localeSelected || session.custom.localeSelected === 'IN')}">
+                            <div class="rate-protection-plan-section-wrapper w-100 ${pdict.items.length === 0 ? 'd-none' : ''}">
+                                <div class="rate-protection-plan-heading d-none d-lg-block">
+                                    <p>${Resource.msg('label.rate.protection.plan', 'cart', null)}</p>
+                                </div>
+                                <div class="d-lg-flex align-items-center justify-content-between rate-protection-plan-section d-none">
+                                    <button class="btn ckc-button w-100 rate-protection-btn" data-pid="${product.id}" data-url="${URLUtils.url('RateProtection-GetRateProtectionPlans')}" data-rate-error-msg="${Resource.msg('msg.rate.protection.load.error', 'cart', null)}">
+                                        ${Resource.msg('label.rate.protection.btn', 'common', null)}<sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                                        <span>${Resource.msgf('label.points.with.parentheses', 'common', null, pdict.rppPlans.totalPlans)}</span>
+                                    </button>
+                                    <img class="d-none d-lg-block" src="${URLUtils.staticURL('/images/svgIcons/discount-icon.svg')}" alt="">
+                                </div>
+                            </div>
+                        </isif>
+                    </div>
+                    <input type="hidden" class="isCustomer" name="checkCustomer" value="${pdict.currentCustomer}" />
+                    <isif condition="${customer.authenticated}">
+                        <input type="hidden" class="customerFirstname" name="customerFirstname" value="${customer.profile.firstName}" />
+                        <input type="hidden" class="customerLastName" name="customerLastName" value="${customer.profile.lastName}" />
+                        <input type="hidden" class="customerEmail" name="customerEmail" value="${customer.profile.email}" />
+                        <input type="hidden" class="customerPhone" name="customerPhone" value="${customer.profile.phoneHome}" />
+                    <iselse/>
+                        <input type="hidden" class="customerFirstname" name="customerFirstname" value="" />
+                        <input type="hidden" class="customerLastName" name="customerLastName" value="" />
+                    </isif>
+                    <div class="row m-0">
+                        <div class="cart-voucher w-100 h-100 ${pdict.items.length === 0 ? 'd-none' : ''}" id="cartVoucherSection" data-url="${URLUtils.url('Cart-Vouchers')}" data-cart-vouchers-error-msg="${Resource.msg('msg.failed.load.vouchers', 'cart', null)}">
+                            <div class="cart-voucher-section w-100 h-100">
+                                <isif condition="${customer.authenticated && currencyCode === 'INR' && pdict.myDayDiscount.hasDiscount && (!session.custom.localeSelected || session.custom.localeSelected === 'IN')}">
+                                    <iscontentasset aid="vouchers-with-myday-discount" />
+                                <iselse/>
+                                    <iscontentasset aid="applyvouchers" />
+                                </isif>
+                            </div>
+                        </div>
+                        <div id="cartVouchersModelSection" class="modal cart-vouchers-model-section rate-protection-modal p-0" tabindex="-1" role="dialog" aria-hidden="true">
+                        </div>
+                    </div>
+                    <div class="row m-0 cart-summary-display">
+                        <isset name="ischeckout" value="false" scope="page" />
+                        <isinclude template="cart/orderSummary" />
+                    </div>
+                </div>
+                <isinclude template="cart/cartRemoveProductModal"/>
+                <isinclude template="cart/cartAddToWishlistModal" />
+            </div>
+        </div>
+
+        <isinclude template="cart/inscriptionModal" sf-toolkit="on" />
+        <isinclude template="cart/cartRemoveCouponModal"/>
+        <iscontentasset aid="terms-n-conditions-modal" />
+        <isif condition="${pdict.giftVouchersRemoved}">
+            <input type="hidden" class="gift-vouchers-removed-msg" value="${Resource.msg('giftVoucher.details.subheading', 'product', null)}" />
+        </isif>
+    </isif>

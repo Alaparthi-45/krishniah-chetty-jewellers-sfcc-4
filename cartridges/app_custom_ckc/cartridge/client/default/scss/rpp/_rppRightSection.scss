@@ -1,0 +1,119 @@
+.right-section {
+    width: 100%;
+    background: $ckc-white-2;
+    padding: rem(30) rem(12);
+
+    @include media-breakpoint-up(lg) {
+        width: 36%;
+        padding: rem(30) rem(22);
+    }
+
+    .section-label {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-size: rem(14);
+        line-height: rem(14);
+        letter-spacing: 0;
+        color: $ckc-black-2;
+        border-left: rem(1) solid $ckc-black-1;
+        padding-left: rem(12);
+        margin-bottom: rem(64);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(16);
+            line-height: rem(16);
+        }
+    }
+
+    .existing-plans {
+        margin-bottom: rem(32);
+
+        .title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(20);
+            line-height: rem(20);
+            letter-spacing: 0;
+            margin-bottom: rem(18);
+        }
+
+        .count-wrapper {
+            margin-bottom: rem(18);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(18);
+            letter-spacing: 0;
+            display: flex;
+            gap: rem(14);
+            height: rem(44);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(14);
+                line-height: rem(21);
+                gap: rem(32);
+            }
+
+            .active-count,
+            .matured-count {
+                width: 50%;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                background: $ckc-grey-48;
+                color: $ckc-light-18;
+
+                span {
+                    color: $ckc-black-1;
+                    margin-left: rem(4);
+                }
+            }
+        }
+
+        .btn-view-plans {
+            width: 100%;
+        }
+    }
+
+    .rpp-enrollment-asset-one,
+    .rpp-enrollment-asset-two {
+        margin-bottom: rem(32);
+
+        .title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(20);
+            line-height:rem(20);
+            letter-spacing: 0;
+            margin-bottom: rem(12);
+        }
+
+        ul {
+            padding-left: rem(20);
+
+            li {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(14);
+                line-height: rem(20);
+                letter-spacing: 0;
+
+                span {
+                    font-weight: $ckc-semibold-font;
+                }
+            }
+        }
+    }
+
+    .rpp-enrollment-asset-two {
+        background: $ckc-grey-48;
+        padding: rem(16) rem(12);
+        border-radius: rem(8);
+
+        li,
+        .title {
+            margin-bottom: rem(8);
+        }
+    }
+}

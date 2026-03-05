@@ -1,0 +1,13 @@
+<section class="js-no-bundle-selected no-bundle-selected">
+    <div class="slds-illustration slds-illustration_large">
+        <isinclude template="extensions/illustrations/noBundleSelectedIllustration" />
+
+        <div class="slds-text-longform">
+            <h3 class="slds-text-heading_medium">${Resource.msg('intro.no.bundle.selected', 'resource_manager', null)}</h3>
+            <p class="slds-text-body_regular">${Resource.msg('intro.select.bundle', 'resource_manager', null)}</p>
+        </div>
+    </div>
+    <div class="slds-card__footer">
+        <button class="slds-button slds-button_brand js-select-bundle-btn">${Resource.msg('bundles.select', 'resource_manager', 'Select a bundle')}</button>
+    </div>
+</section>

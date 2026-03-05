@@ -1,0 +1,54 @@
+<isinclude template="/components/modules" />
+<isinclude template="/common/layout/svgicons/commonSvgIcon" sf-toolkit="on" />
+<header class="header w-100">
+    <div class="header-wrapper position-realtive">
+        <div class="header-top">
+            <div class="metal-rates-header-banner w-100 d-flex justify-content-center align-items-center overflow-hidden">
+                <div class="container banner-container d-flex flex-column flex-lg-row container">
+                    <isinclude url="${URLUtils.url('MetalRatesBanner-Show')}" />
+                </div>
+            </div>
+            <nav id="more-toggle-accordian" class="top-navbar position-relative container">
+                <div class="header-inner position-relative d-flex flex-column flex-lg-row-reverse align-items-center justify-content-between text-center">
+                    <video class="peel-effect d-none d-lg-block" autoplay muted playsinline preload="metadata" aria-label="menu-icon">
+                        <source src="${URLUtils.staticURL('/images/Flap_155.mp4')}" type="video/mp4" />
+                    </video>
+                    <ul class="top-navbar-right w-100 d-none d-lg-flex justify-content-around justify-content-lg-end align-items-end mb-0 list-unstyled">
+                        <isinclude template="components/header/pageHeaderSections" sf-toolkit="on" />
+                    </ul>
+                    <iscontentasset aid="header-brand-logo" />
+                    <div class="header-search-wrap">
+                        <isinclude template="components/header/search" />
+                    </div>
+                    <div class="search-overlay d-none"></div>
+                    <div class="d-none d-lg-block">
+                        <isinclude template="components/header/moreOptions" />
+                    </div>
+                    <video class="peel-effect d-lg-none" autoplay muted playsinline preload="metadata" aria-label="menu-icon">
+                        <source src="${URLUtils.staticURL('/images/Flap_155.mp4')}" type="video/mp4" />
+                    </video>
+                </div>
+
+                <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}" />
+            </nav>
+        </div>
+        <div class="header-bottom">
+            <isif condition="${!pdict.noSearchResults && pdict.action === 'Search-Show'}">
+                <isinclude template="search/topCategories" sf-toolkit="on" />
+            </isif>
+        </div>
+    </div>
+    <input type="hidden" id="wishlistMessage" value="${Resource.msg('Cart.message', 'common', null)}" />
+    <input type="hidden" id="wishlistTile" value="${Resource.msg('Wishlist.add.Tile', 'common', null)}" />
+</header>
+
+<div class="mob-nav d-lg-none">
+    <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}" />
+</div>
+
+<ul class="top-navbar-right w-100 d-flex d-lg-none justify-content-around justify-content-lg-end align-items-end mb-0 list-unstyled">
+    <isinclude template="components/header/pageHeaderSections" sf-toolkit="on" />
+</ul>
+
+<isinclude template="account/components/loginModal" sf-toolkit="on" />
+<isinclude template="product/components/buyNowModal" sf-toolkit="on" />

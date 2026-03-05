@@ -1,0 +1,459 @@
+
+    <form method="POST" action="${URLUtils.https('Product-GetApproximateProductPrice')}" class="form customize-order-form text-dark" id="customize-order-form" >
+        <iscomment> Product Net Weight & Length </iscomment>
+        <div class="row product-net-weight-and-length-wrapper">
+            <iscomment> Product Net Weight </iscomment>
+            <div class="form-group col-6 product-net-weight">
+                <label class="form-control-label d-flex" for="product-net-weight">
+                    <isprint value="${pdict.customizeOrderForm.productNetWeight.label}" encoding="htmlcontent" />
+                </label>
+                <input type="text" id="product-net-weight" name="${pdict.customizeOrderForm.productNetWeight.htmlName}" class="common-input" placeholder="${Resource.msg('placeholder.input.product.net.weight','forms',null)}"
+                data-missing-error="${Resource.msg('error.message.product.weight','forms',null)}" ${!empty(pdict.product.netMetalWeight) ? 'value=' + pdict.product.netMetalWeight : ''} />
+                <iscomment> Validation Messages </iscomment>
+                <div class="invalid-feedback product-weight-error" id="product-net-weight-error">
+
+                </div>
+            </div>
+            <isif condition="${!empty(pdict.product.length)}">
+                <iscomment> Product Length </iscomment>
+                <div class="form-group col-6 product-length">
+                    <label class="form-control-label d-flex" for="product-length">
+                        <isprint value="${pdict.customizeOrderForm.length.label}" encoding="htmlcontent" />${pdict.product.lengthUnits ? ' (' + pdict.product.lengthUnits.displayValue + ')' : ''}
+                    </label>
+
+                    <iscomment> Hidden native select </iscomment>
+                    <select name="${pdict.customizeOrderForm.length.htmlName}" id="productLengthDropDown" class="custom-select d-none"
+                    data-missing-error="${Resource.msg('error.message.product.length','forms',null)}">
+                        <isloop items="${pdict.customProductLengths}" var="productLength">
+                            <option class="${productLength}" data-id="${productLength}" value="${productLength}">${productLength}</option>
+                        </isloop>
+                    </select>
+
+                    <iscomment> Custom Dropdown </iscomment>
+                    <div class="custom-drop-down-section">
+                        <div class="custom-drop-down">
+                            <isif condition="${!empty(pdict.product.length)}">
+                                <span class="selected-value active">${pdict.product.length.toString().split('.')[1] == '0' ? pdict.product.length.toString().split('.')[0] : pdict.product.length.toString()}</span>
+                            <iselse/>
+                                <span class="selected-value">${Resource.msg('placeholder.input.product.length','forms',null)}</span>
+                            </isif>
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values" style="display: none;">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.customProductLengths}" var="productLength">
+                                    <isif condition="${productLength == pdict.product.length}">
+                                        <li class="custom-option-value selected" data-id="${productLength}">
+                                            ${productLength}
+                                        </li>
+                                    <iselse>
+                                        <li class="custom-option-value" data-id="${productLength}">
+                                            ${productLength}
+                                        </li>
+                                    </isif>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <iscomment> Validation Messages </iscomment>
+                    <div class="invalid-feedback length-error" id="product-length-error">
+                    </div>
+                </div>
+            <iselseif condition="${!empty(pdict.product.size)}"/>
+                <div class="form-group col-6 product-size">
+                    <label class="form-control-label d-flex" for="product-size">
+                        <isprint value="${pdict.customizeOrderForm.size.label}" encoding="htmlcontent" />${pdict.product.sizeUnits ? ' (' + pdict.product.sizeUnits.displayValue + ')' : ''}
+                    </label>
+
+                    <iscomment> Hidden native select </iscomment>
+                    <select name="${pdict.customizeOrderForm.size.htmlName}" id="productSizeDropDown" class="custom-select d-none"
+                    data-missing-error="${Resource.msg('error.message.product.size','forms',null)}">
+                        <isloop items="${pdict.customProductSizes}" var="productSize">
+                            <option class="${productSize}" data-id="${productSize}" value="${productSize}">${productSize}</option>
+                        </isloop>
+                    </select>
+
+                    <iscomment> Custom Dropdown </iscomment>
+                    <div class="custom-drop-down-section">
+                        <div class="custom-drop-down">
+                            <isif condition="${!empty(pdict.product.size)}">
+                                <span class="selected-value active">${pdict.product.size.toString().split('.')[1] == '0' ? pdict.product.size.toString().split('.')[0] : pdict.product.size.toString()}</span>
+                            <iselse/>   
+                                <span class="selected-value">${Resource.msg('placeholder.input.product.size','forms',null)}</span>
+                            </isif>
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow"></use>
+                            </svg>
+                        </div>
+                        <div class="custom-option-values" style="display: none;">
+                            <ul class="custom-options scroll-bar">
+                                <isloop items="${pdict.customProductSizes}" var="productSize">
+                                    <isif condition="${productSize == pdict.product.size}">
+                                        <li class="custom-option-value selected" data-id="${productSize}">
+                                            ${productSize}
+                                        </li>
+                                    <iselse>
+                                        <li class="custom-option-value" data-id="${productSize}">
+                                            ${productSize}
+                                        </li>
+                                    </isif>
+                                </isloop>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <iscomment> Validation Messages </iscomment>
+                    <div class="invalid-feedback size-error" id="product-size-error">
+                    </div>
+                </div>
+            </isif>
+        </div>
+
+    <iscomment> Polish Type & Quantity </iscomment>
+        <div class="row polish-type-and-quantity-wrapper">
+
+         <iscomment> Polish Type </iscomment>
+            <div class="form-group col-6 polish-type ${pdict.product.polishType.displayValue ? '':'d-none'}">
+                <label class="form-control-label d-flex" for="polish-type">
+                    <isprint value="${pdict.customizeOrderForm.polish.label}" encoding="htmlcontent" />
+                </label>
+                    <iscomment> <p>${pdict.parsedPreferenceValue}</p> </iscomment>
+
+        <iscomment> Hidden native select </iscomment>
+                <isif condition="${!empty(pdict.product.polishType.value)}">
+                    <select name="${pdict.customizeOrderForm.polish.htmlName}" id="polish" class="custom-select d-none">
+                        <isloop items="${pdict.parsedPreferenceValue.polishType}" var="opt">
+                            <isif condition="${opt.value === pdict.product.polishType.displayValue}">
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}" selected="selected">${opt.value}<isset name="matchingPolishValue" value="${opt.value}" scope="page" /></option>
+                            <iselse/>
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}">${opt.value}</option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </isif>
+
+                <iscomment> Custom Dropdown </iscomment>
+                <div class="custom-drop-down-section">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${matchingPolishValue}</span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.parsedPreferenceValue.polishType}" var="opt">
+                                <isif condition="${opt.value === matchingPolishValue}">
+                                    <li class="custom-option-value polish-type-option selected" data-id="${opt.value}">
+                                        ${opt.value}
+                                    </li>
+                                <iselse>
+                                    <li class="custom-option-value polish-type-option" data-id="${opt.value}">
+                                        ${opt.value}
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <iscomment> Screw Type </iscomment>
+            <div class="form-group col-6 screw-type ${pdict.product.screwType.displayValue ? '':'d-none'}">
+                <label class="form-control-label d-flex" for="polish-type">
+                    <isprint value="${pdict.customizeOrderForm.screw.label}" encoding="htmlcontent" />
+                </label>
+
+                <iscomment> Hidden native select </iscomment>
+                <isif condition="${!empty(pdict.product.screwType.value)}">
+                    <select name="${pdict.customizeOrderForm.screw.htmlName}" id="screw" class="custom-select d-none">
+                        <isloop items="${pdict.parsedPreferenceValue.screwType}" var="opt">
+                            <isif condition="${opt.value === pdict.product.screwType.displayValue}">
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}" selected="selected">${opt.value}<isset name="matchingScrewTypeValue" value="${opt.value}" scope="page" /></option>
+                            <iselse/>
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}">${opt.value}</option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </isif>
+
+                <iscomment> Custom Dropdown </iscomment>
+                <div class="custom-drop-down-section">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${matchingScrewTypeValue}</span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                             <isloop items="${pdict.parsedPreferenceValue.screwType}" var="opt">
+                                <isif condition="${opt.value === matchingScrewTypeValue}">
+                                    <li class="custom-option-value screw-type-option selected" data-id="${opt.value}">
+                                        ${opt.value}
+                                    </li>
+                                <iselse>
+                                    <li class="custom-option-value screw-type-option" data-id="${opt.value}">
+                                        ${opt.value}
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <iscomment> Hook Type </iscomment>
+            <div class="form-group col-6 hook-type ${pdict.product.hookType.displayValue ? '':'d-none'}">
+                <label class="form-control-label d-flex" for="polish-type">
+                    <isprint value="${pdict.customizeOrderForm.hook.label}" encoding="htmlcontent" />
+                </label>
+
+                <iscomment> Hidden native select </iscomment>
+                <isif condition="${!empty(pdict.product.hookType.value)}">
+                    <select name="${pdict.customizeOrderForm.hook.htmlName}" id="hook" class="custom-select d-none">
+                        <isloop items="${pdict.parsedPreferenceValue.hookType}" var="opt">
+                            <isif condition="${opt.value === pdict.product.hookType.displayValue}">
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}" selected="selected">${opt.value}<isset name="matchingHookTypeValue" value="${opt.value}" scope="page" /></option>
+                            <iselse/>
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}">${opt.value}</option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </isif>
+
+                <iscomment> Custom Dropdown </iscomment>
+                <div class="custom-drop-down-section">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${matchingHookTypeValue}</span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.parsedPreferenceValue.hookType}" var="opt">
+                                <li class="custom-option-value hook-type-option" data-id="${opt.value}">${opt.value}</li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <iscomment> Loop Type </iscomment>
+            <div class="form-group col-6 loop-type ${pdict.product.loopType.displayValue ? '':'d-none'}">
+                <label class="form-control-label d-flex" for="polish-type">
+                    <isprint value="${pdict.customizeOrderForm.loop.label}" encoding="htmlcontent" />
+                </label>
+
+                <iscomment> Hidden native select </iscomment>
+                <isif condition="${!empty(pdict.product.loopType.value)}">
+                    <select name="${pdict.customizeOrderForm.loop.htmlName}" id="loop" class="custom-select d-none">
+                        <isloop items="${pdict.parsedPreferenceValue.loopType}" var="opt">
+                            <isif condition="${opt.value === pdict.product.loopType.displayValue}">
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}" selected="selected">${opt.value}<isset name="matchingLoopTypeValue" value="${opt.value}" scope="page" /></option>
+                            <iselse/>
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}">${opt.value}</option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </isif>
+
+                <iscomment> Custom Dropdown </iscomment>
+                <div class="custom-drop-down-section">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${matchingLoopTypeValue}</span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.parsedPreferenceValue.loopType}" var="opt">
+                                <li class="custom-option-value loop-type-option" data-id="${opt.value}">${opt.value}</li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <iscomment> Setting Type </iscomment>
+            <div class="form-group col-6 setting-type ${pdict.product.settingType.displayValue ? '':'d-none'}">
+                <label class="form-control-label d-flex" for="polish-type">
+                    <isprint value="${pdict.customizeOrderForm.setting.label}" encoding="htmlcontent" />
+                </label>
+
+                <iscomment> Hidden native select </iscomment>
+                <isif condition="${!empty(pdict.product.settingType.value)}">
+                    <select name="${pdict.customizeOrderForm.setting.htmlName}" id="setting" class="custom-select d-none">
+                        <isloop items="${pdict.parsedPreferenceValue.settingType}" var="opt">
+                            <isif condition="${opt.value === pdict.product.settingType.displayValue}">
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}" selected="selected">${opt.value}<isset name="matchingSettingTypeValue" value="${opt.value}" scope="page" /></option>
+                            <iselse/>
+                                <option class="${opt.value}" data-id="${opt.value}" value="${opt.value}">${opt.value}</option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </isif>
+
+                <iscomment> Custom Dropdown </iscomment>
+                <div class="custom-drop-down-section">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${matchingSettingTypeValue}</span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.parsedPreferenceValue.settingType}" var="opt">
+                                <isif condition="${opt.value === matchingSettingTypeValue}">
+                                    <li class="custom-option-value setting-type-option selected" data-id="${opt.value}">
+                                        ${opt.value}
+                                    </li>
+                                <iselse>
+                                    <li class="custom-option-value setting-type-option" data-id="${opt.value}">
+                                        ${opt.value}
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <iscomment> Metal Purity </iscomment>
+            <div class="form-group col-6 metal-purity-type d-none ${pdict.product.metalPurity.displayValue ? '':'d-none'}">
+                <label class="form-control-label d-flex" for="polish-type">
+                    <isprint value="${pdict.customizeOrderForm.metalPurity.label}" encoding="htmlcontent" />
+                </label>
+                <!-- Hidden native select -->
+                <isif condition="${!empty(pdict.product.metalPurity.value)}">
+                    <select name="${pdict.customizeOrderForm.metalPurity.htmlName}" id="metalPurity" class="custom-select d-none">
+                        <isloop items="${pdict.parsedPreferenceValue.metalPurity}" var="opt">
+                            <isset name="optionValue" value="${!empty(opt.id) ? opt.value + ',' + opt.id : opt.value}" scope="page" />
+                            <isif condition="${opt.value === pdict.product.metalPurity.displayValue}">
+                                <option class="${opt.value}" data-id="${optionValue}" value="${optionValue}" selected="selected">${opt.value}<isset name="matchingMetalPurityValue" value="${opt.value}" scope="page" /></option>
+                            <iselse/>
+                                <option class="${opt.value}" data-id="${optionValue}" value="${optionValue}">${opt.value}</option>
+                            </isif>
+                        </isloop>
+                    </select>
+                </isif>
+                <iscomment> Custom Dropdown </iscomment>
+                <div class="custom-drop-down-section">
+                    <div class="custom-drop-down">
+                        <span class="selected-value">${matchingMetalPurityValue}</span>
+                        <svg class="down-arrow">
+                            <use xlink:href="#dropdown-arrow"></use>
+                        </svg>
+                    </div>
+                    <div class="custom-option-values" style="display: none;">
+                        <ul class="custom-options scroll-bar">
+                            <isloop items="${pdict.parsedPreferenceValue.metalPurity}" var="opt">
+                                <isset name="liOptionValue" value="${!empty(opt.id) ? opt.value + ',' + opt.id : opt.value}" scope="page" />
+                                <isif condition="${opt.value == matchingMetalPurityValue}">
+                                    <li class="custom-option-value metal-purity-option selected" data-id="${liOptionValue}">
+                                        ${opt.value}
+                                    </li>
+                                <iselse/>
+                                    <li class="custom-option-value metal-purity-option" data-id="${liOptionValue}">
+                                        ${opt.value}
+                                    </li>
+                                </isif>
+                            </isloop>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Quantity -->
+            <div class="form-group col-6 quantity d-none">
+                <p class="quantity-label form-control-label m-0">
+                    ${Resource.msg('label.input.quantity', 'forms', null)}
+                </p>
+                <div class="button-count-wrapper d-flex">
+                    <button type="button" class="d-flex justify-content-center align-items-center">
+                        <span class="minus-plus">
+                            <svg class="minus-icon" width="16" height="16">
+                                <use xlink:href="#minus-symbol-incre"></use>
+                            </svg>
+                        </span>
+                    </button>
+                    <span class="count d-flex justify-content-center align-items-center"> 1</span>
+                </div>
+            </div>
+        </div>
+
+        <iscomment> Requirement </iscomment>
+        <div class="form-group requirement">
+            <label class="form-control-label d-flex" for="better-requiremnet">
+                <isprint value="${pdict.customizeOrderForm.requirement.label}" encoding="htmlcontent" />
+            </label>
+            <div class="textarea-wrapper">
+                <textarea id="better-requiremnet" name="${pdict.customizeOrderForm.requirement.htmlName}" class="scroll-bar" placeholder="${Resource.msg('placeholder.input.product.requirement','forms',null)}"></textarea>
+                <span class="max-words">${Resource.msg('max-words.content','forms',null)}</span>
+            </div>
+        </div>
+
+        <iscomment> Terms & Conditions </iscomment>
+        <div class="form-group terms-and-conditions d-flex align-items-center ckc-checkbox
+            <isif condition="${!!pdict.customizeOrderForm.termsAndConditions.mandatory === true}">required</isif>">
+            <input
+                type="checkbox"
+                id="accept-terms-and-conditions"
+                name="${pdict.customizeOrderForm.termsAndConditions.htmlName}"
+                value="true"
+                data-missing-error="${Resource.msg('error.message.terms.and.condtions','forms',null)}"
+                >
+            <label class="terms-and-conditions-label form-control-label d-flex form-check-label" for="accept-terms-and-conditions">
+                <isprint value="${pdict.customizeOrderForm.termsAndConditions.label}" encoding="htmlcontent" />
+                <span class="read">${Resource.msg('read.content','forms',null)}</span>
+            </label>
+        </div>
+
+        <iscomment> Validation Messages </iscomment>
+        <div class="form-group">
+            <div class="invalid-feedback terms-and-conditions" id="terms-and-conditions"></div>
+        </div>
+
+        <iscomment> Submit </iscomment>
+        <button class="approx-estimate-price btn ckc-button ckc-button-primary-red" data-estimate-timeout="${Resource.msg('estimate.price.timeout', 'product', null)}" type="submit">${Resource.msg('approx.estimate.price','forms',null)}</button>
+    </form>
+    <div class="customized-order-summary d-none">
+        <div class="price-section-and-market-note-wrapper row">
+            <div class="price-section col-12 col-lg-8">
+                <div class="price-and-details-wrapper d-flex align-items-center">
+                    <span class="custom-dynamic-price price"></span>
+                    <a href="#" class="price-details">
+                        ${Resource.msg('price-details','forms',null)}
+                        <svg width="16" height="16">
+                            <use xlink:href="#caret-right"></use>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="market-note col-lg-4 d-flex">
+               <p class="market-note-text">${Resource.msg('rates.are.indicative.symbol','forms',null)}</p>
+               <p class="market-note-text">${Resource.msg('rates.are.indicative','forms',null)}</p>
+            </div>
+        </div>
+
+        <div class="delivery-date">
+           <span class="expected-delivery">${Resource.msg('expected.delivery.date','forms',null)}</span> <span class="date customize-expected-delivery">${pdict.customDeliveryDate}</span>
+        </div>
+
+        <div class="confirm-btn">
+            <button class="confirm-order custom-confirm-order btn ckc-button ckc-button-primary-red" data-href="${URLUtils.url('Product-AddCustomProductToBasket')}" type="button">${Resource.msg('confirm.order','forms',null)}</button>
+        </div>
+        <input type="hidden" name="customProductPrice" value="0" />
+        <input type="hidden" class="customiZedCountry" value="${pdict.currencyCode}" />
+    </div>
+    <iscontentasset aid="know-how-customize" />
+    <input type="hidden" name="productId" value="${product.id}" />
+    <input type="hidden" name="customProductPrice" value="0" />

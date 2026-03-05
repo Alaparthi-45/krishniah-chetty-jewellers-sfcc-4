@@ -1,0 +1,44 @@
+<div class="ckc-grid-container">
+    <div class="ckc-gridlayout-wrapper">
+        <isif condition="${pdict.desktopImage && pdict.mobileImage}">
+                <picture>
+                    <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                    <img class="w-100 info-square-size ${pdict.ratioControlOne ? 'info-square-size' : ''} ${pdict.ratioControlTwo ? 'info-portrait-size' : ''}" src="${pdict.mobileImage.src.mobile}" alt="${pdict.alt}" />
+                </picture>
+        <iselse/>
+            <isif condition="${pdict.enableVideoUrl === true}">
+            <li class="product-media-items d-flex position-relative info-square-size ${pdict.ratioControlOne ? 'info-square-size' : ''} ${pdict.ratioControlTwo ? 'info-portrait-size' : ''}">
+                <iframe id="castrVideo" class="media-video w-100"
+                    src="https://player.castr.com/vod/${pdict.videoUrl}"
+                    width="100%" frameborder="0" scrolling="no"
+                    allowfullscreen webkitallowfullscreen mozallowfullscreen
+                    oallowfullscreen msallowfullscreen>
+                </iframe>
+            </li>
+            <iselse/>
+            <div class="infobased-video-section">
+                <isinclude template="/common/layout/svgicons/videoSvgIcons" sf-toolkit="on" />
+                    <div class="info-controls-section d-flex align-items-center">
+                        <button class="info-play-btn btn">
+                            <svg class="infobased-pauseIcon d-none" width="50" height="50">
+                                <use xlink:href="#pause-icon"></use>
+                            </svg>
+                            <svg class="infobased-playIcon" width="50" height="50">
+                                <use xlink:href="#play-icon"></use>
+                            </svg>
+                        </button>
+                    </div>
+                <video preload="metadata" playsinline="1" class="mix-video-cus info-video-square-size ${pdict.ratioControlOne ? 'info-video-square-size' : ''} ${pdict.ratioControlTwo ? 'info-video-portrait-size' : ''}"
+                    ${pdict.loop ? 'loop' : ''} muted>
+                    <isif condition="${pdict.customVideoDesktop}">
+                        <source src="${pdict.customVideoDesktop}" type="video/mp4" media="(min-width: 1024px)" />
+                    </isif>
+                    <isif condition="${pdict.customVideoMobile}">
+                        <source src="${pdict.customVideoMobile}" type="video/mp4" />
+                    </isif>
+                </video>
+            </div>
+            </isif>
+        </isif>
+    </div>
+</div>

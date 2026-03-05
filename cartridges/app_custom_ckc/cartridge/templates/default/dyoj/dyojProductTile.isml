@@ -1,0 +1,28 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isset name="product" value="${pdict.product}" scope="page" />
+
+<div class="product-tile dyoj-product-tile">
+    <div class="image-container">
+        <div class="image-anchor">
+            <img class="tile-image w-100" 
+                src="${product.images['hi-res'][0].url}" 
+                alt="${product.images['hi-res'][0].alt}" 
+                title="${product.images['hi-res'][0].title}" onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';" />
+        </div>
+    </div>
+    
+    <div class="tile-body">
+        <div class="dyoj-actions">
+            <button type="button" class="btn ckc-button ckc-button-secondary use-inspiration-btn" 
+                    data-pid="${product.id}"
+                    data-url="${URLUtils.url('DYOJProduct-ShowCustomizePDP', 'pid', product.id, 'inspiration', 'true')}">
+                ${Resource.msg('button.useinspiration', 'dyoj', null)}
+            </button>
+            <button type="button" class="btn ckc-button ckc-button-primary-red dyoj-customise-btn" 
+                    data-pid="${product.id}"
+                    data-url="${URLUtils.url('DYOJProduct-ShowCustomizePDP', 'pid', product.id)}">
+                ${Resource.msg('button.customize', 'dyoj', null)}
+            </button>
+        </div>
+    </div>
+</div>

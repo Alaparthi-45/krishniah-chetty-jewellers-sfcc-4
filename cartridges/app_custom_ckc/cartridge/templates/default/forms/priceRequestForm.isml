@@ -1,0 +1,53 @@
+<form class="d-flex flex-wrap" id="price-request-form">
+    <div class="form-group request-price-fn-group
+        ${pdict.priceRequestForm.firstName.mandatory === true ? 'required' : ''}">
+        <div class="requestprice-customer-title-wrapper">
+          <iscomment> <input type="hidden" class="title-code" name="customerTitle" value="${pdict.salutationOptions[0].code}" /> </iscomment>
+          <isinclude url="${URLUtils.url('Account-CustomerTitle')}" sf-toolkit="off" />
+        </div>
+        <input type="text" class="form-control reqFname price-request-fname-input" id="reqfirstName" name="firstName" data-missing-error="${Resource.msg('priceRequest.error.missing.fname','forms',null)}"
+            <isprint value="${pdict.priceRequestForm.reqfirstName.attributes}" encoding="off"/>>
+        <div class="placeholder req-fn-placeholder">${Resource.msg('priceRequest.label.fname', 'forms', null)}<span class="${pdict.priceRequestForm.firstName.mandatory === true ? 'required' : ''}">*</span></div>
+        <div class="invalid-feedback req-fn-invalid-feedback"></div>
+    </div>
+
+    <div class="form-group
+        ${pdict.priceRequestForm.lastName.mandatory === true ? 'required' : ''}">
+        <input type="text" class="form-control reqLname" id="reqlastName" name="lastName" data-missing-error="${Resource.msg('priceRequest.error.missing.lname','forms',null)}"
+            <isprint value="${pdict.priceRequestForm.reqlastName.attributes}" encoding="off"/>>
+        <div class="placeholder">${Resource.msg('priceRequest.label.lname', 'forms', null)}<span class="${pdict.priceRequestForm.lastName.mandatory === true ? 'required' : ''}">*</span></div>
+        <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group
+            ${pdict.priceRequestForm.phone.mandatory === true ? 'required' : ''}">
+        <div class="phone-input-section d-flex">
+            <div class="country-select-wrapper ckc-individual-country-select-wrapper">
+                <isinclude url="${URLUtils.url('PriceRequestForm-CountryList')}" />
+            </div>
+            <div class="phone-field-wrapper">
+                <input type="tel" class="form-control reqPhone req-phone-input" id="reqphone" name="phone" data-missing-error="${Resource.msg('priceRequest.error.missing.phone', 'forms', null)}"
+                    <isprint value="${pdict.priceRequestForm.reqphone.attributes}" encoding="off" /> autocomplete="tel">
+                <div class="placeholder">${Resource.msg('priceRequest.label.phone', 'forms', null)}<span class="${pdict.priceRequestForm.phone.mandatory === true ? 'required' : ''}">*</span></div>
+            </div>
+        </div>
+        <div class="custom-invalid-feedback d-none">${Resource.msg('priceRequest.error.parse.phone', 'forms', null)}</div>
+        <div class="custom-missing-feedback custom-feedback d-none">${Resource.msg('priceRequest.error.missing.phone', 'forms', null)}</div>
+    </div>
+
+    <div class="form-group required">
+        <input type="email" id="reqemail" name="email" required aria-required="true" class="form-control required reqEmail" data-missing-error="${Resource.msg('priceRequest.error.missing.email','forms',null)}"
+            <isprint value="${pdict.priceRequestForm.reqemail.attributes}" encoding="off"/> autocomplete="email" aria-describedby="form-email-error" name="loginEmail" value="">
+        <div class="placeholder">${Resource.msg('priceRequest.label.email', 'forms', null)}<span class="${pdict.priceRequestForm.email.mandatory === true ? 'required' : ''}">*</span></div>
+        <div class="invalid-feedback" id="form-email-error"></div>
+        <div class="custom-feedback d-none">${Resource.msg('priceRequest.error.parse.email', 'forms', null)}</div>
+    </div>
+
+    <div class="form-footer d-flex justify-content-between flex-row position-relative">
+        <div class="separator position-absolute d-block d-lg-none"></div>
+        <button type="button" class="btn-cancel btn ckc-button-secondary text-uppercase" data-dismiss="modal">${Resource.msg('priceRequestModal.button.close', 'product', null)}</button>
+        <button type="submit" class="price-request-submit btn ckc-button-primary-red text-uppercase">
+            <span class="d-block d-lg-none">${Resource.msg('priceRequestModal.button.submit.mobile', 'product', null)}</span>
+            <span class="d-none d-lg-block">${Resource.msg('priceRequestModal.button.submit', 'product', null)}</span>
+        </button>
+    </div>
+</form>

@@ -1,0 +1,22 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<div class="wishlist-main-content" 
+     data-remove-success-msg="${Resource.msg('wishlist.remove.success', 'wishlist', null)}"
+     data-remove-error-msg="${Resource.msg('wishlist.error.removefromwishlist', 'wishlist', null)}"
+     data-cart-success-msg="${Resource.msg('wishlist.addtocart.success', 'wishlist', null)}">
+    <isinclude template="wishlist/components/wishlistHeader" />
+
+    <isif condition="${pdict.wishlist && pdict.wishlist.items && pdict.wishlist.items.length > 0}">
+        <div class="wishlist-products-grid product-grid row w-100 ${pdict.wishlist && pdict.wishlist.items && pdict.wishlist.items.length > 0 ? '' : 'justify-content-center text-center'}">
+            <isloop items="${pdict.wishlist.items}" var="item" status="loopstate">
+                <div class="col-6 col-lg-4 tile-space">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', item.pid, 'swatches', false, 'ratings', false)}" sf-toolkit="on" />
+                </div>
+            </isloop>
+        </div>    
+    <iselse/>
+        <iscontentasset aid="empty-wishlist-assets" />
+    </isif>
+</div>
+
+<isinclude template="components/priceRequestModal" />

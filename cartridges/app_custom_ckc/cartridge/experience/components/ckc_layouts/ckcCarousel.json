@@ -1,0 +1,146 @@
+{
+    "name": "ckc carousel",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [
+        {
+            "id": "heading",
+            "attribute_definitions": [
+                {
+                    "id": "customClass",
+                    "name": "custom class",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "extraSmallConfiguration",
+            "name": "Mobile configurations",
+            "description": "Configuration for how the carousel will display on mobile devices (up to 1024px). Please put like sized items in the carousel",
+            "attribute_definitions": [
+                {
+                    "id": "xsCarouselIndicators",
+                    "name": "Display carousel indicators on phones",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "xsCarouselControls",
+                    "name": "Display carousel controls on phones",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "xsCarouselSlidesToDisplay",
+                    "name": "Number of slides to display on phones",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "xsCarouselSlidesToScroll",
+                    "name": "Number of slides to scroll on phones",
+                    "type": "enum",
+                    "values": [
+                        1,
+                        2,
+                        3
+                    ],
+                    "required": true
+                },
+                {
+                    "id": "xsInfinite",
+                    "name": "Display Infinite on phones",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "xsAutoPlayCheckBox",
+                    "name": "Display auto play check box on phones",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "xsAutoPlaySpeed",
+                    "name": "Display auto play speed on phones",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "xsCenterMode",
+                    "name": "Display center mode on phones",
+                    "type": "boolean",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "mediumConfiguration",
+            "name": "Desktop configurations",
+            "description": "Configuration for how the carousel will display on desktop. Please put like sized items in the carousel",
+            "attribute_definitions": [
+                {
+                    "id": "mdCarouselIndicators",
+                    "name": "Display carousel indicators on desktop",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "mdCarouselControls",
+                    "name": "Display carousel controls on desktop",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "mdCarouselSlidesToDisplay",
+                    "name": "Number of slides to display on desktop",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "mdCarouselSlidesToScroll",
+                    "name": "Number of slides to scroll on desktop",
+                    "type": "enum",
+                    "values": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5
+                    ],
+                    "required": true
+                },
+                {
+                    "id": "mdInfinite",
+                    "name": "Display Infinite on desktop",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "mdAutoPlayCheckBox",
+                    "name": "Display auto play check box on desktop",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "mdAutoPlaySpeed",
+                    "name": "Display auto play speed on desktop",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mdCenterMode",
+                    "name": "Display center mode on desktop",
+                    "type": "boolean",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": [
+        {
+            "id": "slides",
+            "name": "Slides",
+            "component_type_exclusions": []
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+<div class="profile-verification-modal-content">
+    <h3 class="verification-modal-title">${Resource.msg('label.verfication.form', 'login', null)}</h3>
+    <p class="verification-modal-subtitle">${Resource.msg('label.verfication.form.subtitle', 'login', null)}</p>
+    <form id="profile-otp-verification-form" method="post" action="${URLUtils.url('Account-VerifyProfileOTP')}" class="otp-verification-form">
+        <div class="login-modal-field d-flex input-group">
+            <div class="otp-input-class d-flex">
+                <input type="text" inputmode="numeric" id="otp-input1" class="otp-input" maxlength="1" />
+            </div>
+            <div class="otp-input-class d-flex">
+                <input type="text" inputmode="numeric" id="otp-input2" class="otp-input" maxlength="1" />
+            </div>
+            <div class="otp-input-class d-flex">
+                <input type="text" inputmode="numeric" id="otp-input3" class="otp-input" maxlength="1" />
+            </div>
+            <div class="otp-input-class d-flex">
+                <input type="text" inputmode="numeric" id="otp-input4" class="otp-input" maxlength="1" />
+            </div>
+            <div class="otp-input-class d-flex">
+                <input type="text" inputmode="numeric" id="otp-input5" class="otp-input" maxlength="1" />
+            </div>
+            <div class="otp-input-class d-flex">
+                <input type="text" inputmode="numeric" id="otp-input6" class="otp-input" maxlength="1" />
+            </div>
+            <div class="invalid-feedback d-flex justify-content-center">
+                <div class="otp-missing-error d-none">
+                    ${Resource.msg('error.otp.missing.form', 'login', null)}</div>
+                <div class="error-otp-message d-none" id="profile-error-otp-message">
+                    ${Resource.msg('error.otp.verfication.form', 'login', null)}</div>
+            </div>
+        </div>
+        <div class="login-verification-button">
+            <button type="submit" class="login-modal-submit ckc-button-primary ckc-hover-change-btn">${Resource.msg('label.verfication.form.verify', 'login', null)}</button>
+        </div>
+        <input type="hidden" name="${pdict.name}" id="otpType" value=""/>
+        <input type="hidden" id="profileEmailorNumber" name="${pdict.otpType}" value="${pdict.value}"/>
+        <input type="hidden" id="profileMobileCode" name="mobileDialingCode" value="${pdict.phoneDialingCode}"/>
+    </form>
+    <div class="profile-resend-otp-wrapper">
+        <span id="profile-resend-otp-container" data-url="${URLUtils.url('Account-SendOTP')}">${Resource.msg('login.otp.message', 'login', null)}</span>
+        <span class="otp-timer mr-1 d-none" id="otpTimerProfile">${Resource.msg('resend.otp.label', 'login', null)}</span><span class="profile-timer d-none" data-otp-timer="${dw.system.Site.current.preferences.custom.otptimelimit}"></span>
+    </div>
+</div>

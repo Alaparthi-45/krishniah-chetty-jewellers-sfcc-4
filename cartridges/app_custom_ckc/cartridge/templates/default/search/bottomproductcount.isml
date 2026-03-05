@@ -1,0 +1,72 @@
+<isset name="PLPProductCount" value="${dw.util.StringUtils.formatNumber(pdict.productSearch.count, '###0')}" scope="page" />
+<isobject object="${pdict.apiProductSearch}" view="none">
+    <isif condition="${pdict.productSearch.isCategorySearch}">
+        <isset name="itemCount" value="${pdict.productSearch.itemCount.toFixed(0)}" scope="page" />
+        <span class="bottom-productcount yes-category">
+            <isif condition="${pdict.productSearch.count > 0 && pdict.productSearch.count === 1}">
+                <span class="item-count-label">
+                    ${Resource.msg('labels.refinement.items', 'common', null)}
+                </span>
+                <span class="dynamic-count-display">
+                    <isprint value="${itemCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.common.of', 'common', null)}
+                    <isprint value="${PLPProductCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.item', 'common', null)}</span>
+            <iselseif condition="${pdict.productSearch.count > 1}" />
+                <span class="item-count-label">
+                    ${Resource.msg('labels.refinement.items', 'common', null)}
+                </span>
+                <span class="dynamic-count-display"><isprint value="${itemCount}"  /></span>
+                <span class="item-count-label">${Resource.msg('label.common.of', 'common', null)}
+                    <isprint value="${PLPProductCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.items', 'common', null)}</span>
+            </isif>
+        </span>
+    <iselse/>
+        <isset name="itemCount" value="${pdict.productSearch.itemCount.toFixed(0)}" scope="page" />
+        <span class="search-result-count bottom-productcount no-category">
+            <isif condition="${pdict.productSearch.count > 0 && pdict.productSearch.count === 1}">
+                <span class="item-count-label">
+                    ${Resource.msg('labels.refinement.items', 'common', null)}
+                </span>
+                <span class="dynamic-count-display">
+                    <isprint value="${itemCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.common.of', 'common', null)}
+                    <isprint value="${PLPProductCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.item', 'common', null)}</span>
+            <iselseif condition="${pdict.productSearch.count > 1}" />
+                <span class="item-count-label">
+                    ${Resource.msg('labels.refinement.items', 'common', null)}
+                </span>
+                <span class="dynamic-count-display">
+                    <isprint value="${itemCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.common.of', 'common', null)}
+                    <isprint value="${PLPProductCount}" /></span>
+                <span class="item-count-label">${Resource.msg('label.items', 'common', null)}</span>
+            </isif>
+        </span>
+        <isif condition="${pdict.productSearch.isSearchSuggestionsAvailable && pdict.productSearch.productIds.length === 0}">
+            <isloop items="${pdict.productSearch.suggestionPhrases}" alias="phrase" status="loopState" >
+                <isif condition="${loopState.first}">
+                    <p>
+                        <span>${Resource.msg('label.didyoumean', 'search', null)}</span>
+                        <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                    </p>
+                <iselseif condition="${!loopState.last}">
+                        <p>
+                            <span>${Resource.msg('label.ormaybe', 'search', null)}</span>
+                        <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                        </p>
+                <iselse>
+                        <p>
+                        <a class ="link" title="${phrase.value}" href="${phrase.url}">${phrase.value}</a>
+                            ,&nbsp;
+                        </p>
+                </isif>
+            </isloop>
+        </isif>
+    </isif>
+    <isif condition="${!pdict.productSearch.productIds.length}">
+        <isinclude template="search/noResultsProduct"/>
+    </isif>
+</isobject>

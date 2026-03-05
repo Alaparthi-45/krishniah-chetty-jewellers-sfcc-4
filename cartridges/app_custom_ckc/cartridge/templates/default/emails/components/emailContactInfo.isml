@@ -1,0 +1,57 @@
+<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:16px">
+    <tbody>
+        <tr>
+            <td>
+                <p style="margin:0 0 12px 0;line-height:1.5rem">And that's just the beginning! We have more exciting features in store for you.</p>
+                <p style="margin:0 0 12px 0;line-height:1.5rem">Should you have any questions or require assistance, our dedicated team is here to assist you. Please don't hesitate to reach out to us via</p>
+                <ol style="margin:0 0 12px 24px;line-height:1.5rem">
+                    <li style="margin-bottom:8px">‘Ask Ruby’ our chatbot on <a href="https://www.ckcjewellers.com" target="_blank" style="color:#0563c1;text-decoration:underline">www.ckcjewellers.com</a></li>
+                    <li style="margin-bottom:8px">Whatsapp us on +91 81500 01869</li>
+                    <li>Call us on +91 80 4000 1869 / 80 4100 1869</li>
+                </ol>
+                <p style="margin:0 0 12px 0;line-height:1.5rem">Thank you for choosing C. Krishniah Chetty. We look forward to serving you in this new digital era.</p>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding:16px">
+                <table width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #ccc;">
+                    <tbody>
+                        <tr>
+                            <!-- Avatar column -->
+                            <td align="center" valign="top" style="width:110px;padding:12px;border-right:1px solid #ccc">
+                                <img src="${pdict.avatarUrl}" alt="Avatar" style="width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;">
+                            </td>
+                            <!-- Details two-column grid -->
+                            <td valign="top" style="padding:12px">
+                                <table width="100%" cellspacing="0" cellpadding="0">
+                                    <tbody>
+                                        <tr>
+                                            <td style="width:50%;padding:0 12px 12px 0" valign="top">
+                                                <p style="color:#777;margin:0 0 6px 0">Full Name:</p>
+                                                <p style="margin:0;font-weight:500;font-size:13px">${pdict.customerFullName}</p>
+                                            </td>
+                                            <td style="width:50%;padding:0 0 12px 12px" valign="top">
+                                                <p style="color:#777;margin:0 0 6px 0">Mobile Number:</p>
+                                                <p style="margin:0;font-weight:500;font-size:13px">${pdict.customerMobile}</p>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="width:50%;padding:0 12px 0 0" valign="top">
+                                                <p style="color:#777;margin:0 0 6px 0">Email ID:</p>
+                                                <p style="margin:0;font-weight:500;font-size:13px"><a href="mailto:${pdict.customerEmail}" style="color:#0563c1;text-decoration:underline">${pdict.customerEmail}</a></p>
+                                            </td>
+                                            <td style="width:50%;padding:0 0 0 12px" valign="top">
+                                                <p style="color:#777;margin:0 0 6px 0">Birth Date:</p>
+                                                <p style="margin:0;font-weight:500;font-size:13px">${pdict.customerDOB}</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    </tbody>
+</table>

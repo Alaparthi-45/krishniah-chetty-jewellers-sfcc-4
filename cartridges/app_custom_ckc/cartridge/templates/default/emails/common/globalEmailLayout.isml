@@ -1,0 +1,39 @@
+<table align="center" width="650" border="0" cellspacing="0" cellpadding="0" bgcolor="#fff" style="font-family:Arial,sans-serif;border:10px solid #da151e">
+    <tbody>
+        <tr align="center">
+            <td style="padding:10px">
+                <img src="${pdict.logoUrl}" alt="CKC Logo" style="max-width:235px;width:100%;aspect-ratio:3.35;object-fit:cover;">
+            </td>
+        </tr>
+        <tr style="background-color:#da151e;height:60px">
+            <td align="center" style="color:#fff">
+                <h2 style="color:#fff">${pdict.emailTitle}</h2>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding:30px">
+                <isreplace/>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" style="padding:16px;border-top:1px solid #ccc">
+                <p style="margin:0 0 8px 0;line-height:1.5rem">C. Krishniah Chetty Ecommerce Team,</p>
+                <p style="margin:0 0 16px 0;line-height:1.5rem">Email us on: <a href="mailto:${pdict.supportEmail}" style="color:#0563c1;text-decoration:underline">${pdict.supportEmail}</a></p>
+                <p style="margin:0 0 8px 0;line-height:1.5rem">Follow us on:</p>
+                <table cellspacing="0" cellpadding="0" style="margin:8px 0 16px 0">
+                    <tbody>
+                        <tr>
+                            <td style="padding:0 8px"><a href="https://www.youtube.com/@CKrishniahChetty" target="_blank"><img src="${pdict.iconYoutubeUrl}" alt="YouTube" style="width:24px;height:24px;display:block"></a></td>
+                            <td style="padding:0 8px"><a href="https://www.facebook.com/ckrishniahchettyandsons/" target="_blank"><img src="${pdict.iconFacebookUrl}" alt="Facebook" style="width:24px;height:24px;display:block"></a></td>
+                            <td style="padding:0 8px"><a href="https://www.instagram.com/ckcsons/?hl=en" target="_blank"><img src="${pdict.iconInstagramUrl}" alt="Instagram" style="width:24px;height:24px;display:block"></a></td>
+                            <td style="padding:0 8px"><a href="https://in.pinterest.com/ckcjewellers/" target="_blank"><img src="${pdict.iconPinterestUrl}" alt="Pinterest" style="width:24px;height:24px;display:block"></a></td>
+                            <td style="padding:0 8px"><a href="https://www.linkedin.com/company/ckrishniahchettysonspvtltd/" target="_blank"><img src="${pdict.iconLinkedInUrl}" alt="LinkedIn" style="width:24px;height:24px;display:block"></a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <img src="${pdict.footerUrl}" alt="CKC Footer Banner" style="max-width:650px;width:100%;display:block">
+                <p style="margin:12px 0 0 0;line-height:1.5rem">Visit us: 4 magnificent showrooms.</p>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+<isloop items="${pdict.tryAtHomeTimeSlots}" var="timeslot">
+    <isif condition="${timeslot.timeSlots.length > 0}">
+        <div class="time-slot-session">
+            <p class="session-name">${timeslot.session}</p>
+            <ul class="session-time-slots d-flex">
+                <isloop items="${timeslot.timeSlots}" var="slots">
+                    <li class="custom-option-value timeslot-values ${pdict.selectedSlot === slots.slot ? 'selected' : ''} ${!slots.active ? 'strick-out' : ''}" ${!slots.active ? 'disabled' : ''} data-value="${slots.slot}">${slots.slot}</li>
+                </isloop>
+            </ul>
+        </div>
+    </isif>
+</isloop>

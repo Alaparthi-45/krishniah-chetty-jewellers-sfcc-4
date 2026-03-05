@@ -1,0 +1,26 @@
+<nav aria-label="breadcrumb" class="breadcrumb-main plp-breadcrumb-main d-flex align-items-center">
+    <ol class="breadcrumb border-0">
+        <isloop items="${pdict.breadcrumbs}" var="breadcrumb" status="loopState">
+            <isif condition="${loopState.last}">
+                <li class="bread-styling active beard-style" aria-current="page">
+                    <isif condition="${loopState.count == 1}">
+                        <a class="style text-decoration-none shadow-none" title="${breadcrumb.htmlValue}" href="${breadcrumb.url}">
+                            <isif condition="${breadcrumb.htmlValue}">
+                                <isprint value="${breadcrumb.htmlValue}" encoding="on" />
+                            </isif>
+                        </a>
+                    <iselse/>
+                        <span class="style text-decoration-none shadow-none" title="${breadcrumb.htmlValue.charAt(0).toUpperCase() + breadcrumb.htmlValue.slice(1)}">
+                            <isprint value="${breadcrumb.htmlValue.charAt(0).toUpperCase() + breadcrumb.htmlValue.slice(1)}" encoding="on" />
+                        </span>
+                    </isif>
+                </li>
+            <iselse/>
+                <li class="bread-styling beard-style-1" aria-current="page">
+                    <a class="style-1 btn-outline-primary bg-transparent shadow-none" title="${breadcrumb.htmlValue}" href="${breadcrumb.url}">
+                        <isprint value="${breadcrumb.htmlValue}" encoding="on" /></a>
+                </li>
+            </isif>
+        </isloop>
+    </ol>
+</nav>

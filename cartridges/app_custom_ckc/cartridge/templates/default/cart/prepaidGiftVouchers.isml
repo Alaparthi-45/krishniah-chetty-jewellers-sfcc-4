@@ -1,0 +1,80 @@
+<div class="prepaid-gift-voucher voucher-container">
+    <form action="${pdict.prepaidVouchurUrl}" class="prepaid-gift-voucher-form voucher-form" method="POST"
+        name="pgv-form">
+
+        <!-- Title/Label -->
+        <div class="form-group prepaid-gift-voucher-title voucher-title">
+            <label for="pgvCode" class="prepaid-gift-voucher-label voucher-label">
+                ${Resource.msg('label.prepaid.gift.vouchers', 'cart', null)}
+            </label>
+        </div>
+
+        <!-- Input and Button -->
+        <div class="prepaid-gift-discount-value discount-value d-flex">
+            <input type="text" class="coupon-code-field discount-input pgv-input-field" id="pgvCode"
+                name="prepaidGiftVoucher" maxlength="10"
+                placeholder="${Resource.msg('placeholder.text.enter.gift.voucher.number', 'cart', null)}" />
+
+            <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+
+            <button type="submit"
+                class="btn ckc-button ckc-button-secondary-white my-day-add-btn prepaid-gift-voucher-btn promo-code-btn pgv-submit-btn">
+                ${Resource.msg('label.apply', 'cart', null)}
+            </button>
+        </div>
+
+        <!-- Error messages -->
+        <div class="coupon-error pgv-error-container form-group mb-0">
+            <span class="pgv-missing-error invalid-feedback d-none" id="missingPgvCode" role="alert">
+                ${Resource.msg('error.missing.gift.code', 'cart', null)}
+            </span>
+            <span class="coupon-error-message pgv-invalid-error invalid-feedback" id="invalidPgvCode" role="alert"></span>
+        </div>
+
+        <!-- Message container -->
+        <div class="pgv-message-container mt-2"></div>
+    </form>
+
+
+
+    <div class="prepaid-gift-discount-row applied d-flex flex-column" id="prepaidGiftVouchersTailsSection">
+        <isloop items="${pdict.prepaidVoucherDetails}" var="voucher" status="loopstatus">
+            <div class="discount-voucher-card" data-code="${voucher.voucherID}" data-adjid="${voucher.adjustmentUUID}"> <!-- Discount Voucher Tiles -->
+
+                <div class="voucher-left">
+                    <div class="left-circle position-absolute"></div>
+                    <div class="voucher-icon">
+                        <svg class="discount-voucher-icon" height="20" width="20">
+                            <use xlink:href="#vouchers-discount-icon"></use>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="voucher-middle">
+                    <p class="voucher-code">${voucher.voucherID}</p>
+                    <p class="voucher-label">${Resource.msg('label.prepaidgift.voucher', 'cart', null)}</p>
+                </div>
+
+                <div class="voucher-right">
+                    <div class="right-circle position-absolute"></div>
+                    <div class="voucher-value-section">
+                        <p class="voucher-value-label">${Resource.msg('lable.discount.value', 'cart', null)}</p>
+                        <p class="voucher-value">
+                            <isprint value="${pdict.currencySymbol}" /><isprint value="${voucher.value}" />
+                        </p>
+                    </div>
+                    <button type="button" class="voucher-remove remove-prepaid-voucher"
+                        data-code="${voucher.voucherID}" data-adjid="${voucher.adjustmentUUID}"
+                        data-remove-url="Cart-RemovePrepaidVoucher">
+                        <svg class="tiles-close-icon d-lg-none" height="10" width="10">
+                            <use xlink:href="${'#'}discount-tiles-close-icon"></use>
+                        </svg>
+                        <svg class="tiles-close-icon d-none d-lg-block" width="10" height="13">
+                            <use xlink:href="${'#'}discount-tiles-close-icon-lg"></use>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </isloop>
+    </div>
+</div>

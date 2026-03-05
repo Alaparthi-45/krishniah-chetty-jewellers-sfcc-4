@@ -1,0 +1,21 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/photoTile.css');
+</isscript>
+<div class="photo-tile-container">
+    <div class="row">
+        <div class="col-12">
+            <figure class="photo-tile-figure">
+                <picture>
+                    <source srcset="${pdict.desktopImage.src.desktop}" media="(min-width: 1024px)"/>
+                    <img
+                        class="photo-tile-image image-fluid"
+                        src="${pdict.mobileImage.src.mobile}"
+                        style="--focal-point-x:${pdict.mobileImage.focalPointX}; --focal-point-y:${pdict.mobileImage.focalPointY}"
+                        <isif condition="${pdict.alt}">alt="${pdict.alt}" title="${pdict.alt}"</isif>
+                    />
+                </picture>
+            </figure>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+{
+  "name": "[CKC] Content Asset",
+  "description": "This is the content asset Component",
+  "group": "ckc_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "contentAssetId",
+      "name": "Content Asset Id",
+      "description": "The content to show in this component",
+      "attribute_definitions": [
+        {
+          "id": "assetId",
+          "name": "Content Asset Id",
+          "description": "This is the rich text content area",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "hideInMB",
+          "name": "Hide Content asset in Mobile View",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "hideInDT",
+          "name": "Hide Content asset in Desktop View",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "id": "customClass",
+          "name": "Margin Top for First Element",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

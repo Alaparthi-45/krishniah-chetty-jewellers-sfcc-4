@@ -1,0 +1,17 @@
+
+    <isset name="somPreferences" value="${require('*/cartridge/config/somPreferences')}" scope="page"/>
+        <isif condition="${!pdict.apiResponseOk}">
+            <div class="alert alert-danger">
+                ${Resource.msg('orderhistory.cannot.be.displayed','order',null)}
+            </div>
+        <iselse>
+                <ul class="order-list-container list-unstyled d-flex flex-column w-100">
+                    <isif condition="${typeof pdict.orders !== 'undefined' && pdict.orders.length > 0}">
+                        <isinclude template="account/order/orderList"/>
+                    <iselse>
+                        <p class="no-order-message text-capitalize text-center">
+                            ${Resource.msg('orderhistory.no.orders.message','order',null)}
+                        </p>
+                    </isif>
+                </ul>
+        </isif>

@@ -1,0 +1,50 @@
+<div class="product custom-plp-product-tile" data-pid="${product.id}">
+    <a rel="noopener" target="_blank" class="h-100 w-100 d-inline-block"  href="${product.url || '#'}">
+        <div class="product-tile position-relative w-100 ${product.price.sales.value >= pdict.requestPrice ? "extra - padding " : ""} d-flex"
+            data-Carttitle="${Resource.msg('Cart.title', 'common', null)}"
+            data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+            data-WishlistTile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+            data-RemoveLabel="${Resource.msg('wishlist.remove', 'common', null)}"
+            data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+
+            <div class="image-container">
+                <div class="image-anchor">
+                    <isset name="fallbackImgUrl" value="${URLUtils.staticURL('/images/missing_image.jpg')}" scope="page" />
+                    <img class="tile-image w-100"
+                        src="${empty(product.image) ? fallbackImgUrl : product.image}"
+                        alt="${product.productName}"
+                        title="${product.name}"
+                        onerror="this.onerror=null;this.src='${fallbackImgUrl}';" />
+                </div>
+            </div>
+
+            <div class="detail-container mb-0">
+                <div class="tile-body">
+                    <div class="pdp-link overflow-hidden">
+                        <p class="mb-0 link">${product.name}</p>
+                    </div>
+                    <div class="short-description">
+                        <isprint value="${product.name}" encoding="on" />
+                    </div>
+                </div>
+                <div class="price-content">
+                    <div class="price">
+                        <span class="display-price d-flex align-items-center flex-wrap">
+                            <span class="sales">
+                                <span class="value" content="20.00">${product.price}</span>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="additional-details w-100 ${hasActionButtons ? '' : 'btn-not-visible'} ${pdict.product.giftVoucher ? 'd-none' : ''}">
+                    <div
+                        class="product-details">
+                        ${product.attributes.carat + ' Carat ' + product.attributes.cut + ' ' + product.attributes.color}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

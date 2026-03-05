@@ -1,0 +1,34 @@
+<div class="site-search">
+    <form role="search"
+            action="${URLUtils.url('Search-Show')}"
+            method="get"
+            name="simpleSearch"
+            data-minChars="${Resource.msg('label.search.minChar', 'common', null)}"
+            class="header-search-suggestions-form position-relative d-flex flex-column justify-content-center align-items-center">
+        <input class="header-search-suggestions-input form-control search-field h-100 border-0" autocorrect="off" spellcheck="false"
+                title
+                type="text"
+                name="q"
+                placeholder="${Resource.msg('label.header.searchwatermark', 'common', null)}"
+                required />
+        <div class="search-default-placeholder">${Resource.msg('label.header.searchwatermark', 'common', null)}</div>
+        <div class="search-listening-placeholder">${Resource.msg('label.header.searchlisteningmark', 'common', null)}</div>
+        <button type="submit" class="search-icon suggestions-input-buttons bg-transparent position-absolute border-0 d-flex" title="${Resource.msg('header.searchbar.search', 'homePage', null)}">
+            <svg width="24" height="24">
+                <use xlink:href="#search-icon-white"></use>
+            </svg>
+        </button>
+        <iscomment> <button type="button" class="image-search suggestions-input-buttons bg-transparent position-absolute border-0 d-flex" title="${Resource.msg('header.searchbar.image.search', 'homePage', null)}">
+            <svg width="24" height="24">
+                <use xlink:href="#camera-icon"></use>
+            </svg>
+        </button> </iscomment>
+        <button type="button" class="voice-search voice-search-button suggestions-input-buttons bg-transparent position-absolute border-0 d-flex" title="${Resource.msg('header.searchbar.voice.search', 'homePage', null)}">
+            <div class="voice-bg"></div>
+            <svg width="24" height="24">
+                <use xlink:href="#voice-search"></use>
+            </svg>
+        </button>
+        <div class="suggestions-wrapper" data-url="${URLUtils.url('SearchServices-GetSuggestions', 'q')}"></div>
+    </form>
+</div>

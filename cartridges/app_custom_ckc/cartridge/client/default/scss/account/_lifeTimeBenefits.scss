@@ -1,0 +1,438 @@
+.life-time-benefits-wrapper {
+    margin: 0 rem(3);
+
+    @include media-breakpoint-up(lg) {
+        padding: 0;
+        background: $ckc-grey-75;
+    }
+
+    .total-amount-saved {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-semibold-font;
+        font-size: rem(16);
+        line-height: rem(21);
+        letter-spacing: rem(0.14);
+        color: $ckc-black-1;
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(20);
+            line-height: rem(26);
+        }
+    }
+
+    .benefits-section-wrapper {
+        @include media-breakpoint-up(lg) {
+            padding: rem(32) rem(52) rem(32) rem(52);
+            margin-bottom: rem(24);
+            background: $ckc-white-1;
+        }
+
+        .benefit-donut-detail-section-wrapper {
+            @include media-breakpoint-up(lg) {
+                display: flex;
+                gap: rem(8);
+            }
+
+            .donut-benifit-detail-wrapper {
+                margin-right: rem(22);
+                @include media-breakpoint-up(lg) {
+                    max-width: rem(300);
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    .beneift-break-down-section-wrapper {
+        @include media-breakpoint-up(lg) {
+            padding: rem(24) rem(50) 0 rem(50);
+            background: $ckc-white-1;
+        }
+    }
+
+    .life-time-benefits-heading-section {
+        margin-bottom: rem(16);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(24);
+        }
+
+        .benefit-heading {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(18);
+            line-height: rem(21.6);
+            margin-bottom: rem(4);
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(28);
+                line-height: rem(33.6);
+                margin-bottom: rem(12);
+            }
+        }
+
+        .benefit-subheading {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(12);
+            line-height: rem(12);
+            margin-bottom: 0;
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                max-width: rem(674);
+                font-size: rem(18);
+                line-height: rem(18);
+            }
+        }
+    }
+
+    .life-time-benefit-details-wrapper {
+        border: rem(1) solid $ckc-black-55;
+        padding: rem(20) rem(20) rem(23) rem(9);
+        margin-bottom: rem(23);
+        border-radius: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(20) rem(20) rem(32) rem(20);
+            margin-bottom: rem(8);
+        }
+
+        .life-time-icon-section {
+            display: flex;
+            gap: rem(12);
+
+            .life-time-icon-heading {
+                margin-bottom: rem(22);
+                width: 100%;
+
+                .main-heading-icon {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(16);
+                    text-transform: uppercase;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(6);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(21);
+                        line-height: rem(18);
+                    }
+                }
+    
+                .sub-heading-icon {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(12);
+                    letter-spacing: rem(0.14);
+                    color: $ckc-black-1;
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .life-time-total-savings {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(16);
+            line-height: rem(21);
+            color: $ckc-black-1;
+            margin-bottom: 0;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(26);
+            }
+        }
+    }
+
+    .customer-lifetime-benefits {
+        background: $ckc-black-1;
+        color: $ckc-white-1;
+        padding: rem(24);
+        margin-top: rem(35);
+        margin-left: rem(-12);
+        margin-right: rem(-12);
+
+        @include media-breakpoint-up(lg) {
+            margin: 0;
+            max-width: rem(545);
+        }
+
+        .customer-lifetime-title {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(18);
+            letter-spacing: rem(0.14);
+            color: $ckc-white-1;
+            margin-bottom: rem(32);
+
+            @include media-breakpoint-up(lg) {
+                width: 50%;
+            }
+        }
+
+        .life-time-chat {
+            display: flex;
+            flex-wrap: wrap;
+            gap: rem(62) rem(15);
+            padding: rem(16) 0;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(38) 0 0 0;
+            }
+
+            .benefit-item-wrapper {
+                .benefit-item-value {
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(20);
+                    line-height: rem(20);
+                    text-transform: uppercase;
+                    color: $ckc-white-1;
+                    margin-bottom: rem(4);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(28);
+                        line-height: rem(28);
+                    }
+                }
+                
+                .benefit-item-sub-heading {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: rem(12);
+                    letter-spacing: rem(0.19);
+                    color: $ckc-white-3;
+                    margin-bottom: 0;
+                }
+
+                &:nth-child(odd) {
+                    width: calc(54% - 8px);
+
+                    @include media-breakpoint-up(lg) {
+                        width: calc(32% - 8px);
+                    }
+                }
+
+                &:nth-child(even) {
+                    width: calc(46% - 8px);
+
+                    @include media-breakpoint-up(lg) {
+                        width: calc(32% - 8px);
+                    }
+                }
+            }
+        }
+    }
+
+    .donut-section-detail-wrapper {
+        flex-direction: row;
+        gap: rem(16);
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+    }
+
+    .donut-sub-heading-section {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-semibold-font;
+        font-size: rem(16);
+        line-height: rem(16);
+
+        .donut-sub-heading {
+            margin-bottom: rem(0);
+        }
+    }
+
+    .benefits-break-down-section {
+        padding: rem(26) 0 rem(12) rem(12);
+        background: $ckc-grey-75;
+
+        @include media-breakpoint-up(lg) {
+            background: $ckc-white-1;
+            padding: rem(26) 0 rem(8) 0 ;
+        }
+
+        .benefits-title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(16);
+            line-height: rem(19);
+            color: $ckc-black-1;
+            margin-bottom: rem(11);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(20);
+                line-height: rem(24);
+                margin-bottom: rem(8);
+            }
+        }
+
+        .benefits-sub-title {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-normal-font;
+            font-size: rem(16);
+            line-height: rem(20);
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(18);
+            }
+        }
+    }
+
+    .total-orders {
+        padding: rem(26) 0 rem(12) rem(12);
+        display: flex;
+        gap: rem(16);
+        margin-bottom: rem(80);
+        flex-direction: column;
+        background: $ckc-grey-75;
+
+        @include media-breakpoint-up(lg) {
+            background: $ckc-white-1;
+            padding: 0;
+        }
+        
+        .scroll-bar {
+            &::-webkit-scrollbar {
+                width: 0;
+                height: rem(2);
+            }
+        }
+
+        .break-down-details-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            border: rem(1) solid $ckc-black-6;
+            background: $ckc-white-1;
+
+
+            .life-time-type-of-benefit {
+                min-width: rem(140);
+                padding: rem(16) 0 rem(24) rem(8);
+
+                .type-of-benefit-heading {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(21);
+                    text-transform: capitalize;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(8);
+                }
+
+                .breakdown-beneift-value {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(19.6);
+                    vertical-align: middle;
+                    color: $ckc-black-1;
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}
+
+.life-time-benefit-donut-wrapper {
+    display: flex;
+    gap: rem(27);
+    padding: rem(20);
+    border: rem(1) solid $ckc-grey-73;
+    flex-direction: column;
+    border-radius: rem(8);
+}
+
+// DONUT
+.donut-section {
+    width: rem(94);
+    height: rem(94);
+}
+
+.donut {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+
+    /* % → degrees */
+    --rpp-deg: calc(var(--rpp) * 3.6deg);
+    --loyalty-deg: calc(var(--loyalty) * 3.6deg);
+    --discount-deg: calc(var(--discount) * 3.6deg);
+    --promotion-deg: calc(var(--promotion) * 3.6deg);
+    --myday-deg: calc(var(--myday) * 3.6deg);
+
+    background: conic-gradient(
+        $ckc-red-9 0 var(--rpp-deg),
+        $ckc-orange-4 var(--rpp-deg)
+        calc(var(--rpp-deg) + var(--loyalty-deg)),
+        $ckc-orange-5 calc(var(--rpp-deg) + var(--loyalty-deg))
+        calc(var(--rpp-deg) + var(--loyalty-deg) + var(--discount-deg)),
+        $ckc-grey-33 calc(var(--rpp-deg) + var(--loyalty-deg) + var(--discount-deg))
+        calc(var(--rpp-deg) + var(--loyalty-deg) + var(--discount-deg) + var(--promotion-deg)),
+        $ckc-black-1 calc(var(--rpp-deg) + var(--loyalty-deg) + var(--discount-deg) + var(--promotion-deg))
+        360deg
+    );
+}
+
+.donut-center {
+    position: absolute;
+    inset: 15%;
+    background: $ckc-white-1;
+    border-radius: 50%;
+}
+
+.donut-detail-section {
+    font-family: Arial, sans-serif;
+}
+
+.donut-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        display: flex;
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        justify-content: space-between;
+        align-items: center;
+        font-size: rem(12);
+        line-height: rem(18);
+        text-transform: capitalize;
+        margin-bottom: 0;
+        position: relative;
+        padding-left: rem(18);
+        color: $ckc-orange-3;
+
+        &:not(:last-child) {
+            margin-bottom: rem(10);
+        }
+
+        &::before {
+            content: '';
+            width: rem(8);
+            height: rem(8);
+            position: absolute;
+            left: 0;
+        }
+
+        &:nth-child(1)::before { background: $ckc-red-9; }
+        &:nth-child(2)::before { background: $ckc-orange-4; }
+        &:nth-child(3)::before { background: $ckc-orange-5; }
+        &:nth-child(4)::before { background: $ckc-grey-33; }
+        &:nth-child(5)::before { background: $ckc-black-1; }
+    }
+}

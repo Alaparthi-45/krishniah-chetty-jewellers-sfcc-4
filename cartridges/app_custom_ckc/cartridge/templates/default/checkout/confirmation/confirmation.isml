@@ -1,0 +1,42 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/checkout/orderConfirmation.css');
+        assets.addCss('/css/checkout/checkout.css');
+        assets.addJs('/js/checkoutRegistration.js');
+        assets.addCss('/css/checkout/productCardOrderConfirmation.css');
+        assets.addCss('/css/cart.css');
+        assets.addJs('/js/checkout/checkout.js');
+    </isscript>
+
+    <isinclude template="/common/layout/svgicons/commonCheckOutIcon" sf-toolkit="on" />
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+<div class="tab-content">
+    <div class="cartcontainer m-0">
+        <div class="confirmation-main-page cart-page">
+            <div class="custom-container receipt cartdetails confirmation-container checkout-container">
+                <div class="row m-0">
+                    <div class="col-lg-8 col-12">
+                        <isinclude template="checkout/confirmation/confirmationDetails" />
+                        <div class="mb-3 d-lg-flex justify-content-end d-none">
+                            <a class="continue-shopping" href="${pdict.continueShopping ? pdict.continueShopping : URLUtils.url('Home-Show')}">
+                                <button type="button" class="ckc-button ckc-button-primary-red order-confirmation-button">${Resource.msg('button.continue.shopping','checkout',null)}</button>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4 cartbannner-container">
+                        <div class="row m-0 cart-summary-display">
+                            <isinclude template="/checkout/confirmation/orderSummary" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</isdecorate>

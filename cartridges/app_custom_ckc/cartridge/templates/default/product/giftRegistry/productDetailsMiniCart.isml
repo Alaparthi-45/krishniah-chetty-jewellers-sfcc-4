@@ -1,0 +1,33 @@
+<isset name="productDetailsMiniCart" value="${true}" scope="page" />
+<div class="wedding-registry-minicart-item d-flex">
+    <isif condition="${pdict.product}">
+        <div class="wr-minicart-row d-flex">
+            <div class="wr-minicart-image d-flex">
+                <isif condition="${pdict.product.images && pdict.product.images.medium && pdict.product.images.medium[0]}">
+                    <img src="${pdict.product.images.medium[0].url}" alt="${pdict.product.images.medium[0].alt}" title="${pdict.product.images.medium[0].title}" width="88" height="88" />
+                <iselse/>
+                    <div class="wr-image-placeholder"></div>
+                </isif>
+            </div>
+            <div class="wr-minicart-info d-flex">
+                <div class="wr-minicart-title">${pdict.product.name}</div>
+                <div class="wr-minicart-attributes">
+                    ${Resource.msg('label.qty.of.product', 'giftRegistry', null)}
+                    <isif condition="${pdict.product.custom.netMetalWeight}">
+                        | ${pdict.product.custom.netMetalWeight} ${pdict.product.custom.netMetalWeightUnits.value}
+                    </isif>
+                    <isif condition="${pdict.product.custom.metalName}">
+                        | ${pdict.product.custom.metalName}
+                    </isif>
+                </div>
+                <div class="wr-minicart-price">
+                    ${pdict.product.symbol} <isprint value="${pdict.product.priceModel.price.value}"/> 
+                </div>
+            </div>
+        </div>
+    <iselse/>
+        <div class="product-item">
+            <p>${Resource.msg('label.no.product', 'product', null)}</p>
+        </div>
+    </isif>
+</div>

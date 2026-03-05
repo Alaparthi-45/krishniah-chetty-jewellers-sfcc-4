@@ -1,0 +1,56 @@
+<section class="my-orders-intro">
+  <p class="my-orders-title">${Resource.msg('account.nav.orders', 'account', null)}</p>
+  <p class="my-orders-description mb-0">${Resource.msg('account.nav.orders.description', 'account', null)}</p>
+</section>
+
+<section class="my-orders-section">
+  <ul class="nav nav-pills my-orders-tabs-header scroll-bar">
+    <li class="nav-item d-flex">
+      <button class="nav-link d-flex align-items-center bg-transparent p-0 rounded-0 active online-orders" data-toggle="pill" data-target="#online-orders" data-action-url="${URLUtils.url('Order-History')}"  aria-selected="true">
+        ${Resource.msg('account.nav.onlineorders', 'account', null)}
+        <span class="transactions-count d-none align-items-center"></span>
+      </button>
+    </li>
+    <li class="nav-item d-flex">
+      <button class="nav-link d-flex align-items-center bg-transparent p-0 rounded-0 showroom-orders" data-toggle="pill" data-target="#showroom-orders" data-url="${URLUtils.url('Order-ShowroomOrders')}"  aria-selected="false">
+        ${Resource.msg('account.nav.showroomorders', 'account', null)}
+        <span class="transactions-count d-none align-items-center"></span>
+      </button>
+    </li>
+    <li class="nav-item d-flex">
+      <button class="nav-link d-flex align-items-center bg-transparent p-0 rounded-0 past-transactions" data-toggle="pill" data-target="#past-transactions" data-url="${URLUtils.url('Order-PastTransactions')}" aria-selected="false">
+        ${Resource.msg('account.nav.pasttransactions', 'account', null)}
+        <span class="transactions-count d-none align-items-center"></span>
+      </button>
+    </li>
+    <li class="nav-item d-flex">
+      <button class="nav-link d-flex align-items-center bg-transparent p-0 rounded-0 prepaid-gift-vouchers" data-toggle="pill" data-target="#prepaid-gift-vouchers" data-url="${URLUtils.url('Order-GiftCardOrders')}"  aria-selected="false">
+        ${Resource.msg('account.nav.prepaidgiftvouchers', 'account', null)}
+        <span class="transactions-count d-none align-items-center"></span>
+      </button>
+    </li>
+    <li class="nav-item d-flex">
+      <button class="nav-link d-flex align-items-center bg-transparent p-0 rounded-0 paper-gold" data-toggle="pill" data-target="#paper-gold" data-url="${URLUtils.url('Order-PaperOrders', 'orderFilter', 'paper-gold')}" aria-selected="false">
+        ${Resource.msg('account.nav.papergold', 'account', null)}
+        <span class="transactions-count d-none align-items-center"></span>
+      </button>
+    </li>
+    <li class="nav-item d-flex">
+      <button class="nav-link d-flex align-items-center bg-transparent p-0 rounded-0 paper-silver" data-toggle="pill" data-target="#paper-silver" data-url="${URLUtils.url('Order-PaperOrders', 'orderFilter', 'paper-silver')}" aria-selected="false">
+        ${Resource.msg('account.nav.papersilver', 'account', null)}
+        <span class="transactions-count d-none align-items-center"></span>
+      </button>
+    </li>
+  </ul>
+  
+  <isinclude template="account/order/filtersSection" />
+  
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="online-orders"><isinclude url="${URLUtils.url('Order-History')}" sf-toolkit="on" /></div>
+    <div class="tab-pane fade" id="showroom-orders"></div>
+    <ul class="tab-pane fade list-unstyled d-flex flex-column" id="past-transactions" data-error="${Resource.msg('label.pasttransactions.error', 'account', null)}"></ul>
+    <ul class="tab-pane fade flex-column list-unstyled" id="prepaid-gift-vouchers"></ul>
+    <div class="tab-pane fade" id="paper-gold"></div>
+    <div class="tab-pane fade" id="paper-silver"></div>
+  </div>
+</section>

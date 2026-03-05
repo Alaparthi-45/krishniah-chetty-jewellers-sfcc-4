@@ -1,0 +1,78 @@
+@import "~app_custom_ckc/variables";
+
+// font families
+$crash-club-font: "Montserrat", sans-serif;
+$crash-font-icons: "Font Awesome";
+
+// Font weights
+$crash-thin-font: 200;
+$crash-light-font: 300;
+$crash-normal-font: 400;
+$crash-medium-font: 500;
+$crash-semibold-font: 600;
+$crash-mediumbold-font: 700;
+$crash-bold-font: bold;
+$crash-extrabold-font: 900;
+
+// Layout & Spacings
+$grid-breakpoints: (
+    xs: 0,
+    xs-custom: 375px,
+    sm: 576px,
+    md: 768px,
+    lg: 1024px,
+    lg-custom: 1050px,
+    xl: 1250px,
+    xxl: 1320px,
+    xxl-custom: 1384px,
+    xxxl-mid: 1440px
+);
+$container-max-widths: (
+    xl: 1384px,
+);
+$container-margins: (
+    xs: 12px,
+    lg: 32px,
+) !default;
+$grid-gutters: (
+    xs: 8px
+) !default;
+
+// Colors
+
+// Black
+$crash-black-1: #000;
+$crash-black-2: #0000003b;
+$crash-black-3: #6669;
+$crash-black-4: #00000080;
+$crash-black-5: #0006;
+$crash-black-6: #0009;
+
+// White
+$crash-white-1: #fff;
+$crash-white-2: #fdfbf7;
+
+// Red
+$crash-red-1: #d11019;
+
+// Green
+$crash-green-1: #034226;
+$crash-green-2: #01301b;
+$crash-green-3: #005a32;
+
+// Grey
+$crash-grey-1: #d7cdb7;
+$crash-grey-2: #e6e6e633;
+$crash-grey-3: #fff6;
+$crash-grey-4: #fff9;
+$crash-grey-5: #fafafa;
+$crash-grey-6: #210d0d40;
+$crash-grey-7: #dbdbdb;
+$crash-grey-8: #aaa;
+$crash-grey-9: #e6e6e6;
+$crash-grey-44: #0000001f;
+$crash-grey-45: #1f1f1f;
+$crash-light-7: #fff1d6;
+
+// Blue
+$crash-blue-1: #12121c;

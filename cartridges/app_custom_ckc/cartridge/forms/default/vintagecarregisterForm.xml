@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <field  formid="firstName"
+            label="label.input.firstname.profile"
+            type="string"
+            binding="firstName"
+            max-length="50"
+            missing-error="error.firstName.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="lastName"
+            label="label.input.lastname.profile"
+            type="string"
+            binding="lastName"
+            max-length="50"
+            missing-error="error.lastName.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="email"
+            label="label.input.email.profile"
+            max-length="50"
+            missing-error="error.email.required"
+            parse-error="error.message.parse.email.profile.form"
+            range-error="error.message.50orless"
+            regexp="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+            value-error="ValueErrorText"
+            type="string"/>
+
+    <field  formid="address1"
+            label="label.input.address1"
+            type="string"
+            binding="address1"
+            max-length="50"
+            missing-error="error.address1.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="address2"
+            label="label.input.address2"
+            type="string"
+            binding="address2"
+            max-length="50"
+            missing-error="error.address1.required"
+            range-error="error.message.50orless"/>
+
+    <field  formid="city"
+            label="label.input.city"
+            type="string"
+            binding="city"
+            missing-error="error.city.required"
+            range-error="error.message.between2and50"/>
+
+    <field  formid="state"
+            label="label.input.state"
+            type="string"
+            binding="state"
+            missing-error="error.state.required"
+            range-error="error.message.between2and50"/>
+
+    <field  formid="postalCode"
+            label="label.input.zipcode"
+            type="string"
+            binding="postalCode"
+            range-error="error.message.between5and10"
+            missing-error="error.postalCode.required"
+            parse-error="error.message.parse.zip"/>
+
+     <field formid="phone"
+            label="label.input.phonenumber"
+            description="address.phone.example"
+            type="string"
+            binding="phone"
+            max-length="10"
+            missing-error="error.phone.required"
+            range-error="error.message.between10and10"
+            parse-error="error.message.parse.phone"/>
+</form>

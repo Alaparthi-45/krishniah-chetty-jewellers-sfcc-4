@@ -1,0 +1,251 @@
+<isinclude template="/common/layout/svgicons/commonSvgIcon" sf-toolkit="on" />
+<div id="rateProtectionPlanModal" class="modal rate-protection-modal p-0" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog d-flex w-100 justify-content-center justify-content-lg-end m-0" role="document">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 d-flex align-items-center justify-content-between">
+            <isset name="totalPlans" value="${pdict.maturedPlans.length + pdict.openPlans.length}" scope="page" />
+                <div class="modal-heading text-capitalize">
+                    ${Resource.msgf('label.rate.protection.plan.heading', 'productTile', null, totalPlans)}
+                </div>
+                <button type="button" class="modal-close close d-flex bg-transparent border-0 p-0 m-0" data-dismiss="modal" aria-label="Close" id="closeSizeGuide">
+                    <svg width="14" height="16" class="d-lg-none">
+                      <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                    <img class="d-none d-lg-block" src="${URLUtils.staticURL('/images/svgIcons/plan-close-icon.svg')}" alt="">
+                </button>
+            </div>
+
+            <div class="modal-body scroll-bar d-flex flex-column">
+                <div class="modal-body-inner scroll-bar d-flex flex-column align-items-center justify-content-center">
+                    <div class="plans-tabs d-flex align-items-center row">
+                        <div class="col-6 p-0">
+                            <button class="tab-btn active w-100" data-target=".matured-plans">
+                                ${Resource.msgf('label.matured.plans', 'cart', null, pdict.maturedPlans.length)}
+                            </button>
+                        </div>
+                        <div class="col-6 p-0">
+                            <button class="tab-btn w-100" data-target=".open-plans">
+                                ${Resource.msgf('label.open.plans', 'cart', null, pdict.openPlans.length)}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="plans-container w-100 d-flex flex-column">
+                        <div class="plans-info mb-3">
+                            <p class="plans-heading">${Resource.msg('label.rate.protection.plan.heading', 'cart', null)}</p>
+                            <p class="plans-sub-heading text-start">${Resource.msg('label.rate.protection.plan.subheading', 'cart', null)}</p>
+                        </div>
+                        <!-- Matured Plans Section -->
+                        <div class="matured-plans plans-section">
+                            <div class="plans-list">
+                                <isloop items="${pdict.maturedPlans}" var="plan">
+                                    <div class="plan-card" data-plan-id="${plan.id}">
+                                        <!-- Header -->
+                                        <div class="plan-header d-inline-block">
+                                            <isif condition="${plan.entity == 'CKCJ'}">
+                                                ${Resource.msg('label.protection.plans.heading.ckcj', 'cart', null)}<sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                                            <iselse/>
+                                                ${Resource.msg('label.protection.plans.heading.ckcs', 'cart', null)}<sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                                            </isif>
+                                        </div>
+                                        <div class="protection-plan">
+                                            <!-- Details -->
+                                            <div class="protection-plan-details position-relative">
+                                                <div class="plan-details d-flex justify-content-between">
+                                                    <div class="plan-detail-item d-flex flex-column">
+                                                        <span class="plan-price"><isprint value="${plan.id}" /></span>
+                                                        <span class="plan-detail-labels">${Resource.msg('label.plan.number', 'cart', null)}</span>
+                                                    </div>
+                                                    <div class="plan-detail-item d-flex flex-column">
+                                                        <span class="plan-price"><isprint value="${plan.totalAmt}" /></span>
+                                                        <span class="plan-detail-labels">${Resource.msg('label.invested.amount', 'cart', null)}</span>
+                                                    </div>
+                                                    <div class="plan-detail-item d-flex flex-column">
+                                                        <span class="plan-price"><isprint value="${plan.maturityDate}" /></span>
+                                                        <span class="plan-detail-labels">${Resource.msg('label.maturity.date', 'cart', null)}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Benefits -->
+                                            <div class="benefits d-none text-center">
+                                                <isif condition="${plan.cashBen > 0}">
+                                                    <div class="benefit-box cash-benefit d-flex flex-column ${plan.redeemedBenefitType ? (plan.redeemedBenefitType === 'cash' ? 'redeemed' : 'btndisabled') : ''}" data-value="cash">
+                                                        <span class="custom-radio"></span>
+                                                        <span class="benefit-value"><isprint value="${plan.cashBen}" /></span>
+                                                        <span class="benefit-label">
+                                                            ${Resource.msg('label.cash.benefit', 'cart', null)}
+                                                        </span>
+                                                    </div>
+                                                </isif>
+
+                                                <isif condition="${plan.quanBen > 0}">
+                                                    <div class="benefit-box weight-benefit d-flex flex-column ${plan.redeemedBenefitType ? (plan.redeemedBenefitType === 'quantity' ? 'redeemed' : 'btndisabled') : ''}" data-value="quantity">
+                                                        <span class="custom-radio"></span>
+                                                        <span class="benefit-value"><isprint value="${plan.quanBen}" /></span>
+                                                        <span class="benefit-label">
+                                                            ${Resource.msg('label.weight.benefit', 'cart', null)}
+                                                        </span>
+                                                    </div>
+                                                </isif>
+                                            </div>
+
+
+                                            <!-- Footer -->
+                                            <div class="plan-footer d-flex align-items-center close-benefits-section ${plan.cashBen > 0 || plan.quanBen > 0 ? 'justify-content-between' : 'justify-content-end'}">
+                                                <isif condition="${plan.cashBen > 0 || plan.quanBen > 0}">
+                                                    <span class="see-benefits benefits-link">
+                                                        ${Resource.msg('label.see.benefits', 'cart', null)}
+                                                    </span>
+                                                    <span class="close-benefits benefits-link d-none">
+                                                        ${Resource.msg('label.close.benefits', 'cart', null)}
+                                                    </span>
+                                                </isif>
+                                                <!-- Redeem Button -->
+                                                <button class="redeem-btn text-capitalize p-0 ${plan.isRedeemed ? 'd-none' : ''}" data-generic-error-msg="${Resource.msg('msg.something.went.wrong', 'cart', null)}"
+                                                        data-plan="${JSON.stringify(plan)}" disabled
+                                                        data-url="${URLUtils.url('RateProtection-RedeemPlan')}" data-benefit-type="">
+                                                    ${Resource.msg('button.redeem', 'cart', null)}
+                                                </button>
+
+                                                <!-- Redeemed Section -->
+                                                <div class="redeemed-section ${plan.isRedeemed ? 'd-flex' : 'd-none'}">
+                                                    <button class="redeemed-btn text-capitalize p-0" data-plan="${JSON.stringify(plan)}"
+                                                    data-url="${URLUtils.url('RateProtection-RemoveRedeemedPlans')}">
+                                                        ${Resource.msg('button.redeemed', 'cart', null)}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </isloop>
+                            </div>
+                        </div>
+
+                        <!-- Open Plans Section -->
+                        <div class="open-plans plans-section d-none">
+                            <div class="plans-list">
+                                <isloop items="${pdict.openPlans}" var="plan">
+                                    <div class="plan-card" data-plan-id="${plan.id}">
+                                        <!-- Header -->
+                                        <div class="plan-header d-inline-block">
+                                            <isif condition="${plan.entity == 'CKCJ'}">
+                                                ${Resource.msg('label.protection.plans.heading.ckcj', 'cart', null)}<sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                                            <iselse/>
+                                                ${Resource.msg('label.protection.plans.heading.ckcs', 'cart', null)}<sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                                            </isif>
+                                        </div>
+
+                                        <!-- Details -->
+                                        <div class="protection-plan-details position-relative">
+                                            <div class="plan-details d-flex justify-content-between">
+                                                <div class="plan-detail-item d-flex flex-column">
+                                                    <span class="plan-price"><isprint value="${plan.id}" /></span>
+                                                    <span class="plan-detail-labels">${Resource.msg('label.plan.number', 'cart', null)}</span>
+                                                </div>
+                                                <div class="plan-detail-item d-flex flex-column">
+                                                    <span class="plan-price"><isprint value="${plan.totalAmt}" /></span>
+                                                    <span class="plan-detail-labels">${Resource.msg('label.invested.amount', 'cart', null)}</span>
+                                                </div>
+                                                <div class="plan-detail-item d-flex flex-column">
+                                                    <span class="plan-price"><isprint value="${plan.maturityDate}" /></span>
+                                                    <span class="plan-detail-labels">${Resource.msg('label.maturity.date', 'cart', null)}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Benefits -->
+                                        <div class="benefits d-none text-center">
+                                            <isif condition="${plan.cashBen > 0}">
+                                                <div class="benefit-box cash-benefit d-flex flex-column ${plan.redeemedBenefitType ? (plan.redeemedBenefitType === 'cash' ? 'redeemed' : 'btndisabled') : ''}" data-value="cash">
+                                                    <span class="custom-radio"></span>
+                                                    <span class="benefit-value"><isprint value="${plan.cashBen}" /></span>
+                                                    <span class="benefit-label">
+                                                        ${Resource.msg('label.cash.benefit', 'cart', null)}
+                                                    </span>
+                                                </div>
+                                            </isif>
+
+                                            <isif condition="${plan.quanBen > 0}">
+                                                <div class="benefit-box weight-benefit d-flex flex-column ${plan.redeemedBenefitType ? (plan.redeemedBenefitType === 'quantity' ? 'redeemed' : 'btndisabled') : ''}" data-value="quantity">
+                                                    <span class="custom-radio"></span>
+                                                    <span class="benefit-value"><isprint value="${plan.quanBen}" /></span>
+                                                    <span class="benefit-label">
+                                                        ${Resource.msg('label.weight.benefit', 'cart', null)}
+                                                    </span>
+                                                </div>
+                                            </isif>
+                                        </div>
+
+                                        <!-- Footer -->
+                                        <div class="plan-footer d-flex align-items-center close-benefits-section ${plan.cashBen > 0 || plan.quanBen > 0 ? 'justify-content-between' : 'justify-content-end'}">
+                                            <isif condition="${plan.cashBen > 0 || plan.quanBen > 0}">
+                                                <span class="see-benefits benefits-link">
+                                                    ${Resource.msg('label.see.benefits', 'cart', null)}
+                                                </span>
+                                                <span class="close-benefits benefits-link d-none">
+                                                    ${Resource.msg('label.close.benefits', 'cart', null)}
+                                                </span>
+                                            </isif>
+                                            <button class="open-status-redeem-btn text-capitalize p-0 ${plan.isRedeemed ? 'd-none' : ''} ${plan.cashBen > 0 || plan.quanBen > 0 ? '' : 'no-plan-benefits'}" data-generic-error-msg="${Resource.msg('msg.something.went.wrong', 'cart', null)}"
+                                                data-plan="${JSON.stringify(plan)}" data-url="${URLUtils.url('RateProtection-RedeemPlan')}" data-benefit-type="" data-plan-id="${plan.id}" ${plan.cashBen > 0 || plan.quanBen > 0 ? 'disabled' : ''}>
+                                                ${Resource.msg('button.redeem', 'cart', null)}
+                                            </button>
+                                            <div class="redeemed-section ${plan.isRedeemed ? 'd-flex' : 'd-none'}">
+                                                <button class="redeemed-btn text-capitalize p-0" data-plan="${JSON.stringify(plan)}"
+                                                    data-url="${URLUtils.url('RateProtection-RemoveRedeemedPlans')}">
+                                                    ${Resource.msg('button.redeemed', 'cart', null)}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </isloop>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Open Status Redeem Modal -->
+<div class="modal fade open-status-redeem-modal" id="openStatusRedeemModal" tabindex="-1" aria-labelledby="openStatusRedeemModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+    <svg width="16" height="16" data-dismiss="modal" class="d-none d-lg-block">
+        <use xlink:href="#close-11"></use>
+    </svg>
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <p class="modal-title" id="openStatusRedeemModalLabel">${Resource.msg('label.open.status.redeem.heading', 'common', null)}</p>
+        <span class="d-lg-none">
+            <svg class="close-model-md-add-wishlist-modal" data-dismiss="modal" height="10" width="10">
+                <use xlink:href="#close-icon-white-md-pis"></use>
+            </svg>
+        </span>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <p class="body-text confirm-redeem-message">
+          ${Resource.msg('label.open.status.redeem.subheading', 'common', null)}
+        </p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer d-flex justify-content-end">
+        <button type="button" class="btn ckc-button-secondary ckc-button close-modal close-redeem-modal" data-bs-dismiss="modal"  data-dismiss="modal" aria-label="${Resource.msg('reward.modal.close', 'common', null)}">${Resource.msg('button.cancel', 'common', null)}</button>
+        <button class="plan-redeem-btn redeem-btn text-capitalize ckc-button ckc-button-primary-red " data-plan="${JSON.stringify(plan)}" data-plan-id=""
+             data-generic-error-msg="${Resource.msg('msg.something.went.wrong', 'cart', null)}" data-url="${URLUtils.url('RateProtection-RedeemPlan')}"  data-benefit-type="">${Resource.msg('button.confirm', 'common', null)}</button>
+        <div class="redeemed-section d-none">
+            <button class="redeemed-btn text-capitalize p-0">
+                ${Resource.msg('button.redeemed', 'cart', null)}
+            </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,221 @@
+<div class="modal bulk-order-modal p-0" id="bulkOrderModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog d-flex justify-content-center align-items-end align-items-lg-center" role="document">
+    <div class="modal-content border-0">
+
+      <!-- Modal Header -->
+      <div class="modal-header border-0 d-flex align-items-center justify-content-between ">
+        <div class="modal-heading d-lg-none">
+          <p class="request-heading">${Resource.msg('label.bulk.order.header', 'productTile', null)}</p>
+        </div>
+        <button type="button" class="close modal-close" data-dismiss="modal">
+          <svg width="14" height="16" class="d-lg-none">
+            <use xlink:href="#modal-close-icon"></use>
+          </svg>
+          <svg width="16" height="16" class="d-none d-lg-block">
+            <use xlink:href="#close-icon-black"></use>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <isset name="product" value="${pdict.product}" scope="page" />
+      <div class="modal-body scroll-bar">
+        <div class="modal-heading-section text-center">
+          <div class="request-popup-section">
+            <p class="request-order-heading d-none d-lg-block">${Resource.msg('label.bulk.order.header', 'productTile', null)}</p>
+            <p class="bulk-order-text">
+              ${Resource.msg('label.bulk.order.heading.text', 'productTile', null)}
+            </p>
+          </div>
+          <div class="confirm-popup-section d-none">
+            <p class="confirm-order-heading d-none d-lg-block">${Resource.msg('label.confirm.bulk.order.header', 'productTile', null)}</p>
+            <p class="confirm-bulk-order-subheading">${Resource.msg('label.confirm.bulk.request', 'productTile', null)}
+            </p>
+            <p class="confirm-bulk-order-text">${Resource.msg('label.confirm.bulk.order', 'productTile', null)}</p>
+          </div>
+        </div>
+        <div class="bulk-order-section">
+          <div class="bulk-order-form-section scroll-bar">
+            <p class="bulk-order-subheading">${Resource.msg('label.bulk.order.subheading', 'productTile', null)}</p>
+
+            <form id="bulkOrderForm" action="${URLUtils.url('Product-BulkOrderRequest')}" method="post"
+              class="bulk-order-form">
+              <input type="hidden" name="pid" class="product-id" value="${product.id}">
+              <div class="bulk-order-details scroll-bar">
+                <!-- First & Last Name -->
+                <div class="form-row justify-content-between">
+                  <div class="form-group col-12 col-lg-6 bulkorder-firstname-wrapper">
+                    <div class="bulkorder-customer-title-wrapper">
+                      <input type="hidden" class="title-code" name="customerTitle" value="${pdict.salutationOptions[0].code}" data-customertitle="${pdict.bulkOrderForm.customerTitle.value}"/>
+                      <isinclude url="${URLUtils.url('Account-CustomerTitle')}" sf-toolkit="off" />
+                    </div>
+                    <input type="text" class="form-control bulk-order-form-input first-name-input" id="bulkOrderFirstName"
+                      name="firstName" <isprint value="${pdict.bulkOrderForm.firstName.attributes}" encoding="off" />>
+                    <label class="form-check-label name-row placeholder first-name-placeholder" for="firstName">
+                      ${pdict.bulkOrderForm.firstName.label} <span class="required">*</span>
+                    </label>
+                    <div class="invalid-feedback input-error-message error-firstName d-none">
+                      ${Resource.msg('bulkOrderRequest.error.missing.fname', 'forms', null)}</div>
+                    <div class="invalid-error-message invalid-firstName d-none">
+                      ${Resource.msg('bulkOrderRequest.error.invalid.fname', 'forms', null)}</div>
+                  </div>
+                  <div class="form-group col-12 col-lg-6">
+                    <input type="text" class="form-control bulk-order-form-input w-100" id="bulkOrderLastName"
+                      name="lastName" <isprint value="${pdict.bulkOrderForm.lastName.attributes}" encoding="off" />>
+                    <label class="form-check-label name-row placeholder" for="lastName">
+                      ${pdict.bulkOrderForm.lastName.label} <span class="required">*</span>
+                    </label>
+                    <div class="invalid-feedback input-error-message d-none">
+                      ${Resource.msg('bulkOrderRequest.error.missing.lname', 'forms', null)}</div>
+                    <div class="invalid-error-message invalid-lastName d-none">
+                      ${Resource.msg('bulkOrderRequest.error.invalid.lname', 'forms', null)}</div>
+                  </div>
+                </div>
+
+                <!-- Phone & Email -->
+                <div class="form-row justify-content-between">
+                  <div class="form-group col-12 col-lg-6">
+                    <div class="phone-input-section d-flex bulk-order-phone-input-section">
+                      <isinclude url="${URLUtils.url('Account-CountryList')}" sf-toolkit="off" />
+                      <input type="hidden" class="bulkorder-mobile-dialing-code" name="mobileDialingCode" value="${pdict.mobileDialingCode}" />
+                      <input type="text" class="form-control bulk-order-form-input w-100 bulk-order-phone-input" id="BulkOrderPhone"
+                        name="phone" <isprint value="${pdict.bulkOrderForm.phone.attributes}" encoding="off" />>
+                      <label class="form-check-label phone-label placeholder" for="phone">
+                        ${pdict.bulkOrderForm.phone.label} <span class="required">*</span>
+                      </label>
+                    </div>
+                    <div class="invalid-feedback input-error-message missing-phone d-none">
+                      ${Resource.msg('bulkOrderRequest.error.missing.phone', 'forms', null)}</div>
+                    <div class="invalid-error-message invalid-phone d-none">
+                      ${Resource.msg('bulkOrderRequest.error.invalid.phone', 'forms', null)}</div>
+                  </div>
+                  <div class="form-group col-12 col-lg-6">
+                    <input type="email" class="form-control bulk-order-form-input w-100" id="bulkOrderEmail"
+                      name="email" <isprint value="${pdict.bulkOrderForm.email.attributes}" encoding="off" />>
+                    <label class="form-check-label placeholder" for="email">
+                      ${pdict.bulkOrderForm.email.label} <span class="required">*</span>
+                    </label>
+                    <div class="invalid-feedback input-error-message d-none">
+                      ${Resource.msg('bulkOrderRequest.error.missing.email', 'forms', null)}</div>
+                    <div class="invalid-error-message invalid-email d-none">
+                      ${Resource.msg('bulkOrderRequest.error.invalid.email', 'forms', null)}</div>
+                  </div>
+                </div>
+
+                <!-- Company && Quantity -->
+                <div class="form-row justify-content-between">
+                  <div class="form-group col-12 col-lg-6">
+                    <input type="text" class="form-control bulk-order-form-input w-100" id="bulkOrderCompany"
+                      name="company" <isprint value="${pdict.bulkOrderForm.company.attributes}" encoding="off" />>
+                    <label class="form-check-label placeholder" for="company">
+                      ${pdict.bulkOrderForm.company.label} <span class="required">*</span>
+                    </label>
+                    <div class="invalid-feedback input-error-message d-none">
+                      ${Resource.msg('bulkOrderRequest.error.missing.company', 'forms', null)}
+                    </div>
+                  </div>
+                  <div class="form-group col-12 col-lg-6">
+                    <div class="attribute quantity d-flex flex-column align-items-end">
+                      <label class="form-check-label placeholder quantity-label m-0" for="quantity">
+                        ${Resource.msg('bulkOrderRequest.label.quantity', 'forms', null)} <span
+                          class="required">*</span>
+                      </label>
+                      <isset name="minQty" value="${product.minOrderQuantity}" scope="page" />
+                      <isset name="maxQty" value="${pdict.bulkOrderMaxQty}" scope="page" />
+                      <isset name="pliATS" value="${pdict.productAvailabilityDetails.pliProductATS}" scope="page" />
+                      <div class="ckc-quantity-selector c-qty-section event-qty" data-pid="${product.id}">
+                        <button type="button"
+                          class="ckc-qty-btn mini-click d-flex justify-content-center align-items-center ckc-qty-minus c-min-btn-${product.id} ${pdict.productAvailabilityDetails.seeBagButton ? 'remove-from-bag-decrement' : ''}"
+                          data-action="${pdict.updateQuantityUrl}" data-uuid="${pdict.productAvailabilityDetails.UUID}"
+                          data-removeproduct="${pdict.removeProductLineItem}" data-pid="${product.id}"
+                          data-pre-select-qty="${product.minOrderQuantity}" data-qty-min="${minQty}"
+                          aria-label="${Resource.msg('label.decrease', 'common', null)}"><svg width="8" height="2">
+                            <use id="minus-id" xlink:href='#minus-symbol-decre'></use>
+                          </svg></button>
+                        <input type="tel" oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
+                          data-pre-select-qty="${product.minOrderQuantity}"
+                          data-uuid="${pdict.productAvailabilityDetails.UUID}" data-action="${pdict.updateQuantityUrl}"
+                          name="quantity" class="c-qty-input ckc-qty-input" data-pid="${product.id}" min="1"
+                          value="${StringUtils.formatInteger(pliATS ? pliATS : 1)}" data-qty-min="${minQty}"
+                          data-qty-max="${(isProductPerpetual || ATS > productPerpetualMaxPurchaseQty ? productPerpetualMaxPurchaseQty : ATS)}"
+                          maxlength="6" data-quantity-count="quantity-count-${product.id}" />
+                        <button type="button"
+                          class="ckc-qty-btn max-click d-flex justify-content-center align-items-center ckc-qty-plus "
+                          data-pre-select-qty="${product.minOrderQuantity}"
+                          data-uuid="${pdict.productAvailabilityDetails.UUID}" data-action="${pdict.updateQuantityUrl}"
+                          data-pid="${product.id}" data-qty-min="${minQty}"
+                          aria-label="${Resource.msg('label.increase', 'common', null)}"><svg width="8" height="8">
+                            <use xlink:href="#plus-symbol"></use>
+                          </svg></button>
+                      </div>
+
+                      <!-- Hidden Inputs -->
+                      <input type="hidden" class="productMinOrderQty" value="${minQty}">
+                      <input type="hidden" class="productMaxOrderQty" value="${maxQty}">
+                    </div>
+                  </div>
+                </div>
+                <!-- Extra Details -->
+                <div class="form-row form-group extra-details">
+                  <input type="text" class="form-control other-details " id="bulkOrderOtherDetails" name="otherDetails"
+                    placeholder="${Resource.msg('bulkOrderRequest.label.other.details', 'forms', null)}">
+                </div>
+                <hr class="line-item-divider d-lg-none" />
+              </div>
+
+              <!-- Buttons -->
+              <div class="form-footer row d-flex justify-content-between">
+                <button type="button" class="col-6 btn ckc-button ckc-button-secondary cancel-btn"
+                  data-dismiss="modal">${Resource.msg('label.customer.data.cancel', 'productTile', null)}</button>
+                <button type="submit"
+                  class="col-6 bulk-order-submit-btn ckc-button-primary-red ckc-button d-lg-none">${Resource.msg('label.customer.submit.button', 'productTile', null)}</button>
+                <button type="submit"
+                  class="col-6 btn bulk-order-submit-btn ckc-button-primary-red ckc-button d-none d-lg-block">${Resource.msg('label.customer.submit.request', 'productTile', null)}</button>
+              </div>
+
+              
+              <isif condition="${!customer.isAuthenticated()}">
+                <div class="text-center register-section">
+                  <p class="register-text m-0">${Resource.msg('label.register.text', 'productTile', null)} <span
+                      class="sign-in-btn" data-toggle="modal"
+                      data-target="#loginModal">${Resource.msg('label.sign.in.text', 'productTile', null)}</span>
+                    ${Resource.msg('label.place.request.text', 'productTile', null)}</p>
+                </div>
+              </isif>
+            </form>
+          </div>
+        </div>
+        <!-- Confirmation section - hidden by default -->
+        <div class="confirm-bulk-order-section d-none">
+          <div class="product-details-section d-flex align-items-center flex-column flex-lg-row">
+            <div class="product-img-section">
+              <img src="${product.images['large'][0].url}" class="media-img product-img"
+                alt="${product.images['large'][0].alt}" hi-res-url="${product.images['large'][0].hiresUrl}" />
+            </div>
+            <div class="product-details w-100">
+              <div class="product-name-quantity d-lg-flex justify-content-between align-items-center">
+                <p class="product-name"></p>
+                <div class="product-quantity-label">${Resource.msg('label.product.quantity', 'productTile', null)} <span
+                    class="product-quantity"></span></div>
+              </div>
+              <div class="product-weight-purity d-flex flex-wrap">
+                <span class="product-design"><span
+                    class="product-design-name"></span>${Resource.msg('label.product.design', 'productTile', null)}</span>
+                <span class="pipe pipe-after-design mx-3 d-none">|</span>
+                <p class="product-weight-label">${Resource.msg('label.product.weight', 'productTile', null)} <span
+                    class="product-weight"></span></p>
+                <span class="pipe pipe-after-design mx-3 d-none">|</span>
+                <p class="product-purity-label">${Resource.msg('label.product.purity', 'productTile', null)} <span
+                    class="product-purity"></span></p>
+              </div>
+            </div>
+          </div>
+          <div class="continue-button-section w-100 d-flex justify-content-center">
+            <a class="text-center btn ckc-button ckc-button-primary-red continue-btn w-100"
+              href="${URLUtils.url('Home-Show')}">${Resource.msg('label.continue.shopping.text', 'productTile', null)}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<footer id="footercontent">
+<!-- Hidden container -->
+<div id="google_translate_element" style=""></div>
+ 
+<input type="hidden" name="" class= "google-translator" value="en">
+<!-- Load Google Translate script with callback -->
+<script src="//translate.google.com/translate_a/element.js?cb=langInit"></script>
+ 
+    <div class="footer-top-section">
+        <div id="footer-accordian" class="footer-container container">
+            <ul class="row footer-first-section list-unstyled flex-xl-nowrap">
+                <li class="footer-item">
+                    <iscontentasset aid="crash-club-footer-quick-links" />
+                </li>
+                <li class="footer-item">
+                    <iscontentasset aid="crash-club-footer-support" />
+                </li>
+                <li class="footer-item">
+                    <iscontentasset aid="crash-club-footer-lab-grown-diamonds" />
+                </li>
+                <li class="footer-item stay-updated">
+                    <iscontentasset aid="crash-club-footer-stay-updated" />
+                </li>
+            </ul>
+        </div>
+    </div>
+ 
+    <div class="container">
+        <div class="copyright-notice text-center position-relative">
+            <iscontentasset aid="crash-club-footer-copyrights-section" />
+        </div>
+    </div>
+ 
+    <div class="back-to-top d-none">
+        <svg class="back-to-top-icon" width="24" height="24">
+            <use xlink:href="#back-to-top" data-icon="light"></use>
+        </svg>
+        <p class="d-none d-lg-block back-to-top-desc">Back to top</p>
+    </div>
+</footer>

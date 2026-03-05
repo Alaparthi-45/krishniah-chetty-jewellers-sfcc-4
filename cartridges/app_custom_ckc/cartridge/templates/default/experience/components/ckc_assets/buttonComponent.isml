@@ -1,0 +1,5 @@
+<div class="pd-button text-center">
+    <a href="${pdict.buttonLink}" target="_blank">
+        <button class="btn button-text ckc-button ckc-button-${pdict.buttonStyling} ">${pdict.buttonName}</button>
+    </a>
+</div>

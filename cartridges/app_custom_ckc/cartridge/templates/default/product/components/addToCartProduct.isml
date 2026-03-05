@@ -1,0 +1,82 @@
+<isset name="plpActionButtons" value="${pdict.plpActionButtons}" scope="page" />
+<isset name="displayButton" value="${pdict.displayButton}" scope="page" />
+
+<div class="row cart-and-ipay">
+    <isif condition="${pdict.registryId}">
+        <!-- show registry buttons -->
+        <div class="gift-registry-section w-100 mb-3">
+            <button type="button" class="ckc-button-primary-red btn-n ckc-button add-to-registry-btn w-100 ${pdict.isAlreadyRegister ? 'd-none' : ''}" data-pid="${product.id}" data-url="${URLUtils.https('GiftRegistry-AddToRegistry')}">
+                ${Resource.msg('label.add.to.registry.btn', 'giftRegistry', null)}
+            </button>
+            <!-- Remove Button -->
+            <div class="remove-registry-wrapper ${pdict.isAlreadyRegister ? '' : 'd-none'}">
+                <button type="button" class="ckc-button-primary-red btn-n ckc-button remove-to-registry-btn w-100" data-pid="${product.id}" data-url="${URLUtils.https('GiftRegistry-RemoveFromRegistry')}">
+                    ${Resource.msg('label.remove.to.registry.btn', 'giftRegistry', null)}
+                </button>
+            </div>
+        </div>
+    <iselse/>
+
+        <div class="col-sm-12 action-btns-wrapper">
+            <isif condition="${pdict.productOrderable === true } ">
+                <div class="row action-btns justify-content-between">
+                    <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+                    <isif condition="${!product.isCustomizable || pdict.productAvailabilityDetails.productAvailabilityMessage === 'Available'}">
+                        <button
+                            class="go-to-cart-btn btn-n cart see-bag-gray ckc-button-secondary ckc-button col-6 desktop-ntmobile ${pdict.productAvailabilityDetails.seeBagButton ? '' : 'd-none'}"
+                            type="button" data-url="${pdict.productAvailabilityDetails.goToCartUrl}">
+                            ${Resource.msg('btn.see.bag', 'productTile', null)}
+                        </button>
+                    </isif>
+                    <iscomment> <button class="add-to-cart btn btn-primary ${pdict.seeBagButton ? 'd-none' : ''}"
+                            data-toggle="modal" data-target="#chooseBonusProductModal"
+                            data-pid="${product.id}"
+                            ${!product.readyToOrder || !product.available ? "disabled" : ""}>
+                        <i class="fa fa-shopping-bag"></i>
+                        ${Resource.msg('button.addtocart', 'common', null)}
+                    </button> </iscomment>
+                    <isif condition="${(pdict.productAvailabilityDetails.productAvailabilityMessage !== 'Available')}">
+                        <isif condition="${product.articleType !== 'ZFAC'}">
+                            <div class="custom-order text-center text-lg-left">
+                                <p class="custom-order-text">${Resource.msg('label.custom.order.heading', 'product', null)}</p>
+                                <button class="custom-order-button ckc-button-primary-red btn ckc-button" type="" data-url="${URLUtils.url('Product-Show','pid', product.id, 'isCustomizable', true)}" data-plpActionButtons="${JSON.stringify(plpActionButtons)}" ${displayButton ? "" : "disabled"}>
+                                    ${Resource.msg('custom.order.cta', 'product', null)}
+                                </button>
+                            </div>
+                        </isif>
+                    <iselse/>
+                        <isset name="productOrderable" value="${pdict.productOrderable ? '' : 'disabled'}" scope="page" />
+                        <button class="add-to-bag add-to-cart btn ckc-button ckc-button-secondary col-6 desktop-ntmobile ${pdict.productAvailabilityDetails.seeBagButton ? 'hide-cart-btn d-none' : ''}"
+                                data-toggle="modal" data-target="#chooseBonusProductModal"
+                                data-buttontype="addToCart"
+                                data-pid="${product.id}" ${productOrderable} data-plpActionButtons="${JSON.stringify(plpActionButtons)}" ${displayButton ? "" : "disabled"}>
+                            <iscomment> <i class="fa fa-shopping-bag"></i> </iscomment>
+                            ${Resource.msg('button.addtocart', 'common', null)}
+                        </button>
+                        <isinclude template="product/components/addToCartButtonExtension"/>
+                        
+                        <isif condition="${product.isCustomizable === true}">
+                            <button class="btn ckc-button ckc-button-secondary customize-product-btn ${product.isBulkOrderEligible ? 'col-6' : 'col-12'} ${!product.isCustomizable ? 'd-none' : ''}" data-pid="${product.id}" data-url="${URLUtils.url('Product-Show','pid',product.id,'isCustomizable',product.isCustomizable)}" data-plpActionButtons="${JSON.stringify(plpActionButtons)}" ${displayButton ? "" : "disabled"}>
+                                <iscomment> <i class="fa fa-cogs"></i> </iscomment>
+                                ${Resource.msg('button.customize', 'common', 'Customize Product')}
+                            </button>
+                        </isif>
+                        <isif condition="${product.isBulkOrderEligible === true && pdict.enableBulkOrder == true}">
+                            <button class="btn ckc-button ckc-button-secondary bulk-order-btn  ${product.isCustomizable ? 'col-6' : 'col-12'} " data-pid="${product.id}">
+                                <iscomment> <i class="fa fa-cubes"></i> </iscomment>
+                                ${Resource.msg('button.bulkorder', 'common', 'Bulk Order')}
+                            </button>
+
+                        </isif>
+                    </isif>
+                </div>
+            </isif>
+        </div>
+    </isif>
+    <div class="bulk-order-desktop-section d-none text-center w-100">
+        <button class="btn ckc-button ckc-button-secondary w-100 bulk-order-desktop-btn" data-pid="${product.id}">
+            ${Resource.msg('label.order.Request.btn', 'common', 'Bulk Order')}
+        </button>
+    </div>
+</div>
+ 

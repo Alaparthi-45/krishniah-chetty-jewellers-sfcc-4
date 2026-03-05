@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sort xmlns="http://www.demandware.com/xml/impex/sort/2009-05-15">
+    <sorting-rule rule-id="discount-high-to-low">
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.custom.availableDiscount</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="discount-low-to-high">
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.custom.availableDiscount</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="most-popular">
+        <description>Search and Category</description>
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.availabilityModel.custom.isOrderable</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="new-arrivals">
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.creationDate</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="new-to-oldest">
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.creationDate</attribute-path>
+                <direction>ascending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="price-high-to-low">
+        <sorting-attributes>
+            <price>
+                <direction>descending</direction>
+            </price>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="price-low-to-high">
+        <sorting-attributes>
+            <price>
+                <direction>ascending</direction>
+            </price>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="weight-high-to-low">
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.custom.weight</attribute-path>
+                <direction>descending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-rule rule-id="weight-low-to-high">
+        <sorting-attributes>
+            <attribute>
+                <attribute-path>product.custom.weight</attribute-path>
+                <direction>ascending</direction>
+                <include-text-relevance>false</include-text-relevance>
+            </attribute>
+        </sorting-attributes>
+    </sorting-rule>
+
+    <sorting-options>
+        <sorting-option option-id="new-arrivals">
+            <rule-id>new-arrivals</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">New Arrivals</display-name>
+        </sorting-option>
+        <sorting-option option-id="most-popular">
+            <rule-id>most-popular</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Popularity</display-name>
+        </sorting-option>
+        <sorting-option option-id="price-low-to-high">
+            <rule-id>price-low-to-high</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Price: Low to High</display-name>
+        </sorting-option>
+        <sorting-option option-id="price-high-to-low">
+            <rule-id>price-high-to-low</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Price: High To Low</display-name>
+        </sorting-option>
+        <sorting-option option-id="discount-low-to-high">
+            <rule-id>discount-low-to-high</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Discount Low to High</display-name>
+        </sorting-option>
+        <sorting-option option-id="discount-high-to-low">
+            <rule-id>discount-high-to-low</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Discount High to Low</display-name>
+        </sorting-option>
+        <sorting-option option-id="weight-low-to-high">
+            <rule-id>weight-low-to-high</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Weight Low to High</display-name>
+        </sorting-option>
+        <sorting-option option-id="weight-high-to-low">
+            <rule-id>weight-high-to-low</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">Weight High to Low</display-name>
+        </sorting-option>
+        <sorting-option option-id="new-to-oldest">
+            <rule-id>new-to-oldest</rule-id>
+            <rule-context>site</rule-context>
+            <display-name xml:lang="x-default">New to Oldest</display-name>
+        </sorting-option>
+    </sorting-options>
+
+</sort>

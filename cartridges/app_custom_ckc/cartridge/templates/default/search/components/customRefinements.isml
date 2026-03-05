@@ -1,0 +1,105 @@
+<div class="filter-header">
+    <div class="header-bar ">
+        <div class="filter-by-text">
+            <svg class="filter-icon">
+                <use xlink:href="#filter-icon"></use>
+            </svg>
+            <p class="filter-text">${Resource.msg('label.filters', 'search', null)}</p>
+            <isif condition="${pdict.paramsCount >= 1}">
+                <p class="selected-filter-count d-none d-lg-flex">
+                    <isprint value="${pdict.paramsCount}" style="INTEGER" encoding="on" />
+                </p>
+            </isif>
+        </div>
+        <button class="custom-reset ${pdict.paramsCount >= 1 ? '' : 'disabled'}"
+            data-href="${URLUtils.url('CustomPLP-UpdateGrid')}" data-page-url="${URLUtils.url('CustomPLP-Show')}"
+            data-seo-href="${URLUtils.url('CustomPLP-Show')}">
+            ${Resource.msg('link.reset', 'search', null)}
+        </button>
+        <button class="pull-right close d-lg-none">
+            <svg class="filter-icon-close">
+                <use xlink:href="#sort-icon-close"></use>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<div class="refinements">
+    <isloop items="${pdict.productSearch.refinements}" var="refinement" status="loopstatuscount2">
+        <isif condition="${refinement.displayName !== 'Shape'}">
+
+        <isset name="refinementID" value="${refinement.displayName.toLowerCase().replace(/ |\//g, '-')}" scope="page" />
+        <div id="refinement-${refinementID}" class="refinement" aria-labelledby="refine-${refinementID}">
+            <div id="refinement-heading-${refinementID}"
+                class="refinement-header d-flex justify-content-between align-items-center w-100 text-left collapsed"
+                data-toggle="collapse" data-target="${'#'}refinement-content-${refinementID}"
+                aria-controls="refinement-content-${refinementID}" aria-expanded="false">
+                <p class="refinement-heading">
+                    <span>
+                        <isprint value="${refinement.displayName}" />
+                    </span>
+                    <isif condition="${refinement.selectedRefCount > 0}">
+                        <p class="refinement-select-count">
+                            <isprint value="${refinement.selectedRefCount}" style="INTEGER" encoding="on" />
+                        </p>
+                    </isif>
+                </p>
+                <svg class="down-arrow" height="16" width="16">
+                    <use xlink:href="#dropdown-arrow"></use>
+                </svg>
+            </div>
+
+            <div id="refinement-content-${refinementID}" class="refinement-content collapse"
+                aria-labelledby="refinement-heading-${refinementID}">
+
+
+                <isif condition="${refinement.displayName === 'Carat'}">
+                    <isinclude template="search/refinements/carat" />
+                <iselse/>
+                    <ul class="values content">
+                        <isloop items="${refinement.values}" var="refinementValue" status="loopstatus">
+                            <p class="refinement-item col-12
+    ${loopstatus.count > 5 ? 'd-none filter-option' : ''}">
+                                <button class="refinement-button refinement-value-btn refinement-checkbox js-filter-button gtm-filter-change
+            ${refinementValue.selected ? 'selected' : ''}" data-id="${refinementID}"
+                                    data-value="${refinementValue.value}" data-filter-name="${refinement.displayName}"
+                                    data-filter-value="${refinementValue.displayValue}">
+                                    <iscomment>Checkbox</iscomment>
+                                    <i class="fa fa-square">
+                                        <i class="fa fa-check"></i>
+                                    </i>
+
+                                    <iscomment>Label</iscomment>
+                                    <span class="refinement-text ${refinementValue.selected ? 'selected' : ''}"
+                                        aria-hidden="true">
+                                        <isprint value="${refinementValue.displayValue}" />
+                                    </span>
+
+                                    <span class="sr-only selected-assistive-text">
+                                        ${refinementValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                                        ${refinementValue.title}
+                                    </span>
+                                </button>
+                            </p>
+
+                            <isif condition="${loopstatus.last == true && loopstatus.count > 5}">
+                                <div class="fliter-show-toggle">
+                                    <isset name="remainingFilterCount" value="${refinement.values.length - 5}"
+                                        scope="page" />
+                                    <span class="filter-more-options filter-more">
+                                        <isprint
+                                            value="${Resource.msgf('label.refinement.more', 'search', null, remainingFilterCount.toString())}" />
+                                    </span>
+                                    <span class="filter-more-options filter-less filter-toggle">
+                                        <isprint value="${Resource.msg('label.refinement.less', 'search', null)}" />
+                                    </span>
+                                </div>
+                            </isif>
+                        </isloop>
+                    </ul>
+                </isif>
+            </div>
+        </div>
+        </isif>
+    </isloop>
+</div>

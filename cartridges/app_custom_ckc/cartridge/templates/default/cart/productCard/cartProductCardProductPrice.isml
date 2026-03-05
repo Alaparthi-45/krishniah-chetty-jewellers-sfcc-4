@@ -1,0 +1,78 @@
+<div class="product-card-price-section">
+    <div class="line-item-price-${lineItem.UUID}">
+        <isset name="price" value="${lineItem.price}" scope="page" />
+        <div class="line-item-total-${lineItem.UUID} price">
+            <span class="display-price d-flex align-items-center flex-wrap">
+                <isif condition="${lineItem.isBonusProductLineItem}">
+                    <span class="bonus-label">${Resource.msg('label.bonus.product', 'cart', null)}</span>
+                <iselseif condition="${lineItem.customized}"/>
+                    <span class="total-price">
+                        <isprint value="${lineItem.priceTotal.price}" />
+                    </span>
+                <iselse/>
+                    <isif condition="${session.currency.currencyCode === 'INR'}">
+                        <isset name="adjustedGrossPrice" value="${lineItem.priceTotal.adjustedGrossPrice}" scope="page" />
+                        <isset name="nonAdjustedGrossPrice" value="${lineItem.priceTotal.nonAdjustedGrossPrice}" scope="page" />
+                        
+                        <isif condition="${nonAdjustedGrossPrice && adjustedGrossPrice  && nonAdjustedGrossPrice > adjustedGrossPrice}">
+                            <span class="total-price ${lineItem.availabilityStatusValue === '2' || lineItem.availabilityStatusValue === '0' ? 'out-of-stock-price' : ''}">
+                                <isprint value="${adjustedGrossPrice}" />
+                            </span>
+                            <isif condition="${nonAdjustedGrossPrice}">
+                                <del class="strike-through list">
+                                    <isprint value="${nonAdjustedGrossPrice}" />
+                                </del>
+                                <div class="discount-price align-items-center d-inline-flex">
+                                    <isif condition="${!empty(lineItem.priceTotal.percentage) && lineItem.priceTotal.percentage > 0}">
+                                        <span class="off-text">${Math.floor(lineItem.priceTotal.percentage).toFixed(0)}${Resource.msg('label.percent.off', 'common', null)}</span>
+                                    </isif>
+                                </div>
+                            </isif>
+                        <iselse/> 
+                            <span class="total-price ${lineItem.availabilityStatusValue === '2' || lineItem.availabilityStatusValue === '0' ? 'out-of-stock-price' : ''}">
+                                <isprint value="${adjustedGrossPrice}" />
+                            </span>
+                            <div class="erp-testing-rpp ${nonAdjustedGrossPrice && adjustedGrossPrice  && nonAdjustedGrossPrice > adjustedGrossPrice ? '' : 'd-none'}">
+                                <del class="strike-through list">
+                                    <isprint value="${nonAdjustedGrossPrice}" />
+                                </del>
+                                <div class="discount-price align-items-center d-inline-flex">
+                                    <isif condition="${!empty(lineItem.priceTotal.percentage) && lineItem.priceTotal.percentage > 0}">
+                                        <span class="off-text">${Math.floor(lineItem.priceTotal.percentage).toFixed(0)}${Resource.msg('label.percent.off', 'common', null)}</span>
+                                    </isif>
+                                </div>
+                            </div>
+                        </isif>
+
+                        <isif condition="${!miniCart}">
+                            <isif condition="${!lineItem.giftVoucher && !lineItem.paperGold && !lineItem.paperSilver}">
+                                <span class="price-inc-label">${Resource.msg('label.price.inclusive', 'cart', null)}</span>
+                            </isif>
+                        </isif>
+                    <iselse/>
+                        <isset name="finalOrigPrice" value="${price}" scope="page" />
+                        <span class="total-price ${lineItem.availabilityStatusValue === '2' || lineItem.availabilityStatusValue === '0' ? 'out-of-stock-price' : ''}">
+                            ${lineItem.priceTotal.price}
+                        </span>
+                        <isif condition="${finalOrigPrice.list !== null}">
+                            <isset name="listprice" value="${finalOrigPrice.list}" scope="page" />
+                            <del class="strike-through list">
+                                ${listprice.formatted}
+                            </del>
+                            <div class="discount-price align-items-center d-inline-flex">
+                                <isif condition="${!empty(price.percentage)}">
+                                    <span class="off-text">${Math.floor(price.percentage).toFixed(0)}${Resource.msg('label.percent.off', 'common', null)}</span>
+                                </isif>
+                            </div>
+                        </isif>
+                        <isif condition="${!miniCart}">
+                            <isif condition="${!lineItem.giftVoucher && !lineItem.paperGold && !lineItem.paperSilver}">
+                                <span class="price-inc-label">${Resource.msg('label.price.exclusive', 'cart', null)}</span>
+                            </isif>
+                        </isif>
+                    </isif>
+                </isif>
+            </span>
+        </div>
+    </div>
+</div>

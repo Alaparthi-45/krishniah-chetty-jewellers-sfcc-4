@@ -1,0 +1,48 @@
+<isif condition="${groupedItems.length > 0}">
+
+    <isloop items="${groupedItems}" var="groupedItem">
+        <div class="">
+            <div class="">
+                <iscomment> <isif condition="${groupedItem.status === 'Ordered' && groupedItem.orderItems.orderItems.length === 1 && pdict.action !== 'Order-History'}">
+                    <div class="order-details-cancel">
+                        <button type="button" class="btn btn-outline-primary btn-block" 
+                                data-toggle="modal" data-target="#cancelOrderModal"
+                                data-order-id="${pdict.orderID || order.sfccOrderNumber}"
+                                data-order-summary-id="${pdict.orderSummaryId || order.id}">
+                            ${Resource.msg('button.cancel.order', 'order', null)}
+                        </button>
+                    </div>
+                </isif> </iscomment>
+                <iscomment> 
+                <isif condition="${groupedItem.status === 'Shipped' && groupedItem.orderItems.orderItems.length === 1 && pdict.action !== 'Order-History'}">
+                        <isset name="oneItem" value="${groupedItem.orderItems.orderItems[0]}" scope="page" />
+                        <button type="button" class="btn order-return p-0 border-0" 
+                                data-toggle="modal" data-target="#returnOrderModal"
+                                data-order-id="${pdict.orderID || order.sfccOrderNumber}"
+                                data-order-summary-id="${pdict.orderSummaryId || order.id}"
+                                data-product-id="${oneItem.sfccProductId}"
+                                data-line-item-id="${oneItem.id}"
+                                data-quantity="${oneItem.quantity || 1}"
+                                data-price="${oneItem.price}"
+                                data-currency-code="${oneItem.currencyCode || pdict.order.currencyCode}"
+                                data-return-url="${URLUtils.https('Order-ReturnAccept')}">
+                            ${Resource.msg('order.return.btn', 'orderDetails', null)}
+                        </button>
+                </isif>
+                </iscomment>
+            </div>
+        </div>
+        <div class="">
+            <isif condition="${!empty(groupedItem.fulfilledToAddress)}">
+                <isset name="fulfilledToAddress" value="${groupedItem.fulfilledToAddress}" scope="page" />
+            <iselse>
+                <isset name="fulfilledToAddress" value="${order.shipping.deliverToAddress}" scope="page" />
+            </isif>
+            <ul class="order-list-container list-unstyled row mx-0 flex-nowrap flex-column">
+                <isset name="orderItems" value="${groupedItem.orderItems.orderItems}" scope="page" />
+                <isset name="shipmentStatus" value="${groupedItem.shipments}" scope="page" />
+                <isinclude template="account/order/orderItems"/>
+            </ul>
+        </div>
+    </isloop>
+</isif>

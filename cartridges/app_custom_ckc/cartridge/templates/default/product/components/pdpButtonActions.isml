@@ -1,0 +1,25 @@
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="itemValue" value="${pdict.product.price.sales.value}" scope="page" />
+
+<isif condition="${pdict.isAlreadyInCart}">
+    <input type="hidden" class="js-already-in-cart-message" value="${Resource.msg('already.produc.cart.message', 'product', null)}" />
+</isif>
+
+<isif condition="${pdict.isGiftVoucherProduct}">
+    <div class="prices-add-to-cart-actions">
+        <isinclude template="product/components/addToCartProduct" />
+    </div>
+<iselse/>
+    <div class="prices-add-to-cart-actions ${product.id} ${pdict.isCustomizable ? 'd-none' : ''}">
+        <isif condition="${(itemValue >= pdict.priceRequestThreshold && pdict.currencyCode === 'INR') || (itemValue >= pdict.priceRequestThreshold && pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR')}">
+            <!-- Request Price Button -->
+            <div class="d-none d-lg-block">
+                <isinclude template="components/requestPriceButton" />
+            </div>
+        <iselse/>
+            <!-- Cart and [Optionally] Apple Pay -->
+            <isset name="isGiftCardPDP" value="false" scope="page" />
+            <isinclude template="product/components/addToCartProduct" />
+        </isif>
+    </div>
+</isif>

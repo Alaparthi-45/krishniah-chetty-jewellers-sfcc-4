@@ -1,0 +1,75 @@
+.creative-octopus-desc-wrapper {
+    color: $ckc-black-1;
+    font-family: $ckc-quicksand-font;
+
+    @include media-breakpoint-up(lg) {
+        max-width: rem(968);
+        margin: 0 auto;
+    }
+
+    img {
+        margin-bottom: rem(28);
+        width: rem(57);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(18);
+            width: rem(84);
+        }
+    }
+
+    .creative-octopus-title {
+        margin-bottom: rem(24);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(18);
+            letter-spacing: rem(1.68);
+        }
+    }
+
+    .creative-octopus-text {
+        font-size: rem(16);
+        line-height: rem(24);
+        letter-spacing: rem(0.32);
+        margin-bottom: rem(18);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.carousel-without-container {
+    overflow: hidden;
+
+    .ckc-slick-carousel {
+        &.container {
+            @include media-breakpoint-up(lg) {
+                padding-right: 0;
+                max-width: unset;
+            }
+        }
+
+        .slick-list {
+            @include media-breakpoint-up(lg) {
+                margin: 0 rem(-11);
+            }
+        }
+
+        .slick-slide {
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem(11);
+            }
+
+            img {
+                width: 100%;
+            }
+        }
+
+        .slick-next {
+            right: rem(10);
+            @include media-breakpoint-up(lg) {
+                right: rem(34);
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+<div class="piercingcomfirmationpage scroll-bar" id="piercingcomfirmationpage">
+    <div class="storepickup-container">
+        <div class="store-pickup-details confirmation">
+            <p class="title comfirmationtitle">${Resource.msg('label-confirmation', 'common', null)}</p>
+            <p class="comfirmation-description">${Resource.msg('ear.piercing.confirmation', 'common', null)}</p>
+            <div class="confirmation-details">
+                <div class="detail-row">
+                    <span class="detail-label">${Resource.msg('label-booked-on', 'common', null)}</span>
+                    <span class="detail-value">${pdict.convertedDatepickerInput}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">${Resource.msg('label-time', 'common', null)}</span>
+                    <span class="detail-value">${pdict.appointmentDetails.piercingTime}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">${Resource.msg('label-booked-at', 'common', null)}</span>
+                    <span class="detail-value">${pdict.appointmentDetails.storeName} -
+                        ${pdict.appointmentDetails.storeAddress}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

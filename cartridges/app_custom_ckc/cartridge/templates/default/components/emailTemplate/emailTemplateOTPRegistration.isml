@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <body>
+
+    <p><isprint value="${Resource.msg('email.otp.registration.greeting','login',null)}" /> ${pdict.customerName},</p>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.registration.welcome','login',null)}" />
+      <isprint value="${Resource.msg('email.otp.registration.signin','login',null)}" />
+    </p>
+
+    <p><strong><isprint value="${Resource.msg('email.otp.label','login',null)}" />:</strong> <span style="font-size: 24px; font-weight: bold; color: #333;;">${pdict.otp}</span></p>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.registration.validity','login',null)}" />
+      <isprint value="${Resource.msg('email.otp.registration.warning','login',null)}" />
+    </p>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.registration.notrequest','login',null)}" />
+    </p>
+
+    <hr>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.regards','login',null)}" /><br>
+      <strong><isprint value="${Resource.msg('email.otp.company','login',null)}" /></strong>
+    </p>
+  </body>
+</html>

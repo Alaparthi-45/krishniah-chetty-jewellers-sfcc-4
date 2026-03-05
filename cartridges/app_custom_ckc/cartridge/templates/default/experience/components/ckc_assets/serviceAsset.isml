@@ -1,0 +1,165 @@
+<div class="pd-services-section">
+    <div class="services-wrapper" style="${pdict.backgroundColor}">
+        <div class="services-container d-flex flex-column flex-lg-row justify-content-lg-between">
+            <div class="services-desktop-layout d-none d-lg-flex container">
+                <div class="services-content d-flex flex-column align-items-center justify-content-center">
+                    <isif condition="${pdict.heading}">
+                        <h3 class="services-heading">${pdict.heading}</h3>
+                    </isif>
+                    <ul class="services-items pl-0 d-flex flex-column flex-lg-row flex-wrap text-center">
+                        <li class="services-item">
+                            <isif condition="${pdict.urlOne}">
+                                <a class="services-link text-decoration-none ${pdict.isServiceAppointmentOne ? 'checklogin' : ''}" href="${pdict.urlOne}" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <isif condition="${pdict.subHeadingOne}">
+                                        <h6 class="services-sub-heading">${pdict.subHeadingOne}</h6>
+                                    </isif>
+                                    <isif condition="${pdict.descriptionOne}">
+                                        <p class="services-description">${pdict.descriptionOne}</p>
+                                    </isif>
+                                </a>
+                            <iselse/>
+                                <isif condition="${pdict.subHeadingOne}">
+                                    <h6 class="services-sub-heading">${pdict.subHeadingOne}</h6>
+                                </isif>
+                                <isif condition="${pdict.descriptionOne}">
+                                    <p class="services-description">${pdict.descriptionOne}</p>
+                                </isif>
+                            </isif>
+                        </li>
+                        <li class="services-item">
+                            <isif condition="${pdict.urlTwo}">
+                                <a class="services-link text-decoration-none ${pdict.isServiceAppointmentTwo ? 'checklogin' : ''}" href="${pdict.urlTwo}" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <isif condition="${pdict.subHeadingTwo}">
+                                        <h6 class="services-sub-heading">${pdict.subHeadingTwo}</h6>
+                                    </isif>
+                                    <isif condition="${pdict.descriptionTwo}">
+                                        <p class="services-description">${pdict.descriptionTwo}</p>
+                                    </isif>
+                                </a>
+                            <iselse/>
+                                <isif condition="${pdict.subHeadingTwo}">
+                                    <h6 class="services-sub-heading">${pdict.subHeadingTwo}</h6>
+                                </isif>
+                                <isif condition="${pdict.descriptionTwo}">
+                                    <p class="services-description">${pdict.descriptionTwo}</p>
+                                </isif>
+                            </isif>
+                        </li>
+                        <li class="services-item">
+                            <isif condition="${pdict.urlThree}">
+                                <a class="services-link text-decoration-none ${pdict.isServiceAppointmentThree ? 'checklogin' : ''}" href="${pdict.urlThree}" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <isif condition="${pdict.subHeadingThree}">
+                                        <h6 class="services-sub-heading">${pdict.subHeadingThree}</h6>
+                                    </isif>
+                                    <isif condition="${pdict.descriptionThree}">
+                                        <p class="services-description">${pdict.descriptionThree}</p>
+                                    </isif>
+                                </a>
+                            <iselse/>
+                                <isif condition="${pdict.subHeadingThree}">
+                                    <h6 class="services-sub-heading">${pdict.subHeadingThree}</h6>
+                                </isif>
+                                <isif condition="${pdict.descriptionThree}">
+                                    <p class="services-description">${pdict.descriptionThree}</p>
+                                </isif>
+                            </isif>
+                        </li>
+                        <li class="services-item">
+                            <isif condition="${pdict.urlFour}">
+                                <a class="services-link text-decoration-none ${pdict.isServiceAppointmentFour ? 'checklogin' : ''}" href="${pdict.urlFour}" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <isif condition="${pdict.subHeadingFour}">
+                                        <h6 class="services-sub-heading">${pdict.subHeadingFour}</h6>
+                                    </isif>
+                                    <isif condition="${pdict.descriptionFour}">
+                                        <p class="services-description">${pdict.descriptionFour}</p>
+                                    </isif>
+                                </a>
+                            <iselse/>
+                                <isif condition="${pdict.subHeadingFour}">
+                                    <h6 class="services-sub-heading">${pdict.subHeadingFour}</h6>
+                                </isif>
+                                <isif condition="${pdict.descriptionFour}">
+                                    <p class="services-description">${pdict.descriptionFour}</p>
+                                </isif>
+                            </isif>
+                        </li>
+                    </ul>
+                    <div class="button-wrapper">
+                        <isif condition="${pdict.buttonName}">
+                            <isif condition="${pdict.imageLink}">
+                                <a class="services-link text-decoration-none" href="${pdict.imageLink}" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <button
+                                        class="services-button btn ckc-button ckc-button-secondary-white">${pdict.buttonName}</button>
+                                </a>
+                            <iselse/>
+                                <button
+                                    class="services-button btn ckc-button ckc-button-secondary-white">${pdict.buttonName}</button>
+                            </isif>
+                        </isif>
+                    </div>
+                </div>
+
+                <div class="services-image d-flex align-items-center">
+                    <isif condition="${pdict.imageLink}">
+                        <a class="services-link text-decoration-none" href="${pdict.imageLink}" target="_blank"
+                            rel="noopener noreferrer">
+                            <picture>
+                                <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                                <img class="services-img"
+                                    src="${(pdict.mobileImage && pdict.mobileImage.src) ? pdict.mobileImage.src.mobile: ''}"
+                                    alt="${pdict.alt}" />
+                            </picture>
+                        </a>
+                    <iselse/>
+                        <picture>
+                            <source media="(min-width:1024px)" srcset="${pdict.desktopImage.src.desktop}" />
+                            <img class="services-img"
+                                src="${(pdict.mobileImage && pdict.mobileImage.src) ? pdict.mobileImage.src.mobile: ''}"
+                                alt="${pdict.alt}" />
+                        </picture>
+                    </isif>
+                </div>
+            </div>
+            <div class="services-mobile-layout d-block d-lg-none text-center">
+                <div class="services-image">
+                    <isif condition="${pdict.imageLink}">
+                        <a class="services-link text-decoration-none" href="${pdict.imageLink}" target="_blank"
+                            rel="noopener noreferrer">
+                            <img class="services-img w-100"
+                                src="${(pdict.mobileImage && pdict.mobileImage.src) ? pdict.mobileImage.src.mobile: ''}"
+                                alt="${pdict.alt}" />
+                        </a>
+                    <iselse/>
+                        <img class="services-img w-100"
+                            src="${(pdict.mobileImage && pdict.mobileImage.src) ? pdict.mobileImage.src.mobile: ''}"
+                            alt="${pdict.alt}" />
+                    </isif>
+                </div>
+                <div class="container position-relative d-flex justify-content-center">
+                    <div class="mobile-content d-flex flex-column align-items-center">
+                        <isif condition="${pdict.heading}">
+                            <h3 class="services-heading">${pdict.heading}</h3>
+                        </isif>
+                        <isif condition="${pdict.buttonName}">
+                            <isif condition="${pdict.imageLink}">
+                                <a class="services-link text-decoration-none" href="${pdict.imageLink}" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <button
+                                        class="services-button btn ckc-button ckc-button-secondary-white">${pdict.buttonName}</button>
+                                </a>
+                            <iselse/>
+                                <button
+                                    class="services-button btn ckc-button ckc-button-secondary-white">${pdict.buttonName}</button>
+                            </isif>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

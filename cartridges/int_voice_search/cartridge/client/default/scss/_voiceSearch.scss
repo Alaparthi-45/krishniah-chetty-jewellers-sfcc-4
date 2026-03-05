@@ -1,0 +1,14 @@
+.voice-search-button {
+    &.fa-microphone {
+        position: absolute;
+        border: none;
+        top: 0.5625em; /* 9/16 */
+        right: 2.3000em; /* 9/16 */
+        padding: 0;
+        background-color: transparent;
+
+        &.fa-spin{
+            color: #F00;
+        }
+    }
+}

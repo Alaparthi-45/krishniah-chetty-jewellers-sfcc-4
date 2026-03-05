@@ -1,0 +1,29 @@
+<div class="storepickup-container">
+    <div class="store-pickup-details confirmation">
+        <p class="title">${Resource.msg('label-confirmation', 'common', null)}</p>
+        <isif condition="${pdict.category == 'jewellery-valuation'}">
+            <p class="title-description">${Resource.msg('jewellery.valuation.success', 'common', null)}</p>
+        <iselseif condition="${pdict.category == 'jewellery-stylish'}" />
+            <p class="title-description">${Resource.msg('jewellery.stylist.success', 'common', null)}</p>
+        <iselseif condition="${pdict.category == 'jewellery-maintaince'}" />
+            <p class="title-description">${Resource.msg('jewellery.maintaince.success', 'common', null)}</p>
+        <iselseif condition="${pdict.category == 'Live-Video-Appointment'}" />
+            <p class="title-description">${Resource.msg('live.video.appointment.success', 'common', null)}</p>
+        </isif>
+        <div class="confirmation-details">
+            <div class="detail-row">
+                <span class="detail-label">${Resource.msg('label.showroom.name', 'common', null)}:</span>
+                <span class="detail-value">${pdict.appointmentDetails.ShowroomName}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">${Resource.msg('label-booked-on', 'common', null)}</span>
+                <span class="detail-value">${pdict.convertedDatepickerInput || 'May 11th 2025'}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">${Resource.msg('label-time', 'common', null)}</span>
+                <span class="detail-value">${pdict.appointmentDetails.slotInputTime || '11:00am'}</span>
+            </div>
+        </div>
+    </div>
+</div>

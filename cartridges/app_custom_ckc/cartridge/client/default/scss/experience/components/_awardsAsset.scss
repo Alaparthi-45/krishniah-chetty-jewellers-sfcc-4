@@ -1,0 +1,228 @@
+.awards-timeline {
+    @include media-breakpoint-up(lg) {
+        max-width: rem(1010);
+    }
+
+    // Shared layout for both year blocks
+    .award-year-block,
+    .award-year-block1 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(40);
+        }
+
+        .award-year {
+            font-family: $ckc-cinzel-font;
+            font-size: rem(24);
+            font-weight: $ckc-normal-font;
+            line-height: rem(36);
+            text-align: center;
+            color: $ckc-black-1;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(40);
+                line-height: rem(60);
+                margin-bottom: rem(40);
+                margin-top: rem(40);
+            }
+        }
+    }
+
+    // Specific content layout for first block
+    .award-year-block {
+        .award-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            text-align: left;
+
+            .award-text {
+                flex: 1;
+
+                @include media-breakpoint-up(lg) {
+                    width: rem(424);
+                    height: rem(416);
+                    order: 1;
+                }
+
+                .heading {
+                    font-family: $ckc-cinzel-font;
+                    font-size: rem(14);
+                    font-weight: $ckc-normal-font;
+                    line-height: rem(22);
+                    text-transform: uppercase;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(6);
+
+                    &::first-letter {
+                        font-size: rem(16);
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        max-width: rem(8);
+
+                        &::first-letter {
+                            font-size: rem(20);
+                        }
+                    }
+                }
+
+                .description {
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    color: $ckc-black-1;
+                    font-weight: $ckc-normal-font;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(14);
+                    }
+                }
+            }
+
+            .award-images {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: rem(6);
+
+                @include media-breakpoint-up(lg) {
+                    order: 2;
+                    justify-content: center;
+                }
+
+                img {
+                    width: calc(50% - rem(3));
+                    aspect-ratio: 0.7379;
+
+                    @include media-breakpoint-up(lg) {
+                        width: 100%;
+                    }
+                }
+            }
+
+            &.reverse {
+                flex-direction: row-reverse;
+
+                @include media-breakpoint-up(lg) {
+                    flex-direction: column;
+                }
+
+                .award-images {
+                    justify-content: flex-start;
+                }
+            }
+        }
+    }
+
+    // Specific content layout for second block
+    .award-year-block1 {
+        .award-content1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+
+            .award-text {
+                flex: 1;
+                text-align: left;
+
+                .heading {
+                    font-family: $ckc-cinzel-font;
+                    font-size: rem(14);
+                    font-weight: $ckc-normal-font;
+                    line-height: rem(22);
+                    text-transform: uppercase;
+                    color: $ckc-black-1;
+                    margin-bottom: rem(6);
+
+                    &::first-letter {
+                        font-size: rem(16);
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        margin-bottom: rem(8);
+
+                        &::first-letter {
+                            font-size: rem(20);
+                        }
+                    }
+                }
+
+                .description {
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    color: $ckc-black-1;
+                    font-weight: $ckc-normal-font;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(14);
+                    }
+                }
+            }
+
+            .award-image{
+                width: 100%;
+            }
+
+            img {
+                width: 100%;
+                aspect-ratio: 1.96;
+
+                @include media-breakpoint-up(lg) {
+                    aspect-ratio: 2.51;
+                }
+            }
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        .award-content-lg {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: end;
+            gap: rem(50);
+
+            .award-content-lg-block1 {
+                flex: 1 0 44.9%;
+
+                .award-text {
+                    .heading {
+                        font-family: $ckc-cinzel-font;
+                        font-size: rem(18);
+                        font-weight: $ckc-normal-font;
+                        line-height: rem(27);
+                        text-transform: uppercase;
+                        color: $ckc-black-1;
+                        margin-bottom: rem(8);
+
+                        &::first-letter {
+                            font-size: rem(20);
+                        }
+                    }
+
+                    .description {
+                        font-size: rem(14);
+                        line-height: rem(21);
+                        color: $ckc-black-1;
+                        font-weight: $ckc-normal-font;
+                        margin-bottom: rem(24);
+                    }
+                }
+            }
+
+            .award-content-lg-block2 {
+                flex: 1 0 49.73%;
+            }
+        }
+    }
+}

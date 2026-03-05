@@ -1,0 +1,17 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/search.js');
+        assets.addJs('/js/customSearch.js');
+        assets.addCss('/css/search.css');
+    </isscript>
+
+    <div class="custom-plp-search-results">
+        <isinclude template="search/customSearchResultsNoDecorator" />
+    </div>
+
+    <div class="d-none">
+        <isslot id="plp-recommendation" context="category" description="plp recommendation slot"
+            context-object="${pdict.category}" />
+    </div>
+</isdecorate>

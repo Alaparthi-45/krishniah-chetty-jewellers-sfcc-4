@@ -1,0 +1,101 @@
+@import "../components/atShowroom";
+
+.try-at-showroom-modal-container {
+    .store-selection {
+        padding-top: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding-top: rem(20);
+        }
+    }
+
+    .tas-title-section {
+        .tas-heading {
+            font-size: rem(18);
+            line-height: rem(22);
+            letter-spacing: 0;
+            margin-bottom: rem(4);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(24);
+                line-height: rem(28);
+            }
+        }
+
+        .tas-description {
+            font-size: rem(14);
+            line-height: rem(18);
+            letter-spacing: 0;
+            color: $ckc-black-10;
+            margin-bottom: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(20);
+                margin-bottom: rem(20);
+            }
+        }
+    }
+
+    .select-showroom-txt {
+        margin-bottom: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(20);
+        }
+
+        .select-txt {
+            font-size: rem(16);
+            line-height: rem(20);
+            letter-spacing: 0;
+            margin-bottom: 0;
+        }
+    }
+
+    .bopis-form-container {
+        .terms-conditions-checkbox {
+            flex-direction: column;
+
+            @include media-breakpoint-up(lg) {
+                flex-direction: row;
+                align-items: center;
+                padding-left: rem(32);
+            }
+
+            .tryatshowroom-termsandconditions-label {
+                font-weight: $ckc-medium-font;
+                font-size: rem(18);
+                line-height: rem(18);
+                letter-spacing: 0;
+                padding: rem(2) 0 0 !important;
+
+                @include media-breakpoint-up(lg) {
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                }
+            }
+
+            .tryatshowroom-readmore {
+                font-weight: $ckc-mediumbold-font;
+                font-size: rem(18);
+                line-height: rem(18);
+                letter-spacing: 0;
+                text-decoration: underline;
+                margin: 0;
+                padding-top: rem(2);
+
+                @include media-breakpoint-up(lg) {
+                    margin: 0 0 0 rem(4);
+                    font-weight: 600;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                }
+            }
+        }
+        
+        .invalid-tas-term {
+            margin: rem(16) 0 0;
+        }
+    }
+}

@@ -1,0 +1,68 @@
+<li class="order-payment col-12 col-lg px-0">
+    <iscomment> <div class="summary-section-label payment-info-label">
+        ${Resource.msg('label.order.details.payment', 'orderDetails', null)}
+    </div>
+    <div class="payment-details">
+        <isprint value="${payment.CardCategory}"/> <isprint value="${payment.CardType}"/></br>
+        <isprint value="${payment.DisplayCardNumber}"/></br>
+        ${Resource.msg('label.order.details.payment.ending', 'orderDetails', null)} <isprint value="${payment.ExpiryMonth}" formatter="00"/> / <isprint value="${payment.ExpiryYear}" formatter="0000"/>
+    </div> </iscomment>
+
+    <p class="order-info-title">
+        ${Resource.msg('label.order.details.payment', 'orderDetails', 'Razorpay Details')}
+    </p>
+
+    <div class="blue-color-wrap">
+        <isif condition="${pdict.orderPaymentDetails && pdict.orderPaymentDetails.isRazorpay && !empty(pdict.orderPaymentDetails.instruments)}">
+            <isloop items="${pdict.orderPaymentDetails.instruments}" var="instrument">
+                    <p class="order-info-method">${Resource.msg('label.order.details.razorpay.method', 'orderDetails', null)} <isprint value="${instrument.razorpayMethod}"/></p>
+                    <iscomment>
+                        <p class="order-info-label mb-0">${Resource.msg('label.order.details.razorpay.order', 'orderDetails', 'Order No')} <isprint value="${instrument.razorpayOrderNo}"/></p>
+                    </iscomment>
+                    <div class="razorpay-payment-id d-flex flex-column">
+                        <p class="order-info-label mb-0">${Resource.msg('label.order.details.razorpay.paymentid', 'orderDetails', null)} </p>
+                        <p class="order-info-transaction-number mb-0"><isprint value="${instrument.razorpayPaymentId}"/></p>
+                    </div>
+                    <iscomment>
+                        <p class="order-info-label mb-0">${Resource.msg('label.order.details.razorpay.status', 'orderDetails', 'Status')} <isprint value="${instrument.razorpayTransactionStatus}"/></p>
+                    </iscomment>
+                    <isif condition="${instrument.paymentTransactionId}">
+                        <div class="razorpay-payment-row">
+                            <span class="razorpay-payment-label">${Resource.msg('label.order.details.razorpay.sfcc.transactionid', 'orderDetails', 'SFCC Transaction ID')}</span>
+                            <span class="razorpay-payment-value"><isprint value="${instrument.paymentTransactionId}"/></span>
+                        </div>
+                    </isif>
+                    <isif condition="${instrument.paymentTransactionStatus}">
+                        <div class="razorpay-payment-row">
+                            <span class="razorpay-payment-label">${Resource.msg('label.order.details.razorpay.sfcc.status', 'orderDetails', 'Transaction Status')}</span>
+                            <span class="razorpay-payment-value"><isprint value="${instrument.paymentTransactionStatus}"/></span>
+                        </div>
+                    </isif>
+                    <isif condition="${!empty(instrument.customAttributes)}">
+                        <div class="razorpay-payment-row">
+                            <span class="razorpay-payment-label">${Resource.msg('label.order.details.razorpay.custom', 'orderDetails', 'Additional Details')}</span>
+                        </div>
+                        <ul class="razorpay-payment-custom">
+                            <isloop items="${instrument.customAttributes}" var="customAttr">
+                                <li>
+                                    <span class="razorpay-payment-custom-key"><isprint value="${customAttr.id}"/>:</span>
+                                    <span class="razorpay-payment-custom-value"><isprint value="${customAttr.value}"/></span>
+                                </li>
+                            </isloop>
+                        </ul>
+                    </isif>
+            </isloop>
+        <iselse/>
+            <isif condition="${pdict.orderPaymentDetails && pdict.orderPaymentDetails.COD}">
+                <div class="cod-payment-details">
+                    <div class="order-info-name">
+                        ${Resource.msg('label.order.details.cod.heading', 'orderDetails', 'Cash on Delivery')}
+                    </div>
+                    <div class="order-info-label">
+                        ${Resource.msg('label.order.details.cod.info', 'orderDetails', 'You have chosen Cash on Delivery as your payment method. Please keep the exact amount ready at the time of delivery.')}
+                    </div>
+                </div>
+            </isif>
+        </isif>
+    </div>
+</li>

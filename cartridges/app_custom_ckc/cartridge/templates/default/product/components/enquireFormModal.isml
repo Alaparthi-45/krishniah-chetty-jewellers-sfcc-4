@@ -1,0 +1,261 @@
+<div class="modal hw-action-modal" id="productenquireform" data-backdrop="true" data-keyboard="true" aria-modal="true">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered modal-dialog-mobile-end">
+        <div class="modal-content content-container">
+            <div
+                class="modal-header header-container d-flex justify-content-between align-items-center justify-content-lg-end">
+                <p class="d-block d-lg-none">${Resource.msg('enquire.form.title.text', 'product', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block close-pdp-enquiry-modal">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar track-transparent">
+                <p class="heading-text d-none d-lg-block text-start text-lg-center">
+                    ${Resource.msg('enquire.form.title.text', 'product', null)}</p>
+                <p class="subheading-text text-start text-lg-center">${Resource.msg('enquire.form.header.text', 'product', null)}</p>
+                <isinclude url="${URLUtils.url('Product-FormEnquire', 'pid', product.id)}" />
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="customersubmitresponse">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+            <p class="thank-you-text d-lg-none">${Resource.msg('to.display.success.message.thank', 'product', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="customersubmitresponse">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('to.display.success.message.thank', 'product', null)}</p>
+                    <p class="message-text">${Resource.msg('to.display.success.message', 'product', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="allreadyhaveresponse">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p data-modal-name="allreadyhaveresponse" class="message-text">
+                    ${Resource.msg('enquire.customer.already.present', 'product', null)}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="allreadyhaveresponserequestprice">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p data-modal-name="allreadyhaveresponserequestprice" class="message-text">
+                    ${Resource.msg('request.price.customer.already.present', 'product', null)}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="allreadyhaveresponsebulkorder">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p data-modal-name="allreadyhaveresponserequestprice" class="message-text">
+                    ${Resource.msg('bulk.order.customer.already.present', 'product', null)}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="allreadyhaveresponsetryatshowroom">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p data-modal-name="allreadyhaveresponsetryatshowroom" class="message-text"></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="franchisepagesubmitresponse">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('franchises.message.title', 'forms', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="customersubmitresponse">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('franchises.message.title', 'forms', null)}</p>
+                    <p class="message-text">${Resource.msg('franchises.message.description', 'forms', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="franchisepagealreadyresponse">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="customersubmitresponse">
+                    <p class="message-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal hw-action-modal" id="currencychangecustomizationrestrictionmodal">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('label.currency.changed', 'product', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="productsalepricecheck">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="currencychangecustomizationrestrictionmodal">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('label.currency.changed', 'product', null)}</p>
+                    <p class="message-text">${Resource.msg('label.customize.currency.restriction', 'product', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DYOJ Success Modal -->
+<div class="modal hw-action-modal" id="dyojcustomizesuccessresponse">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('to.display.success.title.message.thank.dyoj', 'dyoj', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="dyojcustomizesuccessresponse">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="dyojcustomizesuccessresponse">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('to.display.success.title.message.thank.dyoj', 'dyoj', null)}</p>
+                    <p class="message-text">${Resource.msg('dyoj.success.description.message', 'dyoj', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- DYOJ Error Modal -->
+<div class="modal hw-action-modal" id="dyojcustomizeerrorresponse">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <button type="button" class="closed btn-close modal-close pull-right d-block ml-auto" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="dyojcustomizeerrorresponse">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="dyojcustomizeerrorresponse">
+                    <p class="message-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal hw-action-modal" id="erp-customer-request-fail">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('label.thanks.text', 'account', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="erp-customer-request-fail">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="erp-customer-request-fail">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('label.thanks.text', 'account', null)}</p>
+                    <p class="message-text">${Resource.msg('error.update.request.exists', 'login', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal hw-action-modal" id="erp-customer-request-success">
+    <div class="modal-dialog hw-modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header header-container d-flex justify-content-end">
+                <p class="thank-you-text d-lg-none">${Resource.msg('label.thanks.text', 'account', null)}</p>
+                <button type="button" class="closed btn-close modal-close pull-right d-block" data-dismiss="modal"
+                    aria-label="Close" data-modal-name="erp-customer-request-success">
+                    <svg width="16" height="16">
+                        <use xlink:href="#modal-close-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-success">
+                <div class="track-title success-message" data-modal-name="erp-customer-request-success">
+                    <p class="thank-you-text d-none d-lg-block">${Resource.msg('label.thanks.text', 'account', null)}</p>
+                    <p class="message-text">${Resource.msg('erp.update.request.success', 'login', null)}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

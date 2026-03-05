@@ -1,0 +1,4 @@
+<div class="ckc-enquire-section">
+    <p class="enquiry-text">${Resource.msg('get.question.text', 'product', null)}</p>
+    <p class="enquiry-text">${Resource.msg('checkout.text', 'product', null)} <span class="ckc-faq-btn">${Resource.msg('faq.button.label', 'product', null)}</span> or <span class="ckc-enquire-btn" >${Resource.msg('enquire.button.label', 'product', null)}</span></p>
+</div>

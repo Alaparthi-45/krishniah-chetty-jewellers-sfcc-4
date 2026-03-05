@@ -1,0 +1,3 @@
+<div class="ckc-layout-container">
+    <isprint value="${pdict.regions.gridDetails.render()}" encoding="off" />
+</div>

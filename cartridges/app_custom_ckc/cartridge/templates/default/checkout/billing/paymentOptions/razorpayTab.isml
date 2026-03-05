@@ -1,0 +1,18 @@
+<div class="nav-item">
+
+    <div class="ckc-radio">
+        <input class="custom-control-input" type="radio" name="paymentOption" id="razorpayOption" value="RAZORPAY" checked="checked">
+        <label class="spec-block-title form-check-label w-100" for="razorpayOption">
+            <span class="custom-radio"></span>
+            <p class="razorpay-title">${Resource.msg('label.payment.method.razorpay', 'checkout', null)}</p>
+            
+            <div class="safe-payment d-flex">
+                <img class="safe-payment-img d-none d-lg-block" alt="" src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/safe-payment-img.jpg')}" title="safe payment">
+                <p class="safe-text mb-0 ml-0">${Resource.msg('label.safe.payment.text', 'checkout', null)}</p>
+            </div>
+
+        </label>
+    </div>
+
+    <isinclude template="checkout/billing/razorPayForm" />
+</div>

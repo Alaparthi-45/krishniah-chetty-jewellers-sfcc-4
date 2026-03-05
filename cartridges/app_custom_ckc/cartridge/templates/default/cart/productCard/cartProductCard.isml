@@ -1,0 +1,185 @@
+<isset name="hasEmbeddedBonusProducts" value="${lineItem.bonusProductLineItemUUID === 'bonus'}" scope="page" />
+<isset name="bonusproductlineitem" value="${hasEmbeddedBonusProducts ? 'bonus-product-line-item' : ''}" scope="page" />
+<isset name="bonuslineitemrow" value="${hasEmbeddedBonusProducts ? 'bonus-line-item-row' : ''}" scope="page" />
+
+<div class="card product-info ${bonusproductlineitem} uuid-${lineItem.UUID}">
+
+    <isset name="ATS" value="${lineItem.availability.ATS}" scope="page" />
+    <isset name="minPurchaseQty" value="${lineItem.minPurchaseQty ? lineItem.minPurchaseQty : 1}" scope="page" />
+    <isset name="maxPurchaseQty" value="${lineItem.maxPurchaseQty ? lineItem.maxPurchaseQty : 1}" scope="page" />
+    <isset name="quantity" value="${StringUtils.formatInteger(lineItem.quantity)}" scope="page" />
+    <isset name="maxQuantity" value="${ATS > maxPurchaseQty ? maxPurchaseQty : ATS}" scope="page" />
+
+    <div
+        class="d-flex cart-item-details flex-wrap ${bonuslineitemrow} ${lineItem.availabilityStatusValue === '0' ? 'item-sold-out' : ''}">
+        <div class="item-image">
+            <a href="${URLUtils.url('Product-Show', 'pid', lineItem.id)}">
+                <isif condition="${lineItem.productImageUrl}">
+                    <img class="product-image" src="${lineItem.productImageUrl}" alt="${lineItem.images.small[0].alt}"
+                        title="${lineItem.images.small[0].title}" />
+                <iselse/>
+                    <img class="product-image" src="${lineItem.images.small[0].url}" alt="${lineItem.images.small[0].alt}"
+                        title="${lineItem.images.small[0].title}" />
+                </isif>
+            </a>
+            <isif condition="${lineItem.availabilityStatusValue === '1'}">
+                <input type="checkbox" class="select-item-checkbox toggle-pli-select ${lineItem.isSelectedForCheckout ? 'checked': ''}" id="${'#selective-checkbox-' + lineItem.UUID}"
+                    name="select-item" aria-label="Select item" 
+                    ${lineItem.isSelectedForCheckout ? "checked": ""}
+                    data-pid="${lineItem.id}"
+                    data-uuid="${lineItem.UUID}"
+                    data-quantity="${StringUtils.formatInteger(lineItem.quantity ? lineItem.quantity : 1)}"
+                    />
+                <label for="${'#selective-checkbox-' + lineItem.UUID}" class="checkbox-label"></label>
+            </isif>
+        </div>
+        <div class="item-info">
+            <isinclude template="cart/productCard/cartProductCardHeader" />
+
+            <isif condition="${lineItem.availabilityStatusValue != '0'}">
+                <div class="item-attributes-details d-flex flex-wrap justify-content-between">
+                    <isinclude template="cart/productCard/cartProductCardAttributes" sf-toolkit="on" />
+                    <isif condition="${!lineItem.isBonusProductLineItem}">
+                        <isif
+                            condition="${(!ATS) || (maxQuantity === 1) || (lineItem.availabilityStatusValue === '2')}">
+                            <div class="quantity-sku-wrapper d-flex">
+                                <p class="item-quantity">${Resource.msg('label.item.quantity', 'cart', null)}:<span>
+                                    <isprint value="${StringUtils.formatInteger(lineItem.quantity)}" encoding="on" /></span></p>
+                                <p class="item-sku d-flex d-lg-none">${lineItem.id}</p>
+                            </div>
+                        <iselse/>
+                            <div class="quantity-sku-wrapper d-flex w-100 justify-content-between">
+                                <div class="ckc-quantity-selector c-qty-section quantity-form d-flex"
+                                    data-pid="${lineItem.id}">
+                                    <button type="button"
+                                        class="ckc-qty-btn mini-click d-flex justify-content-center align-items-center ckc-qty-minus"
+                                        data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}"
+                                        data-qty-min="${minPurchaseQty}" data-qty="${quantity}"
+                                        aria-label="${Resource.msg('label.decrease', 'common', null)}"
+                                        ${quantity == minPurchaseQty ? "disabled" : ""}>
+                                        <svg width="8" height="2">
+                                            <use id="minus-id" xlink:href='#minus-symbol-incre'></use>
+                                        </svg>
+                                    </button>
+
+                                    <input type="tel" value="${quantity}" class="quantity ckc-qty-input"
+                                        data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}"
+                                        data-action="${lineItem.type === 'productListItem' ? pdict.actionUrls.updatePLQuantityUrl : pdict.actionUrls.updateQuantityUrl}" 
+                                        data-qty-min="${minPurchaseQty}"
+                                        data-qty-max="${maxQuantity}" data-pre-select-qty="${quantity}"
+                                        id="quantity-${lineItem.UUID}" name="quantity-${lineItem.UUID}"
+                                        aria-label="quantity: ${quantity}" />
+
+                                    <button type="button"
+                                        class="ckc-qty-btn max-click d-flex justify-content-center align-items-center ckc-qty-plus"
+                                        data-pid="${lineItem.id}" data-qty-min="${minPurchaseQty}"
+                                        data-qty-max="${maxQuantity}"
+                                        aria-label="${Resource.msg('label.increase', 'common', null)}"
+                                        ${quantity == maxQuantity ? "disabled" : ""}>
+                                        <svg width="8" height="8">
+                                            <use xlink:href="#plus-symbol"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <p class="item-sku d-flex d-lg-none">${lineItem.id}</p>
+                            </div>
+                        </isif>
+                    </isif>
+                </div>
+                <p class="max-limit-error d-none">${Resource.msg('error.msg.max-quantity', 'cart', null)}</p>
+            </isif>
+
+            <isif condition="${lineItem.availabilityStatusValue === '2'}">
+                <div class="out-of-stock-section d-none d-lg-block" style="color: black;">
+                    <p class="heading">${Resource.msg('label.out.of.stock', 'cart', null)}</p>
+                    <p class="description">${Resource.msg('label.out.of.stock.text', 'cart', null)}</p>
+                </div>
+            </isif>
+
+            <isinclude template="cart/productCard/loyaltyRedemptionSection" />
+
+            <isif condition="${lineItem.availabilityStatusValue === '0'}">
+                <div class="sold-out-text">
+                    <p class="heading">${Resource.msg('label.sold', 'cart', null)}</p>
+                    <p class="description">${Resource.msg('label.sold.text', 'cart', null)}</p>
+                </div>
+            </isif>
+
+            <isif condition="${lineItem.availabilityStatusValue === '1' && !(lineItem.paperGold || lineItem.paperSilver || lineItem.giftVoucher)}">
+                <div class="non-serviceable-label d-flex flex-column flex-lg-row align-items-lg-center" data-desc-msg="${Resource.msg('label.non.service.desc.msg', 'cart', null)}"></div>
+            </isif>
+        </div>
+        <isif condition="${lineItem.availabilityStatusValue === '2'}">
+            <div class="out-of-stock-section d-block d-lg-none" style="color: black;">
+                <p class="heading">${Resource.msg('label.out.of.stock', 'cart', null)}</p>
+                <p class="description">${Resource.msg('label.out.of.stock.text', 'cart', null)}</p>
+            </div>
+        </isif>
+    </div>
+
+    <isif condition="${lineItem.availabilityStatusValue === '1'}">
+        <div class="cart-item-other-options-section ${lineItem.giftVoucher ? 'd-none d-lg-block' : ''}">
+            <div class="d-lg-none other-options d-flex justify-content-between align-items-center" style="color: black;"
+                data-toggle="collapse" data-target="${'#item-' + lineItem.UUID}" aria-expanded="false"
+                aria-controls="${'item-' + lineItem.UUID}">
+                <p class="other-options-text">${Resource.msg('label.other.options', 'cart', null)}</p>
+                <svg class="down-arrow" height="16" width="16">
+                    <use xlink:href="#cart-dropdown-arrow"></use>
+                </svg>
+            </div>
+            <div class="collapse d-lg-flex cart-item-actions-with-id justify-content-between align-items-center gift-wrap-container"
+                id="${'item-' + lineItem.UUID}">
+                <div class="cart-item-actions d-flex flex-column flex-lg-row gift-wrap">
+                    <isif condition="${lineItem.giftWrapAvailable}">
+                        <button
+                            class="action-btn btn ckc-button-secondary ckc-button d-flex align-items-center giftWrap-btn ${lineItem.giftWraped ? 'giftwrapsaved' : ''}"
+                            data-pid="${lineItem.id}" data-uuid="${lineItem.UUID}"
+                            data-url="${URLUtils.url('Giftwrapper-Show')}" id="giftWrap-btn"
+                            ${isListItem === 'true' && 'disabled' || ''}>
+                            ${Resource.msg('label.git-wrap', 'cart', null)}
+                            <svg class="cart-action-icon" width="16" height="16">
+                                <use xlink:href="#cart-button-arrow"></use>
+                            </svg>
+                            <img class="image-bow ${lineItem.giftWraped ? '' : 'd-none'}"
+                                src="${pdict.bowPreviewImagePath}" alt="image" />
+                        </button>
+                    </isif>
+                    <isif condition="${lineItem.inscription && !(lineItem.paperSilver || lineItem.paperGold || lineItem.coinOrBar)}">
+                        <input type="hidden" id="lineItemUUID" value="${lineItem.UUID}" />
+                        <input type="hidden" id="productID" value="${lineItem.id}" />
+                        <input type="hidden" id="inscription-prefill-url"
+                            value="${URLUtils.url('Inscription-Prefill')}" />
+                        <button
+                            class="inscription-modal-btn action-btn btn ckc-button-secondary ckc-button d-flex align-items-center ${lineItem.inscribed ? 'inscribed' : ''}"
+                            ${isListItem === 'true' && 'disabled' || ''}>
+                            ${Resource.msg('label.inscribe.message', 'cart', null)}
+                            <svg class="cart-action-icon" width="16" height="16">
+                                <use xlink:href="#cart-button-arrow"></use>
+                            </svg>
+                        </button>
+                    </isif>
+                    <isif condition="${lineItem.availableForInStorePickup}">
+                        <button class="action-btn btn ckc-button-secondary pickup-from-showroom-btn ckc-button d-flex align-items-center ${lineItem.bopis ? 'selected' : ''}"
+                            data-uuid="${lineItem.UUID}" id="openBopisBtn"
+                            data-url="${URLUtils.url('PickUpAtShowRoom-Show', )}"
+                            data-error="${Resource.msg('pis.error.saving.selection', 'cart', null)}"
+                            ${isListItem === 'true' && 'disabled' || ''}>
+                            ${Resource.msg('label.pickup.from.showroom', 'cart', null)}
+                            <svg class="cart-action-icon" width="16" height="16">
+                                <use xlink:href="#cart-button-arrow"></use>
+                            </svg>
+                        </button>
+
+                        <div id="bopisModalContainer">
+                            <!-- Empty modal container (content will be injected here) -->
+                        </div>
+                        <div id="tryAtHomeAlreadyBooked">
+                            <!-- Empty modalc container (content will be injected here) -->
+                        </div>
+                    </isif>
+                </div>
+                <p class="lineitem-id d-none d-lg-block" data-lineitemid="${lineItem.id}">${lineItem.id}</p>
+            </div>
+        </div>
+    </isif>
+</div>

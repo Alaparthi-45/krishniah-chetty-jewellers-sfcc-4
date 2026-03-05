@@ -1,0 +1,160 @@
+.remove-product-modal,
+.add-wishlist-modal,
+.open-status-redeem-modal,
+.remove-inspiration-image-modal {
+    .modal-dialog {
+        margin: 0;
+        transition: none !important;
+
+        @include media-breakpoint-up(lg) {
+            max-width: rem(536);
+            margin: 0 auto;
+            transition: transform 0.3s ease-out !important;
+        }
+
+        .modal-content {
+            border: none;
+            position: fixed;
+            bottom: 0;
+            padding: 0;
+            background: $ckc-grey-30;
+            border-radius: rem(30) rem(30) 0 0;
+
+            @include media-breakpoint-up(lg) {
+                padding: rem(40);
+                position: relative;
+                border-radius: rem(12);
+                background: $ckc-white-1;
+            }
+
+            svg {
+                position: absolute;
+                top: rem(16);
+                right: rem(20);
+                cursor: pointer;
+            }
+
+            .modal-header {
+                display: block;
+                border: 0;
+                background: $ckc-grey-30;
+                padding: rem(12);
+                border-radius: rem(30) rem(30) 0 0;
+
+                @include media-breakpoint-up(lg) {
+                    background: $ckc-white-1;
+                    padding: 0;
+                    border-radius: 0;
+                }
+
+                .modal-title {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    letter-spacing: 0;
+                    color: $ckc-black-1;
+                    margin: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                        text-align: center;
+                        text-transform: uppercase;
+                        font-size: rem(26);
+                        line-height: rem(36);
+                        letter-spacing: rem(1.82);
+                        margin-bottom: rem(12);
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: 0;
+
+                .body-text {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                    letter-spacing: 0;
+                    text-align: center;
+                    color: $ckc-black-1;
+                    background: $ckc-white-1;
+                    margin: 0;
+                    padding: rem(12);
+                    border-radius: rem(20) rem(20) 0 0;
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(32);
+                        font-size: rem(16);
+                        line-height: rem(24);
+                        padding: 0;
+                        border-radius: 0;
+                    }
+                }
+            }
+
+            .modal-footer {
+                gap: rem(12);
+                border: 0;
+                padding: rem(12);
+                background: $ckc-black-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0;
+                    background: $ckc-white-1;
+                }
+
+                button {
+                    flex: 1;
+                    margin: 0;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: rem(15);
+                    letter-spacing: rem(0.8);
+                    text-transform: uppercase;
+                    padding: rem(12) 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(18);
+                        line-height: rem(23);
+                        letter-spacing: rem(3.6);
+                        padding: rem(8) 0;
+                    }
+                }
+
+                .ckc-button-secondary {
+                    border-color: $ckc-white-6;
+                    color: $ckc-white-1;
+
+                    @include media-breakpoint-up(lg) {
+                        border-color: $ckc-black-7;
+                        color: $ckc-black-1;
+
+                        &:active {
+                            color: $ckc-white-1;
+                            border-color: $ckc-red-3;
+                        }
+                    }
+
+                    @include media-breakpoint-up(xl) {
+                        &:hover {
+                            color: $ckc-white-1;
+                            border-color: $ckc-red-3;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.remove-product-modal,
+.add-wishlist-modal {
+    .modal-dialog {
+        @include media-breakpoint-up(lg) {
+            max-width: rem(669);
+        }
+    }
+}

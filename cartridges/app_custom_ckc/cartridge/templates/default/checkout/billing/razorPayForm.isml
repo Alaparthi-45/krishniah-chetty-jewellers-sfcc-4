@@ -1,0 +1,40 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/razorpay.js');
+</isscript>
+
+<div class="razorpaybuttoncontainer payment-wrapper pt-lg-0">
+
+    <ul class="align-items-center payment-methods list-unstyled d-flex flex-wrap">
+        <li class="${session.currency.currencyCode === 'INR' ? 'd-flex' : 'd-none'}">
+            <img class="payment-method-imgs mb-0" alt src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/american-express.jpg')}" title="American Express"/>
+        </li>
+
+        <li class="${session.currency.currencyCode === 'INR' ? 'd-flex' : 'd-none'}">
+            <img class="payment-method-imgs mb-0" alt src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/visa.jpg')}" title="Visa">
+        </li>
+
+        <li class="${session.currency.currencyCode === 'INR' ? 'd-flex' : 'd-none'}">
+            <img class="payment-method-imgs mb-0" alt src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/mastercard.jpg')}" title="Mastercard">
+        </li>
+
+        <li class="${session.currency.currencyCode === 'INR' ? 'd-flex' : 'd-none'}">
+            <img class="payment-method-imgs mb-0" alt src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/rupay.jpg')}" title="Rupay">
+        </li>
+
+        <li class="${session.currency.currencyCode === 'INR' ? 'd-flex' : 'd-none'}">
+            <img class="payment-method-imgs mb-0" alt src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/upi.jpg')}" title="Upi">
+        </li>
+
+        <li class="${session.currency.currencyCode === 'INR' ? 'd-none' : 'd-flex'}">
+            <img class="payment-method-imgs mb-0" alt src="${URLUtils.staticURL(URLUtils.CONTEXT_LIBRARY,null,'images/homepage/footer/payment-methods/paypal.jpg')}" title="Paypal"/>
+        </li>
+    </ul>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack')}" class="handlecallback" value="" />
+    <input type="hidden" data-url="${URLUtils.url('RazorPay-InitiatePayment')}" class="razorpayservicecall" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Checkout-Begin', 'stage', 'payment', 'backFromPG', true)}"
+        class="redirectCheckout" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+</div>

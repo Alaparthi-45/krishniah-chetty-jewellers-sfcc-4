@@ -1,0 +1,237 @@
+<isif condition="${pdict.selectedoption === 'astrologer'}">
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('astral.appointment.subtitle', 'common', null)}</span>
+    </p>
+<iselseif condition="${pdict.selectedoption == 'online'}">
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('astral.online.subtitle', 'common', null)}</span>
+    </p>
+<iselse/>
+    <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('astral.offline.subtitle', 'common', null)}</span>
+    </p>
+</isif>
+<input type="hidden" name="selectedoption" id="selectedoption" value="${pdict.selectedoption}">
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title">${Resource.msg('choose.your.astrologer', 'common', null)}</p>
+        <isif condition="${pdict.selectedoption === 'astrologer'}">
+            <div class="pickup-progress-indicator">
+                <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+                <div class="line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+                <div class="line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+            </div>
+        <iselse/>
+            <div class="pickup-progress-indicator">
+                <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+                <div class="fill-line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+                <div class="line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+            </div>
+        </isif>
+        <div class="pickup-subheading-text w-100">
+            <p class="pickup-details astral-details astral-subheading-text">${Resource.msg('pick.your.guiding.star', 'common', null)}</p>
+        </div>
+        <div class="astrologer-details row w-100 ${pdict.offlineAstrologerServiceResult.astrologerData.availableStaff.length === 1 ? 'd-flex justify-content-center' : ''}">
+            <isif condition="${pdict.selectedoption === 'astrologer'}">
+                <isloop items="${pdict.astrologerData}" var="astrologerData" status="outerLoop">
+                    <isloop items="${astrologerData.availableStaff}" var="astralDetails" status="staffLoop">
+                        <input type="hidden" name="staffid" id="staffid" value="${astralDetails.staffId}" />
+                        <isloop items="${astralDetails.areaofintrests}" var="areaofinterest" status="interestLoop">
+                            <input type="hidden" name="interestservice" id="service-${areaofinterest.topic}" value="${areaofinterest.amount}">
+                        </isloop>
+                        <isset name="isChecked"
+                            value="${pdict.selectedStaffId ? (astralDetails.staffId == pdict.selectedStaffId) : (outerLoop.first && staffLoop.first)}"
+                            scope="page" />
+                        <div class="astro-card col-lg-6 col-12 ${isChecked ? 'checked' : ''}"
+                            data-id="${astralDetails.staffId}" data-name="${astralDetails.name}">
+                            <div class="astro-card-header d-flex justify-content-between">
+                                <div class="rating">
+                                    <span class="rating-value"><isprint value="${astralDetails.rating}" encoding="on" /></span>
+                                    <span><img src="${URLUtils.staticURL('/images/svgIcons/rating-star.svg')}" class="rating-star" alt=""></span>
+                                </div>
+
+                                <label for="${astralDetails.staffId}" class="astral-detail-page radio-check">
+                                    <input type="radio" name="rideOption" class="accounttype d-none"
+                                        id="${astralDetails.staffId}" value="pickup" ${isChecked ? 'checked="checked"' : ''} />
+                                    <div class="custom-checkbox astral-checkbox"><span></span></div>
+                                </label>
+                            </div>
+
+                            <div class="astro-card-body">
+                                <p class="astro-name">
+                                    <isprint value="${astralDetails.name}" encoding="on" />
+                                </p>
+                                <p class="astro-subtitle">
+                                    <isprint value="${astralDetails.specialization}" encoding="on" />
+                                </p>
+                                <p class="astro-subtitlelang">${Resource.msg('label.language', 'common', null)}<span class="astro-lang">
+                                        <isprint value="${astralDetails.languagePreference}" encoding="on" /></span>
+                                </p>
+
+                                <div class="astro-experience">
+                                    <p class="exp-years"><isprint value="${astralDetails.experienceInYears}" encoding="on" /></p>
+                                    <p class="weekly-consults m-0"><isprint value="${astralDetails.consultationInThisWeek}" encoding="on" /></p>
+                                </div>
+
+                                <div class="astro-review">
+                                    <p class="review-text">
+                                        <isprint value="${astralDetails.description}" encoding="on" />
+                                    </p>
+                                    <iscomment> <p class="read-more m-0">Read more Reviews</p> </iscomment>
+                                </div>
+
+                                <div class="astro-location">
+                                    <p class="m-0">${Resource.msg('label-available-at', 'common', null)}<span class="location-name"><isprint value="${astralDetails.showroomName}" encoding="on" /></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </isloop>
+                </isloop>
+            <iselseif condition="${pdict.selectedoption === 'online'}" />
+                <isloop items="${pdict.onlineAstrologerServiceResult.astrologerData}" var="astrologerData" status="outerLoop">
+                    <isloop items="${astrologerData.availableStaff}" var="astralDetails" status="staffLoop">
+                        <input type="hidden" name="ShowroomID" id="ShowroomID" value="${astrologerData.showroomId}" />
+                        <input type="hidden" name="staffid" id="staffid" value="${astralDetails.staffId}" />
+                        <isloop items="${astralDetails.areaofintrests}" var="areaofinterest" status="interestLoop">
+                            <input type="hidden" name="interestservice" id="service-${areaofinterest.topic}" value="${areaofinterest.amount}">
+                        </isloop>
+                        <isset name="isChecked"
+                            value="${pdict.selectedStaffId ? (astralDetails.staffId == pdict.selectedStaffId) : (outerLoop.first && staffLoop.first)}"
+                            scope="page" />
+                        <div class="astro-card col-lg-6 col-12 ${isChecked ? 'checked' : ''}"
+                            data-id="${astralDetails.staffId}" data-name="${astralDetails.name}" data-show-id="${astrologerData.showroomId}">
+                            <div class="astro-card-header d-flex justify-content-between">
+                                <div class="rating">
+                                    <span class="rating-value"><isprint value="${astralDetails.rating}" encoding="on" /></span>
+                                    <span><img src="${URLUtils.staticURL('/images/svgIcons/rating-star.svg')}" class="rating-star" alt=""></span>
+                                </div>
+
+                                <label for="${astralDetails.staffId}" class="astral-detail-page radio-check">
+                                    <input type="radio" name="rideOption" class="accounttype d-none"
+                                        id="${astralDetails.staffId}" value="pickup" ${isChecked ? 'checked="checked"' : ''} />
+                                    <div class="custom-checkbox astral-checkbox"><span></span></div>
+                                </label>
+                            </div>
+
+                            <div class="astro-card-body">
+                                <p class="astro-name">
+                                    <isprint value="${astralDetails.name}" encoding="on" />
+                                </p>
+                                <p class="astro-subtitle">
+                                    <isprint value="${astralDetails.specialization}" encoding="on" />
+                                </p>
+                                <p class="astro-subtitle">${Resource.msg('label.language', 'common', null)}<span class="astro-lang">
+                                        <isprint value="${astralDetails.languagePreference}" encoding="on" /></span>
+                                </p>
+
+                                <div class="astro-experience">
+                                    <p class="exp-years"><isprint value="${astralDetails.experienceInYears}" encoding="on" /></p>
+                                    <p class="weekly-consults m-0"><isprint value="${astralDetails.consultationInThisWeek}" encoding="on" /></p>
+                                </div>
+
+                                <div class="astro-review">
+                                    <p class="review-text">
+                                        <isprint value="${astralDetails.description}" encoding="on" />
+                                    </p>
+                                    <iscomment> <p class="read-more m-0">Read more Reviews</p> </iscomment>
+                                </div>
+
+                                <div class="astro-location">
+                                    <p class="m-0">${Resource.msg('label-available-at', 'common', null)}<span class="location-name"><isprint value="${astralDetails.showroomName}" encoding="on" /></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </isloop>
+            </isloop>
+        <iselseif condition="${pdict.selectedoption === 'offline'}" />
+            <isloop items="${pdict.offlineAstrologerServiceResult.astrologerData.availableStaff}" var="astralDetails" status="staffLoop">
+                    <input type="hidden" name="staffid" id="staffid" value="${astralDetails.staffId}" />
+                    <input type="hidden" name="staffName" id="staffName" value="${astralDetails.name}">
+                    <isloop items="${astralDetails.areaofintrests}" var="areaofinterest" status="interestLoop">
+                        <input type="hidden" name="interestservice" id="service-${areaofinterest.topic}" value="${areaofinterest.amount}">
+                    </isloop>
+                    <isset name="isChecked"
+                            value="${pdict.selectedStaffId ? (astralDetails.staffId == pdict.selectedStaffId) : staffLoop.first}"
+                            scope="page" />
+                    <div class="astro-card col-lg-6 col-12 ${isChecked ? 'checked' : ''}" data-id="${astralDetails.staffId}" data-name="${astralDetails.name}">
+                        <div class="astro-card-header d-flex justify-content-between">
+                            <div class="rating">
+                                <span class="rating-value"><isprint value="${astralDetails.rating}" encoding="on" /></span>
+                                <span><img src="${URLUtils.staticURL('/images/svgIcons/rating-star.svg')}" class="rating-star" alt=""></span>
+                            </div>
+
+                            <label for="${astralDetails.staffId}" class="astral-detail-page radio-check">
+                                <input type="radio" name="rideOption" class="accounttype d-none"
+                                    id="${astralDetails.staffId}" value="pickup" />
+                                <div class="custom-checkbox astral-checkbox"><span></span></div>
+                            </label>
+                        </div>
+
+                        <div class="astro-card-body">
+                            <p class="astro-name">
+                                <isprint value="${astralDetails.name}" encoding="on" />
+                            </p>
+                            <p class="astro-subtitle">
+                                <isprint value="${astralDetails.specialization}" encoding="on" />
+                            </p>
+                            <p class="astro-subtitle">${Resource.msg('label.language', 'common', null)}<span class="astro-lang">
+                                    <isprint value="${astralDetails.languagePreference}" encoding="on" /></span>
+                            </p>
+
+                            <div class="astro-experience">
+                                <p class="exp-years"><isprint value="${astralDetails.experienceInYears}" encoding="on" /></p>
+                                <p class="weekly-consults m-0"><isprint value="${astralDetails.consultationInThisWeek}" encoding="on" /></p>
+                            </div>
+
+                            <div class="astro-review">
+                                <p class="review-text">
+                                    <isprint value="${astralDetails.description}" encoding="on" />
+                                </p>
+                                <iscomment> <p class="read-more m-0">Read more Reviews</p> </iscomment>
+                            </div>
+
+                            <div class="astro-location">
+                                <p class="m-0">${Resource.msg('label-available-at', 'common', null)}<span class="location-name"><isprint value="${astralDetails.showroomName}" encoding="on" /></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </isloop>
+                <input type="hidden" name="offlinebackselectedstaffid" id="offlinebackselectedstaffid" value="${pdict.offlinebackselectedstaffid}">
+            </isif>
+        </div>
+        <isif condition="${pdict.selectedoption === 'astrologer'}">
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <a class="style-go-back online-go-back" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                <div class="pickup-section">
+                    <button class="pickup-button ckc-button-primary-red ckc-button"
+                        data-url="${URLUtils.url('AstralAppointment-AstralOfflinePage')}"
+                        id="astrologer-btn">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        <iselse/>
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <isif condition="${pdict.selectedoption === 'online'}">
+                    <a class="style-go-back goback-onlinepage" href="#" id="onlinepage"
+                        data-url="${URLUtils.url('AstralAppointment-AstralOnlinePage')}">${Resource.msg('label-go-back', 'common', null)}</a>
+                <iselse/>
+                    <a class="style-go-back goback-offlinepage" href="#" id="offlinepage"
+                        data-url="${URLUtils.url('AstralAppointment-AstralOfflinePage')}">${Resource.msg('label-go-back', 'common', null)}</a>
+                </isif>
+                <div class="pickup-section">
+                    <button class="pickup-button astrologerdetailsbtn ckc-button-primary-red ckc-button"
+a                        data-url="${URLUtils.url('AstralAppointment-AstralFormDetails')}"
+                        id="astrologerdetailsbtn">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>
+<input type="hidden" name="previouspageUrl" id="previouspageUrl" value="${URLUtils.url('AstralAppointment-ShowAstralPage')}" />
+<input type="hidden" name="astralstorepageURL" id="astralstorepageURL" value="${URLUtils.url('AstralAppointment-AstralOfflinePage')}">
+<input type="hidden" name="astralonlinepage" id="astralonlinepage" value="${URLUtils.url('AstralAppointment-AstralOnlinePage')}">

@@ -1,0 +1,18 @@
+<isinclude template="/components/modules" />
+
+<div class="d-flex align-items-center registry-location-options justify-content-between">
+    <div class="locate-btn-on-map d-flex align-items-center btn-unstyled">
+        <svg width="22" height="28" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <use xlink:href="#location-icon"></use>
+        </svg>
+        <span class="ml-2">${Resource.msg('tryAtHome.label.locate.map', 'tryAtHome', null)}</span>
+    </div>
+    <span class="devider">|</span>
+    <div class="btn-current-location d-flex align-items-center btn-unstyled">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <use xlink:href="#current-location-icon"></use>
+        </svg>
+        <span class="ml-2">${Resource.msg('tryAtHome.label.locate.current', 'tryAtHome', null)}</span>
+    </div>
+</div>
+

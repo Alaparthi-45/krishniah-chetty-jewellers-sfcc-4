@@ -1,0 +1,47 @@
+<isset name="topRefinementAttribute" value="${(pdict.productSearch && pdict.productSearch.topRefinementAttribute) ? pdict.productSearch.topRefinementAttribute:
+                                           'shape'}" scope="page" />
+<isset name="isCustomShapeTiles" value="${pdict.isCustomPLPShapeTiles}" scope="page" />
+<isset name="fallbackImgUrl" value="${URLUtils.staticURL('/images/missing_image.jpg')}" scope="page" />
+<div class="shape-tiles">
+    <div class="d-flex shape-tiles-row justify-content-start scroll-bar">
+        <isif condition="${pdict.productSearch && pdict.productSearch.refinements}">
+            <isloop items="${pdict.productSearch.refinements}" var="refinement">
+                <!--- Strict shape filter: match attributeID exactly 'shape' or displayName 'shape' (case-insensitive) --->
+                <isif
+                    condition="${(refinement.attributeID && refinement.attributeID.toLowerCase() === topRefinementAttribute.toLowerCase()) || (refinement
+                               .displayName && refinement.displayName.toLowerCase() === topRefinementAttribute.toLowerCase())}">
+                    <isset name="shapeAttributeId" value="${refinement.attributeID || topRefinementAttribute}"
+                        scope="page" />
+                    <isloop items="${refinement.values}" var="refVal">
+                        <div class="shape-tile text-center ${isCustomShapeTiles ? '' : 'filter-value'}">
+                            <button type="button"
+                                class="shape-button d-flex flex-column align-items-center justify-content-center btn btn-link refinement-value-btn js-filter-button refinement-button refinement-checkbox gtm-filter-change ${refVal.selected ? 'selected' : ''} ${pdict.stoneType === 'diamond' ? '' : 'gemstone-shape-tile'}"
+                                aria-pressed="${refVal.selected ? 'true' : 'false'}"
+                                data-filter-name="${refinement.displayName}" data-filter-value="${refVal.displayValue}"
+                                data-id="${shapeAttributeId}" data-value="${refVal.value || refVal.displayValue}"
+                                data-href="${isCustomShapeTiles ? '' : (refVal.url || '')}" ${refVal.selectable === false ? 'disabled' : ''}>
+                                <isif condition="${pdict.stoneType === 'diamond'}">
+                                    <img class="filter-img"
+                                        src="${URLUtils.staticURL('/images/diamonds/' + refVal.displayValue.toLowerCase().replace(/\s+/g, '-') + '.png')}"
+                                        alt="filter-img"
+                                        onerror="this.onerror=null;this.src='${fallbackImgUrl}';" />
+                                <iselse/>
+                                    <img class="filter-img"
+                                        src="${URLUtils.staticURL('/images/gemstones/' + refVal.displayValue.toLowerCase().replace(/\s+/g, '-') + '.png')}"
+                                        alt="filter-img"
+                                        onerror="this.onerror=null;this.src='${fallbackImgUrl}';" />
+                                </isif>
+                                <span class="shape-label">${refVal.displayValue}</span>
+                                <span class="sr-only selected-assistive-text" id="${refVal.displayValue}-assistive">
+                                    <isprint
+                                        value="${refVal.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}" />
+                                    <isprint value="${refVal.title}" />
+                                </span>
+                            </button>
+                        </div>
+                    </isloop>
+                </isif>
+            </isloop>
+        </isif>
+    </div>
+</div>

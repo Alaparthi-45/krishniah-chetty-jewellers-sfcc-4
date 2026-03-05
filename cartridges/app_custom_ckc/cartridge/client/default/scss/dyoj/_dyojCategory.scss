@@ -1,0 +1,69 @@
+.dyoj-category-header {
+    color: $ckc-black-1;
+    margin-bottom: rem(32);
+    padding-inline: rem(27);
+
+    @include media-breakpoint-up (lg) {
+        margin-bottom: rem(24);
+        padding: 0;
+    }
+
+    img {
+        width: rem(34);
+        margin-bottom: rem(32);
+        aspect-ratio: 0.89;
+
+        @include media-breakpoint-up (lg) {
+            width: auto;
+            aspect-ratio: 0.9;
+            margin-bottom: rem(60);
+        }
+    }
+
+    h1 {
+        font-size: rem(40);
+        line-height: rem(56);
+        letter-spacing: 2.8px;
+    }
+}
+
+.dyoj-category-page {
+    .product-grid {
+        margin: 0 rem(-3);
+
+        @include media-breakpoint-up(lg) {
+            margin: 0 rem(-6);
+        }
+
+        .product-tile-wrapper {
+            padding: 0 rem(3);
+            margin-bottom: rem(6);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem(6);
+                margin-bottom: rem(12);
+            }
+
+            .product-tile {
+                @include media-breakpoint-up(lg) {
+                    width: 100%;
+                    aspect-ratio: 0.9696;
+                }
+            }
+        }
+    }
+
+    .dyoj-show-more {
+        margin: rem(20) 0;
+
+        @include media-breakpoint-up(lg) {
+            margin: rem(60) 0 0;
+        }
+
+        button {
+            @include media-breakpoint-up(lg) {
+                max-width: rem(280);
+            }
+        }
+    }
+}

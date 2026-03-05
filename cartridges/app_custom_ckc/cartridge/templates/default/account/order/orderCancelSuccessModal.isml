@@ -1,0 +1,14 @@
+<div class="modal fade order-cancel-success-modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0">
+            <div class="m-header d-flex justify-content-between justify-content-lg-center align-items-center">
+                <p class="modal-header-text text-center">${Resource.msg('label.ordercancel.success', 'account', null)}</p>
+                <svg class="btn-close-svg" width="20" height="20" data-dismiss="modal" type="button">
+                    <use xlink:href="#icon-cross" class="d-lg-none"></use>
+                    <use xlink:href="#icon-x" class="d-none d-lg-block"></use>
+                </svg>
+            </div>
+            <p class="modal-body-text text-center">${Resource.msg('label.ordercancel.processed', 'account', null)} <span class="highlight">${Resource.msg('label.ordercancel.id', 'account', null)} <span class="order-number-value"></span>. </span>${Resource.msg('label.ordercancel.refund', 'account', null)} <span class="highlight">${Resource.msg('label.ordercancel.timeframe', 'account', null)}</span></p>
+        </div>
+    </div>
+</div>

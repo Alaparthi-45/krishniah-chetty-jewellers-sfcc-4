@@ -1,0 +1,208 @@
+<p class="title-caption astral-caption">
+    | <span class="text">${Resource.msg('information.confidential', 'common', null)}</span>
+</p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title">${Resource.msg('get.to.know.you', 'common', null)}</p>
+        <div class="pickup-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+        </div>
+        <div class="pickup-subheading-text w-100">
+            <p class="pickup-details astraldetail">${Resource.msg('first.last.name.question', 'common', null)}</p>
+        </div>
+        <form class="w-100 astral-formdata-details" id="astral-formdata-details" data-max-file-size="5242880"
+            data-save-file-url="${URLUtils.url('AstralAppointment-SaveUploadedFile')}">
+            <div
+                class="customer-details-section customer-details d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group required">
+                    <div class="firstname-input-field">
+                        <div class="custom-drop-down-section form-firstname-dropdown">
+                            <div class="custom-drop-down d-flex">
+                                    <span class="selected-value">${pdict.customerData.customerTitle}</span>
+                                    <svg class="down-arrow sort-down">
+                                        <use xlink:href="#dropdown-arrow-login"></use>
+                                    </svg>
+                            </div>
+
+                            <div class="custom-option-values">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.Salutation}" var="value" status="loopstatus">
+                                        <li class="custom-option-value ${loopstatus.first ? 'selected' : ''}"
+                                            data-code="${value.code}" data-title="${value.title}">
+                                            ${value.title}</li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                            <input type="hidden" name="title" id="catalogueTitle" value="${pdict.customerData.customerTitle}">
+                        </div>
+                        <input type="text" class="form-control firstname-input" id="firstName"
+                            value="${pdict.existingData ? pdict.existingData.firstName : pdict.customerData.firstName}"
+                            placeholder="${Resource.msg('label.firstName.form', 'common', 'Enter First Name')}" readonly
+                            data-missing-error="${Resource.msg('error.firstName.required', 'common', null)}" <isprint
+                            value="${pdict.astralregisterForm.firstName.attributes}" encoding="off" />>
+                        <div class="invalid-feedback m-0"></div>
+                    </div>
+                </div>
+                <div class="form-group required">
+                    <input type="text" class="form-control" id="lastName"
+                        value="${pdict.existingData ? pdict.existingData.lastName : pdict.customerData.lastName}"
+                        placeholder="${Resource.msg('label.lastName.form', 'common', null)}" readonly
+                        data-missing-error="${Resource.msg('error.lastName.required', 'common', null)}" <isprint
+                        value="${pdict.astralregisterForm.lastName.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <p class="pickup-details astraldetail">${Resource.msg('label.provide.contact', 'common', null)}</p>
+            <div
+                class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group required">
+                    <input type="email" class="form-control" id="email"
+                        value="${pdict.existingData ? pdict.existingData.email : pdict.customerData.email}"
+                        placeholder="${Resource.msg('label.Email.form', 'common', null)}" readonly
+                        data-missing-error="${Resource.msg('error.email.required', 'common', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.email.invalid', 'common', null)}" <isprint
+                        value="${pdict.astralregisterForm.email.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group required">
+                    <div class="phone-input-field">
+                        <div class="form-group country-code indian-number-code">
+                            <div class="mobile-border jewelry-border">
+                                <p class="country-code-text">${Resource.msg('label.country.INDNumber', 'common', null)}</p>
+                            </div>
+                        </div>
+                        <input type="tel" class="form-control phone-input" id="phone" maxlength="10"
+                            value="${pdict.existingData ? pdict.existingData.phone : pdict.customerData.phone}" data-countrycode="+91"
+                            placeholder="${Resource.msg('label.phonenumber.form', 'common', null)}" readonly
+                            data-missing-error="${Resource.msg('error.phone.required', 'common', null)}" <isprint
+                            value="${pdict.astralregisterForm.phone.attributes}" encoding="off" />>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pickup-subheading-text w-100">
+                <p class="pickup-details astraldetail">${Resource.msg('label.detail.birth', 'common', 'Tell us aboutyour birth ')}</p>
+            </div>
+            <div
+                class="customer-details-section customer-details d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group required dob-field-container">
+                    <div class="align-items-center d-flex dob-input-wrapper position-relative">
+                        <svg class="calendar-icon position-absolute" width="24" height="24">
+                            <use xlink:href="#calendar-icon"></use>
+                        </svg>
+                        <input type="text" class="form-control dob-input" inputmode="numeric" id="dateofbirth" required
+                            value="${pdict.existingData ? pdict.existingData.dateofbirth : ''}"
+                            placeholder="${Resource.msg('label.dob.form', 'common', 'DD/MM/YYYY')}"
+                            data-missing-error="${Resource.msg('error.dateofbirth.required', 'common', null)}" <isprint
+                            value="${pdict.astralregisterForm.dateofbirth.attributes}" encoding="off" />>
+                    </div>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group">
+                    <div class="d-flex align-items-center timeofbirth-input-wrapper position-relative">
+                        <input type="time" class="form-control timeofbirth" id="timeofbirth"
+                            value="${pdict.existingData ? pdict.existingData.timeofbirth : ''}"
+                            placeholder="${Resource.msg('label.time.form', 'common', null)}" <isprint
+                            value="${pdict.astralregisterForm.timeofbirth.attributes}" encoding="off" />>
+                        <div class="placeholder time-of-birth-placeholder timeofbirth-background">${Resource.msg('label.time.form', 'common', null)}</div>
+                    </div>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div
+                class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group">
+                    <input type="text" class="form-control custom-input" id="placeofbirth"
+                        value="${pdict.existingData ? pdict.existingData.placeofbirth : ''}"
+                        placeholder="${Resource.msg('label.birth.place.form', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.dateofbirth.required', 'common', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.birth.place.invalid', 'common', null)}" <isprint
+                        value="${pdict.astralregisterForm.placeofbirth.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <p class="pickup-details astraldetail">${Resource.msg('label.share.horoscope', 'common', null)}</p>
+            <div class="upload-file-upload">
+                <div class="form-group ckc-pan-upload">
+                    <!-- Hidden file input -->
+                    <input type="file" id="uploadFile"
+                        accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" class="d-none" />
+                    <input type="hidden" id="uploadFileBase64" name="uploadFileBase64"
+                        value="${pdict.uploadedFileData ? pdict.uploadedFileData.base64 : ''}" />
+                    <input type="hidden" id="uploadFileName" name="uploadFileName"
+                        value="${pdict.uploadedFileData ? pdict.uploadedFileData.fileName : ''}" />
+                    <input type="hidden" id="uploadFileUrl" name="uploadFileUrl" value="" />
+                    <!-- EMPTY PREVIEW (NO FILE UPLOADED) -->
+                    <div class="file-upload pan-file-upload ${pdict.uploadedFileData ? 'd-none' : ''}">
+                        <p class="label-file">${Resource.msg('label.astralService.upload.instruction', 'common', null)}</p>
+                        <button type="button" class="upload-file-trigger btn ckc-button ckc-button-secondary">
+                            ${Resource.msg('button.choose.file', 'checkout', null)}
+                        </button>
+                        <div class="invalid-feedback pan-file-error d-flex justify-content-center"
+                            data-invalid-error="${Resource.msg('label.astralService.upload.instruction.errormsg', 'common', null)}">
+                        </div>
+                    </div>
+
+                    <!-- IMAGE PREVIEW -->
+                    <div class="file-preview astro-file-preview ${pdict.uploadedFileData ? '' : 'd-none'}">
+                        <div class="prev-astro d-flex align-items-center">
+                            <img src="${pdict.uploadedFileData ? 'data:image/jpeg;base64,' + pdict.uploadedFileData.base64 : ''}"
+                                class="astro-file-thumb file-thumb d-none" />
+                            
+                            <svg class="pdf-thumb d-none" height="53" width="90">
+                                <use xlink:href="#pdf-thumb"></use>
+                            </svg>
+
+                            <div class="prev-astro-info">
+                                <p class="astro-file-name mb-0">
+                                    ${pdict.uploadedFileData ? pdict.uploadedFileData.fileName : ''}
+                                </p>
+                                <p class="astro-file-size mb-0">
+                                </p>
+                            </div>
+                            <button type="button" class="astro-image-close-button">
+                                <svg class="close astro-file-remove" type="button" width="17" height="17">
+                                    <use xlink:href="#close-icon-black"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="customer-details-section space-adjust w-100">
+                <div class="form-group">
+                    <label for="optionattribute" class="form-label">
+                        ${Resource.msg('label.to.optionattribute', 'common', null)}
+                    </label>
+                    <input type="text" class="form-control" id="optionattribute" data-phonelength="10"
+                        value="${pdict.existingData ? pdict.existingData.optionattribute : ''}"
+                        placeholder="${Resource.msg('label.placehold.what.to.think', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.horoscope.requiredd', 'common', null)}"
+                        encoding="off" />
+                </div>
+            </div>
+            <input type="hidden" name="savedastralformdata"
+                value="${URLUtils.url('AstralAppointment-StoreAstralFormData')}" />
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <isif condition="${pdict.selectedoption === 'astrologer'}">
+                    <a class="goback-astrologer style-go-back" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                <iselse/>
+                    <a class="go-to-previouspage style-go-back" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                </isif>
+                <div class="pickup-section">
+                    <button class="pickup-button ckc-button-primary-red ckc-button"
+                        id="astralformdetailsbtn">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<input type="hidden" name="storepageUrl" id="storepageUrl"
+    value="${URLUtils.url('AstralAppointment-AstralOfflinePage')}" />
+<input type="hidden" name="astrologerdetails-page" id="astrologerdetails-page"
+    value="${URLUtils.url('AstralAppointment-AstrologerDetailsPage')}" />
+<input type="hidden" name="selectedoption" id="selectedoption" value="${pdict.selectedoption}" />

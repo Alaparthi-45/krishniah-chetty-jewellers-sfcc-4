@@ -1,0 +1,117 @@
+<div class="earpiercing-storepage scroll-bar" id="earpiercing-storepage">
+     <p class="title-caption piercingstore-caption astral-caption">
+        | <span class="text">${Resource.msg('earpiercing.offline.subtitle', 'common', null)}</span>
+    </p>
+    <div class="storepickup-container earpiercing-storepickup-container">
+        <div class="store-pickup-details earpiercing-store-pickup-details">
+            <p class="title">${Resource.msg('tell.us.when.time', 'common', null)}</p>
+            <div class="pickup-progress-indicator">
+                <img src="${URLUtils.staticURL('/images/svgIcons/earpiercing-red.svg')}" class="pickup-icon" alt="">
+                <div class="line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/earpiercing-red.svg')}" class="pickup-icon" alt="">
+                <div class="line"></div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/earpiercing-red.svg')}" class="pickup-icon" alt="">
+            </div>
+            <div class="pickup-subheading-text w-100">
+                <p class="pickup-details">${Resource.msg('choose.showroom.time.date', 'common', null)}</p>
+            </div>
+            <div class="store-selection-section earpiercing-store-selection-section w-100">
+                <div class="storedata">
+                <isloop items="${pdict.storeData}" var="store" status="loopstatus">
+                    <isset name="isChecked" value="${pdict.selectedStoreID ? (store.storeData.ID === pdict.selectedStoreID) : loopstatus.first}" scope="page" />
+                    <label for="storedata-${store.storeData.ID}" class="store-container align-items-start radio-check ${isChecked ? 'checked' : ''}">
+                        <input type="radio" name="storeOption" class="storeselect d-none" value="${store.storeData.ID}"
+                            id="storedata-${store.storeData.ID}" ${pdict.selectedStoreID == store.storeData.ID ? 'checked' : ''} />
+                        <div class="custom-checkbox"><span></span></div>
+                        <div class="store-item-container w-100">
+                            <div class="flex-fill store-details d-flex align-items-start flex-column w-100">
+                                <div class="w-100">
+                                    <svg class="search-icon" width="16" height="18">
+                                        <use xlink:href="#location-icon"></use>
+                                    </svg>
+                                </div>
+                                <div class="w-100">
+                                    <div class="store-name">${store.storeData.name}</div>
+                                    <div class="store-address">${store.storeData.address1}</div>
+                                    <div class="store-phone">${store.storeData.phone}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="store-images-container">
+                            <img src="${store.storeData.getImage().getHttpsURL()}" alt="Store-Image"
+                                class="store-image" />
+                        </div>
+                    </label>
+                </isloop>
+            </div>
+            </div>
+            <div class="bottom-content piercing-bottom-content">
+                <div class="date-slot-select-group datepicker-container position-relative">
+                    <p class="date-slot">${Resource.msg('label.pickup.holder', 'common', null)}</p>
+                    <div class="d-flex date-picker-input earpiercingdateslot">
+                        <div class="date-picker-icon">
+                            <svg class="earpiercing-icon" width="24" height="24">
+                                <use xlink:href="#calendar-icon"></use>
+                            </svg>
+                        </div>
+                        <div class="form-group m-0 w-100">
+                            <input type="text" class="form-control ckc-pickup-appointment-date"
+                                id="ckc-earpiercing-appointment-date" placeholder="DD/MM/YYYY" encoding="off" value="${pdict.selectedPiercingDate}" />
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block">
+                        <p class="piercing-date-picker error-messages d-none">
+                            ${Resource.msg('label.error.missing.datepicker', 'common', null)}</p>
+                    </div>
+                </div>
+                <div class="time-slot-select date-slot-select-group" id="earpiercingtimeslot" data-url="${URLUtils.url('TryAtShowRoom-GetTimeSlots')}">
+                    <p class="time-slot">${Resource.msg('label-pickup-slot', 'common', null)}</p>
+                    <div class="custom-drop-down-section slot-dropdown-section" id="slot-dropdown-section">
+                        <div class="custom-drop-down slot-dropdown disabledstate">
+                            <span class="selected-value piercing-selected-value" data-slot=""
+                                data-alttext="${Resource.msg('label-pickup-choose', 'common', null)}">
+                                ${pdict.selectedPiercingTime ? pdict.selectedPiercingTime : Resource.msg('label-pickup-choose', 'common', null)}
+                            </span>
+
+                            <svg class="down-arrow">
+                                <use xlink:href="#dropdown-arrow"></use>
+                            </svg>
+                        </div>
+
+                        <div class="custom-option-values " style="display: none;">
+                            <div class="pickup-slot-scroll scroll-bar">
+                                <ul class="custom-options d-flex flex-column piercing-time-slots" id="earpiercingSlots">
+                                    <!-- Dynamic Slot Values -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback d-block">
+                        <p class="piercing-slots error-messages d-none">
+                            ${Resource.msg('label.error.missing.slottiming', 'common', null)}
+                        </p>
+                        <p class="noslots-available error-messages d-none">
+                            ${Resource.msg('label.error.no.slots.available', 'common', null)}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="submit-btn d-flex justify-content-between align-items-center w-100">
+                <div class="pickup-section">
+                    <button class="pickup-button piercingNext-btn ckc-button-primary-red ckc-button" data-url="${URLUtils.url('EarPiercingAppointment-PiercingForm')}">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" name="commonandstoreHolidays" id="commonandstoreHolidays" value="${pdict.earPiercingHolidays}">
+<input type="hidden" name="piercingTime" id="piercingTime" value="${pdict.selectedPiercingTime}">
+<input type="hidden" name="selectedStore" id="selectedStore" value="${pdict.selectedStoreID}">
+<input type="hidden" name="piercingDate" id="piercingDate" value="${pdict.selectedPiercingDate}">
+<input type="hidden" name="selectStoreMessage" id="selectStoreMessage" value="${Resource.msg('label.select.store', 'common', null)}">
+<input type="hidden" name="selectedStoreName" id="selectedStoreName" value="">
+<input type="hidden" name="selectedStoreAddress" id="selectedStoreAddress" value="">
+<div class="earpiercing-formdata scroll-bar d-none" id="earpiercing-formdata"></div>
+<div class="piercingpricepage scroll-bar d-none" id="piercingpricepage"></div>
+<div class="piercingcomfirmationpage scroll-bar d-none" id="piercingcomfirmationpage"></div>
+<input type="hidden" name="isearpiercing" id="isearpiercing" value="${pdict.isEarPiercing}">

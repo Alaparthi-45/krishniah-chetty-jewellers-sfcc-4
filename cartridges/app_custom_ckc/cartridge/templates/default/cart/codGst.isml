@@ -1,0 +1,12 @@
+<isif condition="${pdict.totals.codGst && pdict.totals.codGst.value > 0}">
+    <div class="row order-summary-item m-0">
+        <div class="col-6 label p-0">
+            <p class="remove-space">${Resource.msg('label.cod.gst','cart',null)}</p>
+        </div>
+        <div class="col-6 value p-0">
+            <p class="text-right remove-space">
+                <isprint value="${pdict.totals.codGst}" />
+            </p>
+        </div>
+    </div>
+</isif>

@@ -1,0 +1,44 @@
+.service-image-banner{
+    .service-image{
+        .service-content{
+            max-width: 79%;
+            margin: auto;
+            @include media-breakpoint-up(lg){
+                max-width: 65%;
+                margin: 60px auto;
+            }
+
+            .main-heading{
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: rem(0.3);
+                color: $ckc-black-1;
+                margin: rem(16) 0 rem(8);
+                @include media-breakpoint-up(lg){
+                    font-size: rem(40);
+                    line-height: rem(56);
+                    letter-spacing: rem(2.8);
+                    margin: rem(18) 0;
+                }
+            }
+
+            .service-description{
+                .image-description{
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(17);
+                    letter-spacing: rem(0.24);
+                    color: $ckc-black-1;
+                    @include media-breakpoint-up(lg){
+                        font-size: rem(18);
+                        line-height: rem(27);
+                        letter-spacing: rem(0.36);
+                    }
+                }
+            }
+        }
+    }
+}

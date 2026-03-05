@@ -1,0 +1,109 @@
+.showroom-section {
+    .showroom-header-section {
+        padding: 0 rem(6);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0 rem(32);
+        }
+
+        .showroom-title {
+            color: $ckc-black-1;
+            font-size: rem(16);
+            line-height: rem(22);
+            letter-spacing: rem(0.32);
+            text-transform: uppercase;
+            text-align: center;
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(52);
+                line-height: rem(52);
+                letter-spacing: rem(3.64);
+                margin-bottom: rem(18);
+            }
+        }
+
+        .showroom-subtitle {
+            color: $ckc-black-1;
+            font-size: rem(12);
+            line-height: rem(16);
+            letter-spacing: rem(0.24);
+            text-align: center;
+            margin-bottom: rem(18);
+
+            @include media-breakpoint-up(lg) {
+                color: $ckc-black-9;
+                font-weight: $ckc-medium-font;
+                font-size: rem(16);
+                line-height: rem(20);
+                letter-spacing: rem(0.32);
+                margin: 0;
+            }
+        }
+    }
+
+    .showroom-container {
+        width: 100%;
+        padding: rem(24) rem(10);
+        height: 100%;
+
+        @include media-breakpoint-up(lg) {
+            padding: rem(60) rem(32) rem(70);
+        }
+
+        .showroom-grid-container {
+            width: 100%;
+            height: 100%;
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem(4);
+            }
+
+            .row {
+                .column {
+                    picture,
+                    img {
+                        width: 100%;
+                        vertical-align: super;
+                    }
+                }
+            }
+
+            .mobile-view {
+                gap: rem(8);
+
+                .column {
+                    flex: calc(50% - rem(8));
+                }
+            }
+
+            .desktop-view {
+                gap: rem(41);
+
+                .column {
+                    flex: calc(32% - rem(41));
+                }
+            }
+        }
+
+        .showroom-description-container {
+            .description { 
+                font-weight: $ckc-normal-font;
+                color: $ckc-black-1;
+                font-size: rem(12);
+                line-height: rem(15);
+                letter-spacing: rem(0.24);
+                text-align: center;
+                margin: 0;
+                padding: 0 rem(18);
+
+                @include media-breakpoint-up(lg) {
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(18);
+                    line-height: rem(22);
+                    letter-spacing: rem(0.36);
+                    padding: 0 rem(164);
+                }
+            }
+        }
+    }
+}

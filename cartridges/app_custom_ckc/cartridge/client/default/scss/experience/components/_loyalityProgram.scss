@@ -1,0 +1,77 @@
+.loyality-program-wrapper {
+    color: $ckc-black-1;
+
+    .loyality-program-title {
+        font-size: rem(16);
+        font-family: $ckc-cinzel-font;
+        letter-spacing: 0.48px;
+        line-height: rem(22);
+        text-align: center;
+        margin-bottom: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(40);
+            line-height: rem(50);
+            letter-spacing: 1.2px;
+            margin-bottom: rem(75);
+        }
+
+        span {
+            display: block;
+        }
+    }
+
+    .loyality-content-wrapper {
+        margin: 0 rem(23.5);
+        display: flex;
+        flex-direction: column;
+        gap: rem(16);
+        align-items: center;
+
+        @include media-breakpoint-up(lg) {
+            flex-direction: row;
+            align-items: stretch;
+            gap: rem(24);
+            margin: 0;
+        }
+
+        .loyality-program {
+            background-color: $ckc-grey-84;
+            border: 1px solid $ckc-grey-85;
+            padding: rem(12);
+            border-radius: rem(8);
+            width: 100%;
+
+            @include media-breakpoint-up(lg) {
+                flex: 1 0 calc(25% - 24px);
+                align-self: stretch;
+            }
+
+            img {
+                width: 100%;
+                aspect-ratio: 2.29;
+                margin-bottom: rem(27);
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    font-size: rem(12);
+                    font-weight: $ckc-medium-font;
+                    line-height: rem(18);
+
+                    &:not(:last-of-type) {
+                        margin-bottom: rem(27);
+                    }
+
+                    span {
+                        font-weight: $ckc-mediumbold-font;
+                    }
+                }
+            }
+        }
+    }
+}

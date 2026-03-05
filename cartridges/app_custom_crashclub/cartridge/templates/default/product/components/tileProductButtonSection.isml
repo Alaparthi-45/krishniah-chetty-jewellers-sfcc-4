@@ -1,0 +1,52 @@
+<isset name="product" value="${pdict.product}" scope="page" />
+
+<isif condition="${!((pdict.product.price.sales.value >= pdict.requestPrice && pdict.currencyCode === 'INR')
+                    || ((pdict.product.price.sales.value >= pdict.requestPrice) && pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR'))}">
+    <div class="availability-status">
+        <isif condition="${product.availabilityStatusValue && (product.availabilityStatusValue === '2')}">
+            <p class="out-of-stock-label">${Resource.msg('label.out.of.stock', 'product', null)}</p>
+        <iselseif condition="${product.availabilityStatusValue && (product.availabilityStatusValue === '0')}" />
+            <p class="out-of-stock-label">${Resource.msg('label.sold.out', 'product', null)}</p>
+        </isif>
+    </div>
+</isif>
+
+<div class="button-wrapper d-flex flex-column flex-lg-row w-100">
+
+    <isset name="existsInCart" value="${pdict.productExistsInCart}" scope="page" />
+    <iscomment> Case 1: Request Price condition </iscomment>
+    <isif condition="${(pdict.product.price.sales.value >= pdict.requestPrice && pdict.currencyCode === 'INR')
+                    || ((pdict.product.price.sales.value >= pdict.requestPrice) && pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR')}">
+        <div class="request-price w-100">
+            <div class="button-wrapper d-flex flex-column flex-lg-row w-100">
+                <isinclude template="components/requestPriceButton" />
+            </div>
+        </div>
+
+    <iscomment> Case 2: Availability 1 Add to cart, Buy now </iscomment>
+    <iselseif condition="${pdict.product.availabilityStatusValue === '1'}" />
+        <button
+            class="go-to-cart-btn btn-n cart see-bag-gray crash-button-secondary crash-button ${existsInCart ? '' : 'd-none'}"
+            type="button" data-url="${pdict.goToCartUrl}">
+            ${Resource.msg('btn.see.bag', 'productTile', null)}
+        </button>
+        <isinclude template="product/components/addToCartGlobal" />
+        <button
+            class="crash-button-primary-green buy crash-button add-to-cart buy-now ${!product.price.sales.decimalPrice ? 'no-cursor' : ''}"
+            data-action-url="${URLUtils.url('Cart-AddProduct')}"
+            data-redirecturl="${URLUtils.url('Checkout-Begin').toString()}"
+            data-authcustomer="${customer.authenticated}"
+            data-buttontype="buyNow"
+            data-pid="${product.id}">
+            ${Resource.msg('btn.buy.now', 'productTile', null)}
+        </button>
+    <iscomment> Case 3: Customize button </iscomment>
+    
+    <iselseif condition="${pdict.product.availabilityStatusValue !== '1' && pdict.product.articleType !== 'ZFAC'}" />
+        <div class="request-price w-100">
+            <div class="request-btn-wrapp w-100">
+                <button class="btn crash-button crash-button-primary-green w-100 border-n sold-out text-uppercase d-flex align-items-center justify-content-center">${Resource.msg('button.customize', 'common', 'CustomizeProduct ')}</button>
+            </div>
+        </div>
+    </isif>
+</div>

@@ -1,0 +1,55 @@
+<isif condition="${((lineItem.entity == 'CKCS' && pdict.totalLoyalityPointsCKCS) || (lineItem.entity == 'CKCJ' && pdict.totalLoyalityPointsCKCJ)) 
+      && !(lineItem.paperGold || lineItem.paperSilver || lineItem.giftVoucher || lineItem.coinOrBar) && (!session.custom.localeSelected || session.custom.localeSelected === 'IN')}">
+    <div class="loyalty-section d-flex align-items-start align-items-lg-center flex-column flex-lg-custom-row justify-content-between ${lineItem.loyaltyApplied ? 'applied' : ''}" data-pli-uuid="${lineItem.UUID}" data-apply-url="${URLUtils.url('Cart-ApplyLoyalty')}" data-remove-url="${URLUtils.url('Cart-RemoveLoyalty')}" data-entity="${lineItem.entity}" >
+        <div class="collapsed lp-item" data-toggle="collapse" data-target="${'#lp-' + lineItem.UUID}">
+            <div class="d-flex">
+
+                <img src="${URLUtils.staticURL('/images/svgIcons/points-not-applied.svg')}" class="points-not-applied ${lineItem.loyaltyApplied ? 'd-none' : ''}" alt="">
+
+                <svg class="points-applied ${lineItem.loyaltyApplied ? '' : 'd-none'}" width="17" height="18">
+                    <use xlink:href="#points-applied"></use>
+                </svg>
+
+                <span class="lp-title">
+                    ${lineItem.entity == 'CKCJ' ? Resource.msg('ckcj.loyality.label', 'cart', null) : Resource.msg('ckcs.loyality.label', 'cart', null)}
+                    <sup>${Resource.msg('label.trade.mark.sup', 'cart', null)}</sup>
+                </span>
+            </div>
+            
+            <p class="lp-meta mb-0">
+                <span class="available-points ${lineItem.entity}">
+                    ${lineItem.loyaltyAvailablePoints !== null && lineItem.loyaltyAvailablePoints !== undefined
+                        ? lineItem.loyaltyAvailablePoints.toFixed(0)
+                        : (lineItem.entity == 'CKCJ'
+                            ? pdict.totalLoyalityPointsCKCJ
+                            : pdict.totalLoyalityPointsCKCS)}
+                </span>
+                ${Resource.msg('loyality.points.available.label', 'cart', null)}
+            </p>
+
+             <svg class="acc-arrow-icon d-lg-none" width="16" height="17">
+                <use xlink:href="#acc-arrow-icon"></use>
+            </svg>
+        </div>
+        <form id="${'lp-' + lineItem.UUID}" class="lp-controls collapse d-lg-block mb-0">
+            <div class="lp-input-group">
+                <input type="number" min="0" class="lp-input points-input" id="input-pLine" placeholder="${Resource.msg('label.input.loyality', 'cart', null)}"
+                value="${lineItem.loyaltyAppliedPoints && lineItem.loyaltyAppliedPoints != 0 ? lineItem.loyaltyAppliedPoints.toFixed(0) : ''}"
+                ${lineItem.loyaltyApplied ? 'readonly' : ''}>
+                <button class="btn-redeem btn ckc-button p-0" ${lineItem.loyaltyApplied ? '' : 'disabled'} type="submit"
+                data-apply-label="${Resource.msg('loyality.points.apply.btn.label', 'cart', null)}"
+                data-remove-label="${Resource.msg('loyality.points.remove.btn.label', 'cart', null)}">
+                    ${lineItem.loyaltyApplied ? Resource.msg('loyality.points.remove.btn.label', 'cart', null) : Resource.msg('loyality.points.apply.btn.label', 'cart', null)}
+                </button>
+            </div>
+            <div class="form-group m-0">
+                <div class="invalid-feedback"></div>
+            </div>
+        </form>
+    </div>
+</isif>
+
+
+
+
+

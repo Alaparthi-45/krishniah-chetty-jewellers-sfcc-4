@@ -1,0 +1,76 @@
+<isset name="billingAddress" value="${pdict.order.billing.billingAddress.address}" scope="page" />
+
+<div class="order-confirmation-section">
+        <p class="order-confirmation-heading">${Resource.msg('confirmation.welcome.dear.text','checkout',null)} ${customer.profile.firstName}${Resource.msg('confirmation.welcome.text','checkout',null)}</p>
+        <p class="order-confirmation-subtext">${Resource.msg('confirmation.welcome.subtext','checkout',null)}</p>
+
+        <div class="order-details-wrapper">
+            <div class="order-details-block d-flex flex-column">
+                <div class="order-information d-flex">
+                    <div class="information-left-block col-6">
+                        <p class="information-left-name">${Resource.msg('confirmation.details.order.id','checkout',null)}</p>
+                    </div>
+                    <div class="information-right-block col-6">
+                        <p class="information-right-name">${pdict.order.orderNumber}</p>
+                    </div>
+                </div>
+                <div class="order-information d-flex">
+                    <div class="information-left-block col-6 col-6">
+                        <p class="information-left-name">${Resource.msg('confirmation.details.order.date','checkout',null)}</p>
+                    </div>
+                    <div class="information-right-block col-6">
+                        <p class="information-right-name">${pdict.confirmationDateTime.date} ${pdict.confirmationDateTime.time}</p>
+                    </div>
+                </div>
+                <div class="order-information d-flex">
+                    <div class="information-left-block col-6">
+                        <p class="information-left-name">${Resource.msg('confirmation.details.payment.mode','checkout',null)}</p>
+                    </div>
+                    <div class="information-right-block col-6">
+                    <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment" status="loopstatus">
+                        <p class="information-right-name">${payment.paymentMethod}</p>
+                    </isloop>
+                    </div>
+                </div>
+                <div class="order-information d-flex">
+                    <div class="information-left-block col-6">
+                        <p class="information-left-name">${Resource.msg('confirmation.details.billing','checkout',null)}</p>
+                    </div>
+                    <div class="information-right-block d-flex col-6 order-information-address-details flex-column">
+                        <p class="information-right-name">${billingAddress.customerTitle ? billingAddress.customerTitle.displayValue : ''} ${billingAddress.firstName} ${billingAddress.lastName}</p>
+                        <p class="information-right-address">
+                                ${billingAddress.address1 || billingAddress.address2},
+                                ${billingAddress.city},
+                                ${billingAddress.stateCode},
+                                ${billingAddress.countryCode.displayValue},
+                                ${billingAddress.postalCode}
+                        </p>
+                        <p class="information-right-mobile">${billingAddress.mobileDialingCode ? billingAddress.mobileDialingCode : ''} ${billingAddress.phone}</p>
+                    </div>
+                </div>
+                <isif condition="${pdict.order.usingMultiShipping === false}">
+                    <div class="order-information d-flex">
+                        <div class="information-left-block col-6">
+                            <p class="information-left-name">${Resource.msg('confirmation.details.shipping','checkout',null)}</p>
+                        </div>
+                        <isloop items="${pdict.order.shipping}" var="shippingModel">
+                        <div class="information-right-block d-flex col-6 order-information-address-details flex-column">
+                            <p class="information-right-name"> ${shippingModel.shippingAddress.customerTitle ? shippingModel.shippingAddress.customerTitle.displayValue : ''} ${shippingModel.shippingAddress.firstName} ${shippingModel.shippingAddress.lastName ? shippingModel.shippingAddress.lastName : ''}</p>
+                            <p class="information-right-address">
+                                ${shippingModel.shippingAddress.address1 || shippingModel.shippingAddress.address2},
+                                ${shippingModel.shippingAddress.city},
+                                ${shippingModel.shippingAddress.stateCode},
+                                ${shippingModel.shippingAddress.countryCode.displayValue},
+                                ${shippingModel.shippingAddress.postalCode}
+                            </p>
+                            <p class="information-right-mobile"> ${shippingModel.shippingAddress.mobileDialingCode ? shippingModel.shippingAddress.mobileDialingCode : ''} ${shippingModel.shippingAddress.phone}</p>
+                        </div>
+                        </isloop>
+                    </div>
+                </isif>
+
+            </div>
+        </div>
+        <p class="order-total-count"> ${pdict.order.productQuantityTotal.toFixed(0)} ${pdict.order.productQuantityTotal > 1 ? Resource.msg('confirmation.orders.total.count','checkout',null) : Resource.msg('confirmation.order.total.count','checkout',null)}</p>
+</div>
+<isinclude template="checkout/orderConfirmationSummary" />

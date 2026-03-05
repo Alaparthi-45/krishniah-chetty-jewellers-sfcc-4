@@ -1,0 +1,1998 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.update.metalrate",
+                "description": "This Job will be execute on daily basis to update the metal rate based on the Service Response.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/metalRateUpdate.js",
+                "function": "execute",
+                "parameters": {},
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.createCustomerGiftRegistry",
+                    "description": "This Job will be execute when a customer upload's images in Gift Registry.",
+                    "module": "app_custom_ckc/cartridge/scripts/jobs/createCustomerGiftRegistry.js",
+                    "function": "execute",
+                    "parameters": {
+                        "parameter":[
+                            {
+                                "@name": "customerNumber",
+                                "@type": "string",
+                                "@required": true
+                            },
+                            {
+                                "@name": "registryId",
+                                "@type": "string",
+                                "@required": false
+                            }
+                        ]
+                    },
+                    "status-codes": {
+                        "status": [
+                            {
+                                "@code": "ERROR",
+                                "description": "Used when the step failed with an error."
+                            },
+                            {
+                                "@code": "OK",
+                                "description": "Used when the step finished successfully."
+                            }
+                        ]
+                    }
+            },
+            {
+                "@type-id": "custom.update.ExchangeRates",
+                "description": "This Job will be execute on daily basis to update the Exchange Rates based on the Service Response.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/exchangeRateUpdate.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter":[
+                        {
+                        "@name": "preferenceID",
+                        "@type": "string",
+                        "@required": true
+                        },
+                        {
+                        "@name": "instance",
+                        "@type": "string",
+                        "@required": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+             {
+                "@type-id": "custom.import.CatalogImportProductSchemaData",
+                "description": "CatalogImportProductSchemaData",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/CatalogImportProductSchemaData.js",
+                "function": "execute",
+                "parameters": {
+                     "parameter":[
+                    {
+                    "@name": "SourceFilePath",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "catalogID",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "ociExportPath",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "siteId",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "FromEmail",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "EmailTo",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "EmailCc",
+                    "@type": "string",
+                    "@required": false
+                    }
+                ]
+             }
+            },
+            {
+                "@type-id": "custom.import.CatalogImportDYOJProductSchemaData",
+                "description": "CatalogImportDYOJProductSchemaData",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/CatalogImportDYOJProductSchemaData.js",
+                "function": "execute",
+                "parameters": {
+                     "parameter":[
+                    {
+                    "@name": "SourceFilePath",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "catalogID",
+                    "@type": "string",
+                    "@required": true
+                    }
+                ]
+             }
+            },
+            {
+                "@type-id": "custom.import.CatalogImportProductECOMSchemaData",
+                "description": "CatalogImportProductECOMSchemaData",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/CatalogImportProductECOMSchemaData.js",
+                "function": "execute",
+                "parameters":{
+                     "parameter":[
+                    {
+                    "@name": "SourceFilePath",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "catalogID",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "siteId",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "FromEmail",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "EmailTo",
+                    "@type": "string",
+                    "@required": true
+                    },
+                    {
+                    "@name": "EmailCc",
+                    "@type": "string",
+                    "@required": false
+                    }
+                ]
+             }
+            },
+            {
+                "@type-id": "custom.import.CatalogImportProductSTONEData",
+                "description": "CatalogImportProductSTONEData - Reads stone data from CSV and adds as JSON custom attribute to catalog XML.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/CatalogImportProductSTONEData.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "SourceFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "OutputFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "CatalogID",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "siteId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "FromEmail",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailTo",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailCc",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.import.CatalogImportPriceSchema",
+                "description": "CatalogImportPriceSchema - Reads stone data from CSV and adds as JSON custom attribute to catalog XML.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/CatalogImportPriceSchema.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "SourceFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "OutputFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "CatalogID",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "siteId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "FromEmail",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailTo",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailCc",
+                            "@type": "string",
+                            "@required": false
+                        },
+                        {
+                            "@name":"productEntity",
+                            "@type":"string",
+                            "@required":"false",
+                            "enum-values": {
+                                "value": [
+                                    "CKCJ",
+                                    "CKCS"
+                                ]
+                            }
+                        },
+                        {
+                            "@name":"executionType",
+                            "@type":"string",
+                            "@required":"true",
+                            "enum-values": {
+                                "value": [
+                                    "Schema",
+                                    "Batch"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.ckcj.inventory",
+                    "@supports-parallel-execution": "true",
+                    "@supports-site-context": "true",
+                    "@supports-organization-context": "true",
+                    "description": "My custom script step for Products Import",
+                    "module": "app_custom_ckc/cartridge/scripts/jobs/productInventory.js",
+                    "function": "execute",
+                    "transactional": "false",
+                    "timeout-in-seconds": "900",
+                    "parameters": {
+                        "parameter": [
+                            {
+                                "@name":"incomingFolderPath",
+                                "description":"Please Enter incoming file path",
+                                "@type":"string",
+                                "@required":false,
+                                "default-value":""
+                            },
+                            {
+                                "@name":"outputFolderPath",
+                                "description":"Please Enter output file path",
+                                "@type":"string",
+                                "@required":false,
+                                "default-value":""
+                            },
+                            {
+                                "@name":"outputFileNamePrefix",
+                                "description":"Please Enter output file Name Prefix",
+                                "@type":"string",
+                                "@required":false,
+                                "default-value":""
+                            }
+                        ]
+                    },
+                    "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.priceBookConvert",
+                "description": "Converts price books for USD, EUR, GBP using a single script.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/priceBookConvert.js",
+                "function": "priceBookUSD",
+                "parameters": {},
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.priceBookConvertEUR",
+                "description": "Converts price books for EUR using priceBookConvert.js.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/priceBookConvert.js",
+                "function": "priceBookEUR",
+                "parameters": {},
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.priceBookConvertGBP",
+                "description": "Converts price books for GBP using priceBookConvert.js.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/priceBookConvert.js",
+                "function": "priceBookGBP",
+                "parameters": {},
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.import.stonefactdetails",
+                "description": "Imports StoneFactDetails from CSV and creates/updates custom objects.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/ImportStoneFactDetails.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "inputFilePath",
+                            "description": "Path to the input CSV file.",
+                            "@type": "string",
+                            "@required": true,
+                            "default-value": ""
+                        },
+                        {
+                            "@name": "siteId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "FromEmail",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailTo",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailCc",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.update.prepaidinstrumentsprice",
+                "description": "Generates pricebook XMLs for Paper Gold and Paper Silver products using metal rates.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/PrepaidInstrumentsPriceUpdate.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "OutputFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "ListPricebookId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "SalePricebookId",
+                            "@type": "string",
+                            "@required": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.update.PrepaidGiftVoucherPrice",
+                "description": "Generates pricebook XMLs for Gift Voucher products using denomination custom attribute.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/PrepaidGiftVoucherPriceUpdate.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "OutputFolder",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "listPricebookId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "salePricebookId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "currency",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.productTaxClassUpdateCatalog",
+                "description": "GenerateCatalogXML - Exports all products with tax-class-id in catalog XML format",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/productTaxClassUpdateCatalog.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "catalogID",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "outputFolderPath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.moveProfileImage",
+                "description": "Moves profile image to Shared Library, cleans old images, and updates profile.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/moveProfileImage.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "customerNumber",
+                            "@type": "string",
+                            "@required": false
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.moveAstralImage",
+                "description": "Moves astral image to Shared Library and cleans old images.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/moveAstralImage.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "customerNumber",
+                            "@type": "string",
+                            "@required": false
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.customozeProductImageJob",
+                "description": "Moves astral image to Shared Library and cleans old images.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/customozeProductImageJob.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "customerNumber",
+                            "@type": "string",
+                            "@required": false
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.importedCustomerFolderCreation",
+                "@supports-site-context": "true",
+                "description": "Creates IMPEX folders for imported customers with isImportedCustomer flag.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/importedCustomerFolderCreation.js",
+                "function": "execute",
+                "parameters": {},
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "NO_DATA",
+                            "description": "No customers to process."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.import.customer",
+                "description": "Import customers from CSV and generate customer import XML for SFCC.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/importCustomer.js",
+                "function": "execute",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "SourceFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "siteId",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailTo",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EmailCc",
+                            "@type": "string",
+                            "@required": false
+                        },
+                        {
+                            "@name": "FromEmail",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "ErrorEmailTo",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "EcomTechTeamEmail",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id":"custom.ociBulkUploadInventoryCSV",
+                "description":"Upload inventory CSV files to OCI via multipart/form-data (one request per CSV) and archive on success.",
+                "module":"app_custom_ckc/cartridge/scripts/jobs/OCIBulkUploadInventoryCSV.js",
+                "function":"execute",
+                "parameters":{
+                    "parameter":[
+                        {
+                            "@name":"inputFolderPath",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"inputFilePath",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"EmailTo",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"EmailCc",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"FromEmail",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"ErrorEmailTo",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"EcomTechTeamEmail",
+                            "@type":"string",
+                            "@required":"false"
+                        },
+                        {
+                            "@name":"siteId",
+                            "@type":"string",
+                            "@required":"false"
+                        }
+                    ]
+                },
+                "status-codes":{
+                    "status":[
+                        {
+                            "@code":"ERROR",
+                            "description":"Used when the step failed with an error."
+                        },
+                        {
+                            "@code":"OK",
+                            "description":"Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.CreateCustomerDirectory",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Creates customer-specific directories in IMPEX and LIBRARY for file uploads",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/createCustomerDirectory.js",
+                "function": "execute",
+                "transactional": "false",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "customerNumber",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Customer number for directory creation"
+                        },
+                        {
+                            "@name": "impexFolders",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Comma-separated folder names for IMPEX (e.g., pan,form60,Gallery)",
+                            "default-value": "pan,form60,Gallery"
+                        },
+                        {
+                            "@name": "libraryFolders",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Comma-separated folder names for LIBRARY (e.g., Gallery,profile_images,astral_images,dyoj_customized_product_images)",
+                            "default-value": "Gallery,profile_images,astral_images,dyoj_customized_product_images"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.createInscriptionProductFolder",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Creates a folder inside customer's Inscription directory with product ID as folder name",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/createInscriptionProductFolder.js",
+                "function": "execute",
+                "transactional": "false",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "customerNumber",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Customer number"
+                        },
+                        {
+                            "@name": "productId",
+                            "@type": "string",
+                            "@required": "true",
+                            "description": "Product ID for folder creation"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            }
+        ],
+        "chunk-script-module-step": [
+            {
+                "@type-id": "custom.exportProductInventoryForOCIImport",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Export product inventory for OCI import as CSV.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/exportProductInventoryForOCIImport.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "chunk-size": 100,
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name":"isEnabled",
+                            "@type":"boolean",
+                            "@required":"true" 
+                        },
+                        {
+                            "@name": "outputFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "outputSFCCXMLFilePath",
+                            "@type": "string",
+                            "@required": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.PrepaidInstrumentsInventoryUpdate",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Export product inventory for OCI import as CSV.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/PrepaidInstrumentsInventoryUpdate.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "chunk-size": 100,
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name":"isEnabled",
+                            "@type":"boolean",
+                            "@required":"true" 
+                        },
+                        {
+                            "@name": "outputFilePath",
+                            "@type": "string",
+                            "@required": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.batchProductInventoryForOCIImport",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Batch product inventory for OCI import as CSV.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/batchProductInventoryForOCIImport.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "chunk-size": 10,
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name":"isEnabled",
+                            "@type":"boolean",
+                            "@required":"true" 
+                        },
+                         {
+                            "@name": "outputOCIFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "outputSFCCXMLFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "inventoryId",
+                            "@type": "string",
+                            "@required": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.PriceUpdateSingleProduct",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Update price for single or multiple products by product IDs.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/PriceUpdateSingleProduct.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "chunk-size": 10,
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "productIds",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "outputPricebookPath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "listPriceBookName",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "salePriceBookName",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "catalogPriceAttributeFilePath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "catalogId",
+                            "@type": "string",
+                            "@required": true
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+            "@type-id":"custom.UpdateProductImages",
+            "@supports-parallel-execution":"true",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"UpdateProductImages",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/updateProductImages.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":100,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"true" 
+                },
+                {
+                    "@name":"catalogID",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogImagePath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"outputFilePath",
+                    "@type":"string",
+                    "@required":"true"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchRequestProductPrice",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Price Request",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchRequestProductPrice.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":500,
+            "transactional":"false",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"productEntity",
+                    "@type":"string",
+                    "@required":"true",
+                    "enum-values": {
+                        "value": [
+                            "CKCJ",
+                            "CKCS"
+                        ]
+                    }
+                },
+                {
+                    "@name":"priceServiceName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"siteId",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"saleforceConnectedHost",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"FromEmail",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailTo",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailCc",
+                    "@type":"string",
+                    "@required":"false"
+                },
+                {
+                    "@name":"ErrorEmailTo",
+                    "@type":"string",
+                    "@required":"false"
+                },
+                {
+                    "@name":"EcomTechTeamEmail",
+                    "@type":"string",
+                    "@required":"false"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchRequestProductInventory",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Inventory Request",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchRequestProductInventory.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":500,
+            "transactional":"false",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"productEntity",
+                    "@type":"string",
+                    "@required":"true",
+                    "enum-values": {
+                        "value": [
+                            "CKCJ",
+                            "CKCS"
+                        ]
+                    }
+                },
+                {
+                    "@name":"inventoryServiceName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"siteId",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"saleforceConnectedHost",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"FromEmail",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailTo",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailCc",
+                    "@type":"string",
+                    "@required":"false"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchProcessProductPrice",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Price Request",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchProcessProductPrice.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":100,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"siteId",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"FromEmail",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailTo",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailCc",
+                    "@type":"string",
+                    "@required":"false"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchProcessProductInventory",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Inventory Request",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchProcessProductInventory.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":100,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"inputFolderPath",
+                    "@type":"string",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"outputOCIFilePath",
+                    "@type":"string",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"inventoryId",
+                    "@type":"string",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"outputSFCCXMLFilePath",
+                    "@type":"string",
+                    "@required":"false" 
+                },
+                {
+                    "@name":"siteId",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"FromEmail",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailTo",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"EmailCc",
+                    "@type":"string",
+                    "@required":"false"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchProductPriceAccessory",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Price Accessory XML Export",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchProductPriceAccessory.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":100,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"true" 
+                },
+                {
+                    "@name":"outputPricebookPath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"listPriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogPriceAttributeFilePath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogId",
+                    "@type":"string",
+                    "@required":"true"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.UpdateProductCustomAttributes",
+            "@supports-parallel-execution":"true",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Update all site products: set paperGold and paperSilver to true.",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/UpdateProductCustomAttributes.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":100,
+            "transactional":"true",
+            "parameters":{
+                "parameter":[]
+            },
+            "status-codes":{
+                "status":[
+                    {
+                        "@code":"ERROR",
+                        "description":"Used when the step failed with an error."
+                    },
+                    {
+                        "@code":"OK",
+                        "description":"Used when the step finished successfully."
+                    }
+                ]
+            }
+         },
+         {
+            "@type-id":"custom.batchProductGemstone",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Price Gemstone XML Export",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchProductPriceGemstone.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":10,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"true" 
+                },
+                {
+                    "@name":"outputPricebookPath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"listPriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogPriceAttributeFilePath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogId",
+                    "@type":"string",
+                    "@required":"true"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchProductPriceJewellery",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Price Jewellery XML Export",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchProductPriceJewellery.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":100,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"true" 
+                },
+                {
+                    "@name":"outputPricebookPath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"listPriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogPriceAttributeFilePath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogId",
+                    "@type":"string",
+                    "@required":"true"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+            "@type-id":"custom.batchProductPriceDiamond",
+            "@supports-parallel-execution":"false",
+            "@supports-site-context":"true",
+            "@supports-organization-context":"false",
+            "description":"Batch Product Price Diamond XML Export",
+            "module":"app_custom_ckc/cartridge/scripts/jobs/batchProductPriceDiamond.js",
+            "before-step-function":"beforeStep",
+            "total-count-function":"getTotalCount",
+            "read-function":"read",
+            "process-function":"process",
+            "write-function":"write",
+            "after-step-function":"afterStep",
+            "chunk-size":10,
+            "transactional":"true",
+            "parameters":{
+               "parameter":[
+                {
+                    "@name":"isEnabled",
+                    "@type":"boolean",
+                    "@required":"true" 
+                },
+                {
+                    "@name":"outputPricebookPath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"listPriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"salePriceBookName",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogPriceAttributeFilePath",
+                    "@type":"string",
+                    "@required":"true"
+                },
+                {
+                    "@name":"catalogId",
+                    "@type":"string",
+                    "@required":"true"
+                }
+               ]
+            },
+            "status-codes":{
+               "status":[
+                  {
+                     "@code":"ERROR",
+                     "description":"Used when the step failed with an error."
+                  },
+                  {
+                     "@code":"OK",
+                     "description":"Used when the step finished successfully."
+                  }
+               ]
+            }
+         },
+         {
+                "@type-id": "custom.exportProductsForCRM",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Export products for CRM as CSV.",
+                "module": "app_custom_ckc/cartridge/scripts/jobs/exportProductsForCRM.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "chunk-size": 100,
+                "transactional": "true",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "isEnabled",
+                            "@type": "boolean",
+                            "@required": "true"
+                        },
+                        {
+                            "@name": "outputPath",
+                            "@type": "string",
+                            "@required": true
+                        },
+                        {
+                            "@name": "fileName",
+                            "@type": "string",
+                            "@required": false
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            },
+            {
+            "@type-id": "custom.create.default.inventory",
+            "@supports-parallel-execution": "false",
+            "@supports-site-context": "true",
+            "@supports-organization-context": "false",
+            "description": "Create default inventory XML for all products (chunked)",
+            "module": "app_custom_ckc/cartridge/scripts/jobs/CreateDefaultInventory.js",
+            "before-step-function": "beforeStep",
+            "total-count-function": "getTotalCount",
+            "read-function": "read",
+            "process-function": "process",
+            "write-function": "write",
+            "after-step-function": "afterStep",
+            "chunk-size": 100,
+            "transactional": "true",
+            "parameters": {
+                "parameter": [
+                    {
+                        "@name": "isEnabled",
+                        "@type": "boolean",
+                        "@required": "false"
+                    },
+                    {
+                        "@name": "inventoryId",
+                        "@type": "string",
+                        "@required": true
+                    },
+                    {
+                        "@name": "outputFilePath",
+                        "@type": "string",
+                        "@required": true
+                    }
+                ]
+            },
+            "status-codes": {
+                "status": [
+                    {
+                        "@code": "ERROR",
+                        "description": "Used when the step failed with an error"
+                    },
+                    {
+                        "@code": "OK",
+                        "description": "Used when the step finished successfully"
+                    }
+                ]
+            }
+        },
+        {
+        "@type-id": "custom.job.SendAbandonedCartToCRM",
+        "@supports-parallel-execution": "false",
+        "@supports-site-context": "true",
+        "@supports-organization-context": "false",
+        "description": "Sends abandoned cart data to CRM after inactivity threshold.",
+        "module": "app_custom_ckc/cartridge/scripts/jobs/SendAbandonedCartToCRM.js",
+        "before-step-function": "beforeStep",
+        "total-count-function": "getTotalCount",
+        "read-function": "read",
+        "process-function": "process",
+        "write-function": "write",
+        "after-step-function": "afterStep",
+        "chunk-size": 20,
+        "transactional": "true",
+        "parameters": {
+            "parameter": [
+                {
+                    "@name": "isEnabled",
+                    "@type": "boolean",
+                    "@required": "true"
+                },
+                {
+                    "@name": "batchSize",
+                    "@type": "string",
+                    "@required": "true",
+                    "description": "How many carts to send per CRM API call"
+                }
+            ]
+        },
+        "status-codes": {
+            "status": [
+                {
+                    "@code": "ERROR",
+                    "description": "Used when the step failed with an error."
+                },
+                {
+                    "@code": "OK",
+                    "description": "Used when the step finished successfully."
+                }
+            ]
+        }
+        },
+        {
+        "@type-id": "custom.CreateCustomerFolders",
+        "@supports-parallel-execution": "false",
+        "@supports-site-context": "true",
+        "@supports-organization-context": "false",
+        "description": "Creates customer directories for customers without folders.",
+        "module": "app_custom_ckc/cartridge/scripts/jobs/createCustomerFolders.js",
+        "before-step-function": "beforeStep",
+        "total-count-function": "getTotalCount",
+        "read-function": "read",
+        "process-function": "process",
+        "write-function": "write",
+        "after-step-function": "afterStep",
+        "chunk-size": 50,
+        "transactional": "true",
+        "parameters": {
+            "parameter": [
+                {
+                    "@name": "impexFolders",
+                    "@type": "string",
+                    "@required": "false",
+                    "description": "Comma-separated IMPEX folder names"
+                },
+                {
+                    "@name": "libraryFolders",
+                    "@type": "string",
+                    "@required": "false",
+                    "description": "Comma-separated LIBRARY folder names"
+                }
+            ]
+        },
+        "status-codes": {
+            "status": [
+                {
+                    "@code": "ERROR",
+                    "description": "Used when the step failed with an error."
+                },
+                {
+                    "@code": "OK",
+                    "description": "Used when the step finished successfully."
+                }
+            ]
+        }
+        },
+        {
+            "@type-id": "custom.update.soldProductsOnlineTo",
+            "@supports-parallel-execution": "false",
+            "@supports-site-context": "true",
+            "@supports-organization-context": "false",
+            "description": "Generates product import XML (online-from/online-to) for sold products (availabilityStatus=0) based on soldDate/current date + soldProductViewThresholdDays.",
+            "module": "app_custom_ckc/cartridge/scripts/jobs/updateSoldProductsOnlineTo.js",
+            "before-step-function": "beforeStep",
+            "total-count-function": "getTotalCount",
+            "read-function": "read",
+            "process-function": "process",
+            "write-function": "write",
+            "after-step-function": "afterStep",
+            "chunk-size": 100,
+            "transactional": "false",
+            "parameters": {
+                "parameter": [
+                    {
+                        "@name": "isEnabled",
+                        "@type": "boolean",
+                        "@required": "false",
+                        "description": "When true, runs the job step; otherwise it no-ops."
+                    },
+                    {
+                        "@name": "outputFilePath",
+                        "@type": "string",
+                        "@required": "true",
+                        "description": "Output XML path under IMPEX (e.g. /ProductImport/SoldProducts.xml)"
+                    },
+                    {
+                        "@name": "catalogID",
+                        "@type": "string",
+                        "@required": "true",
+                        "description": "Catalog ID for the product import XML root <catalog>"
+                    },
+                    {
+                        "@name": "EmailTo",
+                        "@type": "string",
+                        "@required": "false",
+                        "description": "Comma-separated recipient email(s) for job completion notification"
+                    },
+                    {
+                        "@name": "EmailCc",
+                        "@type": "string",
+                        "@required": "false",
+                        "description": "Comma-separated CC recipient email(s) for job completion notification"
+                    },
+                    {
+                        "@name": "siteId",
+                        "@type": "string",
+                        "@required": "false",
+                        "description": "Site ID used in email subject prefix and for resolving site preferences"
+                    },
+                    {
+                        "@name": "productId",
+                        "@type": "string",
+                        "@required": "false",
+                        "description": "Optional product ID to process (for testing)"
+                    }
+                ]
+            },
+            "status-codes": {
+                "status": [
+                    {
+                        "@code": "ERROR",
+                        "description": "Used when the step failed with an error."
+                    },
+                    {
+                        "@code": "OK",
+                        "description": "Used when the step finished successfully."
+                    }
+                ]
+            }
+        }
+        ]
+    }
+}

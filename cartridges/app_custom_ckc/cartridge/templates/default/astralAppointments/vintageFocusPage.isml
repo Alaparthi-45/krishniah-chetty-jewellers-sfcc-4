@@ -1,0 +1,65 @@
+<p class="title-caption astral-caption">
+    | <span class="text">${Resource.msg('vintage.car.book.cta', 'common', null)}</span>
+</p>
+<div class="storepickup-container piercing-price-container">
+    <div class="store-pickup-details">
+        <div class="pickup-progress-indicator piercing-price-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-sparkle.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sparkle-thin.svg')}" class="pickup-icon" alt="">
+        </div>
+        <div class="confirmation-methods astralconfirmation-btn vintage-detailsoption w-100">
+            <p class="confirmation-title pickup-details">${Resource.msg('label-confirmation-receive', 'common', null)}</p>
+            <div class="confirmation-buttons w-100">
+                <input class="form-check-input d-none" type="checkbox" value="" id="emailoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option confirm-btn checked" for="emailoption">
+                    <div class="astral-email-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-email-selected" class="astral-email"></use>
+                            <use xlink:href="#astral-email" class="astral-email-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-email', 'common', null)} 
+                    </div>
+                </label>
+
+                <input class="form-check-input d-none" type="checkbox" value="" id="textoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option checkbox-checked confirm-btn" for="textoption" data-icon="textmessage" data-icon-checked="textmessagefilled">
+                    <div class="astral-message-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-message" class="astral-message"></use>
+                            <use xlink:href="#astral-message-selected" class="astral-message-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-text-message', 'common', null)}
+                    </div>
+                </label>
+ 
+                <input class="form-check-input d-none" type="checkbox" value="" id="whatsappoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option checkbox-checked confirm-btn" for="whatsappoption"  data-icon="textmessage" data-icon-checked="textmessagefilled">
+                    <div class="astral-whatsapp-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-whatsapp" class="astral-whatsapp"></use>
+                            <use xlink:href="#astral-whatsapp-selected" class="astral-whatsapp-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-whatsapp', 'common', null)}
+                    </div>
+                </label>
+            </div>
+        </div>
+        <div class="submit-btn d-flex justify-content-between align-items-center w-100">
+            <div class="pickup-section comfirmbtn default-buttons">
+                <button class="confirmpage-button btn-spacing cancel-book-btn ckc-button-secondary ckc-button">${Resource.msg('label-cancel-booking', 'common', null)}</button>
+                <button class="confirmpage-button ckc-button-primary-red ckc-button" id="vintage-proceed-btn"
+                    data-url="${URLUtils.url('VintageCar-VintageConfirmationPage')}">${Resource.msg('label-proceed', 'common', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" name="appointmentID" id="appointmentID" value="${pdict.appointmentID}">

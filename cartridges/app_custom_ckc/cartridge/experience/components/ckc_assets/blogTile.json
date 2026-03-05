@@ -1,0 +1,67 @@
+{
+    "name": "[CKC] Blog Tile",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "blogTile",
+            "name": "Blog Tile",
+            "attribute_definitions": [
+                {
+                    "id": "blogTitle",
+                    "name": "Blog Title",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "blogDescription",
+                    "name": "Blog Description",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "date",
+                    "name": "Date",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "blogImageDesktop",
+                    "name": "Blog Image For Desktop",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "blogImageMobile",
+                    "name": "Blog Image For Mobile",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blogImageAltText",
+                    "name": "Banner Image Alt Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blogBadges",
+                    "name": "Banner Badges",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blogUrl",
+                    "name": "Blog Page Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "borderBottomCheckbox",
+                    "name": "Border Bottom",
+                    "type": "boolean",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -1,0 +1,3 @@
+<div class="description-field container d-flex justify-content-center">
+    <p class="description-text text-center">${pdict.description}</p>
+</div>

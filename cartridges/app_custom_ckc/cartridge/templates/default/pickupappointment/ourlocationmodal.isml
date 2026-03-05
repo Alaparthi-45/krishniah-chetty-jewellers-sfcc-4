@@ -1,0 +1,65 @@
+<div class="locate-on-map-modal modal overflow-hidden" id="locateOnMapModal" tabindex="-1"
+    aria-labelledby="locateOnMapModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content overflow-hidden">
+            <div class="modal-header">
+                <span class="modal-title text-uppercase"
+                    id="locateOnMapModalLabel">${Resource.msg('pickiup-to-ride', 'common', null)}</span>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg class="d-none d-lg-block" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <use xlink:href="#close-white"></use>
+                    </svg>
+                    <svg class="d-block d-lg-none" width="16" height="16">
+                        <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <div class="body-title">
+                    ${Resource.msg('tryAtHome.label.location.title', 'tryAtHome', null)}
+                </div>
+                <div class="body-subtitle">
+                    ${Resource.msg('tryAtHome.label.location.subtitle', 'tryAtHome', null)}
+                </div>
+                <div class="pac-input-wrapper">
+                    <svg width="24" height="24">
+                        <use xlink:href="#search-glass"></use>
+                    </svg>
+                    <input id="pac-input" type="text" placeholder="Search for places" autocomplete="off" />
+                </div>
+                <div id="map"></div>
+                <div class="distance-display" id="distanceDisplay"></div>
+                <div class="pinned-wrapper d-flex">
+                    <svg width="24" height="24">
+                        <use xlink:href="#location-white"></use>
+                    </svg>
+                    <div class="location-from-map" id="locationFromMap"></div>
+                </div>
+            </div>
+            <input type="hidden" id="map-marker-url"
+                value="${URLUtils.staticURL('/images/svgIcons/googleMapMarker.svg')}">
+            <div class="modal-footer justify-content-between">
+                <button type="button"
+                    class="btn-cancel-location btn ckc-button ckc-button-secondary text-uppercase">${Resource.msg('tryAtHome.label.button.cancel', 'tryAtHome', null)}</button>
+                <button type="button"
+                    class="btn-confirm-location btn ckc-button ckc-button-primary-red text-uppercase">${Resource.msg('tryAtHome.label.confirm', 'tryAtHome', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="location-permission-error d-none">
+    <div class="error-popup">
+        <svg class="location-permission-close" width="20" height="24" viewBox="0 0 20 20" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <use xlink:href="#close-icon-black-2"></use>
+        </svg>
+        <div class="title">
+            ${Resource.msg('tryAtHome.label.error.location', 'tryAtHome', null)}
+        </div>
+        <div class="subtitle">
+            ${Resource.msg('tryAtHome.label.error.suberror', 'tryAtHome', null)}
+        </div>
+    </div>
+</div>

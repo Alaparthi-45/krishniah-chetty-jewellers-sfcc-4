@@ -1,0 +1,146 @@
+@import "../variables";
+@import "../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.confirmation-main-page{
+    background: $ckc-white-1;
+
+    .receipt{
+        .order-confirmation-section{
+            background-color: $ckc-grey-56;
+            margin-inline: rem(-12);
+            padding: rem(12);
+            border-bottom-left-radius: rem(12);
+            border-bottom-right-radius: rem(12);
+            @include media-breakpoint-up(lg){
+                background-color: $ckc-white-1;
+                padding: rem(34) rem(28) 0 0;
+                margin: 0;
+            }
+
+            .order-confirmation-heading{
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(18);
+                line-height: rem(22);
+                letter-spacing: rem(0.36);
+                color: $ckc-black-1;
+                margin-bottom: rem(6);
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(24);
+                    line-height: rem(29);
+                    letter-spacing: 0;
+                    margin-bottom: rem(4);
+                }
+            }
+        
+            .order-confirmation-subtext{
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(12);
+                line-height: rem(18);
+                color: $ckc-black-1;
+                margin-bottom: rem(24);
+                @include media-breakpoint-up(lg){
+                    font-size: rem(16);
+                    line-height: rem(20);
+                    margin-bottom: rem(20);
+                }
+            }
+        
+            .order-details-wrapper{
+                padding: rem(12);
+                border: rem(1) solid $ckc-black-6;
+                border-radius: rem(12);
+                width: 100%;
+                background: $ckc-white-1;
+
+                .order-details-block{
+                    gap: rem(8);
+
+                    .order-information{
+                        width: 100%;
+
+                        .information-left-block{
+                            .information-left-name{
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(14);
+                                line-height: rem(21);
+                                text-transform:capitalize;
+                                color: $ckc-black-14;
+                                margin: 0;
+                            }
+                        }
+
+                        .information-right-block{
+                            width: 50%;
+
+                            .information-right-name{
+                                color: $ckc-black-10;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(14);
+                                line-height: rem(21);
+                                text-transform: capitalize;
+                                margin: 0;
+                                word-break: break-word;
+                            }
+
+                            .information-right-address{
+                                color: $ckc-black-10;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(12);
+                                line-height: rem(16);
+                                margin: 0;
+                                word-break: break-word;
+                            }
+
+                            .information-right-mobile{
+                                color: $ckc-black-1;
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(12);
+                                line-height: rem(16);
+                                margin: 0;
+                            }
+                        }
+
+                        .order-information-address-details{
+                            gap: rem(4);
+                        }
+                    }
+                }
+            }
+        
+            .order-total-count{
+                display: none;
+                @include media-breakpoint-up(lg){
+                    display: block;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                    color: $ckc-black-1;
+                    margin: rem(20) 0;
+                }
+        
+            }
+        }
+
+        .continue-shopping{
+            @include media-breakpoint-up(lg){
+                padding: rem(34) rem(20) 0 0;
+            }
+
+            .order-confirmation-button{
+                @include media-breakpoint-up(lg){
+                    padding: rem(8) rem(70);
+                    letter-spacing: rem(1.44);
+                    line-height: rem(22);
+                }
+            }
+        }
+    }
+}

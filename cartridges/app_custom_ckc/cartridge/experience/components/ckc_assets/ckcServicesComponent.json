@@ -1,0 +1,97 @@
+{
+    "name": "CKC services component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "ckcServicesComponent",
+            "name": "CKC services component",
+            "attribute_definitions": [
+                {
+                    "id": "tile",
+                    "name": "page Title",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "tileDescription",
+                    "name": "Title Description",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "heading1",
+                    "name": "Heading1",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "headingDescription1",
+                    "name": "Heading-1 Description",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "heading2",
+                    "name": "Heading 2",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "headingDescription2",
+                    "name": "Heading-2 Description",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "heading3",
+                    "name": "Heading 3",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "headingDescription3",
+                    "name": "Heading-3 Description",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "desktopimage",
+                    "name": "desktop image",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "mobimage",
+                    "name": "mob image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "alttext",
+                    "name": "alt text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "firsticon",
+                    "name": "First Icon",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "secondicon",
+                    "name": "Second Icon",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "thirdicon",
+                    "name": "Third Icon",
+                    "type": "image",
+                    "required": true
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

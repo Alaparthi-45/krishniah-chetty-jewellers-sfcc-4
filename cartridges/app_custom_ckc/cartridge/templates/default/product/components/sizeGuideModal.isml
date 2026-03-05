@@ -1,0 +1,76 @@
+<isset name="sizeGuideProduct" value="${pdict.sizeGuideProductDetails}" scope="page" />
+<isinclude template="/components/modules" />
+
+<div id="sizeGuideModal" class="modal size-guide-modal p-0" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog d-flex justify-content-center align-items-end align-items-lg-center" role="document">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 d-flex align-items-center justify-content-between d-lg-none">
+                <div class="modal-heading d-lg-none text-capitalize">
+                    ${Resource.msg('label.size.guide.btn', 'productTile', null)}
+                </div>
+                <button type="button" class="modal-close d-flex bg-transparent border-0" data-dismiss="modal" aria-label="Close" id="closeSizeGuide">
+                    <svg width="14" height="16" class="d-lg-none">
+                        <use xlink:href="#modal-close-icon"></use>
+                    </svg>
+                    <svg width="16" height="16" class="d-none d-lg-block">
+                        <use xlink:href="#close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <isif condition="${pdict.sizeGuideBanner}">
+                    <iscontentasset aid="${pdict.sizeGuideBanner.ID}" />
+                </isif>
+                <div class="product-tile" data-carttitle="${Resource.msg('Cart.title', 'common', null)}"
+                data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}">
+                    <div class="ring-size-modal-content">
+                        <!-- Product Name -->
+                        <p class="size-guide-product-name"><isprint value="${pdict.sizeGuideProductDetails.productName}" /></p>
+
+                        <!-- Price Display -->
+                        <div class="prices d-flex">
+                            <isset name="price" value="${sizeGuideProduct.price}" scope="page" />
+                            <isinclude template="product/components/pricing/main" />
+                            <isif condition="${session.currency.currencyCode == 'INR'}">
+                                <span class="product-tax text-capitalize d-flex align-items-end">${Resource.msg('label.price.inclusive', 'product', null)}</span>
+                            <iselse/>
+                                <span class="product-tax text-capitalize d-flex align-items-end">${Resource.msg('label.price.exclusive', 'product', null)}</span>
+                            </isif>
+                        </div>
+
+                        <!-- Short Description -->
+                        <div class="short-description">
+                            <isprint value="${pdict.sizeGuideProductDetails.shortDescription}" />
+                        </div>
+
+                        <!-- Long Description -->
+                        <div class="long-description">
+                            <isprint value="${pdict.sizeGuideProductDetails.longDescription}" />
+                        </div>
+                        <!-- Add to Cart button -->
+                        <div class="row cart-and-ipay">
+                            <div class="col-sm-12">
+                                <isset name="sizeGuideExistsInCart" value="${pdict.sizeGuideExistsInCart || 'false'}" scope="page" />
+                                <input type="hidden" name="sizeGuideExistsInCart" class="sizeGuideExists" value="${pdict.sizeGuideExistsInCart}">
+                                <button
+                                    class="go-to-cart-btn btn-n cart see-bag-gray ckc-button-secondary ckc-button text-uppercase ${sizeGuideExistsInCart == 'true' ? '' : 'd-none'}"
+                                    type="button" data-url="${pdict.goToCartUrl}">
+                                    ${Resource.msg('btn.see.bag', 'productTile', null)}
+                                </button>
+                                <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+                                <button class="add-to-cart btn  btn-n cart ckc-button text-center text-uppercase ckc-button-primary-red w-100 add-to-cart-option ${sizeGuideExistsInCart == 'true' ? 'd-none' : ''}"
+                                        data-toggle="modal" data-target="#chooseBonusProductModal"
+                                        data-pid="${sizeGuideProduct.id}">
+                                    ${Resource.msg('button.addtocart', 'common', null)}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <isif condition="${pdict.sizeGuideChart}">
+                    <iscontentasset aid="${pdict.sizeGuideChart.ID}" />
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

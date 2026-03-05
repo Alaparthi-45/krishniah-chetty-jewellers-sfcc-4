@@ -1,0 +1,31 @@
+{
+  "name": "[CKC] Container Layout",
+  "group": "ckc_layouts",
+  "attribute_definition_groups": [
+    {
+      "id": "containerConfig",
+      "name": "Container Configuration",
+      "attribute_definitions": [
+        {
+          "id": "isContainerDesktop",
+          "name": "Apply Container on Desktop",
+          "type": "boolean",
+          "default_value": true
+        },
+        {
+          "id": "isContainerMobile",
+          "name": "Apply Container on Mobile",
+          "type": "boolean",
+          "default_value": true
+        }
+      ]
+    }
+  ],
+  "region_definitions": [
+    {
+      "id": "main",
+      "name": "Main Region",
+      "component_type_exclusions": []
+    }
+  ]
+}

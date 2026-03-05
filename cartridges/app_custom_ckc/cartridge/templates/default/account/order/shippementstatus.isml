@@ -1,0 +1,34 @@
+<isloop items="${shipmentStatus}" var="shipmentOrGroup" status="loopstatus">
+    <isif condition="${!empty(shipmentOrGroup.shipments)}">
+        <isloop items="${shipmentOrGroup.shipments}" var="shipment" status="shipmentLoop">
+            <isif condition="${shipment.trackingNumber}">
+                <span>${Resource.msg('label.order.tracknumber','orderReturn',null)}:</span> <span class="tracking-number"> <isprint value="${shipment.trackingNumber}"/></span>
+            </isif>
+            <isif condition="${shipment.EstimatedDeliveryDate}">
+                <span>${Resource.msg('label.order.estimateddeliverydate','orderReturn',null)}:</span> <isprint value="${shipment.EstimatedDeliveryDate}"/>
+            </isif>
+            <isif condition="${shipment.LastModifiedDate}">
+                <span>${Resource.msg('label.order.lastmodifieddate','orderReturn',null)}:</span> <isprint value="${shipment.LastModifiedDate}"/>
+            </isif>
+        </isloop>
+    <iselse/>
+        <isif condition="${shipmentOrGroup.trackingNumber}">
+            <div class="bill-meta-attribute d-flex w-auto position-relative col-lg-3">
+                <span class="bill-meta-label">${Resource.msg('label.order.tracknumber','orderReturn',null)}:</span> <span class="bill-meta-value tracking-number"> <isprint value="${shipmentOrGroup.trackingNumber}"/></span>
+            </div>
+        </isif>
+        <isif condition="${!empty(shipmentOrGroup.trackingURL)}">
+            <a class="track-shipment-link align-self-start btn ckc-button ckc-button-secondary" href="${shipmentOrGroup.trackingURL}" target="_blank">${Resource.msg('link.track.order','orderReturn',null)}</a> 
+        </isif>
+        <iscomment> 
+        <isif condition="${shipmentOrGroup.EstimatedDeliveryDate}">
+            <span>${Resource.msg('label.order.estimateddeliverydate','orderReturn',null)}:</span> <isprint value="${shipmentOrGroup.EstimatedDeliveryDate}"/>
+        </isif>
+        <isif condition="${shipmentOrGroup.LastModifiedDate}">
+            <div class="bill-meta-attribute d-flex w-auto position-relative">
+                <span class="bill-meta-label">${Resource.msg('label.order.lastmodifieddate','orderReturn',null)}:</span> <span class="bill-meta-value"> <isprint value="${shipmentOrGroup.LastModifiedDate}"/></span>
+            </div>
+        </isif>
+         </iscomment>
+    </isif>
+</isloop>

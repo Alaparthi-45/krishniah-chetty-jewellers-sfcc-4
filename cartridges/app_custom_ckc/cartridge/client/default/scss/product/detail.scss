@@ -1,0 +1,27 @@
+@import "../variables";
+@import "../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+@import "~base/product/detail";
+
+@import "./productAccordion";
+@import "./pdpProductSpecifications";
+@import "./pdpFaqAccordion";
+@import "./pdpSizeGuide";
+@import "./components/pdpCarousel";
+@import "../product/productDetails";
+@import "./components/productMediaLeft";
+@import "./pdpLoyaltyPoints";
+@import "./components/prices";
+@import "./components/productUnavailable";
+@import "./didYouKnowSection";
+@import "./components/tryAtSection";
+@import "./components/checkAvailability";
+@import "./components/swatchAndVariations";
+@import "./giftVouchers";
+@import "./bulkOrder";
+@import "./components/pdpEnquiryForm";
+@import "./components/termsAndConditionModal";
+@import "./tryAtShowroom";
+@import "./shareOption";
+@import "./legalText";

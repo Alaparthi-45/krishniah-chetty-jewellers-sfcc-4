@@ -1,0 +1,26 @@
+.scroll-bar {
+    &::-webkit-scrollbar {
+        width: rem(2);
+    }
+
+    /* Track */
+    &::-webkit-scrollbar-track {
+        background: $ckc-grey-33;
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+        background-color: $ckc-red-3;
+    }
+
+    @-moz-document url-prefix() {
+        scrollbar-color: $ckc-red-3 $ckc-grey-33;
+        scrollbar-width: thin;
+    }
+
+    &.track-transparent {
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    }
+}

@@ -1,0 +1,53 @@
+#staticblogpage {
+    .experience-component {
+        margin: 0 !important;
+    }
+
+    // Target first .experience-component if it has the heroBanner class
+    /* stylelint-disable-next-line selector-class-pattern */
+    .experience-component.experience-ckc_assets-heroBanner:first-of-type {
+        margin-bottom: rem(30) !important;
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(60) !important;
+        }
+    }
+
+    .ckc-blog-page-tiles-layout {
+        .ckc-blog-page-tiles-container {
+            @include media-breakpoint-up(lg) {
+                padding: 0 rem(240) 0 rem(240);
+            }
+
+            .tile {
+                padding-bottom: rem(16);
+                margin-bottom: rem(18);
+
+                @include media-breakpoint-up(lg) {
+                    padding-bottom: rem(26);
+                    margin-bottom: rem(24);
+                }
+
+                &.tile-border-bottom {
+                    border-bottom: rem(1) solid $ckc-black-4;
+                }
+
+                .blog-image {
+                    @include media-breakpoint-up(lg) {
+                        width: 27.7%;
+                    }
+                }
+
+                .blog-content-wrapper {
+                    @include media-breakpoint-up(lg) {
+                        width: 69.76%;
+                    }
+                }
+            }
+        }
+
+        .experience-component:last-child .tile:last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+}

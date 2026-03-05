@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <body>
+
+    <p><isprint value="${Resource.msg('email.otp.greeting','login',null)}" />${pdict.customerName},</p>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.thankyou','login',null)}" />
+      <a href="<isprint value="${Resource.msg('email.otp.website.url','login',null)}" />"><isprint value="${Resource.msg('email.otp.website.url','login',null)}" /></a>.
+      <isprint value="${Resource.msg('email.otp.signin','login',null)}" />
+    </p>
+
+    <p><strong><isprint value="${Resource.msg('email.otp.label','login',null)}" />:</strong> <span style="font-size: 24px; font-weight: bold; color: #333;">${pdict.otp}</span></p>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.validity','login',null)}" />
+      <isprint value="${Resource.msg('email.otp.warning','login',null)}" />
+    </p>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.notrequest','login',null)}" />
+    </p>
+
+    <hr>
+
+    <p>
+      <isprint value="${Resource.msg('email.otp.regards','login',null)}" /><br>
+      <strong><isprint value="${Resource.msg('email.otp.company','login',null)}" /></strong>
+    </p>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+// scss PX to rem function
+$base-font-size: 16;
+
+@function rem($px) {
+    @return ($px / $base-font-size) + rem;
+}
+
+// How to Use example 👇
+// .example {
+//     font-size: rem(100);
+// }

@@ -1,0 +1,441 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/components/rppEnrollment.js');
+        assets.addJs('/js/checkout/panNForm60.js');
+        assets.addCss('/css/rppForm.css');
+    </isscript>
+
+    <isinclude template="/components/modules" sf-toolkit="off" />
+    <section id="rpp-enrollment-form" class="w-100">
+        <div class="container rpp-container">
+            <input type="hidden" id="selected-rpp-period" value="">
+            <input type="hidden" id="rppMsgNomineeCardTitle" value="${Resource.msg('rpp.js.nominee.cardTitle','rpp',null)}" />
+            <input type="hidden" id="rppMsgNomineeNameLabel" value="${Resource.msg('rpp.js.nominee.nameLabel','rpp',null)}" />
+            <input type="hidden" id="rppMsgNomineeRelationshipLabel" value="${Resource.msg('rpp.js.nominee.relationshipLabel','rpp',null)}" />
+            <input type="hidden" id="rppMsgNomineeDobLabel" value="${Resource.msg('rpp.js.nominee.dobLabel','rpp',null)}" />
+            <input type="hidden" id="rppMsgNomineeAddedSuccess" value="${Resource.msg('rpp.js.nominee.addedSuccess','rpp',null)}" />
+            <input type="hidden" id="rppMsgGenericError" value="${Resource.msg('rpp.js.error.generic','rpp',null)}" />
+            <input type="hidden" id="rppMsgUnableStartPayment" value="${Resource.msg('error.tech.error.contact-customer.service','common',null)}" />
+            <input type="hidden" id="rppMsgRazorpaySdkNotLoaded" value="${Resource.msg('rpp.js.payment.sdkNotLoaded','rpp',null)}" />
+            <input type="hidden" id="rppMsgRazorpayOrderInvalid" value="${Resource.msg('rpp.js.payment.orderInvalid','rpp',null)}" />
+            <input type="hidden" id="rppNomineeRequiredMsg" value="${Resource.msg('rpp.no.nominee.msg', 'rpp', null)}" />
+            <div class="rpp-header">
+                <div class="title">
+                    ${Resource.msg('rpp.page.title','rpp',null)}
+                </div>
+                <div class="subtitle">
+                    ${Resource.msg('rpp.page.subtitle','rpp',null)}
+                </div>
+            </div>
+            <div class="rpp-body d-flex justify-content-between">
+                <div class="left-section">
+                    <div class="section-label">${Resource.msg('rpp.left.sectionLabel','rpp',null)}</div>
+                    <div class="section-header text-uppercase">${Resource.msg('rpp.left.sectionHeader','rpp',null)}</div>
+                    <div class="progress-container" data-stage="plan">
+                        <div class="rpp-plan-progress d-flex justify-content-around position-relative align-items-center">
+                            <div class="step-line one activated"></div>
+                            <div class="step-line two"></div>
+                            <div class="step-line three"></div>
+                            <div class="icon one">
+                                <svg width="19" height="19">
+                                    <use xlink:href="#rppStageOneActive"></use>
+                                </svg>
+                                <div class="step-name one">${Resource.msg('rpp.progress.selectPlan','rpp',null)}</div>
+                            </div>
+                            <div class="icon two">
+                                <svg class="inactive" width="19" height="19">
+                                    <use xlink:href="#rppStageTwo"></use>
+                                </svg>
+                                <svg class="active" width="19" height="19">
+                                    <use xlink:href="#rppStageTwoActive"></use>
+                                </svg>
+                                <div class="step-name two">${Resource.msg('rpp.progress.selectAddress','rpp',null)}</div>
+                            </div>
+                            <div class="icon three">
+                                <svg class="inactive" width="19" height="19">
+                                    <use xlink:href="#rppStageTwo"></use>
+                                </svg>
+                                <svg class="active" width="19" height="19">
+                                    <use xlink:href="#rppStageTwoActive"></use>
+                                </svg>
+                                <div class="step-name three">${Resource.msg('rpp.progress.selectNominee','rpp',null)}</div>
+                            </div>
+                            <div class="icon four">
+                                <svg class="inactive" width="19" height="19">
+                                    <use xlink:href="#rppStageTwo"></use>
+                                </svg>
+                                <svg class="active" width="19" height="19">
+                                    <use xlink:href="#rppStageTwoActive"></use>
+                                </svg>
+                                <div class="step-name four">${Resource.msg('rpp.progress.payment','rpp',null)}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <iscomment> Section one - Plan </iscomment>
+                    <div class="section-one">
+                        <input type="hidden" id="planId" value="${pdict.selectedPlan}">
+                        <div class="group">
+                            <div class="label">
+                                ${Resource.msg('rpp.plan.selectPlan','rpp',null)}
+                            </div>
+                            <div class="wrapper plan-wrapper" data-placeholder="${Resource.msg('rpp.plan.placeholder.plan','rpp',null)}">
+                                <isset name="plans" value="${dw.system.Site.current.preferences.custom.rppPlan}" scope="page" />
+                                <select name="plan-selection" class="custom-select d-none">
+                                    <option data-id=""></option>
+                                </select>
+                                <div class="custom-drop-down-section plan-dropdown">
+                                    <div class="custom-drop-down">
+                                        <span class="selected-value" placeholder="${Resource.msg('rpp.plan.placeholder.plan','rpp',null)}">${Resource.msg('rpp.plan.placeholder.plan','rpp',null)}</span>
+                                        <input type="hidden" id="selected-rpp-plan" value="${pdict.selectedPlan}" />
+                                        <input type="hidden" id="rpp-is-logged-in" value="${pdict.isLoggedIn ? '1' : '0'}" />
+                                        <input type="hidden" id="rpp-require-login" value="${pdict.requireLogin ? '1' : '0'}" />
+                                        <svg class="down-arrow">
+                                            <use xlink:href="#dropdown-arrow"></use>
+                                        </svg>
+                                    </div>
+                                    <div class="custom-option-values" style="display: none;">
+                                        <ul class="custom-options title-select">
+                                            <isloop items="${JSON.parse(plans)}" var="plan">
+                                                <li class="custom-option-value" data-plan-code="${plan.planid}">
+                                                    <div class="title">${plan.plan}</div>
+                                                    <isloop items="${plan.stores}" var="li">
+                                                        <div class="store">
+                                                            <svg class="" width="19" height="19">
+                                                                <use xlink:href="#grey-location"></use>
+                                                            </svg>
+                                                            ${li}
+                                                        </div>
+                                                    </isloop>
+                                                </li>
+                                            </isloop>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="custom-feedback">${Resource.msg('rpp.plan.feedback.plan','rpp',null)}</div>
+                            </div>
+                        </div>
+
+                        <div class="group-wrapper">
+                            <div class="group">
+                                <div class="label">
+                                    ${Resource.msg('rpp.plan.selectPeriod','rpp',null)}
+                                </div>
+                                <div class="wrapper period-wrapper" data-placeholder="${Resource.msg('rpp.plan.placeholder.period','rpp',null)}">
+                                    <isset name="period" value="${dw.system.Site.current.preferences.custom.planPeriod}" scope="page" />
+                                    <select name="period-selection" class="custom-select d-none">
+                                        <option data-id=""></option>
+                                    </select>
+                                    <div class="custom-drop-down-section period-dropdown">
+                                        <div class="custom-drop-down">
+                                            <span class="selected-value">${Resource.msg('rpp.plan.placeholder.period','rpp',null)}</span>
+                                            <input type="hidden" id="selected-rpp-period" value="">
+                                            <svg class="down-arrow">
+                                                <use xlink:href="#dropdown-arrow"></use>
+                                            </svg>
+                                        </div>
+                                        <div class="custom-option-values" style="display: none;">
+                                            <ul class="custom-options">
+                                                <isloop items="${JSON.parse(period)}" var="timeperiod" status="loopstatus">
+                                                    <li class="custom-option-value" data-period-id="${timeperiod.id}">${timeperiod.name}</li>
+                                                </isloop>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="custom-feedback">${Resource.msg('rpp.plan.feedback.period','rpp',null)}</div>
+                                </div>
+                            </div>
+
+                            <div class="group">
+                                <div class="label">
+                                    ${Resource.msg('rpp.plan.selectDuration','rpp',null)}
+                                </div>
+                                <div class="wrapper duration-wrapper" data-placeholder="${Resource.msg('rpp.plan.placeholder.duration','rpp',null)}">
+                                    <input type="hidden" id="rpp-selected-duration" value="">
+                                    <isset name="duration" value="${dw.system.Site.current.preferences.custom.planDuration}" scope="page" />
+                                    <select name="duration-selection" class="custom-select d-none">
+                                        <option data-id=""></option>
+                                    </select>
+                                    <div class="custom-drop-down-section duration-dropdown">
+                                        <div class="custom-drop-down">
+                                            <span class="selected-value">${Resource.msg('rpp.plan.placeholder.duration','rpp',null)}</span>
+                                            <input type="hidden" id="selected-rpp-duration" value="">
+                                            <svg class="down-arrow">
+                                                <use xlink:href="#dropdown-arrow"></use>
+                                            </svg>
+                                        </div>
+                                        <div class="custom-option-values" style="display: none;">
+                                            <ul class="custom-options">
+                                                <isloop items="${JSON.parse(duration)}" var="timeduration" status="loopstatus">
+                                                    <li class="custom-option-value" data-duration-code="${timeduration.id}">${timeduration.name}</li>
+                                                </isloop>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="custom-feedback">${Resource.msg('rpp.plan.feedback.duration','rpp',null)}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group">
+                            <input type="hidden" id="minimumPlanAmount" value="${dw.system.Site.current.preferences.custom.minimumPlanAmount}">
+                            <div class="label">
+                                ${Resource.msg('rpp.plan.minimumAmount','rpp',null)}
+                            </div>
+                            <div class="form-group
+                                ${pdict.form.rppPlanAmount.mandatory === true ? 'required' : ''}">
+                                <input type="tel" class="form-control" id="rppPlanAmount"
+                                    placeholder="${Resource.msgf('rpp.plan.minimumAmount.placeholder','rpp',null, dw.system.Site.current.preferences.custom.minimumPlanAmount)}"
+                                    data-missing-error="${Resource.msg('rpp.error.missing.message','rpp',null)}"
+                                    data-minimum-amount-error="${Resource.msgf('rpp.error.minimumAmount.message','rpp',null, dw.system.Site.current.preferences.custom.minimumPlanAmount)}"
+                                    <isprint value="${pdict.form.rppPlanAmount.attributes}" encoding="off"/>>
+                                <div class="custom-feedback"></div>
+                            </div>
+                            <div class="helper-text">
+                                ${Resource.msg('rpp.plan.minimumAmount.note','rpp',null)}
+                            </div>
+                        </div>
+                        <div class="terms-and-conditions">
+                            <div class="form-check ckc-checkbox rpp-checkbox-one">
+                                <input class="form-check-input" type="checkbox" value="agreed" id="rppStageOneCheckbox" data-missing-error="${Resource.msg('rpp.terms.missing','rpp',null)}" />
+                                <label class="form-check-label" for="rppStageOneCheckbox">
+                                    ${Resource.msg('rpp.terms.accept','rpp',null)} <span>${Resource.msg('rpp.terms.read','rpp',null)}</span>
+                                </label>
+                                <div class="custom-feedback d-none"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <iscomment> Section Two - Address </iscomment>
+                    <div class="section-two d-none">
+                        <input type="hidden" id="rppAddressRequiredMsg" value="${Resource.msg('rpp.address.required','rpp',null)}" />
+                        <isset name="address" value="${pdict.preferredAddress}" scope="page" />
+                        <isif condition="${address === null}">
+                            <div class="no-address-section d-flex flex-column align-items-center">
+                                <div class="logo">
+                                    <img class="spacer" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+                                </div>
+                                <div class="title">
+                                    ${Resource.msg('rpp.address.none.title','rpp',null)}
+                                </div>
+                                <div class="subtitle">
+                                    ${Resource.msg('rpp.address.none.subtitle','rpp',null)}
+                                </div>
+                                <button type="button" class="btn-no-address btn-n ckc-button ckc-button-secondary text-uppercase" data-url="${URLUtils.url('Account-Show', 'page', 'addressbook')}">${Resource.msg('rpp.address.add','rpp',null)}</button>
+                            </div>
+                            <input type="hidden" id="noAddress" value="true">
+                        <iselse/>
+                            <label class="address-card" for="addressDefault">
+                                <div class="name-check-wrapper d-flex justify-content-between">
+                                    <div class="card-name">
+                                        ${pdict.salutation ? pdict.salutation + ' ' : ''}${address.firstName} ${address.lastName}
+                                    </div>
+                                    <div class="card-radio d-none">
+                                        <input class="form-check-input" type="radio" name="addressDefault" id="addressDefault" value="option1" checked>
+                                        <span class="custom-radio"></span>
+                                    </div>
+                                </div>
+                                <div class="card-address">
+                                    ${address.address1 ? address.address1 + ', ' : ''}${address.address2 ? address.address2 + ', ' : ''}${address.city ? address.city + ', ' : ''}
+                                </div>
+                                <div class="card-address">
+                                    ${address.stateCode ? address.stateCode + ', ' : ''}${address.countryCode.displayValue ? address.countryCode.displayValue + ', ' : ''}${address.postalCode ? address.postalCode : ''}
+                                </div>
+                                <div class="contact-default-wrapper d-flex justify-content-between">
+                                    <div class="d-flex align-items-center">
+                                        <svg class="d-none d-lg-block" width="32" height="32">
+                                            <use xlink:href="#contact-phone-icon"></use>
+                                        </svg>
+                                        <svg class="d-block d-lg-none" width="24" height="24">
+                                            <use xlink:href="#contact-phone-icon-mobile"></use>
+                                        </svg>
+                                        <div class="card-contact">
+                                            ${address.mobileDialingCode} ${address.phone}
+                                        </div>
+                                    </div>
+                                    <div class="card-default">
+                                        ${Resource.msg('rpp.address.default','rpp',null)}
+                                    </div>
+                                </div>
+                            </label>
+                        </isif>
+                    </div>
+
+                    <iscomment> Section three - Nominee </iscomment>
+                    <div class="section-three d-none">
+                        <input type="hidden" id="nominee-selected" value="false">
+                        <input type="hidden" id="nominee-synced" value="false">
+                        <input type="hidden" id="getNomineesURL" value="${URLUtils.url('RateProtection-GetNominees')}">
+                        <input type="hidden" id="nomineeRelationshipCodes" value="${pdict.nomineeRelationshipCodes ? pdict.nomineeRelationshipCodes : '[]'}">
+                        <div class="section-title d-none d-lg-block">
+                            ${Resource.msg('rpp.nominee.sectionTitle','rpp',null)}
+                        </div>
+                        <button type="button" class="add-nominee-m order-1 btn ckc-button ckc-button-secondary d-lg-none text-uppercase">${Resource.msg('rpp.nominee.addNew','rpp',null)}</button>
+                        <div class="no-nominee-section flex-column align-items-center d-none">
+                            <div class="logo">
+                                <img class="spacer" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+                            </div>
+                            <div class="title">
+                                ${Resource.msg('rpp.nominee.none.title','rpp',null)}
+                            </div>
+                            <div class="subtitle">
+                                ${Resource.msg('rpp.nominee.none.subtitle','rpp',null)}
+                            </div>
+                            <button type="button" class="btn-no-nominee btn-n ckc-button ckc-button-secondary text-uppercase">${Resource.msg('rpp.nominee.addNew','rpp',null)}</button>
+                        </div>
+                    </div>
+
+                    <div class="section-four d-none">
+                        <input type="hidden" id="minAmountForPan" value="${pdict.minAmountForPan ? pdict.minAmountForPan : 0}">
+                        <isinclude template="checkout/billing/panVerification" />
+                        <div class="terms-and-conditions">
+                            <div class="form-check ckc-checkbox rpp-checkbox-two">
+                                <input class="form-check-input" type="checkbox" value="agreed" id="rppStageTwoCheckbox" data-missing-error="${Resource.msg('rpp.terms.missing','rpp',null)}" />
+                                <label class="form-check-label" for="rppStageTwoCheckbox">
+                                    ${Resource.msg('rpp.terms.accept','rpp',null)} <span>${Resource.msg('rpp.terms.read','rpp',null)}</span>
+                                </label>
+                                <div class="custom-feedback d-none"></div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="rppPaymentURL" value="${URLUtils.url('RateProtection-Payment')}">
+
+                        <div class="razorpaybuttoncontainer payment-wrapper">
+                            <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+                            <input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack')}" class="handlecallback" value="" />
+                            <input type="hidden" data-url="${URLUtils.url('RateProtection-Payment')}" class="razorpayservicecall" value="" />
+                            <input type="hidden" data-url="${URLUtils.url('RateProtection-Enrollment')}" class="redirectCheckout" value="" />
+                            <input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+                        </div>
+
+                        <button type="button" class="btn-rpp-payment btn ckc-button ckc-button-primary-red text-uppercase">${Resource.msg('rpp.payment.pay','rpp',null)}</button>
+                    </div>
+
+                    <div class="button-wrapper d-flex justify-content-between">
+                        <a class="ckc-link prev-stage">${Resource.msg('rpp.nav.goBack','rpp',null)}</a>
+                        <div class="inner-wrapper">
+                            <button type="button" class="add-nominee btn ckc-button ckc-button-secondary d-none text-uppercase">${Resource.msg('rpp.nominee.addNew','rpp',null)}</button>
+                            <button type="button" class="next-stage btn ckc-button-black text-uppercase text-center">${Resource.msg('rpp.nav.next','rpp',null)}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <div class="section-label">${Resource.msg('rpp.right.sectionLabel','rpp',null)}</div>
+                    <isinclude url="${URLUtils.url('RateProtection-PlanSummary')}" />
+                    <iscontentasset aid="rpp-enrollment-asset-one" />
+                    <iscontentasset aid="rpp-enrollment-asset-two" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <iscontentasset aid="rpp-terms-one" />
+    <iscontentasset aid="rpp-terms-two" />
+
+    <div class="modal add-nominee-modal" tabindex="-1" role="dialog" id="addNomineeModal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">${Resource.msg('rpp.modal.addNominee.title','rpp',null)}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="${Resource.msg('rpp.modal.close','rpp',null)}">
+                        <svg class="d-none d-lg-block" width="24" height="24">
+                            <use xlink:href="#close-white"></use>
+                        </svg>
+                        <svg class="d-lg-none" width="24" height="24">
+                            <use xlink:href="#modal-close-x"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addNomineeForm">
+                    <div class="section-add-nominee">
+                        <div class="fname-lname-wrapper">
+                            <div class="fname-wrapper">
+                                <div class="group">
+                                    <input type="hidden" id="createNomineeURL" value="${URLUtils.url('RateProtection-CreateNominee')}">
+                                    <div class="wrapper salutation-wrapper">
+                                        <isset name="salutations" value="${dw.system.Site.current.preferences.custom.customerTitlesList}" scope="page" />
+                                        <select name="salutation-selection" class="custom-select d-none">
+                                            <option data-id=""></option>
+                                        </select>
+                                        <div class="custom-drop-down-section salutation-dropdown">
+                                            <div class="custom-drop-down">
+                                                <span class="selected-value">${JSON.parse(salutations)[0].title}</span>
+                                                <input type="hidden" id="selected-rpp-salutation" value="">
+                                                <svg class="down-arrow" width="20">
+                                                    <use xlink:href="#dropdown-arrow"></use>
+                                                </svg>
+                                            </div>
+                                            <div class="custom-option-values" style="display: none;">
+                                                <ul class="custom-options scroll-bar">
+                                                    <isloop items="${JSON.parse(salutations)}" var="salutation" status="loopstatus">
+                                                        <li class="custom-option-value">${salutation.title}</li>
+                                                    </isloop>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="new-nominee-fname"
+                                        placeholder="${Resource.msg('rpp.modal.firstName.placeholder','rpp',null)}"
+                                        data-missing-error="${Resource.msg('rpp.modal.firstName.missing','rpp',null)}"
+                                        encoding="off"/>
+                                    <div class="custom-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="lname-wrapper">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="new-nominee-lname"
+                                        placeholder="${Resource.msg('rpp.modal.lastName.placeholder','rpp',null)}"
+                                        data-missing-error="${Resource.msg('rpp.modal.lastName.missing','rpp',null)}"
+                                        encoding="off"/>
+                                    <div class="custom-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="date-relation-wrapper">
+                            <div class="date-wrapper">
+                                <div class="wrapper">
+                                    <svg width="24" height="24">
+                                        <use xlink:href="#calendar-icon" class="calendar-icon"></use>
+                                    </svg>
+                                    <input type="text" id="nomineeDob" class="nominee-dob" placeholder="${Resource.msg('rpp.modal.dob.placeholder','rpp',null)}"
+                                        class="bopis-form-date-input try-at-showroom-form-date-input w-100"
+                                        value="">
+                                </div>
+                                <div class="custom-feedback d-none">${Resource.msg('rpp.modal.dob.missing','rpp',null)}</div>
+                            </div>
+                            <div class="wrapper relation-wrapper" data-placeholder="${Resource.msg('rpp.modal.relation.placeholder','rpp',null)}">
+                                <isset name="nomineeRelations" value="${dw.system.Site.current.preferences.custom.nomineeRelationshipCodes}" scope="page" />
+                                <select name="relation-selection" class="custom-select d-none">
+                                    <option data-id=""></option>
+                                </select>
+                                <div class="custom-drop-down-section relation-dropdown">
+                                    <div class="custom-drop-down">
+                                        <span class="selected-value">${Resource.msg('rpp.modal.relation.placeholder','rpp',null)}</span>
+                                        <input type="hidden" id="selected-nominee-relation" value="">
+                                        <svg class="down-arrow">
+                                            <use xlink:href="#dropdown-arrow"></use>
+                                        </svg>
+                                    </div>
+                                    <div class="custom-option-values scroll-bar" style="display: none;">
+                                        <ul class="custom-options">
+                                            <isloop items="${JSON.parse(nomineeRelations)}" var="relation" status="loopstatus">
+                                                <li class="custom-option-value" data-relation-code="${relation.code}">${relation.name}</li>
+                                            </isloop>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="custom-feedback d-none">${Resource.msg('rpp.modal.relation.missing','rpp',null)}</div>
+                            </div>
+                        </div>
+                        <div class="button-wrapper">
+                            <button type="button" class="btn ckc-button ckc-button-secondary text-uppercase d-flex align-items-center" id="cancel-new-nominee">${Resource.msg('rpp.modal.cancel','rpp',null)}</button>
+                            <button type="button" class="btn ckc-button ckc-button-primary-red text-uppercase d-flex align-items-center" id="add-new-nominee">${Resource.msg('rpp.modal.save','rpp',null)}</button>
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

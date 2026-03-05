@@ -1,0 +1,65 @@
+<div class="search-wrap container d-lg-flex justify-content-between align-items-center text-center">
+    <p class="our-locations-heading mb-lg-0">${Resource.msg('stores.heading', 'homePage', null)}</p>
+    <div class="${pdict.isSearchLocationEnabled ? 'd-flex' : 'd-none'} align-items-center search-location-input-wrap position-relative">
+        <svg class="search-icon" width="24" height="24">
+            <use xlink:href="#search-icon-black"></use>
+        </svg>
+        <input class="search-location-input w-100 border-0" type="" name="" value="" placeholder="${Resource.msg('stores.search.input.placeholder', 'homePage', null)}"/>
+    </div>
+</div>
+<div class="search-location pr-lg-0">
+    <div id="accordian-wrap-stores" class="store-carousel mb-0">
+        <isloop items="${pdict.storeData}" var="store" status="loopstatus">
+            <div class="store-card h-100 mb-lg-0" data-link="${store.custom.showroomLink}">
+                <img class="store-image" src="${store.getImage().getHttpsURL()}" alt="">
+
+                <div class="store-card-main-wrap h-100 d-lg-flex flex-column">
+
+                    <div class="${loopstatus.first ? '' : 'collapsed'} accordian-header d-flex align-items-center align-items-lg-start flex-lg-column"
+                        data-toggle="collapse" data-target="${'#' + store.ID}">
+
+                        <svg class="location-icon" height="32">
+                            <use xlink:href="#location-icon-mob" class="d-lg-none"></use>
+                            <use xlink:href="#location-icon-desk" class="d-none d-lg-block"></use>
+                        </svg>
+
+                        <p class="heading mb-0 align-self-center align-self-lg-start ml-lg-0 position-relative">
+                            ${store.name}
+                            <isif condition="${store.custom.showTrademark}">
+                                <span class="trademark position-absolute">
+                                    ${Resource.msg('label.touchstone.trademark', 'homePage', null)}
+                                </span>
+                            </isif>
+                        </p>
+                    </div>
+
+                    <div id="${store.ID}"
+                        class="${loopstatus.first ? 'show' : ''} accordian-body collapse d-lg-flex flex-column"
+                        data-parent="#accordian-wrap-stores">
+
+                        <p class="store-address">${store.address1}</p>
+
+                        <isif condition="${store.phone}">
+                            <a class="store-contact-number d-block text-decoration-none" href="tel:${store.phone}">
+                                ${store.phone}
+                            </a>
+                        </isif>
+
+                        <div class="location-details position-relative">
+                            <p class="store-city">${store.city}</p>
+
+                            <a class="store-map d-flex text-decoration-none align-items-center" target="_blank"
+                                href="${store.custom.mapLink}">
+                                ${Resource.msg('stores.maplink.label', 'homePage', null)}
+
+                                <img src="${URLUtils.staticURL('/images/svgIcons/arrow-north-east.svg')}"
+                                    class="map-icon" alt="map-cta">
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </isloop>
+    </div>
+</div>

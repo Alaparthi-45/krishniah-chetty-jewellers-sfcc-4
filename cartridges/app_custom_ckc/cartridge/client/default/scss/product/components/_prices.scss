@@ -1,0 +1,486 @@
+.price-and-pricebreakup {
+
+    @include media-breakpoint-up(lg) {
+        border-bottom: 1px solid $ckc-black-3;
+        margin-bottom: rem(18);
+    }
+
+    .pricedetails-section {
+        flex: 0 0 auto;
+    }
+
+    .price {
+        display: flex;
+        flex-wrap: wrap;
+        width: 75%;
+
+        @include media-breakpoint-up(lg) {
+            width: auto;
+            margin-right: rem(28);
+            padding: rem(7) 0;
+            flex: 0 1 auto;
+        }
+
+        .sales {
+            font-family: $ckc-cinzel-font;
+            color: $ckc-black-1;
+            letter-spacing: 0.07em;
+            font-size: rem(20);
+            margin-right: rem(4);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                margin-right: rem(8);
+            }
+        }
+
+        .strike-through,
+        .discount-price,
+        .price-inc-label {
+            font-weight: $ckc-medium-font;
+            font-size: rem(12);
+            line-height: rem(15);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(14);
+                line-height: rem(18);
+            }
+
+        }
+
+        .strike-through {
+            margin-right: rem(8);
+            color: $ckc-black-3;
+        }
+
+        .off-text {
+            color: $ckc-green-1;
+            margin: 0 rem(4);
+        }
+
+
+        .discount-price {
+            margin-right: rem(4);
+
+            &::before,
+            &::after {
+                content: "•";
+                color: $ckc-black-1;
+            }
+        }
+
+        .price-inc-label {
+            color: $ckc-black-3;
+        }
+
+        &:not(:has(.strike-through.list), :has(.discount-price)) {
+            .price-details {
+                @include media-breakpoint-up(lg) {
+                    line-height: rem(13);
+                }
+            }
+
+            .price-inc-label {
+                font-size: rem(10);
+                position: relative;
+                bottom: rem(-2);
+                font-weight: $ckc-semibold-font;
+                line-height: rem(15);
+
+
+                @include media-breakpoint-up(lg) {
+                    line-height: rem(18);
+                }
+            }
+
+            .sales {
+                line-height: rem(25);
+
+
+                @include media-breakpoint-up(lg) {
+                    line-height: rem(27);
+                    margin-right: rem(4);
+                }
+            }
+        }
+    }
+
+    .price-details {
+        color: $ckc-black-1;
+        font-size: rem(12);
+        gap: rem(4);
+        font-weight: $ckc-semibold-font;
+        cursor: pointer;
+        line-height: rem(13);
+        margin-bottom: rem(12);
+        width: fit-content;
+
+
+        @include media-breakpoint-up(lg) {
+            line-height: rem(18);
+            margin-bottom: 0;
+        }
+    }
+
+    .quantity {
+        margin-left: auto;
+        margin-top: 0;
+        flex: 1 0 25%;
+        display: flex;
+        justify-content: end;
+
+        @include media-breakpoint-up(lg) {
+            flex: 1;
+        }
+
+        .ckc-quantity-selector {
+            display: flex;
+            flex-direction: row;
+            margin: rem(4) 0 rem(4) rem(15);
+
+            .ckc-qty-minus {
+                width: rem(24);
+                height: rem(24);
+                border: rem(1) solid $ckc-white-12;
+                color: $ckc-white-12;
+                font-size: rem(18);
+                border-radius: rem(4);
+                background-color: transparent;
+                padding: 0;
+            }
+
+            .minusbutton {
+                border: rem(1) solid $ckc-grey-41;
+                color: $ckc-grey-41;
+            }
+
+            .max-disabled {
+                background-color: $ckc-grey-41 !important;
+            }
+
+            .disablestate {
+                cursor: not-allowed;
+            }
+
+            .ckc-qty-plus {
+                height: rem(24);
+                width: rem(24);
+                background-color: $ckc-black-1;
+                color: $ckc-white-1;
+                border: none;
+                font-size: rem(18);
+                border-radius: rem(4);
+                padding: 0;
+            }
+
+            .ckc-qty-input {
+                height: rem(24);
+                width: rem(37);
+                margin: 0 rem(12);
+                text-align: center;
+                border: none;
+                padding: 0;
+                background-color: transparent;
+            }
+        }
+    }
+
+    .sold-out {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-mediumbold-font;
+        font-size: rem(14);
+        line-height: rem(21);
+        letter-spacing: 0;
+        text-transform: uppercase;
+        color: $ckc-red-3;
+    }
+
+    .availability {
+        display: flex;
+        margin-left: auto;
+        width: 20%;
+        justify-content: end;
+    }
+}
+
+.share-btn {
+    padding-right: rem(8);
+
+    .wishlists-btn {
+        width: rem(32);
+        height: rem(32);
+        margin-left: rem(2);
+
+        .pdpwishlist-btn {
+            width: rem(32);
+            height: rem(32);
+            padding: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+
+            svg {
+                width: rem(32);
+                height: rem(32);
+            }
+        }
+    }
+}
+
+.wishlist-modal {
+    position: fixed;
+    top: rem(130);
+    z-index: 1050;
+
+    .modal-content-body {
+        padding: rem(18);
+
+        .login {
+            .modal-title {
+                color: $ckc-black-1;
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-medium-font;
+            }
+        }
+    }
+}
+
+.product-details-right {
+    .warning-msg {
+        color: $ckc-red-1;
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-semibold-font;
+        font-size: rem(12);
+        line-height: rem(18);
+        letter-spacing: 0;
+        width: 66.67%;
+        display: flex;
+        margin-bottom: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            margin: rem(8) 0 rem(18);
+            justify-content: end;
+            width: 100%;
+            padding: 0;
+        }
+    }
+
+    .price-details-section {
+        color: $ckc-black-1;
+        font-size: rem(12);
+        gap: rem(4);
+        font-weight: $ckc-semibold-font;
+        cursor: pointer;
+        line-height: rem(13);
+        margin: rem(12) 0;
+
+        @include media-breakpoint-up(lg) {
+            line-height: rem(18);
+            margin-bottom: 0;
+        }
+    }
+}
+
+.wishlist-modal {
+    position: fixed;
+    top: rem(130);
+    z-index: 1050;
+
+    .modal-content-body {
+        padding: rem(18);
+
+        .login {
+            .modal-title {
+                color: $ckc-black-1;
+                font-family: $ckc-cinzel-font;
+                font-weight: $ckc-medium-font;
+            }
+        }
+    }
+}
+
+.modal-content {
+    .modal-title {
+        color: $ckc-black-1;
+    }
+}
+
+.sticky-row,
+.custom-sticky-row {
+    background-color: $ckc-black-1;
+    border-radius: rem(10) rem(10) 0 0;
+    position: fixed;
+    display: flex;
+    bottom: rem(60);
+    left: 0;
+    z-index: 3;
+    flex-direction: column;
+    padding: rem(8) rem(12) rem(16);
+    backface-visibility: hidden;
+    transform: translateZ(0);
+
+    @include media-breakpoint-up(lg) {
+        border-radius: 0;
+        bottom: rem(-1);
+        flex-direction: row;
+        justify-content: space-between;
+        padding: rem(16) rem(60);
+    }
+
+    .request-btn-wrapper {
+        .request-price-btn {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(23);
+            letter-spacing: rem(3.2);
+            margin-top: rem(8);
+
+            @include media-breakpoint-up (lg) {
+                display: none;
+            }
+        }
+    }
+
+    &.fade:not(.show) {
+        opacity: 1;
+
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+    }
+
+    .price-inc-label {
+        display: none;
+    }
+
+    .price-details {
+        display: none;
+    }
+
+    .prices {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 0;
+
+        .price-label {
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            font-size: rem(16);
+            line-height: rem(24);
+            color: $ckc-white-1;
+
+            &::after {
+                content: ':';
+                margin: 0 rem(4);
+                color: $ckc-white-1;
+            }
+
+            @include media-breakpoint-up(lg) {
+                display: none;
+            }
+        }
+
+        .price {
+            .display-price {
+                .sales {
+                    font-size: rem(16);
+                    line-height: rem(24);
+                    color: $ckc-white-1 !important;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(32);
+                        line-height: rem(48);
+                        letter-spacing: rem(2);
+                        text-align: center;
+                        text-transform: capitalize;
+                        font-family: $ckc-cinzel-font;
+                        font-weight: $ckc-normal-font;
+                    }
+                }
+
+                .strike-through {
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    font-weight: $ckc-normal-font;
+                    font-family: $ckc-cinzel-font;
+                    margin: rem(1) rem(8) 0;
+                    color: $ckc-white-3;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(20);
+                        line-height: rem(41);
+                        letter-spacing: rem(1.4);
+                        margin: 0 rem(12);
+                    }
+                }
+
+                .discount-price {
+                    font-family: $ckc-quicksand-font;
+                    background-color: $ckc-white-6;
+                    color: $ckc-white-1;
+                    font-size: rem(10);
+                    line-height: rem(10);
+                    border-radius: rem(20);
+                    padding: rem(4) rem(6);
+                    backdrop-filter: blur(16px);
+
+                    @include media-breakpoint-up(lg) {
+                        padding: rem(4) rem(10);
+                        line-height: rem(16);
+                        font-size: rem(12);
+                        font-weight: $ckc-semibold-font;
+                    }
+                }
+
+            }
+        }
+    }
+
+    .pdp-button-wrapper {
+        margin-top: rem(12);
+        gap: rem(10);
+        background-color: $ckc-black-1;
+
+        @include media-breakpoint-up(lg) {
+            width: 44.07% !important;
+            margin: 0;
+            padding: rem(4) 0;
+        }
+
+        .pdp-btn {
+            flex: 1;
+            text-transform: uppercase;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-semibold-font;
+            font-size: rem(16);
+            line-height: rem(20);
+            letter-spacing: rem(3.2);
+            padding: rem(8) rem(15);
+            min-height: rem(40);
+            @include media-breakpoint-up(lg) {
+                font-size: rem(18);
+                line-height: rem(23);
+                letter-spacing: rem(1.4);
+            }
+        }
+
+        .cart-button {
+            border: rem(1) solid $ckc-grey-17;
+            color: $ckc-white-1;
+
+            &:active {
+                border: rem(1) solid $ckc-red-3;
+            }
+
+            @include media-breakpoint-up(xl) {
+                &:hover {
+                    border: rem(1) solid $ckc-red-3;
+                }
+            }
+        }
+    }
+}

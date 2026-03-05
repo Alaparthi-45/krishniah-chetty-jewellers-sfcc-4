@@ -1,0 +1,245 @@
+@import '../rpp/rppPaymentModal';
+
+.bill-card {
+    flex-direction: column;
+    border: rem(1) solid $ckc-grey-4;
+    border-radius: rem(8);
+
+    .bill-product {
+        border-bottom: rem(1) solid $ckc-grey-52;
+        padding: rem(4);
+
+        .bill-product-image {
+            aspect-ratio: 1;
+
+            @include media-breakpoint-up(lg) {
+                aspect-ratio: 1.12;
+            }
+        }
+
+        .bill-product-details {
+            padding: rem(16) rem(8);
+
+            @include media-breakpoint-up(lg) {
+                flex: 1;
+                padding: rem(16);
+            }
+
+            .bill-title {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(18);
+                letter-spacing: 0;
+                margin-bottom: rem(6);
+
+                @include media-breakpoint-up(lg) {
+                    font-size: rem(18);
+                    line-height: rem(22);
+                    margin-bottom: rem(12);
+                }
+            }
+
+            .bill-value {
+                margin-bottom: rem(6);
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(16);
+                }
+
+                .bill-amount {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(18);
+                    line-height: rem(27);
+                    letter-spacing: rem(0);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(24);
+                        line-height: rem(36);
+                    }
+                }
+
+                .bill-approx-value {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(12);
+                    line-height: rem(18);
+                    letter-spacing: rem(0);
+                    color: $ckc-black-52;
+                }
+            }
+
+            .bill-weight {
+                align-items: center;
+                gap: rem(6) rem(4);
+                flex-wrap: wrap;
+
+                @include media-breakpoint-up(lg) {
+                    gap: rem(16);
+                }
+
+                .bill-weight-item {
+                    margin: 0;
+                    font-size: 0;
+
+                    .bill-weight-label {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(12);
+                        line-height: rem(18);
+                        letter-spacing: rem(0);
+                        color: $ckc-black-10;
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(24);
+                        }
+                    }
+
+                    .bill-weight-value {
+                        font-family: $ckc-quicksand-font;
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(12);
+                        line-height: rem(18);
+                        letter-spacing: rem(0);
+                        margin-left: rem(2);
+
+                        @include media-breakpoint-up(lg) {
+                            font-size: rem(16);
+                            line-height: rem(24);
+                            color: $ckc-black-10;
+                            margin-left: rem(4);
+                        }
+                    }
+                }
+
+                .divider {
+                    color: $ckc-black-10;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(22);
+                    letter-spacing: rem(0.3);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                    }
+                }
+            }
+        }
+    }
+
+    .bill-meta-info {
+        border-bottom: rem(1) solid $ckc-grey-52;
+        flex-flow: row wrap;
+        gap: rem(10) rem(14);
+
+        @include media-breakpoint-up(lg) {
+            flex-flow: row wrap;
+            gap: rem(32) rem(10);
+            padding-block: rem(14);
+        }
+
+        .bill-meta-attribute {
+            flex-direction: column;
+            padding: rem(8) rem(16);
+            height: fit-content;
+            width: 48%;
+            gap: rem(8);
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(4);
+                width: 20%;
+            }
+
+            .bill-meta-label {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-normal-font;
+                font-size: rem(14);
+                line-height: rem(21);
+                letter-spacing: rem(0);
+                color: $ckc-black-10;
+            }
+
+            .bill-meta-value {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-semibold-font;
+                font-size: rem(14);
+                line-height: rem(14);
+                letter-spacing: rem(0);
+                color: $ckc-black-10;
+
+                &.status-open {
+                    color: $ckc-red-1;
+                }
+
+                @include media-breakpoint-up(lg) {
+                    line-height: rem(19);
+                }
+            }
+        }
+    }
+
+    .accordion-button {
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-size: rem(12);
+        line-height: rem(18);
+        letter-spacing: rem(0);
+        padding: rem(12);
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(16);
+            line-height: rem(20);
+        }
+
+        .down-arrow {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        &:not(.collapsed) .down-arrow {
+            transform: rotate(180deg);
+        }
+    }
+
+    .bill-accordion-body {
+        .bill-accordion-content {
+            color: $ckc-black-1;
+            padding: 0;
+            flex-flow: row wrap;
+
+            .bill-info-item {
+                flex-direction: column;
+                padding: rem(8) rem(16);
+                width: auto;
+
+                @include media-breakpoint-up(lg) {
+                    width: 100%;
+                }
+
+                .bill-info-label {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(14);
+                    line-height: rem(21);
+                    letter-spacing: rem(0);
+                    color: $ckc-black-10;
+                }
+
+                .bill-info-value {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(14);
+                    letter-spacing: rem(0);
+                    color: $ckc-black-10;
+
+                    @include media-breakpoint-up(lg) {
+                        line-height: rem(19);
+                    }
+                }
+            }
+        }
+    }
+}

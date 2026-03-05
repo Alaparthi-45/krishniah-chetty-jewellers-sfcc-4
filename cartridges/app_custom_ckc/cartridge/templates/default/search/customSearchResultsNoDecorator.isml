@@ -1,0 +1,69 @@
+<isinclude template="/components/modules" />
+<div class="container search-results overflow-hidden custom-search-results">
+    <div class="row">
+        <div class="tab-content col-12">
+            <div class="tab-pane container active" id="product-search-results" role="tabpanel" aria-labelledby="product-tab">
+                <isif condition="${pdict.error}">
+                    <div class="alert alert-danger" role="alert">
+                        ${pdict.message}
+                    </div>
+                <iselse/>
+                    <div class="row m-lg-0">
+                        <iscomment> Refinement bar </iscomment>
+                        <div class="refinement-bar-section col-12 col-lg-3 scroll-bar scroll-bar-visible">
+                            <div class="row sort-refinement-section">
+                                <div class="col-6 col-lg-12 sort-section">
+                                    <div class="sort-by">
+                                        <isinclude template="search/sortOrderMenu" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="refinement-bar d-lg-block">
+                                <isinclude template="search/components/customRefinements" />
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-9 plp-product-wrapper">
+                            <div class="search-result-page">
+                                <div class="categroy-wrapper col-lg-12 p-0">
+                                    <div class="categroy-name d-flex justify-content-center">
+                                        <span class="category-styling text-uppercase">
+                                            ${Resource.msg('label.diamond.feed', 'search', null)}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                             <isif condition="${pdict.catBannerID && pdict.catBannerID != ''}">
+                                <iscontentasset aid="${pdict.catBannerID}" />
+                            </isif>
+                            <isif condition="${pdict.isDiamondAirOrGemstone}">
+                                <div class="shape-filter-strip">
+                                    <isinclude template="search/components/shapeTiles" />
+                                </div>
+                            </isif>
+
+                            <div class="grid-header">
+                                <div class="result-count">
+                                    <span class="product-count">${Resource.msgf('label.results.count', 'search', null, pdict.productSearch.products.length)}</span>
+                                </div>
+
+                                <isif condition="${pdict.productSearch.selectedFilters.length > 0}">
+                                    <div class="filter-bar">
+                                        <isinclude template="search/filterBar" />
+                                    </div>
+                                </isif>
+                            </div>
+
+                            <!--- Product Grid --->
+                            <div class="row product-grid">
+                                <isinclude template="search/components/customProductGrid" />
+                            </div>
+                        </div>
+                    </div>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <isinclude template="/common/layout/svgicons/commonPLPSvgIcon" sf-toolkit="on" />
+</div>

@@ -1,0 +1,213 @@
+.dyoj-landing {
+    .category-banner {
+        background-color: $ckc-red-3;
+        padding: rem(11) rem(16) rem(28);
+
+        &.dyoj-categories {
+            @include media-breakpoint-up (lg) {
+                padding-bottom: rem(16) !important;
+                display: flex;
+                height: fit-content;
+                flex-direction: column;
+                max-width: rem(190);
+            }
+
+            .img-fluid {
+                @include media-breakpoint-up (lg) {
+                    aspect-ratio: 1.2 !important;
+                    margin-top: rem(6) !important;
+                }    
+            }
+
+            .category-placeholder {
+                @include media-breakpoint-up (lg) {
+                    margin-top: rem(8);
+                }
+                
+                h3 {
+                    @include media-breakpoint-up (lg) {
+                        line-height: rem(12);
+                        font-size: rem(14);
+                        letter-spacing: rem(0.293);
+                    }
+                }
+            }
+        }
+
+        img {
+            // padding: rem(11) rem(16) 0;
+            aspect-ratio: 1.24;
+
+            @include media-breakpoint-up (lg) {
+                padding: 0;
+                margin-top: rem(11);
+                aspect-ratio: 1.21;
+            }
+        }
+
+        .category-placeholder {
+            margin-top: rem(10);
+
+            h3 {
+                font-size: rem(24);
+                line-height: rem(22);
+                letter-spacing: rem(0.48);
+            }
+        }
+    }
+
+    .dyoj-landing-row {
+        margin: 0 rem(-12);
+
+        .dyoj-landing-wrapper,
+        .dyoj-categories-list {
+            padding: 0 rem(12);
+        }
+
+        .dyoj-landing-wrapper {
+            .category-view-all-btn {
+                margin-top: rem(22);
+                margin-bottom: rem(32);
+
+                @include media-breakpoint-up (lg) {
+                    margin-top: rem(32);
+                    text-align: center;
+                    margin-block: rem(32) rem(50);
+                }
+
+                .view-all-btn {
+                    width: 100%;
+                    line-height: rem(22);
+                    height: rem(40);
+
+                    @include media-breakpoint-up (lg) {
+                        width: rem(280);
+                    }
+                }
+            }
+        }
+
+        .dyoj-categories-list {
+            @include media-breakpoint-up (lg) {
+                margin-top: rem(52);
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: rem(32) rem(22);
+            }
+
+            .dyoj-categories {
+                cursor: pointer;
+            }
+
+            .slick-prev {
+                left: rem(8);
+            }
+
+            .slick-next {
+                right: rem(8);
+            }   
+        }
+    }
+
+    .slick-arrow {
+        width: rem(24);
+        height: rem(24);
+
+        @include media-breakpoint-up (lg) {
+            width: rem(37);
+            height: rem(37);
+        }
+
+        &::before {
+            opacity: 1;
+            font-size: rem(18);
+
+            @include media-breakpoint-up (lg) {
+                font-size: rem(26);
+            }
+        }
+    }
+}
+
+.category-section-with-tiles {
+    @include media-breakpoint-up(lg) {
+        margin-top: rem(50);
+
+        &:first-of-type {
+            margin-top: 0;
+        }
+    }
+}
+
+.sub-category-img {
+    margin-bottom: rem(32);
+
+    @include media-breakpoint-up(lg) {
+        flex: 0 0 24%;
+        max-width: 24%;
+        margin-bottom: 0;
+        aspect-ratio: 0.945;
+        align-self: stretch;
+    }
+}
+
+.sub-category-product-carousel {
+    @include media-breakpoint-up(lg) {
+        flex: 0 0 76%;
+        max-width: 76%;
+        align-self: stretch;
+    }
+
+    div {
+        @include media-breakpoint-up (lg) {
+            height: 100%;
+        }  
+    }
+
+    .dyoj-slick-carousel {
+        .slick-list {
+            margin: 0 rem(-3);
+
+            @include media-breakpoint-up(lg) {
+                margin: 0;
+            }
+
+            .carousel-item-wrapper {
+                padding: 0 rem(3);
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 rem(6);
+                }
+            }
+        }
+
+        .slick-arrow {
+            transform: translateY(-100%);
+
+            &.slick-prev {
+                left: rem(-3);
+
+                @include media-breakpoint-up (lg) {
+                    left: rem(22);
+                }
+            }
+
+            &.slick-next {
+                right: rem(-3);
+
+                @include media-breakpoint-up (lg) {
+                    right: 0; 
+                }
+            }
+        }
+    }
+}
+
+.dyoj-bottom {
+    .be-a-part-of-it-section,
+    .store-info-section,
+    #our-locations-section {
+        padding-top: rem(32);
+    }
+}

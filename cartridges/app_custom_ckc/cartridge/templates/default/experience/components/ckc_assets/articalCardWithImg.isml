@@ -1,0 +1,31 @@
+<div class="artical-card w-100 overflow-hidden ${pdict.reverseArticleCard ? 'reverse-layout' : ''} ${pdict.applyBorders ? 'apply-borders' : ''} ${pdict.secondImage ? 'two-images' : ''}">
+    <div class="rartical-card-container d-flex flex-column-reverse flex-lg-row justify-content-lg-center ${pdict.reverseArticleCard ? 'flex-lg-row-reverse' : ''} ${pdict.container ? 'container' : ''}">
+        <div class="artical-img-section-wrapper d-flex justify-content-center align-items-center">
+            <picture>
+                <source media="(min-width:1024px)" srcset="${pdict.desktopImg.src.desktop}" />
+                <img class="artical-img" loading="${pdict.imageLoad ? 'eager' : 'lazy'}"
+                    src="${pdict.mobileImg.src.mobile}"
+                    alt="${pdict.imgAltText}" />
+            </picture>
+        </div>
+        <isif condition="${pdict.secondImage}">
+            <div class="artical-img-section-wrapper d-flex justify-content-center align-items-center">
+                <picture>
+                    <source media="(min-width:1024px)" srcset="${pdict.desktopImg2.src.desktop}" />
+                    <img class="artical-img" loading="${pdict.imageLoad2 ? 'eager' : 'lazy'}"
+                        src="${pdict.mobileImg2.src.mobile}"
+                        alt="${pdict.imgAltText2}" />
+                </picture>
+            </div>
+        <iselse/>
+            <div class="artical-content-section-wrapper d-flex justify-content-center flex-column text-start">
+                <div class="artical-heading-wrapper">
+                    <p class="artical-heading">${pdict.articleHeading}</p>
+                    <div class="artical-paragraph-text">
+                        <isprint value="${pdict.articleDescription ? pdict.articleDescription : ''}" encoding="off" />
+                    </div>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>

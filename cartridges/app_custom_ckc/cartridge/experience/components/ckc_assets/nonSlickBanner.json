@@ -1,0 +1,94 @@
+{
+    "name": "[CKC] Non-Slick",
+    "description": "First Task from CKC.",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "earringsandbangles",
+            "name": "Earrings and Bangles",
+            "description": "this asset which will help us to create banners for earings and bangles",
+            "attribute_definitions": [
+                {
+                    "id": "desktopbackgroundimg",
+                    "name": "DeskTop Backgroundimg",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "backgroundColor",
+                    "name": "Background Color",
+                    "type": "custom",
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    },
+                    "required": false
+                },
+                {
+                    "id": "mobileimg",
+                    "name": "Mobile img",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "contentAlignment",
+                    "name": "Content Alignment",
+                    "type": "enum",
+                    "values": [
+                        "Top",
+                        "Bottom"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "headline",
+                    "name": "Headline",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "description",
+                    "name": "Description",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "firstBtn",
+                    "name": "First Btn",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "hideFirstBtn",
+                    "name": "Click here to Hide the Button",
+                    "type": "boolean",
+                    "description": "If you check the box, the Button will be hidden"
+                },
+                {
+                    "id": "secondBtn",
+                    "name": "Second Btn",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "hideSecondBtn",
+                    "name": "Click here to Hide the Button",
+                    "type": "boolean",
+                    "description": "If you check the box, the Button will be hidden"
+                },
+                {
+                    "id": "cardImage",
+                    "name": "Banner Image",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "redirectLink",
+                    "name": "Redirect Link",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

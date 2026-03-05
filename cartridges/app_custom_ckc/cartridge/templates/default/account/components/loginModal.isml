@@ -1,0 +1,44 @@
+<isinclude template="/components/modules" />
+<div class="modal fade overflow-hidden" id="ckc-login-modal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog scroll-bar-hide d-flex" role="document">
+        <div class="login-modal-panel modal-content scroll-bar">
+           <div id="loginModalClose" class="login-modal-close" data-dismiss="modal" aria-label="label.close">
+                <svg width="24" height="24">
+                    <use xlink:href="#close-icon-black"></use>
+                </svg>
+            </div> 
+            <isinclude template="account/ckcLoginForm.isml" sf-toolkit="on" />
+            <div class="email-password-form-content d-none" id="password-modal" role="document">
+                <isinclude template="account/passwordLoginForm.isml" sf-toolkit="on" />
+            </div>
+            <div class="register-form-content scroll-bar d-none" id="register-form-modal" role="document">
+                <isinclude template="account/registerationForm.isml" sf-toolkit="on" />
+            </div>
+            <div class="ckc-register-form-content scroll-bar d-none">
+                <isinclude template="account/ckcRegisterForm.isml" sf-toolkit="on" />
+            </div>
+            <div class="ckc-password-register-content d-none">
+                <isinclude template="account/ckcPasswordRegisterForm" sf-toolkit="on" />  
+            </div>
+            <div class="ckc-corporate-register-form-content scroll-bar d-none">
+                <isinclude template="account/ckcCorporateRegister" sf-toolkit="on" />     
+            </div>
+            <div class="ckc-reset-login-password scroll-bar d-none">
+                <isinclude template="account/resetPasswordEmail" sf-toolkit="on" />
+            </div>
+            <div class="ckc-reset-login-password-otp scroll-bar d-none">
+                <isinclude template="account/otpForResetPassword" sf-toolkit="on" />
+            </div>
+            <div class="ckc-reset-login-email-password scroll-bar d-none">
+                <isinclude template="account/resetPasswordForm" sf-toolkit="on" />
+            </div>
+            <input type="hidden" class="checout-guest-login" value=""/>
+        </div>
+    </div>
+</div>
+<iscontentasset aid="ckc-success-modal" />
+<iscontentasset aid="ckc-registration-success-modal" />
+<iscontentasset aid="ckc-reset-password-success-modal" />
+
+<input type="hidden" id="nonRegisteredText" value="${Resource.msg('error.use.same.registered.account', 'login', null)}"/>
+<iscontentasset aid="reset-terms-and-conditions" />

@@ -1,0 +1,52 @@
+<a href="${pdict.urls.product}" rel="noopener" target="_blank" class="h-100 w-100 d-inline-block">
+    <div class="product-tile position-relative w-100 ${product.price.sales.value >= pdict.requestPrice ? "
+                                                 extra - padding " : "
+                                                 "} d-flex" data-Carttitle="${Resource.msg('Cart.title', 'common', null)}"
+        data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+        data-WishlistTile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+        data-RemoveLabel="${Resource.msg('wishlist.remove', 'common', null)}"
+        data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+        <!-- dwMarker="product" dwContentID="${product.uuid}" -->
+        <div class="product-header row justify-content-between align-items-center">
+            <div class="best-seller bi-heart-fill">Best Seller</div>
+            <isinclude url="${URLUtils.url('Tile-Wishliststatus' , 'pid', product.id)}" sf-toolkit="on" />
+        </div>
+        <isinclude template="product/components/productTileImage" />
+        <div class="detail-container mb-0">
+            <div class="tile-body">
+                <isinclude template="product/components/productTileName" />
+                <div class="short-description">
+                    <isprint value="${product.shortDescription}" encoding="on" />
+                </div>
+            </div>
+            <iscomment>Hide price when product falls under request-price rules OR when Customize CTA should be shown</iscomment>
+            <isset name="showCustomizeCTA" value="${pdict.product.availabilityStatusValue !== '1' && pdict.product.articleType !== 'ZFAC'}" scope="page" />
+            <isif
+                condition="${((product.price.sales.value < pdict.requestPrice && pdict.currencyCode === 'INR') || ((product.price.sales.value <= pdict.requestPrice) || (!pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR'))) && !(product.availabilityStatusValue && (product
+                           .availabilityStatusValue === '2' || product.availabilityStatusValue === '0')) && !showCustomizeCTA}">
+                <div class="price-content">
+                    <isset name="price" value="${product.price}" scope="page" />
+                    <isif condition="${product.productType === 'set'}">
+                        <isinclude template="product/components/pricing/setPrice" />
+                    <iselse/>
+                        <isinclude template="product/components/pricing/main" />
+                    </isif>
+                </div>
+            <iselse/>
+                <div class="price-content"></div>
+            </isif>
+
+            <isset name="hasActionButtons" value="${ ((pdict.product.price.sales.value >= pdict.requestPrice && pdict.currencyCode === 'INR') || ((pdict.product.price.sales.value >= pdict.requestPrice) && pdict.showRequestPriceForInternationalCustomers && pdict.currencyCode !== 'INR')) || pdict.product.availabilityStatusValue === '1' || (pdict.product.availabilityStatusValue !== '1' && pdict.product.articleType !== 'ZFAC') }" scope="page" />
+
+            <div class="additional-details w-100 ${hasActionButtons ? '' : 'btn-not-visible'}">
+                <div
+                    class="product-details ${product.availabilityStatusValue && (product.availabilityStatusValue === '2' || product.availabilityStatusValue ===
+                                           '0') ? 'product-customizable' : ''} ${product.price.sales.value >= pdict.requestPrice ? 'product-request-price' : ''}">
+                    <isinclude template="product/productAttributes" />
+                </div>
+                <isinclude url="${URLUtils.url('Tile-ProductActionButtons', 'pid', product.id)}" sf-toolkit="on" />
+            </div>
+        </div>
+        <!-- END_dwmarker -->
+    </div>
+</a>

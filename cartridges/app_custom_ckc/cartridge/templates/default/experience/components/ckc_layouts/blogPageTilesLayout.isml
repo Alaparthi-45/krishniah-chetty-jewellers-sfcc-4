@@ -1,0 +1,73 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/blogTilesLayout.css');
+</isscript>
+<div class="ckc-blog-page-tiles-layout">
+    <div class="ckc-blog-page-tiles-container container">
+        <isprint value="${pdict.regions.main.render()}" encoding="off" />
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade blog-share-modal" id="blogShareModal" tabindex="-1" aria-labelledby="blogShareModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered justify-content-center">
+            <div class="modal-content">
+                <svg class="close-icon" data-dismiss="modal" aria-label="Close" width="20" height="20"
+                    viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 15L15 5.00107" stroke="#101828" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M15 14.9989L5 5" stroke="#101828" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+
+                <div class="modal-body">
+                    <h5 class="modal-title" id="exampleModalLabel">${Resource.msg('text.share', 'common', null)}</h5>
+                    <p class="modal-desc">${Resource.msg('text-share.description', 'common', null)}</p>
+
+                    <div class="share-icon-buttons d-flex justify-content-center">
+                        <a id="share-whatsapp" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg>
+                                    <use xlink:href="#whatsapp-icon" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a id="share-gmail" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg class="d-lg-block">
+                                    <use xlink:href="#mail-icon"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a id="share-instagram" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg>
+                                    <use xlink:href="#instagram-icon" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a id="share-facebook" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg>
+                                    <use xlink:href="#facebook-icon" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a id="share-twitter" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <img src="${URLUtils.staticURL('/images/svgIcons/blogpage-twitter-icon.svg')}"
+                                    alt="Twitter icon" />
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="main-url-form d-flex">
+                        <input type="text" name="blog-url" class="url-copy-label" readonly="" placeholder="" />
+                        <button type="button" class="url-copy-btn ckc-button ckc-button-primary"
+                            data-copymessage="Link copied!">${Resource.msg('text.copy.url', 'common', null)}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

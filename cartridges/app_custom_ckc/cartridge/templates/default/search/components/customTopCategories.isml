@@ -1,0 +1,17 @@
+<div class="plp-sticky-header">
+    <div class="container plp-sticky-header-container">
+        <isinclude template="search/components/customPLPBreadcrumbs" />
+        <iscontentasset aid="PLP-Sticky-filters" />
+        <isif condition="${pdict.productSearch.products.length > 0}">
+            <div class="row d-lg-none sticky-header-row">
+                <div class="col-12 col-lg-12 filter-section d-lg-none">
+                    <button type="button" class="text-left filter-results w-100 d-flex align-items-center">
+                        <img class="filter-icon" src="${URLUtils.staticURL('/images/svgIcons/iconoir_filter.svg')}"
+                            alt="${Resource.msg('label.filters', 'search', null)}" />
+                        ${Resource.msg('button.filter', 'search', null)}
+                    </button>
+                </div>
+            </div>
+        </isif>
+    </div>
+</div>

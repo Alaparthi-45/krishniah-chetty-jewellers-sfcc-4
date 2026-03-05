@@ -1,0 +1,19 @@
+<isloop items="${pdict.slotsData}" var="sessionObj">
+   <isif condition="${sessionObj.timeSlots.length > 0}">
+    <div class="time-slot-session">
+        <p class="session-name">${sessionObj.session}</p>
+        <ul class="session-time-slots d-flex">
+            <isloop items="${sessionObj.timeSlots}" var="time">
+                <li class="custom-option-value time-slot-value ${} ${!time.active ? 'strick-out' : ''}
+                    ${pdict.selectedSlot == time.slot ? 'time-slot-value-highlight' : ''}"
+                    ${!time.active ? 'disabled' : ''} data-id="${time.slot}">
+                    ${time.slot}
+                </li>
+            </isloop>
+        </ul>
+    </div>
+    </isif>
+</isloop>
+
+<!-- Hidden field that will hold the selected slot -->
+<input type="hidden" name="pickupSlot" id="selectedPickupSlot" value="${pdict.selectedSlot? pdict.selectedSlot : ''}" />

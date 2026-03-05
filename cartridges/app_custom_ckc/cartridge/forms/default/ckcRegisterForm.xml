@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+	<group formid="ckcCustomer">
+
+        <field formid="customerTitle"
+            label="req.label.customerTitle"
+            type="string"/>
+
+    	<field 
+			formid="firstname" 
+			label="label.input.firstname.profile"  
+			max-length="50"
+			missing-error="error.message.required" 
+			range-error="error.message.50orless" 
+			type="string" />
+
+		<field 
+			formid="lastname" 
+			label="label.input.lastname.profile" 
+			max-length="50" 
+			missing-error="error.message.required"
+			range-error="error.message.50orless" 
+			type="string" />
+
+        <field
+            formid="phone"
+            label="Mobile Number"
+            missing-error="error.message.required"
+            parse-error="error.message.parse.phone.profile.form"
+            type="string"/>
+
+         <field 
+            formid="country" 
+            label="Country" 
+            type="string" 
+            binding="country"
+            missing-error="error.message.required">
+            <options>
+            </options>
+        </field>
+
+        <field
+            formid="email" 
+            label="label.input.email.profile" 
+            max-length="50" 
+            missing-error="error.message.required"
+            parse-error="error.message.parse.email.profile.form"
+            range-error="error.message.50orless"
+            regexp="^[\w.%+-]+@[\w.-]+\.\w{2,}$"
+            value-error="ValueErrorText"
+            type="string"/> 
+
+         <field
+            formid="dateofbirth"
+            label="user.label.dob"
+            mandatory="false"
+            type="string"
+            format="DD-MM-YYYY"
+            missing-error="error.message.required" />
+
+        <field
+            formid="gender"
+            label="Select Your Gender"
+            mandatory="false"
+            type="string"
+            missing-error="error.message.required">
+            <options>
+            </options>
+        </field>
+
+    </group>
+</form>

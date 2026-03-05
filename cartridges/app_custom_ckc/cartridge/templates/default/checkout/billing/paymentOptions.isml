@@ -1,0 +1,2 @@
+<isinclude template="checkout/billing/paymentOptions/paymentOptionsTabs" />
+<input type="hidden" class="cardNumber"/>

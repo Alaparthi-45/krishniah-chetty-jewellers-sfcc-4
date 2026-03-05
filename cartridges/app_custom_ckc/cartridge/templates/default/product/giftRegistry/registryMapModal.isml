@@ -1,0 +1,31 @@
+<div class="modal fade registry-location-modal" id="registryLocationModal" tabindex="-1" role="dialog" aria-labelledby="registryLocationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="registryLocationModalLabel">${Resource.msg('tryAtHome.label.locate.map', 'tryAtHome', null)}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <div class="form-group">
+                    <svg width="24" height="24">
+                        <use xlink:href="#search-glass"></use>
+                    </svg>
+                    <input id="registryMapInput" type="text" class="pac-target-input" placeholder="${Resource.msg('label.search.places', 'giftRegistry', null)}" />
+                </div>
+                <div id="registryMap" style="height: 400px; width: 100%;"></div>
+                <div class="distance-display">
+                    <strong>Selected Location:</strong> <span id="registryLocationFromMap"></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn ckc-button ckc-button-secondary" data-dismiss="modal">${Resource.msg('button.cancel', 'common', null)}</button>
+                <button type="button" id="btnRegistryLocationConfirm" class="btn ckc-button ckc-button-primary-red">${Resource.msg('button.confirm', 'common', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="registryMapMarkerUrl" value="${URLUtils.staticURL('/images/map-icon.png')}" />
+<input type="hidden" id="registryResourceGeoNotSupported" value="${Resource.msg('tryAtHome.label.error.geolocationNotSupported', 'tryAtHome', null)}" />

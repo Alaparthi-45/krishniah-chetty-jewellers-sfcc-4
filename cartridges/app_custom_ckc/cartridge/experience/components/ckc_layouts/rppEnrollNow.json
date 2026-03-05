@@ -1,0 +1,122 @@
+{
+    "name": "RPP Enroll now",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [{
+        "id": "rppenrollnow",
+        "name": "RPP Enroll Now",
+        "attribute_definitions": [
+            {
+                "id": "enrolldesktopimage",
+                "name": " Enroll Desktop Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "enrollmobileimage",
+                "name": " Enroll Mobile Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "enrolltitle1",
+                "name": " Enroll Title",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "enrolltitle2",
+                "name": " Enroll Title",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "enrollsubtitle",
+                "name": "Enroll Sub-Title",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "viewplanbtn",
+                "name": "View Plan Btn",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "gsrpplandestopimage",
+                "name": "Gsrp Plan Desktop Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "gsrpplanmobileimage",
+                "name": "Gsrp Plan Mobile Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "gsrpplanheading",
+                "name": "Gsrp Plan Card Heading",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "gsrppplanbtn",
+                "name": "GSRP Plan Button",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "firstEnrollNowLink",
+                "name": "First EnrollNow Link",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "gaapplandestopimage",
+                "name": "Gaap Plan Desktop Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "gaapplanmobileimage",
+                "name": "Gaap Plan Mobile Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "gaapplanheading",
+                "name": "Gaap Plan Card Heading",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "gaapplanbtn",
+                "name": "Gaap Plan Button",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "secondEnrollNowLink",
+                "name": "Second EnrollNow Link",
+                "type": "string",
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": [
+        {
+            "id":"rppLocationsGsrp",
+            "name":"Rpp Locations Gsrp",
+            "component_type_inclusions": [
+                { "type_id": "ckc_assets.rppLocations" }
+            ]
+        },
+        {
+            "id":"rppLocationsGaap",
+            "name":"Rpp Locations Gaap",
+            "component_type_inclusions": [
+                { "type_id": "ckc_assets.rppLocations" }
+            ]
+        }
+    ]
+}

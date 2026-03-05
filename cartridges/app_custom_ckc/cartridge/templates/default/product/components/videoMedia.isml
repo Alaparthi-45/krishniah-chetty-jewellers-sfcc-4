@@ -1,0 +1,8 @@
+<li class="product-media-items d-flex position-relative">
+    <iframe id="castrVideo" class="media-video w-100"
+        src="https://player.castr.com/vod/${product.productVideoId}"
+        width="100%" frameborder="0" scrolling="no"
+        allowfullscreen webkitallowfullscreen mozallowfullscreen
+        oallowfullscreen msallowfullscreen>
+    </iframe>
+</li>

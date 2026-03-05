@@ -1,0 +1,116 @@
+@import "../../variables";
+@import "../../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.vertical-tab-structure-wrapper {
+    @include media-breakpoint-up(lg) {
+        background-color: $ckc-grey-69;
+        padding: rem(90) 0 rem(110);
+    }
+
+    .vertical-tab-structure-section {
+        padding: 0;
+
+        @include media-breakpoint-up(lg) {
+            gap: rem(13);
+            padding: 0 rem(32);
+        }
+
+        .vertical-tab-headings {
+            width: 100%;
+            overflow: auto;
+            scrollbar-width: none;
+            gap: rem(21);
+            padding: rem(14) 0 rem(14) rem(12);
+            border: none;
+
+            @include media-breakpoint-up(lg) {
+                position: relative;
+                gap: rem(16);
+                padding: 0 0 0 rem(28);
+                width: 10%;
+                overflow-y: auto;
+                scrollbar-width: auto;
+                direction: rtl;
+                max-height: rem(360);
+            }
+
+            .nav-item {
+                @include media-breakpoint-up(lg) {
+                    direction: ltr;
+                }
+
+                .headings {
+                    padding: 0;
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(12);
+                    line-height: rem(16);
+                    letter-spacing: 0;
+                    color: $ckc-black-1;
+
+                    &.active {
+                        font-weight: $ckc-mediumbold-font;
+                        font-size: rem(16);
+                        line-height: rem(21);
+                        text-decoration: underline;
+                        border: none;
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(21);
+
+                        &.active {
+                            font-weight: $ckc-mediumbold-font;
+                            font-size: rem(20);
+                            line-height: rem(24);
+                        }
+                    }
+                }
+            }
+        }
+
+        .timeline-content-layout {
+            width: 100%;
+            background-color: $ckc-grey-69;
+
+            @include media-breakpoint-up(lg) {
+                width: 85%;
+                background-color: unset;
+            }
+        }
+
+        .timeline-content-section {
+            padding: 0 rem(12);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0;
+            }
+
+            .timeline-content-wrapper {
+                max-height: rem(440);
+                overflow: hidden scroll;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-y: auto;
+                margin-bottom: rem(22);
+                padding: 12px 14px 0 0 !important;
+
+                @include media-breakpoint-up(lg) {
+                    max-height: rem(590);
+                    padding: 0 rem(60) 0 0 !important;
+                    overflow: hidden scroll;
+                    margin-bottom: 0;
+                }
+
+                .timeline-asset-container {
+                    margin-bottom: rem(30);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-bottom: rem(60);
+                    }
+                }
+            }
+        }
+    }
+}

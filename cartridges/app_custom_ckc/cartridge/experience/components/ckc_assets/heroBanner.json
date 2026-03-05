@@ -1,0 +1,232 @@
+{
+    "name": "[CKC] Main Banner",
+    "description": "Video or Image with Text and CTA component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+        "id": "heroBanner",
+        "name": "Hero Banner Configurations",
+        "description": "Hero Banner Configurations",
+        "attribute_definitions": [
+            {
+                "id": "imageLoad",
+                "name": "Check if the image wants to be loaded eagerly",
+                "type": "boolean",
+                "description": "If you check the box, the image won't be loaded lazily and will be loaded right away with high priority."
+            },
+            {
+                "id": "desktopImage",
+                "name": "Desktop Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "mobileImage",
+                "name": "Mobile Image",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "alt",
+                "name": "Alt Text",
+                "description": "The image alt text shown by the component.",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "heading",
+                "name": "Heading",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "description",
+                "name": "Description",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "buttonName",
+                "name": "Button Name",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "heroBannerImageLink",
+                "name": "Hero Banner Image Link",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "pdfFile",
+                "name": "Attach PDF File",
+                "description": "Upload a PDF file.",
+                "type": "file",
+                "required": false
+            },
+            {
+                "id": "pdfFileUrl",
+                "name": "Attach PDF File Url",
+                "description": "Upload a PDF file Url.",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "pdfCheckBox",
+                "name": "PDF Check Box",
+                "description": "Enable this option to make the hero banner image link to a PDF file or URL.",
+                "type": "boolean",
+                "required": false
+            },
+            {
+                "id": "buttonLink",
+                "name": "Button Link",
+                "description": "This is only required if the video includes a button.",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "buttonUsed",
+                "name": "Button to be Displayed",
+                "description": "Select the type of button to be displayed. By default, [none] value takes the figma styles",
+                "type": "enum",
+                "values": [
+                    "none",
+                    "Primary",
+                    "Primary red",
+                    "Secondary",
+                    "Secondary white"
+                ],
+                "default_value": "none",
+                "required": false
+            },
+            {
+                "id": "enableGradientDesktop",
+                "name": "Enable Gradient on Desktop",
+                "type": "boolean",
+                "required": false
+            },
+            {
+                "id": "enableGradientMobile",
+                "name": "Enable Gradient on Mobile",
+                "type": "boolean",
+                "required": false
+            },
+            {
+                "id": "buttonAlignment",
+                "name": "Button Alignment",
+                "type": "enum",
+                "values": [
+                    "left",
+                    "right"
+                ],
+                "default_value": "left",
+                "required": false
+            },
+            {
+                "id": "showDescriptionMobile",
+                "name": "Show Description on Mobile",
+                "description": "Check this box to show the description on mobile devices",
+                "type": "boolean",
+                "default_value": false,
+                "required": false
+            },
+            {
+                "id": "customSpacingEnabled",
+                "name": "Enable Custom Bottom Spacing",
+                "description": "If enabled, sets bottom spacing to 94px on desktop and 20px on mobile",
+                "type": "boolean",
+                "default_value": false,
+                "required": false
+            },
+            {
+            "id": "desktopPosition",
+            "name": "Desktop Text Position",
+            "type": "enum",
+            "values": [
+                "top-left",
+                "top-center",
+                "top-right",
+                "middle-left",
+                "middle-center",
+                "middle-right",
+                "bottom-left",
+                "bottom-center",
+                "bottom-right"
+            ],
+            "default_value": "bottom-left",
+            "required": false
+            },
+            {
+            "id": "mobilePosition",
+            "name": "Mobile Text Position",
+            "type": "enum",
+            "values": [
+                "top-left",
+                "top-center",
+                "top-right",
+                "middle-left",
+                "middle-center",
+                "middle-right",
+                "bottom-left",
+                "bottom-center",
+                "bottom-right"
+            ],
+            "default_value": "bottom-center",
+            "required": false
+            },
+            {
+                "id": "thirdPartyVideoCheckBox",
+                "name": "Third Party Video Check Box",
+                "description": "Enable this option if the video is hosted from a third party",
+                "type": "boolean"
+            },
+            {
+                "id": "videoIdDesktop",
+                "name": "Enter Video ID/URL for Destop",
+                "description": "Video url hosted from third party",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "videoIdMobile",
+                "name": "Enter Video ID/URL for Mobile",
+                "description": "Video url hosted from third party",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "customVideoUploaderDesktop",
+                "name": "Custom Video Uploader for Desktop",
+                "description": "Video uploaded from BM library",
+                "type": "file",
+                "required": false
+            },
+            {
+                "id": "customVideoUploaderMobile",
+                "name": "Custom Video Uploader for Mobile",
+                "description": "Video uploaded from BM library",
+                "type": "file",
+                "required": false
+            }
+        ]
+    }, {
+        "id": "Controls",
+        "name": "Video controls",
+        "attribute_definitions": [{
+                "id": "autoplay",
+                "name": "Autoplay",
+                "description": "Select if autoplay is required",
+                "type": "boolean",
+                "default_value": false
+            },
+            {
+                "id": "loop",
+                "name": "Looping",
+                "description": "Select if loop is required for the current video",
+                "type": "boolean",
+                "default_value": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}

@@ -1,0 +1,35 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<isinclude template="/components/modules" />
+
+<html lang="${require('dw/util/Locale').getLocale(request.getLocale()).getLanguage()}">
+    <head>
+        <!--[if gt IE 9]><!-->
+            <isinclude sf-toolkit="off" template="/common/scripts" />
+        <!--<![endif]-->
+        <isinclude template="/common/htmlHead" />
+        <isif condition="${pdict.canonicalUrl}">
+            <link rel="canonical" href="${pdict.canonicalUrl.toString().split('?')[0]}"/>
+        </isif>
+        <isactivedatahead/>
+        <isinclude template="/components/schema" />
+        <isinclude template="/gtmScript" />
+    </head>
+    <body>
+        ${dw.system.HookMgr.callHook('app.template.beforeHeader', 'beforeHeader', pdict) || ''}
+        <isset name="showSearchBar" value="${true}" scope="page" />
+        <input type="hidden" id="wishlistMessage" value="${Resource.msg('Cart.message', 'common', null)}" />
+        <input type="hidden" id="wishlistTile" value="${Resource.msg('Wishlist.add.Tile', 'common', null)}" />
+        <input type="hidden" id="inventoryFailedMessage" value="${Resource.msg('toast.inventory.failed', 'common', null)}" />
+
+        <div class="page" data-action="${pdict.action}" data-querystring="${pdict.queryString}" >
+            <isinclude template="/components/header/pageHeaderCartCheckout" />
+            <div role="main" id="maincontent">
+                <isreplace/>
+            </div>
+            <isinclude template="/components/footer/pageFooterCartCheckout" />
+        </div>
+        <div class="error-messaging"></div>
+        <div class="modal-background"></div>
+        ${dw.system.HookMgr.callHook('app.template.afterFooter', 'afterFooter', pdict) || ''}
+    </body>
+</html>

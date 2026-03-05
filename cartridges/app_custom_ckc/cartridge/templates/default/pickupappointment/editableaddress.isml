@@ -1,0 +1,77 @@
+<p class="title-caption astral-caption">
+    | <span class="text">${Resource.msg('free.pickup.drop.service', 'common', null)}</span>
+</p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title title-space">${Resource.msg('label-update-drop-location', 'common', null)}</p>
+        <div class="location-button-wrapper d-flex align-items-center">
+            <button id="btnLocateOnMaps" type="button" class="our-location-btn btnLocateOnMap">
+                <img src="${URLUtils.staticURL('/images/svgIcons/our-location.svg')}" class="pickup-icon"
+                    alt="">
+                ${Resource.msg('label.locate.map', 'common', null)}</button>
+            <span class="divider">|</span>
+            <button id="btnCurrentLocations" type="button" class="current-location-btn btnCurrentLocation">
+                <img src="${URLUtils.staticURL('/images/svgIcons/current-location.svg')}" class="pickup-icon"
+                    alt="">
+                ${Resource.msg('label.locate.current', 'common', null)}
+            </button>
+        </div>
+        <form class="w-100 updateaddres-form-inputs" id="updateaddres-form-inputs">
+            <div class="customer-details-section d-flex flex-lg-row flex-column justify-content-between w-100">
+            <div class="form-group required">
+                <label for="updateaddress1" class="form-label">
+                    ${Resource.msg('label.more.address1.Code', 'common', null)}
+                </label>
+                <input type="text" class="form-control" id="updateaddress1"
+                    placeholder="${Resource.msg('label.Address1.details.Code', 'common', null)}"
+                    data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                    value="<isprint value="${pdict.appointmentData.upadateaddress1}" encoding="off" />"
+                    <isprint value="${pdict.formObj.updateaddress1.attributes}" encoding="off" />>
+                <div class="invalid-feedback"></div>
+            </div>
+            <div class="form-group required">
+                <label for="updateaddress2" class="form-label">
+                    ${Resource.msg('label.more.address2.Code', 'common', null)}
+                </label>
+                <input type="text" class="form-control" id="updateaddress2"
+                    placeholder="${Resource.msg('label.Address2.details.Code', 'common', null)}"
+                    data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                    value="<isprint value="${pdict.appointmentData.upadateaddress2}" encoding="off" />"
+                    <isprint value="${pdict.formObj.updateaddress2.attributes}" encoding="off" />>
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+        <div class="customer-details-section d-flex flex-lg-row flex-column justify-content-between w-100">
+            <div class="form-group required">
+                <label for="updatedpostalCode" class="form-label">
+                    ${Resource.msg('label.pin.Code.form', 'common', null)}
+                </label>
+                <input type="text" class="form-control" id="updatedpostalCode"
+                    placeholder="${Resource.msg('label.pincode.details.Code', 'common', null)}"
+                    data-missing-error="${Resource.msg('error.postalCode.required', 'common', null)}"
+                    value="<isprint value="${pdict.appointmentData.upadatepinCode}" encoding="off" />"
+                    <isprint value="${pdict.formObj.updatedpostalCode.attributes}" encoding="off" />>
+                <div class="invalid-feedback"></div>
+            </div>
+            <div class="form-group required">
+                <label for="updatedcity" class="form-label">
+                    ${Resource.msg('label.City.Code', 'common', null)}
+                </label>
+                <input type="text" class="form-control" id="updatedcity"
+                    placeholder="${Resource.msg('label.city.details.code', 'common', null)}"
+                    data-missing-error="${Resource.msg('error.city.required', 'common', null)}"
+                    value="<isprint value="${pdict.appointmentData.upadatecity}" encoding="off" />"
+                    <isprint value="${pdict.formObj.updatedcity.attributes}" encoding="off" />>
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+        <input type="hidden" id="savetheupdatedaddress" value="${URLUtils.url('Storepickup-UpdateAddress')}" />
+            <div class="submit-btn pickupsubmit-btn">
+                <div class="pickup-section comfirmbtn">
+                    <button class="confirmpage-button cancel-address-btn ckc-button-secondary ckc-button">${Resource.msg('label-cancel', 'common', null)}</button>
+                    <button class="confirmpage-button update-address-btn ckc-button-primary-red ckc-button">${Resource.msg('label-save', 'common', null)}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

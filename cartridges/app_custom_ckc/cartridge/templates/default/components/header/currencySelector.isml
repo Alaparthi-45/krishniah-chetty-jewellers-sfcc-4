@@ -1,0 +1,24 @@
+<div class="additional-cta more-first-set-accordian collapsed d-flex justify-content-between align-items-center collapsed lang-n-currency-set mb-lg-0 flex-xl-column-reverse"
+    data-toggle="collapse" data-target="#currency-list">
+    <span class="right-nav-items-name">${Resource.msg('label.header.currency', 'common', null)}</span>
+    <span class="selected-prefrence currency-options d-flex justify-content-between justify-content-xl-center mb-xl-0"
+        data-currency="${pdict.currencyCodeObj ? pdict.currencyCodeObj : pdict.defaultCurrency}">
+        <isprint value="${pdict.currencyCodeObj ? pdict.currencyCodeObj : pdict.defaultCurrency}" /></span>
+</div>
+<isset name="selectedCurrency" value="${pdict.currencyCodeObj ? pdict.currencyCodeObj : pdict.defaultCurrency}" scope="page" />
+
+<div id="currency-list" class="more-section-wraps more-section-accodian-body text-left collapse mb-0"
+    data-parent="#more-toggle-accordian">
+    <div class="more-section-accodian-body-inner d-flex w-100">
+        <ul class="list-unstyled countrys-wrap-list w-100 scroll-bar track-transparent">
+            <isloop items="${pdict.localeModel.locale.localeLinks}" var="localeLink" status="loopStatus">
+                <li class="main-texts countries currency-selector ${localeLink.currencyCode === selectedCurrency ? 'selected' : ''}"
+                    data-locale="${localeLink.localID}" data-currencycode="${localeLink.currencyCode}"
+                    data-url="${URLUtils.url('Page-CurrencyUpdate')}">
+                    ${localeLink.currencyCode} (${pdict.localeModel.locale.symbols[loopStatus.index]})
+                </li>
+            </isloop>
+        </ul>
+    </div>
+</div>
+

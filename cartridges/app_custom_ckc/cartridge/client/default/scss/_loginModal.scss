@@ -1,0 +1,1241 @@
+#ckc-login-modal,
+#ckc-guest-login-modal,
+#ckc-checkout-otp-modal {
+    padding: 0 !important;
+
+    .modal-dialog {
+        transition: all cubic-bezier(0, 1, 0.5, 1) 0.5s;
+        transform: none;
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        align-items: end;
+
+        @include media-breakpoint-up(lg) {
+            align-items: end;
+        }
+
+
+        .login-modal-panel ,
+        .guest-login-modal-panel {
+            display: block;
+            width: 100%;
+            border-radius: rem(8) rem(8) 0 0;
+            background: $ckc-white-2;
+            overflow-y: auto;
+            height: 91%;
+            padding-top: rem(89);
+
+            @include media-breakpoint-up (lg) {
+                width: 63%;
+                height: 100%;
+                border-radius: 0;
+                margin-left: auto;
+                top: 0;
+                animation: fade-right-left 0.5s ease-in-out forwards;
+                max-height: 100%;
+
+                &::-webkit-scrollbar {
+                    width: rem(5);
+                }
+
+                @keyframes fade-right-left {
+                    0% {
+                        right: -100%;
+                    }
+
+                    100% {
+                        right: 0;
+                    }
+                }
+            }
+
+            .login-modal-close,
+            .guest-login-close {
+                position: absolute;
+                top: rem(30);
+                right: rem(20);
+                background: none;
+                border: none;
+                font-size: rem(24);
+                cursor: pointer;
+                z-index: 3;
+            }
+
+            #password-modal {
+                padding: 0 !important;
+
+                .email-password-login-container {
+                    background: $ckc-white-2;
+                    border-radius: rem(8);
+                    margin: 0 auto;
+
+                    @include media-breakpoint-up (lg) {
+                        display: flex;
+                        justify-content: center;
+                    }
+
+                    .email-password-login-content {
+                        width: 100%;
+
+                        @include media-breakpoint-up (lg) {
+                            max-width: rem(600);
+                        }
+
+                        .login-modal-heading {
+                            align-items: center;
+
+                            @include media-breakpoint-up (lg) {
+                                margin-bottom: rem(28);
+                            }
+
+                            .login-modal-title {
+                                font-family: $ckc-cinzel-font;
+                                color: $ckc-black-1;
+                                font-size: rem(24);
+                                font-weight: $ckc-normal-font;
+                                text-align: center;
+                                letter-spacing: rem(1.68);
+                                line-height: rem(31.25);
+                                padding: 0 rem(10);
+                                text-transform: uppercase;
+                                margin-bottom: rem(16);
+
+                                @include media-breakpoint-up (lg) {
+                                    font-size: rem(30);
+                                    line-height: rem(42);
+                                    letter-spacing: rem(2.1);
+                                    padding: 0;
+                                    text-transform: none;
+                                }
+                            }
+
+                            .login-modal-subtitle {
+                                font-size: rem(16);
+                                color: $ckc-black-2;
+                                text-align: center;
+                                font-weight: $ckc-medium-font;
+                                font-family: $ckc-quicksand-font;
+                                line-height: rem(20);
+                                margin-bottom: rem(56);
+                            }
+                        }
+
+                        form {
+                            width: 100%;
+                            display: flex;
+                            flex-direction: column;
+                            gap: rem(18);
+                            padding: 0 rem(20);
+
+                            .login-email-pattern-match-error {
+                                color: $ckc-red-8;
+                                font-size: rem(15.2);
+                                margin-bottom: 0;
+
+                                .text-danger {
+                                    margin: 0 !important;
+                                    font-size: rem(16) !important;
+                                }
+                            }
+
+                            .login-password-error{
+                                color: $ckc-red-8;
+                                font-size: rem(15.2);
+                                margin-bottom: 0;
+
+                                .text-danger {
+                                    margin: 0 !important;
+                                    font-size: rem(16) !important;
+                                }
+                            }
+                             
+                            .enter-email {
+                                line-height: 0;
+
+                                @include media-breakpoint-up (lg) {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-normal-font;
+                                    font-size: rem(16);
+                                    line-height: rem(20);
+                                    color: $ckc-black-2;
+                                }
+
+                            }
+
+                            .login-email {
+                                width: 100%;
+                                font-family: $ckc-quicksand-font;
+                                font-size: rem(14);
+                                outline: none;
+                                transition: border 0.3s;
+                                height: rem(53);
+
+                                &:focus {
+                                    border-color: $ckc-black-42;
+                                }
+
+                                &:-webkit-autofill {
+                                    box-shadow: 0 0 0 rem(1000) $ckc-white-2 inset !important;
+                                }
+                            }
+
+                            .enter-password {
+                                line-height: 0;
+
+                                @include media-breakpoint-up (lg) {
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-normal-font;
+                                    font-style: regular;
+                                    font-size: rem(16);
+                                    line-height: rem(20);
+                                    color: $ckc-black-2;
+                                }
+                            }
+
+                            .email-password-input-field {
+                                position: relative;
+
+                                .login-password {
+                                    width: 100%;
+                                    font-family: $ckc-quicksand-font;
+                                    font-size: rem(14);
+                                    outline: none;
+                                    transition: border 0.3s;
+                                    height: rem(53);
+                                    padding-right: rem(70);
+
+                                    &:focus {
+                                        border-color: $ckc-black-42;
+                                    }
+
+                                    &:-webkit-autofill {
+                                        box-shadow: 0 0 0 rem(1000) $ckc-white-2 inset !important;
+                                    }
+                                }
+
+                                .toggle-password {
+                                    position: absolute;
+                                    right: rem(20);
+                                    top: 50%;
+                                    transform: translateY(-50%);
+                                }
+                            }
+
+                            .email-forgot-password {
+                                text-align: left;
+
+                                a {
+                                    font-family: $ckc-quicksand-font;
+                                    font-size: rem(14);
+                                    color: $ckc-black-1;
+                                    text-decoration: underline;
+                                    cursor: pointer;
+
+                                    &:hover {
+                                        opacity: 0.7;
+                                    }
+                                }
+                            }
+
+                            .remember-me {
+                                display: flex;
+                                align-items: center;
+                                gap: rem(8);
+
+                                input[type="checkbox"] {
+                                    width: rem(16);
+                                    height: rem(16);
+                                    cursor: pointer;
+                                    accent-color: $ckc-black-1;
+                                }
+                            }
+
+                            .remember-content {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-normal-font;
+                                font-style: regular;
+                                font-size: rem(14);
+                                line-height: rem(19.6);
+                                color: $ckc-black-1;
+                                margin: 0;
+
+                            }
+
+                            .signin-ckc-btn {
+                                width: 100%;
+                                height: rem(40);
+                                padding: rem(12) rem(0);
+                                background: $ckc-black-1;
+                                color: $ckc-white-1;
+                                font-family: $ckc-quicksand-font;
+                                font-size: rem(16);
+                                font-weight: $ckc-medium-font;
+                                border: none;
+                                text-transform: uppercase;
+                                letter-spacing: 0.05em;
+                                cursor: pointer;
+                                transition: background 0.3s;
+                            }
+                        }
+
+
+                        .invalid-details{
+                            color: $ckc-red-8;
+                            font-size: rem(15);
+                            margin-bottom: 0;
+
+                            .text-danger {
+                                margin: 0 !important;
+                                font-size: rem(16) !important;
+                            }
+                        }
+
+                        .email-login-modal-content-links-group{
+                            flex-direction: column;
+                            justify-content: center;
+                            width: 100%;
+
+                            @include media-breakpoint-up (lg) {
+                                max-width: rem(600);
+                            }
+
+                            .quick-signin-link {
+                                font-weight: $ckc-medium-font;
+                                font-style: normal;
+                                text-align: center;
+                                color: $ckc-grey-3;
+                                margin-top: rem(24);
+                                font-family: $ckc-quicksand-font;
+                                font-size: rem(16);
+                                line-height: rem(20);
+
+                                @include media-breakpoint-up (lg) {
+                                    margin-top: rem(34);
+                                }
+                            }
+
+                            .login-modal-separator {
+                                margin-top: rem(20);
+                                margin-bottom: 0;
+                                width: 85%;
+                            }
+
+                            .login-modal-social-icons {
+                                align-items: center;
+                                margin-top: rem(24);
+                                height: rem(40);
+                                gap: rem(50);
+                                margin-bottom: rem(20);
+                                justify-content: center;
+                    
+                                @include media-breakpoint-up (lg) {
+                                    gap: rem(98);
+                                }
+
+                                img {
+                                    width: rem(40);
+                                    height: rem(40);
+                                    padding: rem(3.5);
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }
+
+            .login-modal-container,
+            .guest-login-modal-container{
+                justify-content: center;
+                max-height: 100%;
+                overflow-y: auto;
+
+                .login-modal-content,
+                .guest-login-modal-content {
+                    width: 100%;
+
+                    @include media-breakpoint-up (lg) {
+                        max-width: rem(600);
+                    }
+
+                    .login-modal-content-container,
+                    .guest-login-modal-content-container {
+                        width: 100%;
+                        align-items: center;
+
+                        .login-modal-heading {
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: space-between;
+                            gap: rem(16);
+
+                            @include media-breakpoint-up (lg) {
+                                margin-bottom: rem(28);
+                            }
+
+                            .login-modal-title {
+                                font-family: $ckc-cinzel-font;
+                                color: $ckc-black-1;
+                                font-size: rem(24);
+                                font-weight: $ckc-normal-font;
+                                text-align: center;
+                                letter-spacing: rem(1.68);
+                                line-height: rem(31.25);
+                                padding: 0 rem(10);
+                                text-transform: uppercase;
+
+                                @include media-breakpoint-up (lg) {
+                                    font-size: rem(30);
+                                    line-height: rem(42);
+                                    letter-spacing: rem(2.1);
+                                    padding: 0;
+                                    text-transform: none;
+                                }
+                            }
+
+                            .login-modal-subtitle  {
+                                font-size: rem(16);
+                                color: $ckc-grey-3;
+                                text-align: center;
+                                font-weight: $ckc-medium-font;
+                                font-family: $ckc-quicksand-font;
+                                line-height: rem(20);
+                                margin-bottom: rem(56);
+                            }
+                        }
+
+                        .guest-login-modal-heading {
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 0 rem(12);
+
+                            @include media-breakpoint-up(lg) {
+                                padding: 0;
+                            }
+
+                            .guest-login-modal-title {
+                                font-family: $ckc-cinzel-font;
+                                color: $ckc-black-1;
+                                font-size: rem(24);
+                                font-weight: $ckc-normal-font;
+                                text-align: center;
+                                letter-spacing: rem(1.68);
+                                line-height: rem(31.25);
+                                padding: 0 rem(10);
+                                text-transform: uppercase;
+                                margin-bottom: rem(6);
+
+                                @include media-breakpoint-up (lg) {
+                                    font-size: rem(30);
+                                    line-height: rem(42);
+                                    letter-spacing: rem(2.1);
+                                    padding: 0;
+                                    text-transform: none;
+                                    margin-bottom: rem(8);
+                                }
+                            }
+
+                            .guest-login-modal-subtitle {
+                                font-size: rem(16);
+                                color: $ckc-light-15;
+                                text-align: center;
+                                font-weight: $ckc-medium-font;
+                                font-family: $ckc-quicksand-font;
+                                line-height: rem(16);
+                                margin-bottom: rem(32);
+                                padding: 0 rem(40);
+
+                                @include media-breakpoint-up(lg) {
+                                    margin-bottom: rem(20);
+                                    padding: 0;
+                                }
+                            }
+
+                            .guest-login-modal-second-subtitle {
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-semibold-font;
+                                font-size: rem(20);
+                                line-height: rem(20);
+                                color: $ckc-black-1;
+                                margin-bottom: rem(16);
+                                padding: 0 rem(16);
+
+                                @include media-breakpoint-up(lg) {
+                                    margin-bottom: rem(84);
+                                    padding: 0;
+                                }
+                            }
+                        }
+
+                        .guest-login-divider {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin-top: rem(16);
+                            padding: 0 rem(12);
+
+                            @include media-breakpoint-up(lg) {  
+                                padding: 0 rem(20);
+                                margin: 0;
+                            }
+
+                            .divider-line {
+                                flex-grow: 1;
+                                border: none;
+                                border-top: rem(1) solid $ckc-grey-1;
+                                margin: 0 rem(10);
+                            }
+
+                            span {
+                                font-size: rem(14);
+                                color: $ckc-black-1;
+                            }
+                        }
+
+
+
+
+                        #login-modal-form,
+                        #guest-login-form {
+                            width: 100%;
+                            gap: rem(36);
+                            padding: 0 rem(19);
+        
+                            @include media-breakpoint-up (lg) {
+                                padding: 0 rem(32);
+                                max-width: rem(600);
+                                padding-bottom: rem(40);
+                            }
+
+                            .login-modal-result {
+                                p {
+                                    margin-top: 0;
+                                    margin-bottom: 0;
+                                }
+                            }
+
+                            .guest-username-field {
+                                margin-bottom: rem(20);
+                            }
+
+                            .login-modal-field,
+                            .guest-login-input-wrapper {
+                                width: 100%;
+                                align-items: center;
+                                background: $ckc-white-1;
+                                height: rem(52);
+
+                                .login-verification-button {
+                                    width: 100%;
+                                    background: $ckc-black-1;
+                                    color: $ckc-white-1;
+                                    border: none;
+                                    font-size: rem(16);
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    cursor: pointer;
+                                    text-transform: uppercase;
+                                    padding: 0 rem(20);
+                                }
+
+                                .country-select-wrap,
+                                .guest-country-select-wrap {
+                                    display: flex;
+                                    align-items: center;
+                                    background: $ckc-white-1;
+                                    height: 100%;
+                                    position: relative;
+                                    padding-right: rem(18);
+                                    flex: 1;
+                                    border-bottom: rem(1) solid $ckc-black-5;
+
+                                    .custom-drop-down-section {
+                                        width: 100%;
+
+                                        .custom-drop-down {
+                                            border: none;
+                                            border-right: rem(1) solid $ckc-grey-1;
+                                            justify-content: space-between;
+                                            padding: rem(9) rem(10);
+
+                                            .selected-value {
+                                                font-weight: $ckc-medium-font;
+                                                font-size: rem(16);
+                                                line-height: rem(22);
+                                                color: $ckc-black-1;
+                                            }
+                                        }
+
+                                        .custom-option-values {
+                                            margin-top: rem(10);
+                                            height: unset;
+                                            bottom: unset;
+                                            position: absolute;
+                                        }
+                                    }
+
+                                }
+
+                                .login-modal-input,
+                                .guest-login-input,
+                                .guest-username-input {
+                                    height: rem(52);
+                                    font-family: $ckc-quicksand-font;
+                                    font-weight: $ckc-medium-font;
+                                    font-size: rem(16);
+                                    color: $ckc-black-1;
+                                    margin-bottom: 0;
+                                    background: transparent;
+                                    border: none !important;
+                                    padding: 0 !important;
+                                    border-bottom: rem(1) solid $ckc-black-5 !important;
+
+                                    &::placeholder {
+                                        color: $ckc-light-9;
+                                    }
+
+                                    &.is-invalid {
+                                        border-color: $ckc-red-1 !important;
+                                    }
+
+                                    &:-webkit-autofill,
+                                    &:-webkit-autofill:hover,
+                                    &:-webkit-autofill:focus,
+                                    &:-webkit-autofill:active{
+                                        box-shadow: 0 0 0 rem(1000) $ckc-white-1 inset !important;
+                                    }
+
+                                    @include media-breakpoint-up (lg) {
+                                        padding: 0 rem(26);
+                                    }
+                                }
+
+                                .input-auto-section{
+                                    border-bottom: rem(1) solid $ckc-grey-1;
+                                }
+
+                                .country-code-field{
+                                    border-left: none;
+                                }
+                            }
+
+                            .login-modal-submit,
+                            .checkout-otp-submit,
+                            .guest-login-submit {
+                                width: 100%;
+                                background: $ckc-black-1;
+                                color: $ckc-white-1;
+                                border: none;
+                                font-size: rem(16);
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                cursor: pointer;
+                                text-transform: uppercase;
+                                line-height: rem(22);
+                                padding: 0;
+                                margin-top: rem(20);
+                                height: rem(40);
+                                letter-spacing: rem(3);
+
+                                @include media-breakpoint-up(lg) {
+                                    letter-spacing: rem(1);
+                                }
+                            }
+
+                            .password-validation-link {
+                                position: relative;
+                                top: rem(18);
+                                left: 50%;
+                                transform: translateX(-50%);
+                                border: none;
+                                background: none;
+                                display: flex;
+                                line-height: rem(22.5);
+                                font-family: $ckc-quicksand-font;
+                                font-weight: $ckc-medium-font;
+                                font-size: rem(16);
+                                text-decoration: underline;
+                                color: $ckc-black-1;
+
+                                .password {
+                                    text-decoration: underline;
+                                }
+                            }
+
+
+                            .custom-option-values{
+                                .custom-options{
+                                    cursor: auto;
+
+                                    .custom-option-login{
+                                        cursor: pointer;
+                                        padding: 0;
+                                        padding-left: rem(10);
+                                        margin: rem(20) 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .guest-password-validation-link{
+                position: relative;
+                top: rem(18);
+                left: 50%;
+                transform: translateX(-50%);
+                border: none;
+                background: none;
+                display: flex;
+                line-height: rem(22.5);
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(16);
+                text-decoration: underline;
+                color: $ckc-black-1;
+
+                .password {
+                    text-decoration: underline;
+                }
+            }
+
+            .guest-login-continue-button {
+                padding: rem(16) rem(20);
+
+                @include media-breakpoint-up(lg) {
+                    padding: rem(32) rem(32);
+                }
+
+                .guest-continue-button {
+                    width: 100%;
+                    background: $ckc-black-1;
+                    color: $ckc-white-1;
+                    border: none;
+                    font-size: rem(16);
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    cursor: pointer;
+                    text-transform: uppercase;
+                    line-height: rem(40);
+                    padding: 0;
+                }
+            }
+
+            .login-modal-content-links-group {
+                padding-top: rem(94);
+                width: 100%;
+
+                @include media-breakpoint-up (lg) {
+                    margin-top: rem(124);
+                    padding: 0;
+                }
+
+                .login-modal-register-links {
+                    text-decoration: underline;
+                    text-align: center;
+                    display: block;
+                    line-height: rem(20);
+
+                    .login-modal-register-link,
+                    .login-modal-register-now {
+                        font-weight: $ckc-medium-font;
+                        font-size: rem(14);
+                        margin-bottom: rem(33.6);
+                        text-align: center;
+                        line-height: rem(19.6);
+                        letter-spacing: rem(1);
+                        text-decoration-style: solid;
+                        padding: 0;
+                        color: $ckc-black-1;
+                        text-transform: none;
+                    }
+                }
+
+                span {
+                    font-weight: $ckc-medium-font;
+                    text-transform: uppercase;
+                    color: $ckc-grey-3;
+                }
+
+            }
+
+            .quick-signin-link {
+                font-weight: $ckc-medium-font;
+                font-style: normal;
+                text-align: center;
+                color: $ckc-grey-3;
+                margin-top: rem(24);
+                font-family: $ckc-quicksand-font;
+                font-size: rem(16);
+                line-height: rem(20);
+                margin-bottom: 0;
+
+                @include media-breakpoint-up (lg) {
+                    margin-top: rem(34);
+                }
+            }
+
+            .login-modal-separator {
+                margin-top: rem(20);
+                margin-bottom: 0;
+                width: 85%;
+            }
+
+            .login-modal-social-icons {
+                align-items: center;
+                margin-top: rem(24);
+                height: rem(40);
+                gap: rem(50);
+                margin-bottom: rem(20);
+                justify-content: center;
+    
+                @include media-breakpoint-up (lg) {
+                    gap: rem(98);
+                    margin-top: rem(34);
+                }
+
+                img {
+                    width: rem(40);
+                    height: rem(40);
+                    padding: rem(3.5);
+                }
+            }
+        }
+
+    }
+}
+
+.error-otp-message {
+    display: flex;
+    color: $ckc-red-1;
+    justify-content: center;
+    margin-top: rem(10);
+    font-size: rem(14);
+    align-items: center;
+}
+
+.verify-your-mobile {
+    font-weight: $ckc-medium-font;
+    font-style: normal;
+    font-size: rem(16);
+    line-height: 100%;
+    color: $ckc-grey-3;
+    justify-content: center;
+}
+
+.otp-timer{
+    cursor: default;
+    text-decoration: underline;
+}
+
+#otp-verification-form,
+#reset-password-otp-verification-form,
+#ckc-register-otp-verification-form,
+#checkout-otp-verification-form,
+#profile-otp-verification-form,
+.profile-otp-screens {
+    .login-modal-field{
+        gap: rem(10);
+        margin-bottom: rem(30);
+        justify-content: center;
+
+        .otp-input-class {
+            width: rem(39);
+            height: rem(37);
+            border-bottom: rem(1) solid $ckc-black-4;
+            border-radius: 0;
+            justify-content: center;
+
+            &.is-invalid {
+                border-color: $ckc-red-1 !important;
+            }    
+        }
+
+        .error-otp-message {
+            &.invalid-feedback {
+                text-align: center !important;
+            }
+        }
+
+        .active {
+            border-bottom: rem(1) solid $ckc-black-1;
+        }
+
+        .otp-input {
+            border: none;
+            padding: 0;
+            background: none;
+            width: rem(14);
+            height: 75%;
+            font-size: rem(14);
+            text-align: center;
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            margin: rem(2) 0;
+        }
+    }
+
+    .login-verification-button {
+        padding: 0;
+
+        .login-modal-submit,
+        .checkout-otp-submit {
+            width: 100%;
+            background: $ckc-black-1;
+            color: $ckc-white-1;
+            border: none;
+            font-size: rem(16);
+            font-family: $ckc-quicksand-font;
+            font-weight: $ckc-medium-font;
+            cursor: pointer;
+            text-transform: uppercase;
+            line-height: rem(22);
+            height: rem(40);
+        }
+    }
+
+}
+
+.error-messages {
+    font-family: $ckc-quicksand-font;
+    font-weight: $ckc-medium-font;
+    font-size: rem(14);
+    line-height: rem(14);
+    letter-spacing: 0;
+    color: $ckc-red-1;
+}
+
+#ckc-success-modal {
+    padding: 0 rem(12) !important;
+
+    @include media-breakpoint-up (lg) {
+        padding: 0 !important;
+    }
+
+    .modal-dialog {
+        margin: auto;
+
+        @include media-breakpoint-up (lg) {
+            min-width: rem(600);
+        }
+
+        .modal-content {
+            background-color: $ckc-white-2;
+            padding: 0 !important;
+            border-radius: rem(12);
+
+            .login-modal-close {
+                position: absolute;
+                cursor: pointer;
+                right: rem(14);
+                top: rem(14);
+
+                @include media-breakpoint-up (lg) {
+                    top: rem(46);
+                    right: rem(36);
+                }
+            }
+
+            .success-verification-icon {
+                margin: rem(46) 0;
+                padding: 0 rem(32);
+
+                @include media-breakpoint-up (lg) {
+                    margin-top: rem(73);
+                    padding: 0 rem(32);
+                    margin-bottom: rem(46);
+                }
+
+                .success-verification-title {
+                    color: $ckc-black-1;
+                    font-family: $ckc-cinzel-font;
+                    font-weight: $ckc-normal-font;
+                    font-size: rem(26);
+                    line-height: rem(36);
+                    letter-spacing: rem(1.82);
+                    text-align: center;
+                    font-variant: small-caps;
+                    margin-bottom: rem(16);
+                }
+
+                .success-verification-message {
+                    color: $ckc-grey-3;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(16);
+                    line-height: 100%;
+                    text-align: center;
+                    margin-bottom: rem(36);
+    
+                    @include media-breakpoint-up (lg) {
+                        padding: 0 rem(57);
+                        line-height: rem(20);
+                        margin-bottom: rem(52);
+                    }
+                }
+
+                .login-success-explore-collection {
+                    background: $ckc-black-1;
+                    color: $ckc-white-1;
+                    border: none;
+                    font-size: rem(16);
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-medium-font;
+                    text-transform: uppercase;
+                    line-height: rem(52);
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+.verification-modal-content,
+.reset-password-modal-content {
+    margin-top: rem(77);
+    padding: 0 rem(20);
+
+    @include media-breakpoint-up (lg) {
+        width: 100%;
+        max-width: rem(600);
+        padding: 0 rem(32);
+    }
+
+    .verification-modal-title {
+        font-family: $ckc-cinzel-font;
+        height: rem(42);
+        font-weight: $ckc-normal-font;
+        font-style: normal;
+        font-size: rem(30);
+        line-height: rem(42);
+        letter-spacing: rem(2.1);
+        text-align: center;
+        font-variant: small-caps;
+        color: $ckc-black-1;
+    }
+
+    .verification-modal-subtitle {
+        font-family: $ckc-quicksand-font;
+        width: 100%;
+        line-height: rem(20);
+        font-weight: $ckc-medium-font;
+        font-style: normal;
+        font-size: rem(16);
+        letter-spacing: 0;
+        color: $ckc-grey-3;
+        text-align: center;
+    }
+
+    .resend-otp-wrapper {
+        color: $ckc-black-2;
+        left: 0;
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-style: normal;
+        font-size: rem(14);
+        line-height: rem(14);
+        letter-spacing: 0;
+        text-align: center;
+        margin-top: rem(30);
+
+        #resend-otp-container{
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .input-group {
+        gap: rem(10);
+        margin-bottom: rem(30);
+        display: flex;
+        justify-content: center;
+    }
+}
+
+.ckc-reset-login-password-otp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    max-height: 100%;
+    overflow-y: auto;
+
+    .resend-otp-wrapper {
+        color: $ckc-black-2;
+        left: 0;
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        font-style: normal;
+        font-size: rem(14);
+        line-height: rem(14);
+        letter-spacing: 0;
+        text-align: center;
+        margin-top: rem(30);
+
+        #resend-otp-container,
+        #reset-otp-container{
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+.email-reset-password-container{
+    display: flex;
+    justify-content: center;
+    
+    .email-reset-password-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: $ckc-white-2;
+        padding: rem(20);
+        flex-direction: column;
+        position: absolute;
+        top: 30%;
+
+        @include media-breakpoint-up(lg) {
+            position: relative;
+        }
+
+        .login-modal-heading {
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: rem(16);
+
+            @include media-breakpoint-up (lg) {
+                margin-bottom: rem(28);
+            }
+
+            .login-modal-title {
+                font-family: $ckc-cinzel-font;
+                color: $ckc-black-1;
+                font-size: rem(24);
+                font-weight: $ckc-normal-font;
+                text-align: center;
+                letter-spacing: rem(1.68);
+                line-height: rem(31.25);
+                text-transform: uppercase;
+
+                @include media-breakpoint-up (lg) {
+                    font-size: rem(30);
+                    line-height: rem(42);
+                    letter-spacing: rem(2.1);
+                    padding: 0;
+                    text-transform: none;
+                }
+            }
+
+            .login-modal-subtitle {
+                font-size: rem(16);
+                color: $ckc-grey-3;
+                text-align: center;
+                font-weight: $ckc-medium-font;
+                font-family: $ckc-quicksand-font;
+                line-height: rem(20);
+                
+                @include media-breakpoint-up(lg) {
+                    width: rem(554);
+                }
+            }
+        }
+
+        form {
+            width: 100%;
+            max-width: rem(600);
+            border-radius: rem(8);
+            text-align: center;
+            margin-top: rem(56);
+
+            .ckc-login-input-group {
+                width: 100%;
+                margin-bottom: rem(18);
+                
+                @include media-breakpoint-up(lg) {
+                    height: rem(53);
+                }
+
+                input.login-modal-input {
+                    width: 100%;
+                    font-size: rem(15);
+                    border: none !important;
+                    border-bottom: rem(1) solid $ckc-black-5 !important;
+                    outline: none;
+                    transition: border-color 0.3s ease;
+                    height: 100%;
+                    background-color: $ckc-white-2;
+
+
+                    &:focus {
+                        border-color: $ckc-black-1;
+                    }
+
+                    &.is-invalid {
+                        border-color: $ckc-red-1 !important;
+                    }
+
+                    &::placeholder {
+                        color: $ckc-grey-6;
+                    }
+
+                    &:-webkit-autofill {
+                        box-shadow: 0 0 0 rem(1000) $ckc-white-2 inset !important;
+                    }
+                }
+            }
+
+            .invalid-feedback {
+                margin-bottom: rem(10);
+
+                p {
+                    font-size: rem(13);
+                    color: $ckc-red-1;
+
+                    svg {
+                        margin-right: rem(6);
+                    }
+                }
+            }
+
+            .login-reset-password-modal-submit {
+                width: 100%;
+                background-color: $ckc-black-1;
+                color: $ckc-white-1;
+                font-size: rem(16);
+                font-weight: 500;
+                letter-spacing: rem(0.5);
+                padding: rem(16) 0;
+                border: none;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+                line-height: rem(20);
+                height: rem(40);
+            }
+        }
+    }
+}
+
+.login-error-stylings {
+    font-size: rem(12);
+    font-weight: $ckc-semibold-font;
+    color: $ckc-red-1;
+}
+
+
+.ckc-black-btn-unactive {
+    background-color: $ckc-grey-5 !important;
+    color: $ckc-grey-6 !important;
+    border: none !important;
+    pointer-events: none;
+}

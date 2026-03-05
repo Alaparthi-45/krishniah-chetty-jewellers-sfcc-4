@@ -1,0 +1,171 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/js/giftRegistry.js');
+    </isscript>
+
+<isif condition="${pdict.manageRegistry.length > 0 && pdict.totalProducts > 0}">
+    <div class="ckc-registry-wedding-wrapper">
+        <div class="ckc-registry-wrapper-section">
+            <div class="ckc-manage-registry-wrapper">
+                <p class="ckc-manage-registry-heading">${Resource.msg('label.manage.registry', 'giftRegistry', null)}</p>
+                <p class="ckc-manage-registry-subheading">${Resource.msg('label.create.your.dream', 'giftRegistry', null)}</p>
+            </div>
+            <div class="manage-registry-card-wrapper">
+                <isloop items="${pdict.manageRegistry}" var="manageRegistry" status="loopstatus">
+                    <isif condition="${manageRegistry.itemsCount > 0}">
+                        <label class="wedding-detail-section-wrapper d-flex flex-column" data-url="${URLUtils.url('Account-Show','page', 'manageregistryDetails', 'registryId', manageRegistry.registryId)}">
+                            <div class="weeding-detail-first-section d-flex justify-content-between">
+                                <span class="registry-heading">${Resource.msg('label.bridal.event', 'giftRegistry', null)}</span>
+                                <span class="delete-icon d-lg-none" data-url="${URLUtils.url('GiftRegistry-DeleteRegistry', 'registryId', manageRegistry.registryId)}">
+                                    <svg width="20" height="20">
+                                        <use xlink:href="#wedding-regsistry-delete-icon" class="astral-message"></use>
+                                    </svg>
+                                </span>
+                                <div class="date-section">
+                                    <span class="registry-creation-date">${Resource.msg('label.create.on', 'giftRegistry', null)}<span class="date">${manageRegistry.creationDate}</span></span><span class="slash-symbol">|</span>
+                                    <span class="registry-valid-date">${Resource.msg('label.valid.till', 'giftRegistry', null)}<span class="date">${manageRegistry.validFinalDate}</span></span>
+                                </div>
+                                <span class="delete-icon d-none d-lg-block" data-url="${URLUtils.url('GiftRegistry-DeleteRegistry', 'registryId', manageRegistry.registryId)}">
+                                    <svg width="20" height="20">
+                                        <use xlink:href="#wedding-regsistry-delete-icon" class="astral-message"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="wedding-detail-second-section">
+                                <span class="items-count">${Resource.msg('label.add.items', 'giftRegistry', null)}<span class="items-count-value">${manageRegistry.itemsCount.toFixed(0)} ${Resource.msg('label.items', 'giftRegistry', null)}</span>|</span>
+                                <span class="wedding-ocassion">${Resource.msg('label.occasion', 'giftRegistry', null)}<span class="wedding-ocassion-type">${manageRegistry.occasion}</span>|</span>
+                                <span class="wedding-event-date">${Resource.msg('label.eventdate', 'giftRegistry', null)}<span class="wedding-event-type-value">${manageRegistry.eventDate}</span>|</span>
+                                <span class="wedding-event-date"><span class="weeding-type">${manageRegistry.isPublic ? 'Public' : 'Private'}</span>|</span>
+                                <div class="registry-id">
+                                    <span class="wedding-ocassion">${Resource.msg('label.registry.id', 'giftRegistry', null)}<span class="wedding-registry-id">${manageRegistry.registryId}</span></span>
+                                </div>
+                            </div>
+                            <div class="sharing-url-section d-flex justify-content-between align-items-center">
+                                <div class="sharing-url-detail-section">
+                                    <p class="sharing-section-content">${Resource.msg('label.share.link', 'giftRegistry', null)}</p>
+                                    <p class="sharing-url-content">${Resource.msg('label.registry.link', 'giftRegistry', null)}<a href="${manageRegistry.showRegistryUrl}" class="sharing-url-link">${manageRegistry.showRegistryUrl}</a></p>
+                                </div>
+                                <div class="manage-registry-sharing-icon" data-url="${URLUtils.https('GiftRegistry-Show', 'registryId', manageRegistry.registryId)}" data-id="${manageRegistry.registryId}">
+                                    <svg width="32" height="32">
+                                        <use xlink:href="#sharing-icon-manage-registry" class="manage-share-icon"></use>
+                                    </svg>
+                                </div>
+                            </div>
+                        </label>   
+                    </isif>
+                </isloop>
+            </div>
+        </div> 
+    </div>
+<iselse/>
+    <iscontentasset aid="manage-registry-no-data" />
+</isif>
+
+<div class="modal wedding-registry-delete-modal fade" id="wedding-registry-delete-modal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header border-0">
+        <svg class="account-wedding-close" height="16" width="16" data-dismiss="modal" aria-label="Close">
+            <use xlink:href="#close-icon-black"></use>
+        </svg>
+      </div>
+
+      <div class="modal-body">
+            <p class="modal-heading">${Resource.msg('label.delete.confirmation', 'giftRegistry', null)}</p>
+            <p class="modal-sub-heading">${Resource.msg('label.delete.item', 'giftRegistry', null)}</p>
+            <div class="wedding-registry-modal-buttons d-flex">
+                <button type="button" class="btn ckc-button ckc-button-secondary cancel-btn" data-dismiss="modal" aria-label="Close">${Resource.msg('button.cancel', 'giftRegistry', null)}</button>
+                <button type="button" class="btn ckc-button ckc-button-secondary registry-delete-btn" data-url="">${Resource.msg('button.procced', 'giftRegistry', null)}</button>
+            </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="manage-registry-share-modal" tabindex="-1" aria-hidden="true" style="color: black;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="share-registry-heading d-lg-none">
+                <p class="share-registry">${Resource.msg('label.share.registry', 'login', null)}</p>
+            </div>
+            <button type="button" class="close position-absolute registry-modal-close-icon" data-dismiss="modal" aria-label="Close">
+                <img src="${URLUtils.staticURL('/images/svgIcons/manage-registry-share-close-icon.svg')}" alt="CKC Icon" class="d-none d-lg-block"/>
+                 <svg class="d-lg-none" height="14" width="16" data-dismiss="modal" aria-label="Close">
+                    <use xlink:href="#modal-close-icon"></use>
+                </svg>
+            </button>
+            <div class="modal-section-wrapper">
+                <div class="modal-heading-section">
+                    <p class="modal-main-heading">${Resource.msg('label.wanted.to.share', 'giftRegistry', null)}</p>
+                    <p class="modal-sub-heading">${Resource.msg('label.send.gift.of.dream', 'giftRegistry', null)}</p>
+                </div>
+                <div class="share-section">
+                    <p class="share-label text-center">${Resource.msg('share.text', 'product', null)}</p>
+                    <div class="share-icon-buttons d-flex justify-content-center">
+                        <a href="https://api.whatsapp.com/send?text=${sharingUrl}"
+                            target="_blank"
+                            class="registry-whatsapp-share-url"
+                            rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg width="50" height="50">
+                                    <use xlink:href="#whats-app-registry" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&body=${sharingUrl}" target="_blank" class="registry-email-share-url">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg width="50" height="50">
+                                    <use xlink:href="#email-app-registry" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/?url=${sharingUrl}"
+                            target="_blank"
+                            class="registry-instagram-share-url"
+                            rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg width="50" height="50">
+                                    <use xlink:href="#insta-app-registry" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a href="https://www.facebook.com/share.php?u=${sharingUrl}" 
+                            target="_blank"
+                            class="registry-facebook-share-url"
+                            rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <svg width="50" height="50">
+                                    <use xlink:href="#facebook-app-registry" class="d-lg-block"></use>
+                                </svg>
+                            </div>
+                        </a>
+                        <a href="https://x.com/intent/post?url=${sharingUrl}"
+                            target="_blank"
+                            class="registry-twitter-share-url"
+                            rel="noopener noreferrer">
+                            <div class="social-media-icons d-flex align-items-center justify-content-center">
+                                <img src="${URLUtils.staticURL('/images/svgIcons/twitter-icon.svg')}" alt="CKC Icon"
+                                    class="twitter-icon" />
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="share-manage-registry-value d-flex align-items-center">
+                    <input 
+                        type="text" 
+                        class="manage-registry-share-url"
+                        value=""
+                        readonly
+                    />
+                    <iscomment> <button class="btn btn-dark registry-copy-url-btn" data-url="${URLUtils.https('GiftRegistry-Show')}">COPY URL</button> </iscomment>
+                    <button type="button" class="button ckc-button share-manage-registry-url ckc-button-primary">${Resource.msg('COPY URL', 'giftRegistry', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" class="toast-success-message" value="${Resource.msg('copy.to.clipboard', 'giftRegistry', null)}" />

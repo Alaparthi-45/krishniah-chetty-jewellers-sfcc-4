@@ -1,0 +1,56 @@
+<isdecorate template="common/layout/cartCheckoutPage">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/carttab.js');
+    </isscript>
+    <div class="carttab-container">
+        <div class="checkout-steps container d-lg-flex justify-content-between align-items-center">
+        <nav class="tab-container">
+        <div class="nav nav-tabs d-flex step-tabs" id="nav-tab" role="tablist">
+            <a class="nav-link d-flex align-items-center justify-content-center text-center step-tab ${!pdict.isRegistryCart ? 'active' : ''}" id="nav-home-tab" href="${URLUtils.url('Cart-Show')}"
+                type="button" role="tab" aria-selected="${!pdict.isRegistryCart}" data-url="${URLUtils.url('Cart-Show')}">
+                <isif condition="${pdict.nonRegistryLineItemsCount < 1}">
+                    <isprint value="${Resource.msg('label.mybag', 'cart', null)}" />  
+                <iselse/>
+                    <isprint value="${Resource.msgf('label.mybag.count', 'cart', null, pdict.nonRegistryLineItemsCount)}" />  
+                </isif>
+            </a>
+
+            <a class="nav-link d-flex align-items-center justify-content-center text-center step-tab ${pdict.isRegistryCart ? 'active' : ''}" id="nav-profile-tab" href="${URLUtils.url('Cart-Show', 'registryCart', 'true')}"
+                type="button" role="tab" aria-selected="${pdict.isRegistryCart}" data-url="${URLUtils.url('Cart-Show', 'registryCart', 'true')}">
+                <isif condition="${pdict.registryLineItemsCount < 1}">
+                    ${Resource.msg('label.wedding.event.registry', 'cart', null)}
+                <iselse/>
+                    ${Resource.msgf('label.wedding.event.registry.count', 'cart', null, pdict.registryLineItemsCount)}
+                </isif>
+            </a>
+        </div>
+    </nav>
+    <div class="sub-tab d-flex align-items-center justify-content-between">
+        <div class="tab-arrow">
+            <svg width="16" height="16">
+                <use xlink:href="#tab-arrow" class="d-lg-none"></use>
+            </svg>
+        </div>
+        <div class="step-count">${Resource.msgf('label.step.count', 'cart', null, 1, 3)}</div>
+    </div>
+    </div>
+    </div>
+    <input type="hidden" id="pickUpAtShowroomHolidaysData" value='${JSON.stringify(pdict.pickUpAtShowRoomHolidays)}' />
+    <isinclude template="product/components/enquireFormModal.isml" sf-toolkit="off" />
+    <isinclude template="product/components/tryAtShowRoom/tryAtShowroomConfirmationModal.isml" sf-toolkit="off" />
+    <isif condition="${pdict.isAlreadyInCart}">
+        <input type="hidden" class="js-already-in-cart-message" value="${Resource.msg('already.produc.cart.message', 'product', null)}" />
+    </isif>
+    <div class="tab-content" id="nav-tabContent">
+        <div class="tab-pane fade ${pdict.registryCartActive ? '' : 'show active'} ${(pdict.items.length == 0 && pdict.listItems.length === 0 && pdict.productListOOS.length === 0 && pdict.productListSold.length === 0) ? 'emptycart-container' : 'custom-container cartcontainer'}" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+            <isinclude template="cart/cartpage.isml" sf-toolkit="on" />
+        </div>
+        <iscomment> <div class="tab-pane fade ${pdict.registryCartActive ? 'show active' : ''} container cartcontainer" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+            <isinclude template="cart/cartpage.isml" sf-toolkit="on" />
+        </div> </iscomment>
+        <div class="tab-pane fade container" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">
+            <isinclude template="cart/tryShowroom.isml" sf-toolkit="on" />
+        </div>
+    </div>
+</isdecorate>

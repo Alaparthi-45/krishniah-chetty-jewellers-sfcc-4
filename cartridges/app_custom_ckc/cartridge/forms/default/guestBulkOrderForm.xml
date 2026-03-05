@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" formid="bulkOrderRequest">
+
+    <field formid="customerTitle"
+        label="req.label.customerTitle"
+        type="string"/>
+
+    <field formid="firstName"
+        label="bulkOrderRequest.label.firstName"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        regexp="^[A-Za-z\s]+$"
+        missing-error="bulkOrderRequest.error.missing.fname"/>
+
+    <field formid="lastName"
+        label="bulkOrderRequest.label.lastName"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        regexp="^[A-Za-z\s]+$"
+        missing-error="bulkOrderRequest.error.missing.lname"/>
+
+    <field formid="phone"
+        label="bulkOrderRequest.label.phone"
+        type="string"
+        mandatory="true"
+        min-length="10" max-length="10"
+        missing-error="bulkOrderRequest.error.missing.phone"
+        parse-error="bulkOrderRequest.error.parse.phone"/>
+
+    <field formid="email"
+        label="bulkOrderRequest.label.email"
+        type="string"
+        mandatory="true"
+        max-length="50"
+        regexp="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,3}|[0-9]{1,3})(\]?)$"
+        missing-error="bulkOrderRequest.error.missing.email"
+        parse-error="bulkOrderRequest.error.parse.email"/>
+
+    <field formid="company"
+        label="bulkOrderRequest.label.company"
+        type="string"
+        mandatory="true"
+        max-length="100"
+        missing-error="bulkOrderRequest.error.missing.company"/>
+
+    <field formid="details"
+        label="bulkOrderRequest.label.details"
+        type="string"
+        mandatory="false"
+        max-length="500"/>
+
+</form>

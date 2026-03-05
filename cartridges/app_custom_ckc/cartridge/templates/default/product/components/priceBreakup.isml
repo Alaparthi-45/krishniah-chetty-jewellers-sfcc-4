@@ -1,0 +1,289 @@
+<isset name="attributes" value="${product.price.attributes}" scope="page" />
+<isset name="currencySymbol" value="${session.currency.symbol}" scope="page" />
+
+<div class="price-breakup ${pdict.isCustomizable ? 'd-none' : ''}">
+    <isif condition="${pdict.product.giftVoucher  || pdict.product.paperGold || pdict.product.paperSilver}">
+    <div class="price-breakup-details section-title" id="product-specs">${Resource.msg('label.price.breakup', 'product', null)}</div>
+        <div class="amount-wrapper">
+            <!-- Gross Amount -->
+            <div class="table-row">
+                <div class="table-cell label">${Resource.msg('label.gross.amount', 'product', null)}</div>
+                <div class="table-cell value">
+                    <isprint value="${currencySymbol}" />
+                    <isprint value="${product.price.sales.value}" />
+                </div>
+            </div>
+
+            <!-- Taxes -->
+            <div class="table-row">
+                <div class="table-cell label">${Resource.msg('label.tax.amount', 'product', null)}</div>
+                <div class="table-cell value">
+                    <isprint value="${currencySymbol}" />
+                    <isprint value="${attributes.gst}" />
+                </div>
+            </div>
+        </div>
+         <div class="table-row grand-total d-flex">
+            <div class="table-cell value">${Resource.msg('label.grand.total', 'product', null)}</div>
+            <div class="table-cell final-value">
+                <isprint value="${currencySymbol}" />
+                <isprint value="${product.price.sales.value}" />
+            </div>
+        </div>
+    <iselseif condition="${pdict.product.articleType === 'ZFAC'}"/>
+        <div class="price-breakup-details section-title" id="product-specs">${Resource.msg('label.price.breakup', 'product', null)}</div>
+        <div class="amount-wrapper">
+            <!-- Subtotal -->
+            <div class="table-row">
+                <div class="table-cell label">${Resource.msg('label.price.subtotal', 'product', null)}</div>
+                <div class="table-cell value">
+                    <isprint value="${currencySymbol}" />
+                    <isprint value="${product.price.attributes.netPrice}" />
+                </div>
+            </div>
+
+            <!-- Taxes -->
+            <div class="table-row">
+                <div class="table-cell label">${Resource.msg('label.tax.amount', 'product', null)}</div>
+                <div class="table-cell value">
+                    <isprint value="${currencySymbol}" />
+                    <isprint value="${attributes.gst}" />
+                </div>
+            </div>
+        </div>
+         <div class="table-row grand-total d-flex">
+            <div class="table-cell value">${Resource.msg('label.grand.total', 'product', null)}</div>
+            <div class="table-cell final-value">
+                <isprint value="${currencySymbol}" />
+                <isprint value="${product.price.sales.value}" />
+            </div>
+        </div>
+    <iselse/>
+    <div class="price-breakup-details section-title" id="product-specs">${Resource.msg('label.price.breakup', 'product', null)}</div>
+        <div class="ps-metal-price">
+            <span class="price-rate d-flex flex-column">${Resource.msg('label.price.rate', 'product', null)}:
+                <span class="rate-value">
+                    <isprint value="${currencySymbol}" />
+                    <isprint value="${pdict.metalRate.rate}" /> ${Resource.msg('label.price.per.gram', 'product', null)}
+                </span>
+            </span>
+            <span class="price-discount d-flex flex-column">${Resource.msg('label.price.discount', 'product', null)}:
+                <span class="discount-value">
+                    <isif condition="${product.price.discountAmount > 0}">
+                        <isprint value="${currencySymbol}" />
+                        <isprint
+                            value="${Math.floor(product.price.discountAmount).toFixed(0) + ' (' + Math.floor(product.price.percentage).toFixed(0) + '%)'}" />
+                    <iselse/>
+                        <isprint value="${'-'}" />
+                    </isif>
+                </span>
+            </span>
+        </div>
+        <div class="table-section">
+            <table class="table">
+                <thead class="thead-light product-price-breakdown">
+                    <tr class="product-price">
+                        <th class="product-price-item price-component">${Resource.msg('label.price.component', 'product', null)}</th>
+                        <th class="product-price-item price-approx-weight">${Resource.msg('label.price.approx.weight', 'product', null)}</th>
+                        <th class="product-price-item price-value">${Resource.msg('label.price.value', 'product', null)}
+                        </th>
+                        <th class="product-price-item price-final">${Resource.msg('label.price.final.value', 'product', null)}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-row metal">
+                        <td class="table-cell component-heading">
+                            <isprint value="${product.metalPurity}" />
+                            <isif condition="${attributes.making.hasDiscount}">
+                                <span class="discount-message" style="color: #2fe465ff;">
+                                    <isprint value="${attributes.metal.calloutMessage}" />
+                                </span>
+                            </isif>
+                        </td>
+                        <td class="table-cell metal-weight">
+                            <isprint value="${product.netMetalWeight}" />
+                            <isprint value="${product.netMetalWeightUnit}" />
+                        </td>
+                        <td class="table-cell value">
+                            <isprint value="${dw.value.Money(Number(attributes.metal.priceBeforeDiscount), session.currency.currencyCode)}" />
+                        </td>
+                        <td class="table-cell final-value">
+                            <isprint value="${dw.value.Money(Number(attributes.metal.priceAfterDiscount), session.currency.currencyCode)}" />
+                        </td>
+                    </tr>
+                    <isif
+                        condition="${!pdict.product.giftVoucher && !pdict.product.paperGold && !pdict.product.paperSilver && Number(attributes.making.priceBeforeDiscount) > 0}">
+                        <tr class="table-row making-charge">
+                            <td class="table-cell component-heading">${Resource.msg('label.price.making.changes', 'product', null)}
+                                <isif condition="${attributes.making.hasDiscount}">
+                                    <span class="discount-message" style="color: #2fe465ff;">
+                                        <isprint value="${attributes.making.calloutMessage}" />
+                                    </span>
+                                </isif>
+                            </td>
+                            <td class="table-cell metal-weight">${Resource.msg('label.single.dash', 'product', null)}
+                            </td>
+                            <td class="table-cell value">
+                                <isprint value="${dw.value.Money(Number(attributes.making.priceBeforeDiscount), session.currency.currencyCode)}" />
+                            </td>
+                            <td class="table-cell final-value">
+                                <isprint value="${dw.value.Money(Number(attributes.making.priceAfterDiscount), session.currency.currencyCode)}" />
+                            </td>
+                        </tr>
+                        <isif condition="${attributes.stone.priceBeforeDiscount > 0}">
+                        <tr class="table-row stone-charge">
+                            <td class="table-cell component-heading">${Resource.msg('label.price.stone.charges', 'product', null)}
+                                <isif condition="${attributes.stone.hasDiscount}">
+                                    <span class="discount-message" style="color: #2fe465ff;">
+                                        <isprint value="${attributes.stone.calloutMessage}" />
+                                    </span>
+                                </isif>
+                            </td>
+                            <td class="table-cell metal-weight">${Resource.msg('label.single.dash', 'product', null)}
+                            </td>
+                            <td class="table-cell value">
+                                <isprint value="${dw.value.Money(Number(attributes.stone.priceBeforeDiscount), session.currency.currencyCode)}" />
+                            </td>
+                            <td class="table-cell final-value">
+                                <isprint value="${dw.value.Money(Number(attributes.stone.priceAfterDiscount), session.currency.currencyCode)}" />
+                            </td>
+                        </tr>
+                        </isif>
+                        <isif condition="${attributes.diamond.priceBeforeDiscount > 0}">
+                        <tr class="table-row diamond-charge">
+                            <td class="table-cell component-heading">${Resource.msg('label.price.diamond.charges', 'product', null)}
+                                <isif condition="${attributes.diamond.hasDiscount}">
+                                    <span class="discount-message" style="color: #2fe465ff;">
+                                        <isprint value="${attributes.diamond.calloutMessage}" />
+                                    </span>
+                                </isif>
+                            </td>
+                            <td class="table-cell metal-weight">${Resource.msg('label.single.dash', 'product', null)}
+                            </td>
+                            <td class="table-cell value">
+                                <isprint value="${dw.value.Money(Number(attributes.diamond.priceBeforeDiscount), session.currency.currencyCode)}" />
+                            </td>
+                            <td class="table-cell final-value">
+                                <isprint value="${dw.value.Money(Number(attributes.diamond.priceAfterDiscount), session.currency.currencyCode)}" />
+                            </td>
+                        </tr>
+                        </isif>
+                        <isif condition="${attributes.gemstone.priceBeforeDiscount > 0}">
+                        <tr class="table-row gemstone-charge">
+                            <td class="table-cell component-heading">${Resource.msg('label.price.gemstone.charges', 'product', null)}
+                                <isif condition="${attributes.gemstone.hasDiscount}">
+                                    <span class="discount-message" style="color: #2fe465ff;">
+                                        <isprint value="${attributes.gemstone.calloutMessage}" />
+                                    </span>
+                                </isif>
+                            </td>
+                            <td class="table-cell metal-weight">${Resource.msg('label.single.dash', 'product', null)}
+                            </td>
+                            <td class="table-cell value">
+                                <isprint value="${dw.value.Money(Number(attributes.gemstone.priceBeforeDiscount), session.currency.currencyCode)}" />
+                            </td>
+                            <td class="table-cell final-value">
+                                <isprint value="${dw.value.Money(Number(attributes.gemstone.priceAfterDiscount), session.currency.currencyCode)}" />
+                            </td>
+                        </tr>
+                        </isif>
+                        <isif condition="${attributes.accessory.priceBeforeDiscount > 0}">
+                        <tr class="table-row accessory-charge">
+                            <td class="table-cell component-heading">${Resource.msg('label.price.accessory.charges', 'product', null)}
+                                <isif condition="${attributes.accessory.hasDiscount}">
+                                    <span class="discount-message" style="color: #2fe465ff;">
+                                        <isprint value="${attributes.accessory.calloutMessage}" />
+                                    </span>
+                                </isif>
+                            </td>
+                            <td class="table-cell metal-weight">${Resource.msg('label.single.dash', 'product', null)}
+                            </td>
+                            <td class="table-cell value">
+                                <isprint value="${dw.value.Money(Number(attributes.accessory.priceBeforeDiscount), session.currency.currencyCode)}" />
+                            </td>
+                            <td class="table-cell final-value">
+                                <isprint value="${dw.value.Money(Number(attributes.accessory.priceAfterDiscount), session.currency.currencyCode)}" />
+                            </td>
+                        </tr>
+                        </isif>
+                    </isif>
+                    <tr class="table-row sub-total">
+                        <td class="table-cell component-heading">${Resource.msg('label.price.subtotal', 'product', null)}</td>
+                        <td class="table-cell metal-weight">
+                            <isprint value="${product.netMetalWeight}" />
+                            <isprint value="${product.netMetalWeightUnit}" />
+                        </td>
+                        <td class="table-cell value">
+                            <isprint value="${dw.value.Money(Number(attributes.basePrice), session.currency.currencyCode)}" />
+                        </td>
+                        <td class="table-cell final-value">
+                            -
+                        </td>
+                    </tr>
+
+                    <tr class="table-row sub-total-after-disc">
+                        <td class="table-cell component-heading">${Resource.msg('label.price.subtotal.after.discount', 'product', null)}</td>
+                        <td class="table-cell metal-weight">
+                            <isprint value="${product.netMetalWeight}" />
+                            <isprint value="${product.netMetalWeightUnit}" />
+                        </td>
+                        <td class="table-cell value">
+                            -
+                        </td>
+                        <td class="table-cell final-value">
+                            <isprint value="${dw.value.Money(Number(attributes.netPrice), session.currency.currencyCode)}" />
+                        </td>
+                    </tr>
+
+                    <isif condition="${session.currency.currencyCode === 'INR'}">
+                        <tr class="table-row gst">
+                            <td class="table-cell component-heading">${Resource.msg('label.price.gst', 'product', null)}
+                            </td>
+                            <td class="table-cell metal-weight">${Resource.msg('label.single.dash', 'product', null)}
+                            </td>
+                            <td class="table-cell value">
+                            <isprint value="${dw.value.Money(Number(attributes.gst), session.currency.currencyCode)}" />
+                            </td>
+                            <td class="table-cell final-value">
+                            <isprint value="${dw.value.Money(Number(attributes.gst), session.currency.currencyCode)}" />
+                            </td>
+                        </tr>
+                    </isif>
+
+                </tbody>
+            </table>
+        </div>
+        <div class="table-row grand-total d-flex">
+            <div class="table-cell value">${Resource.msg('label.grand.total', 'product', null)}</div>
+            <div class="table-cell final-value">
+                <isprint value="${dw.value.Money(Number(product.price.sales.value), session.currency.currencyCode)}" />
+            </div>
+        </div>
+        </isif>
+
+    <isif condition="${!empty(pdict.legalText)}">
+        <div class="legal-text">
+            <div class="section-description p-0">
+                <isif condition="${!empty(pdict.legalText.productManufacturer)}">
+                    <p class="legal-line">
+                        <span class="legal-label">${Resource.msg('label.product.manufacturer', 'product', null)} </span>
+                        <span class="legal-value d-block"><isprint value="${pdict.legalText.productManufacturer}" /></span>
+                    </p>
+                </isif>
+                <isif condition="${!empty(pdict.legalText.productQuantity)}">
+                    <p class="legal-line">
+                        <span class="legal-label">${Resource.msg('label.product.quantity', 'product', null)} </span>
+                        <span class="legal-value d-block"><isprint value="${pdict.legalText.productQuantity}" /></span>
+                    </p>
+                </isif>
+                <isif condition="${!empty(pdict.legalText.productOrigin)}">
+                    <p class="legal-line">
+                        <span class="legal-label">${Resource.msg('label.product.origin', 'product', null)} </span>
+                        <span class="legal-value d-block"><isprint value="${pdict.legalText.productOrigin}" /></span>
+                    </p>
+                </isif>
+            </div>
+        </div>
+    </isif>
+
+</div>

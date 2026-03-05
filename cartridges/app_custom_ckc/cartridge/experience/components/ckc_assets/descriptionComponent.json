@@ -1,0 +1,21 @@
+{
+    "name": "[CKC] Description Component",
+    "description": "Description component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "description",
+            "name": "Description Component",
+            "description": "Description Component Configurations",
+            "attribute_definitions": [
+                {
+                    "id": "description",
+                    "name": "Description",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

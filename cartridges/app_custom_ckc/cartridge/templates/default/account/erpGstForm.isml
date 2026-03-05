@@ -1,0 +1,31 @@
+<form id="erp-gst-form">
+    <p class="ckc-register-form-heading">${Resource.msg('label.profile.gstn.identification','login',null)}</p>
+    <div class="input-wrapper">
+        <div id="company-section" class="${pdict.customer.profile.custom.gstnumber ? 'form-group' : 'd-none'}">
+            <input type="text"
+                    id="profile-company-name"
+                    name="companyname"
+                    readonly
+                    data-missing-error="${Resource.msg('label.profile.companyname.missing','login',null)}"
+                    value="${pdict.customer.profile.companyName ? pdict.customer.profile.companyName : ''}"
+                    class="form-control"
+                    placeholder="Company Name"
+                        <isprint value=${pdict.form.ckcProfile.companyname.attributes} encoding="off" /> />
+                <p class="invalid-feedback d-block"></p>
+        </div>
+
+        <div id="gst-section" class="${pdict.customer.profile.custom.gstnumber ? 'form-group' : 'd-none'}">
+            <input type="text"
+                    id="profile-gst"
+                    name="gstinNumber"
+                    readonly
+                    data-missing-error="${Resource.msg('label.profile.gstn.missing','login',null)}"
+                    data-missmatch-error="${Resource.msg('label.profile.gstn.invalid','login',null)}"
+                    value="${pdict.customer.profile.custom.gstnumber ? pdict.customer.profile.custom.gstnumber : ''}"
+                    class="form-control"
+                    placeholder="Gst Number"
+                        <isprint value=${pdict.form.ckcProfile.gstnumber.attributes} encoding="off" /> />
+                <p class="invalid-feedback d-block"></p>
+        </div>
+    </div>
+</form>

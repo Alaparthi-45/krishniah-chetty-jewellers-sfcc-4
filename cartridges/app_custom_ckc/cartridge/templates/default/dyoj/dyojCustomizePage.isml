@@ -1,0 +1,292 @@
+<isinclude template="/components/modules" />
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/productDetail.js');
+        assets.addCss('/css/product/detail.css');
+        assets.addCss('/css/dyoj.css');
+    </isscript>
+
+    <isinclude template="/common/layout/svgicons/commonPDPIcon" sf-toolkit="on" />
+
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isset name="isQuickView" value="${false}" scope="page" />
+
+    <iscomment> ${JSON.stringify(pdict.product)}@@@ </iscomment>
+    
+    <isif condition="${product && product.raw}">
+        <isobject object="${product.raw}" view="detail">
+            <div class="container product-detail product-wrapper normal-product dyoj-customize-product" 
+                 data-pid="${product.id}"
+                 data-msg-terms-required="${Resource.msg('dyoj.error.termsrequired', 'dyoj', null)}"
+                 data-msg-submitting="${Resource.msg('dyoj.button.submitting', 'dyoj', null)}"
+                 data-msg-success="${Resource.msg('dyoj.success.message', 'dyoj', null)}"
+                 data-msg-error="${Resource.msg('dyoj.error.generic', 'dyoj', null)}"
+                 data-msg-loading="${Resource.msg('dyoj.modal.loading', 'dyoj', null)}"
+                 data-msg-url-error="${Resource.msg('dyoj.modal.error.urlnotconfigured', 'dyoj', null)}"
+                 data-msg-load-error="${Resource.msg('dyoj.modal.error.loadproducts', 'dyoj', null)}"
+                 data-msg-no-products="${Resource.msg('dyoj.modal.error.noproducts', 'dyoj', null)}"
+                 data-msg-select-diamonds="${Resource.msg('dyoj.modal.title.diamonds', 'dyoj', null)}"
+                 data-msg-select-gemstones="${Resource.msg('dyoj.modal.title.gemstones', 'dyoj', null)}"
+                 data-msg-view="${Resource.msg('dyoj.button.view', 'dyoj', null)}"
+                 data-msg-select="${Resource.msg('dyoj.button.select', 'dyoj', null)}"
+                 data-msg-bytes="${Resource.msg('dyoj.filesize.bytes', 'dyoj', null)}"
+                 data-msg-kb="${Resource.msg('dyoj.filesize.kb', 'dyoj', null)}"
+                 data-msg-mb="${Resource.msg('dyoj.filesize.mb', 'dyoj', null)}"
+                 data-msg-gb="${Resource.msg('dyoj.filesize.gb', 'dyoj', null)}"
+                 data-Carttitle="${Resource.msg('Cart.title', 'common', null)}"
+            data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+            data-WishlistTile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+            data-RemoveLabel="${Resource.msg('wishlist.remove', 'common', null)}"
+            data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+            <div class="row product-gallery-pdp align-items-lg-end">
+                <!-- Product Images Carousel -->
+                <div class="image-carousel-wrapper col-lg-6">
+                    <isinclude template="product/components/imageCarousel" />
+
+                    <!-- Product Name -->
+                    <div class="dyoj-product-mobile">
+                        <div class="row d-lg-none">
+                            <div class="col">
+                                <p class="product-name product-first-name">${product.titleDescription}</p>
+                                <div class="product-child d-flex align-items-center">
+                                    <p class="product-childthemedescription text-uppercase">${product.childThemeDescription}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="share-btn d-flex align-items-center">
+                                <button type="button" class="btn" data-toggle="modal" data-target="#staticBackdrop">
+                                    <svg width="15" height="17">
+                                        <use xlink:href="#share-icon" class="d-lg-block"></use>
+                                    </svg>
+                                </button>
+                                <iscomment> <isinclude url="${URLUtils.url('Product-Wishliststatus', 'pid', product.id)}" sf-toolkit="on" /> </iscomment>
+                            </div>
+                        </div>
+                        <div class="customize-form-border d-lg-none"></div>
+                        <isif condition="${pdict.inspirationMode}">
+                            <!-- Upload Inspiration Images -->
+                            <isinclude template="dyoj/components/inspirationUpload" />
+                        </isif>
+                    </div>
+                </div>
+               
+                <!-- Product Details -->
+                <div class="product-details-right col-lg-6">
+                    <!-- Product Name -->
+                    <div class="row d-none d-lg-flex">
+                        <div class="col">
+                            <p class="product-name product-first-name">${product.titleDescription}</p>
+                            <div class="product-child d-flex align-items-center">
+                                <p class="product-childthemedescription text-uppercase">${product.childThemeDescription}
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="share-btn d-flex align-items-center">
+                            <button type="button" class="btn" data-toggle="modal" data-target="#staticBackdrop">
+                                <svg width="15" height="17">
+                                    <use xlink:href="#share-icon" class="d-lg-block"></use>
+                                </svg>
+                            </button>
+                            <iscomment> <isinclude url="${URLUtils.url('Product-Wishliststatus', 'pid', product.id)}" sf-toolkit="on" /> </iscomment>
+                        </div>
+                    </div>
+
+                    <div class="customize-form-border d-none d-lg-block"></div>
+
+                    <!-- DYOJ Customize Section -->
+                    <div class="customize-order-container">
+                        <!-- CUSTOM REQUIREMENTS TEXTAREA -->
+                        
+                        
+                        <div class="help-description-wrapper">
+                            <p class="customize-jewellery">
+                                ${Resource.msg('dyoj.help.prefix', 'dyoj', null)}
+                            </p>
+                            <div class="form-group">
+                                <textarea name="customRequirements" 
+                                        class="form-control custom-requirements-textarea scroll-bar" 
+                                        rows="6" 
+                                        maxlength="500"
+                                        placeholder="${Resource.msg('dyoj.placeholder.requirements', 'dyoj', null)}"></textarea>
+                                <span class="max-words">${Resource.msg('max-words.content','forms',null)}</span>
+                            </div>
+                            <p class="help-description">
+                                <span class="help-description-short">
+                                    ${Resource.msg('dyoj.help.description', 'dyoj', null)}
+                                </span>
+                                <span class="read-more-toggle"
+                                      data-read-more-text="${Resource.msg('dyoj.readmore', 'dyoj', null)}"
+                                      data-read-less-text="${Resource.msg('dyoj.readless', 'dyoj', null)}">
+                                    ${Resource.msg('dyoj.readmore', 'dyoj', null)}
+                                </span>
+                            </p>
+                        </div>
+
+                        <!-- FORM -->
+                        <form method="POST"
+                              action="${URLUtils.https('DYOJProduct-SubmitCustomization', 'pid', product.id)}"
+                              class="dyoj-customize-form"
+                              id="dyoj-customize-form"
+                            novalidate="novalidate"
+                              enctype="multipart/form-data">
+
+                            <div class="form-group readonly-fields">
+                                <label class="non-input-label">${Resource.msg('dyoj.label.netweight', 'dyoj', null)}</label>
+                                <input type="text" name="productNetWeight" class="form-control disabled" value="${product.netMetalWeight || '0.000'}" readonly />
+                                <div class="invalid-feedback d-block dyoj-field-error d-none"></div>
+                            </div>
+
+                            <div class="form-group readonly-fields">
+                                <label class="non-input-label">${Resource.msg('dyoj.label.grossweight', 'dyoj', null)}</label>
+                                <input type="text" name="productGrossWeight" class="form-control disabled" value="${product.grossItemWeight || '0.000'}" readonly />
+                                <div class="invalid-feedback d-block dyoj-field-error d-none"></div>
+                            </div>
+
+                            <iscomment> Polish Type </iscomment>
+                            <isset name="attributeName" value="polishType" scope="page" />
+                            <isset name="fieldName" value="polishType" scope="page" />
+                            <isset name="fieldId" value="polish" scope="page" />
+                            <isset name="label" value="${Resource.msg('dyoj.label.polishtype', 'dyoj', null)}" scope="page" />
+                            <isset name="productValue" value="${pdict.product.polishType}" scope="page" />
+                            <isset name="options" value="${pdict.parsedPreferenceValue.polishType}" scope="page" />
+                            <isset name="cssClass" value="polish-type" scope="page" />
+                            <isset name="optionClass" value="polish-type-option" scope="page" />
+                            <isinclude template="dyoj/components/customDropdown" />
+
+                            <iscomment> Setting Type </iscomment>
+                            <isset name="attributeName" value="settingType" scope="page" />
+                            <isset name="fieldName" value="settingType" scope="page" />
+                            <isset name="fieldId" value="setting" scope="page" />
+                            <isset name="label" value="${Resource.msg('dyoj.label.settingtype', 'dyoj', null)}" scope="page" />
+                            <isset name="productValue" value="${pdict.product.settingType}" scope="page" />
+                            <isset name="options" value="${pdict.parsedPreferenceValue.settingType}" scope="page" />
+                            <isset name="cssClass" value="setting-type" scope="page" />
+                            <isset name="optionClass" value="setting-type-option" scope="page" />
+                            <isinclude template="dyoj/components/customDropdown" />
+
+                            <iscomment> Metal Type </iscomment>
+                            <isset name="attributeName" value="dyojMetalType" scope="page" />
+                            <isset name="fieldName" value="metalType" scope="page" />
+                            <isset name="fieldId" value="metalType" scope="page" />
+                            <isset name="label" value="${Resource.msg('dyoj.label.metaltype', 'dyoj', null)}" scope="page" />
+                            <isset name="productValue" value="${pdict.product.dyojMetalType}" scope="page" />
+                            <isset name="options" value="${pdict.parsedPreferenceValue.dyojMetalType}" scope="page" />
+                            <isset name="cssClass" value="metal-type" scope="page" />
+                            <isset name="optionClass" value="metal-type-option" scope="page" />
+                            <isinclude template="dyoj/components/customDropdown" />
+
+                            <div class="form-group">
+                                <label class="non-input-label">${Resource.msg('dyoj.label.quantity', 'dyoj', null)}</label>
+                                <div class="ckc-quantity-selector c-qty-section event-qty">
+                                    <button type="button" class="ckc-qty-btn mini-click d-flex justify-content-center align-items-center ckc-qty-minus disablestate" data-qty-min="1" aria-label="${Resource.msg('label.decrease', 'common', null)}" disabled>
+                                        <svg width="8" height="2"><use id="minus-id" xlink:href="#minus-symbol-decre"></use></svg>
+                                    </button>
+                                    <input type="tel" oninput="this.value = this.value.replace(/[^0-9+]/g, '')" name="quantity" class="c-qty-input ckc-qty-input" min="1" value="1" data-qty-min="1" data-qty-max="999" maxlength="3" />
+                                    <button type="button" id="dyoj-qty-plus" class="ckc-qty-btn max-click d-flex justify-content-center align-items-center ckc-qty-plus" data-qty-min="1" aria-label="${Resource.msg('label.increase', 'common', null)}">
+                                        <svg width="8" height="8"><use xlink:href="#plus-symbol"></use></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="date-slot-select form-group">
+                                <label class="date-slot non-input-label">${Resource.msg('dyoj.label.deliverydate', 'dyoj', null)}</label>
+                                <div class="date-picker d-flex align-items-center">
+                                    <svg width="24" height="24">
+                                        <use xlink:href="#calendar-icon" class="calendar-icon"></use>
+                                    </svg>
+                                    <input type="text" id="dyojDeliveryDate" name="expectedDeliveryDate" placeholder="${Resource.msg('lable.place-holder', 'cart', null)}" class="pis-form-control bopis-form-date-input w-100" value="" />
+                                </div>
+                                <div class="invalid-feedback invalid-dyojDeliveryDate d-block"></div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="dyoj-action-buttons d-flex align-items-start mb-3">
+                                <div class="btn-wrapper">
+                                    <button type="button" 
+                                            class="btn ckc-button ckc-button-secondary w-100 text-uppercase" 
+                                            data-action="select-product"
+                                            data-type="diamonds"
+                                            data-category-id="${pdict.diamondCategoryId}"
+                                            data-url="${URLUtils.url('DYOJProduct-GetProducts')}">
+                                        ${Resource.msg('dyoj.button.selectdiamond', 'dyoj', null)}
+                                    </button>
+                                    <!-- Selected Diamond Display -->
+                                    <div id="selectedDiamondDisplay" class="selected-product-display mt-2" style="display: none;">
+                                        <div class="selection-header d-flex justify-content-between align-items-center">
+                                            <h5 class="selected-label">${Resource.msg('dyoj.label.selected', 'dyoj', null)}</h5>
+                                            <p class="close-diamond text-uppercase">${Resource.msg('dyoj.button.remove', 'dyoj', null)}</p>
+                                        </div>
+                                        <p id="selectedDiamondName" class="selected-product-text"></p>
+                                    </div>
+                                    <input type="hidden" id="selectedDiamond" name="selectedDiamond" />
+                                    <input type="hidden" id="selectedDiamondNameField" name="selectedDiamondName" />
+                                </div>
+                                <div class="btn-wrapper">
+                                    <button type="button" 
+                                            class="btn ckc-button ckc-button-secondary w-100 text-uppercase" 
+                                            data-action="select-product"
+                                            data-type="gemstones"
+                                            data-category-id="${pdict.gemstoneCategoryId}"
+                                            data-url="${URLUtils.url('DYOJProduct-GetProducts')}">
+                                        ${Resource.msg('dyoj.button.selectgemstone', 'dyoj', null)}
+                                    </button>
+                                    <!-- Selected Gemstone Display -->
+                                    <div id="selectedGemstoneDisplay" class="selected-product-display mt-2" style="display: none;">
+                                        <div class="selection-header d-flex justify-content-between align-items-center mb-8">
+                                            <h5 class="selected-label">${Resource.msg('dyoj.label.selected', 'dyoj', null)}</h5>
+                                            <p class="close-gemstone text-uppercase">${Resource.msg('dyoj.button.remove', 'dyoj', null)}</p>
+                                        </div>
+                                        <p id="selectedGemstoneName" class="selected-product-text"></p>
+                                    </div>
+                                    <input type="hidden" id="selectedGemstone" name="selectedGemstone" />
+                                    <input type="hidden" id="selectedGemstoneNameField" name="selectedGemstoneName" />
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="productShowUrl" value="${URLUtils.url('Product-Show')}" />
+
+                            <div class="dyoj-submit-note mb-3">
+                                <p class="mb-0">
+                                    ${Resource.msg('dyoj.submit.note', 'dyoj', null)}
+                                </p>
+                            </div>
+
+                            <div class="form-group terms-and-conditions mb-3">
+                                <div class="ckc-checkbox d-inline-block">
+                                    <input type="checkbox" class="dyoj-terms-checkbox" name="termsAndConditions" value="true" id="termsCheckbox" />
+                                    <label class="form-check-label" for="termsCheckbox">${Resource.msg('dyoj.label.termscondition', 'dyoj', null)}</label>
+                                    <p class="dyoj-terms-readmore d-inline">
+                                        <iscontentasset aid="terms-and-conditions" />
+                                            ${Resource.msg('dyoj.label.termslink', 'dyoj', null)}
+                                    </p>
+                                </div>
+                                <p class="dyoj-terms-error d-none">${Resource.msg('dyoj.error.termsrequired', 'dyoj', null)}</p>
+                            </div>
+
+                            <button type="submit" class="btn ckc-button ckc-button-primary-red w-100 text-uppercase dyoj-submit-btn">
+                                ${Resource.msg('dyoj.button.submit', 'dyoj', 'SUBMIT')}
+                            </button>
+
+                            <input type="hidden" name="productId" value="${product.id}" />
+                            <input type="hidden" id="dyojProductName" value="${product.productName}" />
+                            <input type="hidden" name="customRequirements" class="custom-requirements-hidden" />
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <isinclude template="product/shareOptions" sf-toolkit="on" />
+        </div>
+    </isobject>
+</isif>
+
+<isinclude template="product/components/enquireFormModal" />
+<isinclude template="dyoj/components/productSelectionModal" />
+<iscontentasset aid="dyoj-terms-n-conditions" />
+
+</isdecorate>
+

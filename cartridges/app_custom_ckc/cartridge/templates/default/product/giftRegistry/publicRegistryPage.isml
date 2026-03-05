@@ -1,0 +1,44 @@
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/showRegistry.js');
+    </isscript>
+    <isinclude template="/components/modules" />
+
+    <div class="container p-0">
+        <div class="wedding-registry-container p-0" style="color: black;">
+            <div class="wedding-registry-banner">
+                <iscontentasset aid="wedding-registry-content" />
+                <div class="content-section">
+                    <div class="customer-detail-content">
+                        <p class="customer-name-heading">${Resource.msgf('label.greeting', 'giftRegistry', null, pdict.registry.custom.registryFirstName, pdict.registry.custom.registryLastName)}</p>
+                        <p class="customer-subheading">${Resource.msg('giftregistry.complete.subtext', 'giftRegistry', null)}</p>
+                    </div>
+                    <div class="registry-details">
+                        <p class="host-name">${Resource.msg('label.host.name', 'giftRegistry', null)} ${pdict.registry.custom.registryFirstName} ${pdict.registry.custom.registryLastName}</p>
+                        <p class="event-name">${Resource.msg('label.occasion', 'giftRegistry', null)} ${pdict.registry.eventType}</p>
+                        <p class="event-date">${Resource.msg('label.event.date', 'giftRegistry', null)} ${pdict.formattedDate}</p>
+                    </div>
+                </div>
+        <p class="registry-notice">${Resource.msg('giftregistry.prior.text', 'giftRegistry', null)}</p>
+    </div>
+
+            <div class="public-registry-content-section d-flex justify-content-center align-items-center">
+                    <div class="ckc-black-tier-icon">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/ckc-acc-icon-black.svg')}" alt="CKC Icon"
+                        class="tier-icon" />
+                </div>
+
+                <p class="public-registry-content">${Resource.msg('weddingRegistry.moment.of.together', 'giftRegistry', null)}</p>
+                <p class="public-registry-sub-content">${Resource.msg('weddingRegistry.step.into.world', 'giftRegistry', null)}</p>
+            </div>
+            <iscontentasset aid="wedding-registry-caruosel-section" />
+            <div class="row wedding-registry-product-grid d-flex flex-wrap">
+                <isinclude template="product/giftRegistry/registryModal" sf-toolkit="on" />
+            </div>
+
+            <iscontentasset aid="find-us-section" />
+            <iscontentasset aid="homepage-our-locations" />
+        </div>
+    </div>
+</isdecorate>

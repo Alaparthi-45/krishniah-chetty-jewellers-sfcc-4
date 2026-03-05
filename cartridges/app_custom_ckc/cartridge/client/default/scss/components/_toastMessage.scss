@@ -1,0 +1,75 @@
+.bag-notification {
+    background: $ckc-black-24;
+    color: $ckc-white-1;
+    box-shadow: 0 rem(8) rem(10) $ckc-black-25;
+    position: fixed;
+    height: auto;
+    top: rem(161);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1051;
+    font-family: $ckc-cinzel-font;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    @include media-breakpoint-up(lg){
+        height: rem(61);
+    }
+
+
+    &.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .bag-icon {
+        margin: rem(10) 0 rem(10) rem(11);
+        display: flex;
+        @include media-breakpoint-up(lg) {
+            margin: rem(15) 0 rem(15) rem(16);
+        }
+
+        svg {
+            &.removed-wishlist {
+                stroke-width: rem(1);
+                stroke: $ckc-white-1 !important;
+            }
+        }
+    }
+
+    .bag-message {
+        margin: rem(8) rem(12);
+        min-width: rem(184);
+
+        @include media-breakpoint-up(lg) {
+            margin: rem(12) rem(16);
+            line-height: rem(10);
+            min-width: rem(263);
+        }
+
+        #notif-title {
+            font-family: $ckc-cinzel-font;
+            font-weight: $ckc-mediumbold-font;
+            font-size: rem(10);
+            letter-spacing: 0;
+            color: $ckc-white-1;
+            line-height: rem(14);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(14);
+                line-height: rem(20);
+            }
+        }
+
+        #notif-msg {
+            font-size: rem(8);
+            font-weight: $ckc-normal-font;
+            color: $ckc-grey-22;
+            font-family: $ckc-quicksand-font;
+            line-height: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(12);
+                line-height: rem(16);
+            }
+        }
+    }
+}

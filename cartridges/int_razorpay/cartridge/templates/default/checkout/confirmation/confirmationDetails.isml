@@ -1,0 +1,40 @@
+<div class="card confirm-details">
+    <div class="card-header">
+        <h2 class="card-header-custom">${Resource.msg('title.receipt', 'confirmation', null)}</h2>
+    </div>
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/payments.js');
+    </isscript>
+
+    <div class="card-body">
+        <p>
+            <span class="summary-section-label order-number-label">${Resource.msg('label.order.number', 'confirmation', null)}</span>
+            <span class="summary-details order-number">${pdict.order.orderNumber}</span>
+            <br/>
+            <span class="summary-section-label order-date-label">${Resource.msg('label.order.date', 'confirmation', null)}</span>
+            <span class="summary-details order-date"><isprint value="${pdict.order.creationDate}" style="DATE_SHORT"/></span>
+        </p>
+
+        <isinclude template="checkout/shipping/shippingSummary" />
+        <isinclude template="checkout/billing/billingSummary" />
+
+    </div>
+</div>
+
+<isinclude template="checkout/orderProductSummary" />
+
+<isset name="orderStatus" value="${ pdict.order.orderStatus && pdict.order.orderStatus.displayValue}" scope="page" />
+<iscomment> <isif condition="${orderStatus && orderStatus !== 'CANCELLED' && orderStatus !== 'FAILED'}"> </iscomment>
+<isinclude template="account/order/cancelOrder" />
+<iscomment> </isif> </iscomment>
+
+
+
+<div class="card checkout-order-total-summary">
+    <div class="card-body order-total-summary">
+        <isinclude template="checkout/orderTotalSummary" />
+    </div>
+</div>
+
+

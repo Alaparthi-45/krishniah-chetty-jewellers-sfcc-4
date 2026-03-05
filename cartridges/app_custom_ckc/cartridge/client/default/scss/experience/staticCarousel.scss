@@ -1,0 +1,78 @@
+@import "../variables";
+@import "../mixins/typographyMixin";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.static-carousel {
+    position: relative;
+
+    .slick-slide {
+        padding: 0 rem(6);
+    }
+
+    .carousel-inner {
+        margin: 0 !important;
+    }
+
+    .desktop-indicators {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+    }
+
+    .slick-arrow {
+        background: $ckc-black-20;
+        border: none;
+        backdrop-filter: blur(rem(3.2));
+        color: $ckc-white-1;
+        z-index: 1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: rem(32);
+        width: rem(32);
+        position: relative;
+        left: rem(18);
+
+        @include media-breakpoint-up(lg) {
+            height: rem(56);
+            width: rem(56);
+            left: rem(38);
+        }
+
+        &.previous-slide {
+            &::before {
+                content: "\f104";
+            }
+        }
+
+        &.next-slide {
+            left: rem(-18);
+
+            @include media-breakpoint-up(lg) {
+                left: rem(-40);
+            }
+
+            &::before {
+                left: rem(17);
+                content: "\f105";
+
+                @include media-breakpoint-up(lg) {
+                    left: rem(28);
+                }
+            }
+        }
+    }
+
+    img {
+        aspect-ratio: 1.26 !important;
+
+        @include media-breakpoint-up(lg) {
+            aspect-ratio: 0.98 !important;
+        }
+    }
+}

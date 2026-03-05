@@ -1,0 +1,49 @@
+name: CI - Deploy to Development
+ 
+on:
+  # scheduling auto build for 3 times a day
+  # schedule:
+    # - cron: '30 4 * * *'   # 10:00 AM IST
+    # - cron: '30 8 * * *'   # 2:00 PM IST
+    # - cron: '30 12 * * *'  # 6:00 PM IST
+  workflow_dispatch:
+ 
+jobs:
+  build:
+    name: Deploy - Development
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.18.3]
+    steps:
+    # Check out the repository
+    - uses: actions/checkout@v3
+    # Install Node.js
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+    - name: Cache project setup/init
+      uses: actions/cache@v3
+      id: project-setup-cache
+      with:
+        path: |
+          node_modules
+        key: project-setup-cache-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+    - name: Setup Project and install dependencies
+      # if: steps.node-modules-cache.outputs.cache-hit != 'true'
+      run: npm run setup:project
+    - name: Run Lint
+      run: npm run lint
+    - name: AM Auth
+      run: npx sfcc-ci client:auth ${{ 'e92f7d88-4ad7-4992-a0e7-41e624cb5e97' }} ${{ 'Krishniah@123' }}
+    - name: Generate Build Target (dw.json)
+      run: npm run config:generate:environment ${{ 'development-ap01-ckc.demandware.net' }}
+    - name: Locale Prep for Code + Build of Sources
+      run: npm run code:zip
+    # - name: Run Data Upload for Common/Meta Data to ${{'development-ap01-ckc.demandware.net'}}
+    #   run: npm run data:uploadCD --env common ${{'development-ap01-ckc.demandware.net'}}
+    - name: Run Code Upload to ${{'development-ap01-ckc.demandware.net'}}
+      run: npx sfcc-ci code:deploy build$GITHUB_RUN_ID.zip -i ${{'development-ap01-ckc.demandware.net'}} && rm -rf build$GITHUB_RUN_ID.zip
+    - name: Run Code Activation
+      run: npx sfcc-ci code:activate build$GITHUB_RUN_ID -i ${{'development-ap01-ckc.demandware.net'}}

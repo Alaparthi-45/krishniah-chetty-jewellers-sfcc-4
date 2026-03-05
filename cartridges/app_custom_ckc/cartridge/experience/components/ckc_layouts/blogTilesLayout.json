@@ -1,0 +1,81 @@
+{
+    "name": "[CKC] Blogs Tile Layout",
+    "group": "ckc_layouts",
+    "attribute_definition_groups": [
+        {
+            "id": "blogsLayout",
+            "name": "Blogs Container",
+            "attribute_definitions": [
+                {
+                    "id": "displayDoYouKnow",
+                    "name": "Display 'Did You Know' Section",
+                    "description": "Determines whether the 'Did You Know' informational section should be displayed to users.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "heading",
+                    "name": "Section Heading",
+                    "description": "Specifies the main heading text displayed at the top of the section.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageDesktop",
+                    "name": "Desktop Image",
+                    "description": "The image displayed on desktop devices.",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageMobile",
+                    "name": "Mobile Image",
+                    "description": "The image displayed on mobile devices.",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageAltText",
+                    "name": "Image Alt Text",
+                    "description": "Alternative text describing the image for accessibility and SEO purposes.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "description",
+                    "name": "Section Description",
+                    "description": "Provides a brief description or supporting text displayed under the heading.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "initialCount",
+                    "name": "Blog Tiles Initial Count",
+                    "description": "Specifies how many blog tiles should be displayed initially when the page loads.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "loadCount",
+                    "name": "Blog Tiles Load Count",
+                    "description": "Defines how many additional blog tiles should load each time the 'Load More' button is clicked.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "buttonCTAText",
+                    "name": "Button CTA Text",
+                    "description": "Specifies the text displayed on the action button, such as 'Load More', 'Show More', or similar labels.",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": [
+        {
+            "id": "blog",
+            "name": "Add Blog"
+        }
+    ]
+}

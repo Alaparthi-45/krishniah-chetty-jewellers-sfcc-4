@@ -1,0 +1,167 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack', 'isShowroomOrder', 'true')}"
+    class="handlecallback" value="" />
+<input type="hidden" data-url="${URLUtils.url('RazorPay-InitiatePayment')}" class="razorpayservicecall" value="" />
+<input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+
+<input type="hidden" name="advanceValue" class="showroom-order-advance-value" value="">
+<input type="hidden" name="estimationValue" class="showroom-order-estimation-value" value="">
+
+<ul id="showroom-orders" class="list-unstyled row mx-0 flex-column w-100">
+    <isif condition="${pdict.filteredOrders.mainOrderentities && pdict.filteredOrders.mainOrderentities.length > 0}">
+        <isloop items="${pdict.filteredOrders.mainOrderentities}" var="order" status="loopstatus">
+            <li class="bill-card">
+                <div class="row align-items-center bill-product mx-0">
+                    <img class="img-fluid bill-product-image" src="" alt=""
+                        onerror="this.onerror=null;this.src='${URLUtils.staticURL('/images/missing_image.jpg')}';">
+                    <div class="bill-product-details col">
+                        <div class="bill-product-summary d-flex align-items-start justify-content-between">
+                            <div>
+                                <p class="bill-title">${order.orderItemDetails}</p>
+                                <p class="bill-value d-flex mb-0">
+                                        <span class="bill-amount">${session.currency.symbol}${order.orderItemEstimation.toString().replace(/(\d)(?=(\d\d)+\d$)/g, "$1,")}</span>
+                                    </p>
+                                </div>
+                                <isif condition="${!empty(order.batchNumber) && order.orderAdvance < order.orderItemEstimation}">
+                                    <button class="estimate-final-value-btn btn d-none d-lg-block" type="" data-entity="${order.serverName}" data-pid="${order.batchNumber}" data-url="${URLUtils.url('Order-EstimateFinalValue')}">${Resource.msg('label.showroom.knowapproximatefinalvalue', 'account', null)}</button>
+                                </isif>
+                            </div>
+                            <div class="bill-weight d-flex">
+                                <p class="bill-weight-item position-relative">
+                                    <span class="bill-weight-label">${Resource.msg('label.showroom.qty', 'account', null)}</span>
+                                    <span class="bill-weight-value qty">${order.noOfPieces}</span>
+                                </p>
+                                <isif condition="${!empty(order.size) || !empty(order.length)}">
+                                    <p class="bill-weight-item position-relative">
+                                        <span class="bill-weight-label">${Resource.msg('label.showroom.sizelength', 'account', null)}</span>
+                                        <span class="bill-weight-value">${order.size || order.length}</span>
+                                    </p>
+                                </isif>
+                                <p class="bill-weight-item position-relative">
+                                    <span class="bill-weight-label">${Resource.msg('label.showroom.grossweight', 'account', null)}</span>
+                                    <span class="bill-weight-value gross-wt">${order.grossWt ? Number(order.grossWt).toFixed(3) : '-'} ${Resource.msg('label.grams', 'account', null)}</span>
+                                        
+                                </p>
+                                <p class="bill-weight-item position-relative">
+                                    <span class="bill-weight-label">${Resource.msg('label.showroom.netweight', 'account', null)}</span>
+                                    <span class="bill-weight-value net-wt">${order.netWt ? Number(order.netWt).toFixed(3) : '-'} ${Resource.msg('label.grams', 'account', null)}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <isif condition="${!empty(order.batchNumber) && order.orderAdvance < order.orderItemEstimation}">
+                        <div class="row bill-meta-info mx-0 d-lg-none">
+                            <button class="estimate-final-value-btn btn" type="" data-entity="${order.serverName}" data-pid="${order.batchNumber}" data-url="${URLUtils.url('Order-EstimateFinalValue')}">${Resource.msg('label.showroom.knowapproximatefinalvalue', 'account', null)}</button>
+                        </div>
+                    </isif>
+                    <div class="row bill-meta-info mx-0">
+                        <div class="bill-meta-attribute d-flex w-auto position-relative">
+                            <span class="bill-meta-label">${Resource.msg('label.showroom.ordernumber', 'account', null)}</span>
+                            <span class="bill-meta-value">${order.orderNo}</span>
+                        </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.orderserialnumber', 'account', null)}</span>
+                        <span class="bill-meta-value">${order.orderSlNo}</span>
+                    </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.relationshipmanager', 'account', null)}</span>
+                        <span class="bill-meta-value">${order.orderTakenBy}</span>
+                    </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.showroomname', 'account', null)}</span>
+                        <span class="bill-meta-value">${order.orderTakenStoreName}</span>
+                    </div>
+
+                </div>
+
+                <div class="row bill-meta-info mx-0 align-items-center">
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.advancepaid', 'account', null)}</span>
+                        <span
+                            class="bill-meta-value">${session.currency.symbol}${order.orderAdvance.toString().replace(/(\d)(?=(\d\d)+\d$)/g, "$1,")}</span>
+                    </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.estimation', 'account', null)}</span>
+                        <span
+                            class="bill-meta-value bill-amount">${session.currency.symbol}${order.orderItemEstimation.toString().replace(/(\d)(?=(\d\d)+\d$)/g, "$1,")}</span>
+                    </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.ordercaptureday', 'account', null)}</span>
+                        <span class="bill-meta-value">
+                            <isprint value="${new Date(order.orderDate)}" formatter="dd/MM/yyyy" />
+                        </span>
+                    </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.orderduedate', 'account', null)}</span>
+                        <span class="bill-meta-value due-date">
+                            <isprint value="${new Date(order.orderItemDueDate)}" formatter="dd/MM/yyyy" />
+                        </span>
+                    </div>
+
+                    <div class="bill-meta-attribute d-flex w-auto position-relative">
+                        <span class="bill-meta-label">${Resource.msg('label.showroom.status', 'account', null)}</span>
+                        <span class="bill-meta-value">${order.orderStatus}</span>
+                    </div>
+                    <button class="btn ckc-button ckc-button-primary-red make-payment-showroom-order d-none d-lg-block"
+                        type="button" data-entity="${order.serverName}" data-adv="${order.orderAdvance}" data-orderno="${order.orderNo}"
+                        data-est="${order.orderItemEstimation}"
+                        data-url="${URLUtils.url('Order-CreateShowroomOrder')}">${Resource.msg('account.rpp.make.payment.button.title', 'account', null)}</button>
+                </div>
+                <div class="row bill-meta-info mx-0 align-items-center d-lg-none">
+                    <button class="btn ckc-button ckc-button-primary-red make-payment-showroom-order" type="button"
+                        data-entity="${order.serverName}" data-orderno="${order.orderNo}" data-adv="${order.orderAdvance}"
+                        data-est="${order.orderItemEstimation}"
+                        data-url="${URLUtils.url('Order-CreateShowroomOrder')}">${Resource.msg('account.rpp.make.payment.button.title', 'account', null)}</button>
+                </div>
+            </li>
+        </isloop>
+    <iselse/>
+        <p class="no-transactions-found text-center">${Resource.msg('label.pasttransactions.none', 'account', null)}</p>
+    </isif>
+</ul>
+
+<div class="modal" tabindex="-1" id="showroom-order-payment-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <div class="modal-title">${Resource.msg('rpp.account.payment.modal.title', 'rpp', null)}</div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg class="close">
+                        <use xlink:href="#pe-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <div class="payment-card">
+                    <div class="cards-body">
+                        <div class="amount-note">${Resource.msg('rpp.account.payment.amountNote', 'rpp', null)}</div>
+                        <div class="form-group d-flex flex-column">
+                            <span class="d-flex">
+                                <span>₹</span>
+                                <input type="text"
+                                    data-required-msg="${Resource.msg('rpp.account.payment.amount.missing', 'rpp', null)}"
+                                    data-zero-msg="${Resource.msg('rpp.account.payment.amount.zero', 'rpp', null)}"
+                                    class="form-control paying-amount" id="showroom-paying-amount" />
+                            </span>
+                            <div class="invalid-feedback" id="showroom-paying-amount-error"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-wrapper d-flex justify-content-end align-items-center">
+                <iscomment> <span>${Resource.msg('rpp.account.payment.suggestedNote', 'rpp', null)}</span> </iscomment>
+                <button class="make-payment-btn install-button btn ckc-button ckc-button-primary-red" data-adv=""
+                    data-est="" type="submit" data-url="${URLUtils.url('Order-ShowroomOrders')}">
+                    ${Resource.msg('account.rpp.make.payment.button.title', 'account', null)}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

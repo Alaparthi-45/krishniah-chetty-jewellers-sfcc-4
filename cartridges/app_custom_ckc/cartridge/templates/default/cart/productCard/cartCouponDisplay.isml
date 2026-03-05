@@ -1,0 +1,55 @@
+<div class="coupon-discount-row applied d-flex flex-column">
+    <isloop items="${pdict.totals.ecomCouponAdjustmentAmount}" var="discount">
+        <isif condition="${discount.adjustmentType === 'Coupon'}">
+            <div class="discount-voucher-card coupon-price-adjustment coupon-uuid-${discount.couponUUID}"
+                data-uuid="${discount.couponUUID}">
+
+                <!-- Left -->
+                <div class="voucher-left position-relative">
+                    <div class="left-circle position-absolute"></div>
+                    <div class="voucher-icon">
+                        <svg class="discount-voucher-icon" height="20" width="20">
+                            <use xlink:href="#vouchers-discount-icon"></use>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Middle -->
+                <div class="voucher-middle">
+                    <p class="voucher-code coupon-code-name">${discount.couponCode}</p>
+                    <p class="voucher-label">${Resource.msg('label.promo.code', 'cart', null)}</p>
+                </div>
+
+                <!-- Right -->
+                <div class="voucher-right position-relative">
+                    <div class="right-circle position-absolute"></div>
+                    <div class="voucher-value-section">
+                        <p class="voucher-value-label">${Resource.msg('lable.discount.value', 'cart', null)}</p>
+                        <p class="voucher-value coupon-code-price">
+                            <isprint value="${dw.value.Money(discount.amountApplied, session.currency.currencyCode)}" />
+                        </p>
+                    </div>
+                    <button type="button" class="voucher-remove remove-coupon" data-code="${discount.couponCode}"
+                        data-action="${pdict.actionUrls.removeCouponLineItem}" data-uuid="${discount.couponUUID}"
+                        aria-label="${Resource.msgf('text.remove.coupon', 'cart', null, discount.couponCode)}">
+                        <svg class="tiles-close-icon d-lg-none" height="10" width="10">
+                            <use xlink:href="#discount-tiles-close-icon"></use>
+                        </svg>
+                        <svg class="tiles-close-icon d-none d-lg-block" width="10" height="13">
+                            <use xlink:href="#discount-tiles-close-icon-lg"></use>
+                        </svg>
+                    </button>
+
+                </div>
+            </div>
+        <iselse/>
+            <!-- Non-coupon promotions -->
+            <div class="promotion-information">
+                <span class="promotion-name">${discount.lineItemText}</span>
+                <span class="applied-promotion-discount">
+                    <isprint value="${dw.value.Money(discount.amountApplied, session.currency.currencyCode)}" />
+                </span>
+            </div>
+        </isif>
+    </isloop>
+</div>

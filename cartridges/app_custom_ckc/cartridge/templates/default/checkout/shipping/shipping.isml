@@ -1,0 +1,12 @@
+<div class="checkout-product-shipping-cards multi-shipping d-block">
+    <isloop items="${pdict.order.shipping}" var="shippingModel" status="shipmentLoopState">
+        <isloop items="${shippingModel.productLineItems.items}" var="lineItem">
+            <div class="product-info co-product-tile-card" id="${lineItem.UUID}" data-shipment-uuid="${shippingModel.UUID}" data-pli-uuid="${lineItem.UUID}" data-original-shipment-uuid="${shippingModel.UUID}">
+                <div class="card-header p-0">
+                    <isinclude template="checkout/productCard/productShippingCard" />
+                </div>
+                <isinclude template="checkout/shipping/shipmentCard" />
+            </div>
+        </isloop>
+    </isloop>
+</div>

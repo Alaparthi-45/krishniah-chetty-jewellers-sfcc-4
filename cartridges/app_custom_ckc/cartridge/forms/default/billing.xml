@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <!-- form for creating and editing billing address -->
+    <group formid="billingAddress" form-error="address.invalid" >
+
+        <!-- use fields from address definition -->
+        <include formid="addressFields" name="address"/>
+    </group>
+
+</form>

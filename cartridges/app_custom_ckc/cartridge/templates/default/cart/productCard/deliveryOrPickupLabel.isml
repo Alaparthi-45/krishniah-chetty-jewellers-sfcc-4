@@ -1,0 +1,21 @@
+<isif condition="${lineItem.availabilityStatusValue === '1' && !lineItem.giftVoucher && !lineItem.customized}">
+    <isif condition="${lineItem.bopis}">
+        <p class="showroom-pickup-label">${Resource.msg('label.showroom.pickup.date', 'checkout', null)} <isprint value="${lineItem.bopisDate}" /></p>
+        <p class="showroom-pickup-label">${Resource.msgf('label.showroom.pickup.timeslot', 'checkout', null, lineItem.bopisTimeSlot)}</p>
+        <p class="showroom-pickup-label">${Resource.msgf('label.showroom.pickup', 'checkout', null, lineItem.bopisStoreName)}</p>
+    <iselse/>
+        <div
+            class="estimated-delivery-date align-items-center ${shippingModel.estimatedDeliveryDate ? 'd-flex' : 'd-none'}">
+            <img class="estimated-delivery-date-icon" src="${URLUtils.staticURL('/images/svgIcons/delivery-truck.svg')}"
+                alt="" />
+            <p class="label mb-0">${Resource.msg('confirmation.order.est.text', 'checkout', null)}</p>
+            <p class="value mb-0">
+                <isprint value="${shippingModel.estimatedDeliveryDate}" />
+            </p>
+        </div>
+        <div class="non-serviceable-label  flex-column flex-lg-row align-items-lg-center ${(!shippingModel.estimatedDeliveryDate && shippingModel.shippingAddress && shippingModel.shippingAddress.postalCode) ? 'd-flex' : 'd-none'}">
+              <p class="label expected-date mb-0">${Resource.msg('label.non.serviceable', 'common', null)}</p>
+              <span class="desc">${Resource.msg('label.non.service.desc.msg', 'cart', null)}</span>
+        </div>
+    </isif>
+</isif>

@@ -1,0 +1,26 @@
+[{
+    "id": "en_US",
+    "currencyCode": "USD"
+}, {
+    "id": "en_GB",
+    "currencyCode": "GBP"
+}, {
+    "id": "ja_JP",
+    "currencyCode": "JPY"
+}, {
+    "id": "zh_CN",
+    "currencyCode": "CNY"
+}, {
+    "id": "fr_FR",
+    "currencyCode": "EUR"
+}, {
+    "id": "fr_FR",
+    "currencyCode": "EUR"
+}, {
+    "id": "en_IN",
+    "currencyCode": "INR"
+}, {
+    "id": "hi_IN",
+    "currencyCode": "INR"
+}
+]

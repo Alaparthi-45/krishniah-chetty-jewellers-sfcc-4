@@ -1,0 +1,395 @@
+.dyoj-customize-product {
+    &.product-detail {
+        @include media-breakpoint-up(lg) {
+            margin-top: rem(62) !important;
+        }
+    }
+
+    .dyoj-product-mobile {
+        padding: 0 rem(12);
+
+        @include media-breakpoint-up(lg) {
+            padding: 0;
+        }
+
+        .customize-form-border {
+            margin: 0 0 rem(16);
+            border: rem(1) solid $ckc-black-3;
+        }
+    }
+
+    .customize-order-container {
+        .help-description-wrapper {
+            .customize-jewellery {
+                font-size: rem(14);
+                font-weight: $ckc-semibold-font;
+                margin-bottom: rem(8);
+                line-height: rem(18);
+
+                @include media-breakpoint-up(lg) {
+                    line-height: rem(20);
+                    margin-bottom: rem(16);
+                    font-weight: $ckc-mediumbold-font;
+                }
+            }
+
+            .custom-requirements-textarea {
+                padding: rem(8) rem(12);
+                border: 1px solid $ckc-light-6;
+                border-radius: 0;
+
+                &:focus {
+                    outline: none !important;
+                    box-shadow: none !important;
+                    border-color: $ckc-light-6;
+                    background: transparent !important;
+                    color: $ckc-black-1;
+                }
+
+                &::placeholder {
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-mediumbold-font;
+                    font-size: rem(14);
+                    line-height: rem(24);
+                    letter-spacing: rem(0);
+                    color: $ckc-black-5;    
+                }
+            }
+
+            .form-group {
+                position: relative;
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(28);
+                }
+            }
+
+            .max-words {
+                color: $ckc-black-10;
+                position: absolute;
+                bottom: rem(8);
+                right: rem(12);
+                font-size: rem(10);
+                line-height: rem(10);
+                font-weight: $ckc-semibold-font;
+                background-color: $ckc-white-1;
+                padding: 2px;
+            }
+
+            .help-description {
+                font-size: rem(14);
+                line-height: rem(21);
+                letter-spacing: 0.28px;
+
+                @include media-breakpoint-up(lg) {
+                    margin-bottom: rem(28);
+                }
+
+                .help-description-short {
+                    color: $ckc-black-1;
+                    font-weight: $ckc-medium-font;
+                    display: -webkit-box;
+                    line-clamp: 3;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+
+                &.is-expanded {
+                    .help-description-short {
+                        display: block;
+                        line-clamp: unset;
+                        -webkit-line-clamp: unset;
+                        overflow: visible;
+                    }
+                }
+                
+                .read-more-toggle {
+                    display: block;
+                    color: $ckc-red-3;
+                    font-weight: $ckc-mediumbold-font;
+                    width: fit-content;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .dyoj-customize-form {
+        .non-input-label,
+        .form-control-label {
+            font-size: rem(14);
+            color: $ckc-black-1;
+            font-weight: $ckc-semibold-font;
+        }
+
+        .custom-drop-down {
+            height: rem(40);
+            border: 0;
+            border-bottom: 1px solid $ckc-black-7;
+            padding-left: 0;
+
+            .selected-value {
+                &.is-empty {
+                    color: $ckc-black-6;
+                    font-weight: $ckc-medium-font;
+                }
+            }
+        }
+
+        .ckc-quantity-selector {
+            display: flex;
+            flex-direction: row;
+            margin: rem(4) 0;
+
+            .ckc-qty-minus {
+                width: rem(24);
+                height: rem(24);
+                border: rem(1) solid $ckc-white-12;
+                color: $ckc-white-12;
+                font-size: rem(18);
+                border-radius: rem(4);
+                background-color: transparent;
+                padding: 0;
+            }
+
+            .minusbutton {
+                border: rem(1) solid $ckc-grey-41;
+                color: $ckc-grey-41;
+            }
+
+            .max-disabled {
+                background-color: $ckc-grey-41 !important;
+            }
+
+            .disablestate {
+                cursor: not-allowed;
+            }
+
+            .ckc-qty-plus {
+                height: rem(24);
+                width: rem(24);
+                background-color: $ckc-black-1;
+                color: $ckc-white-1;
+                border: none;
+                font-size: rem(18);
+                border-radius: rem(4);
+                padding: 0;
+            }
+
+            .ckc-qty-input {
+                height: rem(24);
+                width: rem(37);
+                margin: 0 rem(12);
+                text-align: center;
+                border: none;
+                padding: 0;
+                background-color: transparent;
+            }
+        }
+
+        .date-picker {
+            border-bottom: rem(1) solid $ckc-black-5;
+            gap: rem(8);
+            padding: rem(8) 0 rem(8);
+
+            @include media-breakpoint-up(lg) {
+                padding: 0 0 rem(16);
+            }
+
+            &.is-invalid {
+                border-color: $ckc-red-1;
+            }
+
+            /* stylelint-disable-next-line selector-id-pattern */
+            #dyojDeliveryDate {
+                border-radius: 0;
+                border: 0;
+                padding: 0;
+                margin: 0;
+                font-size: rem(18);
+                line-height: rem(22);
+                letter-spacing: 0;
+                background: $ckc-white-1;
+
+                @include media-breakpoint-up(lg) {
+                    padding: 0 !important;
+                }
+
+                &:focus {
+                    box-shadow: none;
+                    border-color: $ckc-grey-1;
+                }
+            }
+        }
+
+        .dyoj-action-buttons {
+            gap: rem(20);
+
+            @include media-breakpoint-up(lg) {
+                gap: rem(16);
+                margin-bottom: rem(28) !important;
+            }
+
+            .btn-wrapper {
+                width: calc(50% - 10px);
+
+                @include media-breakpoint-up(lg) {
+                    width: calc(50% - 8px);
+                }
+
+                button {
+                    font-size: rem(14);
+                    padding: rem(10) 0;
+                    letter-spacing: rem(1.12);
+                    line-height: rem(18);
+                    height: rem(40);
+                }
+            }
+
+            .selected-product-display {
+                color: $ckc-black-1;
+                
+                .selection-header {
+                    margin-bottom: rem(8);
+                }
+                
+                .selected-label {
+                    font-size: rem(14);
+                    font-weight: $ckc-semibold-font;
+                    font-family: $ckc-quicksand-font;
+                    line-height: rem(18);
+                    margin-bottom: 0;
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                        line-height: rem(20);
+                        font-weight: $ckc-mediumbold-font;
+                    }
+                }
+
+                .close-diamond,
+                .close-gemstone {
+                    cursor: pointer;
+                    color: $ckc-black-1;
+                    font-size: rem(10);
+                    margin-bottom: 0;
+                    font-weight: $ckc-medium-font;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+
+                .selected-product-text {
+                    font-size: rem(14);
+
+                    @include media-breakpoint-up(lg) {
+                        font-size: rem(16);
+                    }
+                }
+            }
+        }
+
+        .dyoj-submit-note {
+            border: 1px solid $ckc-grey-44;
+            padding: rem(12);
+
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(28) !important;
+            }
+            
+            p {
+                font-size: rem(10);
+                font-weight: $ckc-semibold-font;
+                color: $ckc-black-3;
+                line-height: rem(14);
+                letter-spacing: 0;
+
+                @include media-breakpoint-up(lg) {
+                    font-weight: $ckc-medium-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    letter-spacing: rem(0.28);
+                    color: $ckc-black-1;
+                }
+            }
+        }
+
+        .terms-and-conditions {
+            @include media-breakpoint-up(lg) {
+                margin-bottom: rem(28) !important;
+            }
+
+            .ckc-checkbox{
+                gap: rem(8);
+                margin-left: rem(12);
+                padding: 0;
+
+                .form-check-label{
+                    color: $ckc-black-17;
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(18);
+                }
+
+                .dyoj-terms-readmore{
+                    font-family: $ckc-quicksand-font;
+                    font-weight: $ckc-semibold-font;
+                    font-size: rem(14);
+                    line-height: rem(20);
+                    margin: 0;
+                    color: $ckc-black-1 !important;
+                    text-decoration: underline;
+                    cursor: pointer;
+                }
+            }
+
+            .dyoj-terms-error {
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-medium-font;
+                font-size: rem(14);
+                line-height: rem(14);
+                letter-spacing: 0;
+                color: $ckc-red-1;
+                margin-top: rem(16);
+            }
+        }
+
+        .dyoj-submit-btn {
+            line-height: rem(22);
+            height: rem(40);
+
+            @include media-breakpoint-up (lg) {
+                width: rem(302) !important;
+            }
+
+            &:disabled {
+                border: 1px solid $ckc-red-3;
+                background-color: $ckc-red-3;
+                opacity: 1;
+                color: $ckc-white-1;
+            }
+        }
+    }
+}
+
+// // Bootstrap-datepicker navigation uses text glyphs like «/».
+// // On DYOJ pages we hide the glyphs to avoid dark arrows in the header.
+.datepicker-dropdown {
+    th.prev,
+    th.next {
+        color: transparent;
+        font-size: 0;
+        padding-bottom: 0 !important;
+        position: relative;
+        top: rem(4);
+    }
+
+    .th.datepicker-switch {
+        padding-bottom: 0 !important;
+        position: relative;
+        bottom: rem(6);
+    }
+}

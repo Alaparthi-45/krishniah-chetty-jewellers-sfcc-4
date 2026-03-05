@@ -1,0 +1,168 @@
+<div class="pis-modal-container at-showroom-modal">
+    <!-- Modal -->
+    <div class="modal" id="bopisModal" tabindex="-1" aria-labelledby="bopisModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+            <div class="modal-content">
+
+                <!-- Header -->
+                <div class="modal-header">
+                    <div class="d-flex justify-content-between">
+                        <p class="modal-title d-lg-none">${Resource.msg('label.pickup.from.showroom', 'cart', null)}</p>
+                        <p class="modal-title d-none d-lg-block">${Resource.msg('label.stor.near.you', 'cart', null)}</p>
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span class="d-lg-none">
+                                <svg class="close-model-md-pis" height="10" width="10">
+                                    <use xlink:href="#close-icon-white-md-pis"></use>
+                                </svg></span>
+                            <span class="d-none d-lg-block">
+                                <svg class="close-model-lg-pis" height="12" width="12">
+                                    <use xlink:href="#close-icon-white-lg-pis"></use>
+                                </svg></span>
+                        </button>
+                    </div>
+                    <div class="pick-your-product d-flex align-items-center justify-content-between d-lg-none">
+                        <p class="select-store-text">${Resource.msg('label.pick.your.product', 'cart', null)}</p>
+                        <span class="select-store-icon" style="font-size: 0">
+                            <svg class="pis-information-icon" height="16" width="16">
+                                <use xlink:href="#information-icon"></use>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Body -->
+                <div class="modal-body">
+                    <form id="bopisForm" class="bopis-form scroll-bar"> <!-- Added scroll-bar class -->
+                        <div class="bopis-form-container">
+                            <div class="store-selection">
+                                <!-- Search -->
+                                <div class="input-group mb-3 align-items-center search-bar">
+                                    <svg class="search-icon" width="24" height="24">
+                                        <use xlink:href="#pis-search-icon"></use>
+                                    </svg>
+                                    <input type="text" id="storeSearch" class="form-control-search search-location-input w-100 border-0" name="" value="" placeholder="Search City/Town..." />
+                                </div>
+
+                                <!-- Store List -->
+                                <div class="store-list scroll-bar">
+                                   <!-- Render selected store first (if any) -->
+                                    <isif condition="${pdict.selectedStoreId && pdict.selectedStoreId.storeId}">
+                                        <isloop items="${pdict.stores}" var="store">
+                                            <isif condition="${pdict.selectedStoreId.storeId == store.ID}">
+                                                <label class="store-item d-flex form-check-label form-check form-radio selected-store">
+                                                    <img src="${store.getImage().getHttpsURL()}" alt="Store Image" class="rounded store-image" />
+                                                    <div class="store-item-container d-flex">
+                                                        <div class="flex-fill store-details d-flex">
+                                                            <div class="store-name">${store.name}</div>
+                                                            <div class="store-address">${store.address1}</div>
+                                                            <div class="store-phone">${store.phone}</div>
+                                                            <isif condition="${pdict.product.custom.storeId == store.ID}">
+                                                                <div class="text-success">${Resource.msg('label.same.day', 'cart', null)}</div>
+                                                            <iselse/>
+                                                                <isif condition="${store.custom.minimumTransitDays != null}">
+                                                                    <div class="text-muted">${Resource.msgf('label.minimum.transit.days', 'cart', null, store.custom.minimumTransitDays)}</div>
+                                                                </isif>
+                                                            </isif>
+                                                        </div>
+
+                                                        <input type="radio" name="storeSelect" id="at-showroom-radio-btn" value="${store.ID}" class="ml-2" data-min-transit-days="${pdict.product.custom.storeId == store.ID ? '' : store.custom.minimumTransitDays ? store.custom.minimumTransitDays : ''}" checked />
+                                                        <span class="custom-radio"></span>
+                                                    </div>
+                                                </label>
+                                            </isif>
+                                        </isloop>
+                                    </isif>
+
+                                    <!-- Render remaining stores (exclude the selected one to avoid duplicates) -->
+                                    <isloop items="${pdict.stores}" var="store">
+                                        <isif condition="${!(pdict.selectedStoreId && pdict.selectedStoreId.storeId == store.ID)}">
+                                            <label class="store-item d-flex form-check-label form-check form-radio">
+                                                <img src="${store.getImage().getHttpsURL()}" alt="Store Image" class="rounded store-image" />
+                                                <div class="store-item-container d-flex">
+                                                    <div class="flex-fill store-details d-flex">
+                                                        <div class="store-name">${store.name}</div>
+                                                        <div class="store-address">${store.address1}</div>
+                                                        <div class="store-phone">${store.phone}</div>
+                                                        <isif condition="${pdict.product.custom.storeId == store.ID}">
+                                                            <div class="text-success">${Resource.msg('label.same.day', 'cart', null)}</div>
+                                                        <iselse/>
+                                                            <isif condition="${store.custom.minimumTransitDays != null}">
+                                                                <div class="text-muted">${Resource.msgf('label.minimum.transit.days', 'cart', null, store.custom.minimumTransitDays)}</div>
+                                                            </isif>
+                                                        </isif>
+                                                    </div>
+
+                                                    <input type="radio" name="storeSelect" id="at-showroom-radio-btn" value="${store.ID}" class="ml-2" data-min-transit-days="${pdict.product.custom.storeId == store.ID ? '' : store.custom.minimumTransitDays ? store.custom.minimumTransitDays : ''}" />
+                                                    <span class="custom-radio"></span>
+                                                </div>
+                                            </label>
+                                        </isif>
+                                    </isloop>
+                                </div>
+                            </div>
+                            <!-- Date & Time -->
+                            <div class="row d-flex date-time-slot">
+                                <div class="pickup-datetime-wrapper d-lg-none">
+                                    <p class="select-date-time">${Resource.msg('label.input.date.time', 'cart', null)}</p>
+                                </div>
+                                <div class="pickup-datetime-container d-flex">
+                                    <div class="date-slot-select form-group">
+                                        <label class="date-slot">${Resource.msg('label.input.pickupdate', 'cart', null)}</label>
+                                        <div class="date-picker d-flex align-items-center">
+                                            <svg width="24" height="24">
+                                                <use xlink:href="#calendar-icon" class="calendar-icon"></use>
+                                            </svg>
+                                            <input type="text" id="pickupDate" placeholder="${Resource.msg('lable.place-holder', 'cart', null)}" class="pis-form-control bopis-form-date-input w-100" data-dismiss="${Resource.msg('pis.error.missing.pickupdate', 'cart', null)}"
+                                            value="${pdict.pickupDate != null ? pdict.pickupDate : ''}">
+                                        </div>
+                                        <div class="invalid-feedback invalid-pis-pickupdate d-block"></div>
+                                    </div>
+
+                                    <div class="time-slot-select form-group">
+                                        <label class="time-slot">${Resource.msg('label.input.pickuptime', 'cart', null)}</label>
+                                        <div class="custom-drop-down-section" id="pickUpAtShowRoomTimeDropdown" data-url="${URLUtils.url('PickUpAtShowRoom-GetTimeSlots')}">
+                                            <div class="custom-drop-down">
+                                                <span class="selected-value pis-selected-value" data-alttext="${Resource.msg('label.input.alttext', 'cart', null)}" data-slot="${pdict.productLineItem.custom.bopisTimeSlot ? 'selected' : 'default'}">
+                                                    <isif condition="${pdict.productLineItem.custom.bopisTimeSlot}">
+                                                        ${pdict.productLineItem.custom.bopisTimeSlot}
+                                                    <iselse/>
+                                                        ${Resource.msg('label.input.alttext', 'cart', null)}
+                                                    </isif>
+                                                </span>
+
+                                                <svg class="down-arrow">
+                                                    <use xlink:href="#dropdown-arrow"></use>
+                                                </svg>
+                                            </div>
+
+                                            <div class="custom-option-values " style="display: none;">
+                                                <div class="pickup-slot-scroll scroll-bar">
+                                                    <ul class="custom-options d-flex flex-column" id="pickupSlot">
+                                                        <!-- (content will be injected here) -->
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="invalid-feedback d-block">
+                                            <p class="invalid-pis-pickupslot d-none">
+                                                ${Resource.msg('pis.error.missing.pickupslot', 'cart', null)}
+                                            </p>
+                                            <p class="not-available-pis-pickupslot d-none">
+                                                ${Resource.msg('pis.noavailable.pickupslot', 'cart', null)}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <!-- Footer -->
+                    <div class="showroom-modal-footer d-flex">
+                        <button type="button" class="btn ckc-button ckc-button-secondary delete-selection" data-uuid="${pdict.uuid}">${Resource.msg('label.input.delete', 'cart', null)}</button>
+                        <button type="button" class="btn ckc-button ckc-button-primary-red save-selection" data-uuid="${pdict.uuid}">${Resource.msg('label.input.save', 'cart', null)}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

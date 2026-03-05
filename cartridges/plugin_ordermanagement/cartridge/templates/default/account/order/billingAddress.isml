@@ -1,0 +1,23 @@
+<li class="order-billing-address name here col-12 col-lg px-0">
+    <p class="order-info-title">
+        <isprint value="${Resource.msg('label.order.details.billing.address', 'orderDetails', null)}" encoding="on" />
+    </p>
+    <div class="blue-color-wrap">
+        <p class="order-info-name">
+            <isif condition="${billing.address.salutation}">
+                <isprint value="${billing.address.salutation}" encoding="on" />
+            </isif>
+            <isprint value="${billing.address.firstName}" encoding="on" />
+        </p>
+        <p class="order-info-address">
+            <isif condition="${billing.address.street}"><isprint value="${billing.address.street}" encoding="on" /></isif><isif condition="${billing.address.city}">, <isprint value="${billing.address.city}" encoding="on" /></isif><isif condition="${billing.address.state}">, <isprint value="${billing.address.state}" encoding="on" /></isif><isif condition="${billing.address.countryCode}">, <isprint value="${billing.address.countryCode}" encoding="on" /></isif><isif condition="${billing.address.postalCode}">- <isprint value="${billing.address.postalCode}" encoding="on" /></isif>
+        </p>
+        <p class="order-info-phone">
+            <img src="${URLUtils.staticURL('/images/svgIcons/telephone-icon.svg')}" alt="">
+            <isif condition="${billing.address.mobileDialingCode}">
+                <isprint value="${billing.address.mobileDialingCode}" encoding="on" />
+            </isif>
+            <isprint value="${billing.address.phone}" encoding="on" />
+        </p>
+    </div>
+</li>

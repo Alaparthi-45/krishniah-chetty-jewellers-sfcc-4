@@ -1,0 +1,56 @@
+<template id="error-toast">
+    <div style="height:4rem;">
+        <div class="slds-notify_container">
+            <div class="slds-notify slds-notify_toast slds-theme_error" role="status">
+                <span class="slds-assistive-text">${Resource.msg('toast.error.assistive', 'resource_manager', 'error')}</span>
+                <span class="slds-icon_container slds-icon-utility-error slds-m-right_small slds-no-flex slds-align-top"
+                    title="Description of icon when needed">
+                    <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                        <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#error"></use>
+                    </svg>
+                </span>
+                <div class="slds-notify__content">
+                    <h2 class="slds-text-heading_small js-toast-message">${Resource.msg('toast.error.message', 'resource_manager', 'Unable to publish resources')}</h2>
+                </div>
+                <div class="slds-notify__close">
+                    <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close">
+                        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#close">
+                            </use>
+                        </svg>
+                        <span class="slds-assistive-text">${Resource.msg('toast.close', 'resource_manager', 'Close')}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+
+<template id="success-toast">
+    <div style="height:4rem">
+        <div class="slds-notify_container">
+            <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+                <span class="slds-assistive-text">${Resource.msg('toast.success.assistive', 'resource_manager', 'success')}</span>
+                <span
+                    class="slds-icon_container slds-icon-utility-success slds-m-right_small slds-no-flex slds-align-top"
+                    title="Description of icon when needed">
+                    <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                        <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#success"></use>
+                    </svg>
+                </span>
+                <div class="slds-notify__content">
+                    <h2 class="slds-text-heading_small js-toast-message">${Resource.msg('toast.success.message', 'resource_manager', 'Published resources.')}</h2>
+                </div>
+                <div class="slds-notify__close">
+                    <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close">
+                        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                            <use xlink:href="${URLUtils.staticURL('/assets/icons/utility-sprite/svg/symbols.svg')}#close"></use>
+                        </svg>
+                        <span class="slds-assistive-text">${Resource.msg('toast.close', 'resource_manager', 'Close')}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

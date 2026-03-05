@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19" secure="false">
+    <field 
+        formid="productNetWeight" 
+        label="label.input.product.net.weight" 
+        mandatory="false" 
+        type="string"
+        missing-error="error.message.product.weight" />
+    
+    <field formid="length" label="label.input.length" type="string" mandatory="false" binding="productLength" missing-error="error.message.product.length">
+    </field>
+    <field formid="size" label="label.input.size" type="string" mandatory="false" binding="productSize" missing-error="error.message.product.size">
+    </field>
+
+    <field formid="polish" label="label.input.polish.type" type="string" mandatory="false" binding="polishType">
+    </field>
+    <field formid="screw" label="label.input.screw.type" type="string" mandatory="false" binding="screwType">
+    </field>
+    <field formid="hook" label="label.input.hook.type" type="string" mandatory="false" binding="hookType">
+    </field>
+    <field formid="loop" label="label.input.loop.type" type="string" mandatory="false" binding="loopType">
+    </field>
+    <field formid="setting" label="label.input.setting.type" type="string" mandatory="false" binding="settingType">
+    </field>
+    <field formid="metalPurity" label="label.input.metalPurity.type" type="string" mandatory="false" binding="metalPurity">
+    </field>
+
+    <field formid="requirement" label="label.input.helpus.understand.your.requirement.better" type="string" mandatory="false" binding="betterRequirement"
+           max-length="500"/>
+
+    <field formid="termsAndConditions" label="label.input.terms.and.condtion" type="boolean" mandatory="true"
+    missing-error="error.message.terms.and.condtions"/>
+    
+</form>

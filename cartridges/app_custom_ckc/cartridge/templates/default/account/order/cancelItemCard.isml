@@ -1,0 +1,4 @@
+<isloop items="${groupedItems}" var="groupedItem" status="loopState">
+        <isset name="orderItems" value="${groupedItem.orderItems.orderItems}" scope="page" />
+        <isinclude template="account/order/cancelOrderItems"/>
+</isloop>

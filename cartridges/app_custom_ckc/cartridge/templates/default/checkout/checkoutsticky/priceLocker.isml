@@ -1,0 +1,54 @@
+<script>
+    window.PRICE_LOCK_EXPIRY = '${pdict.priceLockTimerMilliseconds}';
+    window.PRICE_LOCK_SERVER_NOW = '${pdict.priceLockServerNow}';
+</script>
+
+
+
+<div class="checkout-timer-parent">
+    <div class="order-checkout d-lg-none d-flex align-items-center">
+        <isif condition="${pdict.totals.productSavings && pdict.totals.productSavings.amount.value > 0}">
+            <div class="order-saving-section d-flex flex-wrap w-50">
+                <span class="saving-text p-0">${Resource.msg('label.you.saved', 'cart', null)}
+                    <span class="d-inline-block"><isprint value="${pdict.totals.productSavings.amount}" /></span>
+                </span>
+                <span class="saving-text p-0"><isprint value="${pdict.totals.productSavings.percentage}" />${Resource.msg('label.percentage.saved', 'cart', null)}</span>
+            </div>
+        </isif>
+        <div class="see-order-summarybtn">
+            <span class="seeordersummary p-0">${Resource.msg('label.order.summary', 'cart', null)}</span>
+            <svg class="arrow-right" width="11" height="11">
+                <use xlink:href="#see-ordersummary"></use>
+            </svg>
+        </div>
+    </div>
+    <div class="price-locker d-flex flex-row ${pdict.isPriceLockEnabled && !pdict.hasOnlyGiftVouchers ? 'justify-content-between' : 'justify-content-end'} align-items-center w-100">
+    <isif condition="${pdict.isPriceLockEnabled && !pdict.hasOnlyGiftVouchers}">
+        <div class="timer-section d-flex flex-column align-items-lg-center flex-lg-row">
+            <div class="locker-content">
+                <div class="price-content">
+                    <span class="d-lg-none price">${pdict.totals.grandTotal}</span>
+                </div>
+                <div class="pricetimer">
+                    <div class="lock-count">
+                        <span class="timer"><img src="${URLUtils.staticURL('/images/svgIcons/pricetimer.svg')}" class="pricelocker-icon" alt=""></span><span class="price-lock-countdown"></span>
+                    </div>
+                    <span class="pricelock d-lg-none">${Resource.msg('price.locked', 'checkout', null)}</span>
+                </div>
+            </div>
+            <div class="pricelockdetails d-flex align-items-start">
+                <span class="pricelock d-lg-block d-none">${Resource.msgf('price.locked.for.minutes', 'checkout', null, pdict.priceLockTimer)}</span>
+                <span class="lockertxt">${Resource.msg('price.locked.secure.rate', 'checkout', null)}</span>
+            </div>
+        </div>
+    </isif>
+    <div class="paybtn-section next-step-button position-static p-0">
+        <button class="paynow-button ckc-button-primary-red ckc-button submit-shipping">${Resource.msg('button.next.payment', 'checkout', null)}</button>
+        <button class="paynow-button ckc-button-primary-red ckc-button submit-payment paymentbtn sducs" 
+                data-razorpay-label="${Resource.msg('label.pay.now', 'checkout', null)}" 
+                data-cod-label="${Resource.msg('label.place.order', 'checkout', null)}">
+                ${pdict.order.totals.grandTotalNumeric === 0 && pdict.order.totals.prepaidVoucherApplied ? Resource.msg('label.place.order', 'checkout', null) : Resource.msg('label.pay.now', 'checkout', null)}
+        </button>
+    </div>
+</div>
+</div>

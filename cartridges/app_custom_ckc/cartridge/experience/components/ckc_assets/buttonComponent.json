@@ -1,0 +1,33 @@
+{
+    "name": "[CKC] Button Component",
+    "description": "Simple Button Component",
+    "group": "ckc_assets",
+    "attribute_definition_groups": [{
+        "id": "buttonComponent",
+        "name": "Button Component",
+        "description": "Button Configurations",
+        "attribute_definitions": [
+            {
+                "id": "buttonName",
+                "name": "Button Name",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "buttonLink",
+                "name": "Button Link",
+                "type": "url",
+                "required": false
+            },
+            {
+                "id": "buttonStyling",
+                "name": "Select Button Styling",
+                "type": "enum",
+                "values": ["primary","primary-red","secondary", "secondary-white"],
+                "default_value": "secondary",
+                "required": false
+            }
+        ]
+    }],
+    "region_definitions": []
+}

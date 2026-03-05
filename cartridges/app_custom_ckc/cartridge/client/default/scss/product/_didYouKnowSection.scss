@@ -1,0 +1,148 @@
+.stone-facts-wrapper {
+    .modal-dialog {
+        margin: 0;
+    }
+
+    .modal-content {
+        position: fixed;
+        bottom: 0;
+        border: 0;
+        z-index: 1050;
+        border-radius: rem(30) rem(30) 0 0;
+        background-color: $ckc-white-1;
+        transition: all cubic-bezier(0, 1, 0.5, 1) 0.5s;
+
+        @include media-breakpoint-up(lg) {
+            border-radius: 0;
+        }
+    }
+
+    .mobile-stone-facts-section {
+        background-color: $ckc-grey-30;
+
+        .stone-facts-mobile-wrap {
+            border-radius: rem(20) rem(20) 0 0;
+            background-color: $ckc-white-1;
+        }
+    }
+
+    .stone-facts {
+        box-shadow: 0 rem(4) rem(11) $ckc-black-25;
+
+        @include media-breakpoint-up(lg) {
+            max-width: rem(388);
+            border-radius: 0;
+        }
+
+        .stone-facts-header {
+            background: $ckc-grey-30;
+            padding: rem(12);
+            border-radius: rem(30) rem(30) 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .stone-facts-title {
+                font-size: rem(16);
+                font-family: $ckc-quicksand-font;
+                font-weight: $ckc-mediumbold-font;
+                color: $ckc-black-1;
+                line-height: rem(24);
+                margin: 0;
+            }
+
+            .you-know-close-icon {
+                width: rem(10);
+                height: rem(10);
+                position: relative;
+                right: rem(14);
+                cursor: pointer;
+            }
+        }
+
+        .carousel-inner {
+            padding: rem(12);
+            margin: 0;
+            z-index: 10;
+            min-height: rem(190);
+        }
+
+        .stone-fact-header {
+            font-size: rem(14);
+            line-height: rem(20);
+            color: $ckc-black-1;
+            margin-bottom: rem(2);
+
+            @include media-breakpoint-up(lg) {
+                font-size: rem(16);
+                line-height: rem(22);
+                letter-spacing: rem(1.12);
+            }
+        }
+
+        .stone-fact-body {
+            font-size: rem(10);
+            line-height: rem(13);
+            color: $ckc-black-22;
+            margin-bottom: 0;
+        }
+
+        .carousel-indicators {
+            position: static;
+            margin: 0;
+            padding: 0 0 rem(12);
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+
+            li {
+                width: rem(6);
+                height: rem(6);
+                border-radius: 50%;
+                background-color: $ckc-grey-1;
+                opacity: 0.5;
+                margin: 0 rem(6) 0 0;
+                border: 0;
+
+                &:last-child {
+                    margin: 0;
+                }
+
+                &.active {
+                    width: rem(71);
+                    opacity: 1;
+                    border-radius: rem(24);
+                }
+            }
+        }
+    }
+
+    .set-position {
+        position: fixed;
+        left: rem(18);
+        bottom: rem(18);
+        background-color: $ckc-white-1;
+        z-index: 4;
+
+        &.push-up {
+            bottom: rem(105);
+        }
+    }
+
+    .stone-facts-trigger {
+        position: fixed;
+        top: 50%;
+        right: rem(12);
+        transform: translateY(-50%) rotate(-90deg);
+        transform-origin: right center;
+        background: $ckc-grey-47;
+        backdrop-filter: blur(20px);
+        color: $ckc-white-1;
+        font-size: rem(12);
+        line-height: rem(16);
+        font-weight: $ckc-medium-font;
+        padding: rem(3) rem(13);
+        border-radius: rem(5) rem(5) 0 0;
+        z-index: 4;
+    }
+}

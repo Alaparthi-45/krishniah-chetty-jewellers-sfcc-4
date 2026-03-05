@@ -1,0 +1,214 @@
+<isinclude template="/components/modules" />
+<p class="title-caption astral-caption">
+    | <span class="text">${Resource.msg('free.pickup.drop.service', 'common', null)}</span>
+</p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <p class="title">${Resource.msg('label-pickup-drop-question', 'common', null)}</p>
+        <div class="pickup-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-icon.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sportscar4.svg')}" class="pickup-icon" alt="">
+            <div class="line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sportscar4.svg')}" class="pickup-icon" alt="">
+        </div>
+        <p class="pickup-details">${Resource.msg('label.who.can.call', 'common', null)}</p>
+        <form class="w-100 pickup-appoinment" id="pickup-appointment-forms" method="post" action="${URLUtils.url('PickupAppointment-SubmitAppointment')}">
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column w-100 justify-content-between">
+                <div class="form-group required">
+                    <div class="firstname-input-field">
+                        <div class="custom-drop-down-section form-firstname-dropdown">
+                            <div class="custom-drop-down d-flex">
+                                    <span class="selected-value">${pdict.customerData.customerTitle}</span>
+                                    <svg class="down-arrow sort-down">
+                                        <use xlink:href="#dropdown-arrow-login"></use>
+                                    </svg>
+                            </div>
+
+                            <div class="custom-option-values">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.Salutation}" var="value" status="loopstatus">
+                                        <li class="custom-option-value ${loopstatus.first ? 'selected' : ''}"
+                                            data-code="${value.code}" data-title="${value.title}">
+                                            ${value.title}</li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                            <input type="hidden" name="title" id="catalogueTitle" value="${pdict.customerData.customerTitle}">
+                        </div>
+                        <input type="text" class="form-control firstname-input" id="firstName"
+                            placeholder="${Resource.msg('label.firstName.form', 'common', 'Enter First Name')}"
+                            value="${pdict.customerData.firstName}" readonly
+                            data-missing-error="${Resource.msg('error.firstName.required', 'common', null)}" <isprint
+                            value="${pdict.astralregisterForm.firstName.attributes}" encoding="off" />>
+                        <div class="invalid-feedback m-0"></div>
+                    </div>
+                </div>
+                <div class="form-group required">
+                    <input type="text" class="form-control" id="lastName"
+                        placeholder="${Resource.msg('label.lastName.form', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.lastName.required', 'common', null)}"
+                        value="${pdict.customerData.lastName}" readonly
+                        <isprint value="${pdict.formObj.lastName.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <p class="pickup-details">${Resource.msg('label.pickup.contact', 'common', null)}</p>
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group required">
+                    <input type="email" class="form-control" id="email"
+                        placeholder="${Resource.msg('label.Email.form', 'common', null)}"
+                        value="${pdict.customerData.email}" readonly
+                        data-missing-error="${Resource.msg('error.email.required', 'common', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.email.invalid', 'common', null)}"
+                        <isprint value="${pdict.formObj.email.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group required">
+                    <div class="phone-input-field">
+                        <div class="form-group country-code indian-number-code">
+                            <div class="mobile-border jewelry-border">
+                                <p class="country-code-text">${Resource.msg('label.country.INDNumber', 'common', null)}</p>
+                            </div>
+                        </div>
+                        <input type="tel" class="form-control phone-input" id="phone" maxlength="10" data-countrycode="+91"
+                            placeholder="${Resource.msg('label.phonenumber.form', 'common', null)}"
+                            value="${pdict.customerData.phone}" readonly
+                            data-missing-error="${Resource.msg('error.phone.required', 'common', null)}" <isprint
+                            value="${pdict.earpiercingForm.phone.attributes}" encoding="off" />>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </div>
+            <isif condition="${pdict.rideoptionselected == 'pickup'}">
+                <p class="pickup-details">${Resource.msg('label.pickup.location', 'common', null)}</p>
+            <iselseif condition="${pdict.rideoptionselected == 'drop'}">
+                <p class="pickup-details">${Resource.msg('label.drop.location', 'common', null)}</p>
+            </isif>
+            <div class="location-button-wrapper d-flex align-items-center">
+                <button id="btnLocateOnMap" type="button" class="our-location-btn">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/our-location.svg')}" class="pickup-icon"
+                        alt="">
+                    ${Resource.msg('label.locate.map', 'common', null)}</button>
+                <span class="divider">|</span>
+                <button id="btnCurrentLocation" type="button" class="current-location-btn btnCurrentLocation">
+                    <img src="${URLUtils.staticURL('/images/svgIcons/current-location.svg')}" class="pickup-icon"
+                        alt="">
+                    ${Resource.msg('label.locate.current', 'common', null)}
+                </button>
+            </div>
+            <p class="pickup-details">${Resource.msg('label.more.details.Code', 'common', null)}</p>
+            <div class="customer-details-section customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group pickspace required">
+                    <input type="text" class="form-control" id="Address1"
+                        placeholder="${Resource.msg('label.Address1.details.Code', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                        <isprint value="${pdict.formObj.address1.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group pickspace">
+                    <input type="text" class="form-control" id="Address2"
+                        placeholder="${Resource.msg('label.Address2.details.Code', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.address1.required', 'common', null)}"
+                        <isprint value="${pdict.formObj.address2.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="customer-details-section customer-details customer-details d-flex flex-lg-row flex-column justify-content-between w-100">
+                <div class="form-group pickspace required">
+                    <input type="text" class="form-control" id="pincode"
+                        placeholder="${Resource.msg('label.pincode.details.Code', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.postalCode.required', 'common', null)}"
+                        <isprint value="${pdict.formObj.postalCode.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="form-group pickspace required">
+                    <input type="text" class="form-control" id="city"
+                        placeholder="${Resource.msg('label.city.details.code', 'common', null)}"
+                        data-missing-error="${Resource.msg('error.city.required', 'common', null)}"
+                        <isprint value="${pdict.formObj.city.attributes}" encoding="off" />>
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="condition-details">
+            <isif condition="${pdict.rideoptionselected === 'both'}">
+                <p class="pickup-details fontbold">${Resource.msg('label-drop-location', 'common', null)}</p>
+            </isif>
+                <div class="form-check updateaddress ckc-checkbox option-row same-pickup-address">
+                    <isif condition="${pdict.rideoptionselected === 'both'}">
+                        <input class="form-check-input" type="checkbox" value="" id="pickupconfirmation" data-missing-error="${Resource.msg('error.pickupconfirmation.required', 'common', null)}" checked
+                            <isprint value="${pdict.formObj.pickupconfirmation.attributes}" encoding="off" />/>
+                            <label class="form-check-label" for="pickupconfirmation">
+                                <p class="termandcondition same-pickupaddress m-0">${Resource.msg('label-same-pickup-address', 'common', null)}</p>
+                            </label>
+                        <button type="button" id="upadate-adddress" class="action-link">${Resource.msg('label-change', 'common', null)}</button>
+                    </isif>
+                    <div class="invalid-feedback error-messages"></div>
+                </div>
+                <div class="form-check ckc-checkbox option-row terms-condition d-inline">
+                    <input class="form-check-input" type="checkbox" value="" id="termsAccepted" name="termandcontitions" data-missing-error="${Resource.msg('error.termsAccepted.required', 'common', null)}"
+                    <isprint value="${pdict.formObj.termsAccepted.attributes}" encoding="off" />/>
+                    <label class="form-check-label" for="termsAccepted">
+                        <p class="termandcondition termandcontrigger m-0">${Resource.msg('label-accept-terms', 'common', null)}</p>
+                    </label>
+                    <a href="#" class="action-link" id="read-terms">${Resource.msg('label-read', 'common', null)}</a>
+                    <div class="invalid-feedback error-messages"></div>
+                </div>
+            </div>
+            <div class="confirmation-methods pickup-confirmationmethods">
+                <p class="pickup-details confirmation-title">${Resource.msg('label-confirmation-receive', 'common', null)}</p>
+            <div class="confirmation-buttons w-100">
+                <input class="form-check-input d-none" type="checkbox" value="" id="emailoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option confirm-btn checked" for="emailoption">
+                    <div class="astral-email-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-email-selected" class="astral-email"></use>
+                            <use xlink:href="#astral-email" class="astral-email-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-email', 'common', null)} 
+                    </div>
+                </label>
+
+                <input class="form-check-input d-none" type="checkbox" value="" id="textoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option checkbox-checked confirm-btn" for="textoption" data-icon="textmessage" data-icon-checked="textmessagefilled">
+                    <div class="astral-message-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-message" class="astral-message"></use>
+                            <use xlink:href="#astral-message-selected" class="astral-message-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-text-message', 'common', null)}
+                    </div>
+                </label>
+ 
+                <input class="form-check-input d-none" type="checkbox" value="" id="whatsappoption">
+                <label class="form-check-label d-flex align-items-center justify-content-center form-check-option checkbox-checked confirm-btn" for="whatsappoption"  data-icon="textmessage" data-icon-checked="textmessagefilled">
+                    <div class="astral-whatsapp-icon-wrapper">
+                        <svg width="28" height="28">
+                            <use xlink:href="#astral-whatsapp" class="astral-whatsapp"></use>
+                            <use xlink:href="#astral-whatsapp-selected" class="astral-whatsapp-selected"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        ${Resource.msg('label-whatsapp', 'common', null)}
+                    </div>
+                </label>
+            </div>
+            </div>
+            <input type="hidden" name="rideoptionSelected" id="rideoptionSelected" value="${pdict.rideoptionselected}" />
+            <input type="hidden" id="selectedLocation" value="">
+            <input type="hidden" id="savedataurl" value="${URLUtils.url('Storepickup-SaveAppointment')}">
+            <input type="hidden" id="updateurl" value="${URLUtils.url('Storepickup-GetEditAddressForm')}">
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <a class="go-back" href="#">${Resource.msg('label-go-back', 'common', null)}</a>
+                <div class="pickup-section">
+                    <button class="pickup-button appointment-btn ckc-button-primary-red ckc-button">${Resource.msg('label-next', 'common', null)}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<iscontentasset aid="termsModalAppointment" />

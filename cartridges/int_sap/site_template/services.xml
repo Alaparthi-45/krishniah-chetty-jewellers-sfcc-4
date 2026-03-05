@@ -1,0 +1,2627 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
+    <!-- Default profile for general SAP services -->
+    <service-profile service-profile-id="sapDefaultProfile">
+        <timeout-millis>30000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service-credential service-credential-id="loyaltyCredentials">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zlos_pointstier</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">20z1Vn9ISMIthEtKrQIaWlYF12wEWhSb2kMPcezdIxw=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[ { "wsTotal": { "customerId": "0000023046", "ptsTotal": 24243, "ptsRedeemed": 1950, "ptsExpired": 0, "ptsAvailable": 22293 }, "wsResCkcj": { "customerId": "0000023046", "ptsTotal": 2391, "ptsRedeemed": 0, "ptsExpired": 0, "ptsAvailable": 2391 }, "wsResCkcs": { "customerId": "0000023046", "ptsTotal": 21852, "ptsRedeemed": 1950, "ptsExpired": 0, "ptsAvailable": 19902 }, "itCard": [ { "points": 6, "validTill": "2026-04-23", "serverName": "CKCS" }, { "points": 1055, "validTill": "2026-04-23", "serverName": "CKCS" }, { "points": 10, "validTill": "2026-04-23", "serverName": "CKCS" }, { "points": 6, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 6, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 6, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 6, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 6, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 439, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 10, "validTill": "2026-04-24", "serverName": "CKCS" }, { "points": 384, "validTill": "2026-05-02", "serverName": "CKCS" }, { "points": 389, "validTill": "2026-05-06", "serverName": "CKCS" }, { "points": 13, "validTill": "2026-05-06", "serverName": "CKCS" }, { "points": 15, "validTill": "2026-05-09", "serverName": "CKCS" }, { "points": 8, "validTill": "2026-05-10", "serverName": "CKCS" }, { "points": 12, "validTill": "2026-05-21", "serverName": "CKCS" }, { "points": 2117, "validTill": "2026-05-22", "serverName": "CKCS" }, { "points": 8, "validTill": "2026-05-24", "serverName": "CKCS" }, { "points": 32, "validTill": "2026-05-27", "serverName": "CKCS" }, { "points": 24, "validTill": "2026-06-11", "serverName": "CKCS" }, { "points": 995, "validTill": "2026-07-08", "serverName": "CKCS" }, { "points": 995, "validTill": "2026-07-08", "serverName": "CKCS" }, { "points": 8, "validTill": "2026-07-15", "serverName": "CKCS" }, { "points": 10, "validTill": "2026-07-15", "serverName": "CKCS" }, { "points": 20, "validTill": "2026-07-22", "serverName": "CKCS" }, { "points": 8168, "validTill": "2026-08-28", "serverName": "CKCS" }, { "points": 54, "validTill": "2026-10-10", "serverName": "CKCS" }, { "points": 90, "validTill": "2026-10-15", "serverName": "CKCS" }, { "points": 21, "validTill": "2026-10-16", "serverName": "CKCS" }, { "points": 1922, "validTill": "2026-10-17", "serverName": "CKCS" }, { "points": 259, "validTill": "2026-11-05", "serverName": "CKCS" }, { "points": 21, "validTill": "2026-11-05", "serverName": "CKCS" }, { "points": 2132, "validTill": "2026-11-06", "serverName": "CKCS" }, { "points": 168, "validTill": "2026-11-09", "serverName": "CKCS" }, { "points": 50, "validTill": "2026-11-21", "serverName": "CKCS" }, { "points": 10, "validTill": "2026-11-21", "serverName": "CKCS" }, { "points": 17, "validTill": "2026-11-26", "serverName": "CKCS" }, { "points": 60, "validTill": "2026-12-02", "serverName": "CKCS" }, { "points": 400, "validTill": "2025-06-13", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-03-27", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-16", "serverName": "CKCJ" }, { "points": 23, "validTill": "2026-04-17", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-17", "serverName": "CKCJ" }, { "points": 40, "validTill": "2026-04-17", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-18", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-22", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-23", "serverName": "CKCJ" }, { "points": 168, "validTill": "2026-04-23", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-23", "serverName": "CKCJ" }, { "points": 44, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-04-24", "serverName": "CKCJ" }, { "points": 38, "validTill": "2026-05-02", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-05-06", "serverName": "CKCJ" }, { "points": 39, "validTill": "2026-05-06", "serverName": "CKCJ" }, { "points": 2, "validTill": "2026-05-09", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-05-10", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-05-21", "serverName": "CKCJ" }, { "points": 212, "validTill": "2026-05-22", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-05-24", "serverName": "CKCJ" }, { "points": 3, "validTill": "2026-05-27", "serverName": "CKCJ" }, { "points": 2, "validTill": "2026-06-11", "serverName": "CKCJ" }, { "points": 100, "validTill": "2026-07-08", "serverName": "CKCJ" }, { "points": 100, "validTill": "2026-07-08", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-07-15", "serverName": "CKCJ" }, { "points": 1, "validTill": "2026-07-15", "serverName": "CKCJ" }, { "points": 2, "validTill": "2026-07-22", "serverName": "CKCJ" }, { "points": 817, "validTill": "2026-08-28", "serverName": "CKCJ" }, { "points": 5, "validTill": "2026-10-10", "serverName": "CKCJ" }, { "points": 9, "validTill": "2026-10-15", "serverName": "CKCJ" }, { "points": 2, "validTill": "2026-10-16", "serverName": "CKCJ" }, { "points": 26, "validTill": "2026-11-05", "serverName": "CKCJ" }, { "points": 2, "validTill": "2026-11-05", "serverName": "CKCJ" }, { "points": 213, "validTill": "2026-11-06", "serverName": "CKCJ" }, { "points": 17, "validTill": "2026-11-09", "serverName": "CKCJ" }, { "points": 2, "validTill": "2026-11-26", "serverName": "CKCJ" }, { "points": 6, "validTill": "2026-12-02", "serverName": "CKCJ" } ], "wsCust": { "customerName": "Dr.Srinivas K A", "customerMobNo": "9740000550", "customerEmailId": "srinivas@ckcsons.com" }, "lvMsg": "", "lvTier": "DIAMOND" } ]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="ERP_SAP_LoyaltyCheck">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>Loyalty</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>loyaltyCredentials</credential-id>
+    </service>
+
+    <!-- ZCUST_CREATE -->
+    <service-credential service-credential-id="sapZcustCreateCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcust_create</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"custid":"0000000000","status":"1","message":"Customer Created Successfully"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcust_create">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUST_CREATE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcustCreateCredential</credential-id>
+    </service>
+
+    <!-- ZCUST_CREATE -->
+    <service-credential service-credential-id="customerUpdateLeadCredential">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/accountupdaterequest</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{"caseId": "message":"Customer update request created successfully.","Success":"true"}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="profile.update.customer">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>profile</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>customerUpdateLeadCredential</credential-id>
+    </service>
+
+    <service-credential service-credential-id="crmLeadNewsLetterCredential">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/data/v62.0/sobjects/Contact/</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData"></custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="crmLeadNewsLetter">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>news_letter</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crmLeadNewsLetterCredential</credential-id>
+    </service>
+  
+    <service-credential service-credential-id="availableSlotsCredential">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AvailableTimeSlotsAPI/</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"timeSlots":[{"active":true,"slot":"10:00 AM-11:00 AM"}],"session":"morning"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="crm.http.availabletimeslots.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>available-Time-Slots</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>availableSlotsCredential</credential-id>
+    </service>
+
+    <!-- ZMOB_EMAIL_APP -->
+    <service-credential service-credential-id="sapZmobEmailAppCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zmob_email_app</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"mobileNo": "9740000550", "emailId": "srinivas@ckcsons.com","mobileExist": "True", "emailExist": "True" }]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmob_email_app">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-Zmob_Email_App</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmobEmailAppCredential</credential-id>
+    </service>
+
+    <!-- zGST_Check -->
+    <service-credential service-credential-id="int.sap.zGST_credential">
+        <url>https://api.rpacpc.com/services/bv010</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData"></custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zGST_check">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-zGst-Check</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>int.sap.zGST_credential</credential-id>
+    </service>
+
+    <service-credential service-credential-id="lifeTimeBenifitsCKCJ">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcus_brk_points</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData"></custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_loyal_lifetime_benifits_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>sap-lifetimeBenifits-ckcj</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>lifeTimeBenifitsCKCJ</credential-id>
+    </service>
+
+    <service-credential service-credential-id="lifeTimeBenifitsCKCPL">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcus_brk_points</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData"></custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_loyal_lifetime_benifits_ckcpl">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>sap-lifetimeBenifits-ckcs</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>lifeTimeBenifitsCKCPL</credential-id>
+    </service>
+
+    <!-- ZCUST_UPDATE -->
+    <service-credential service-credential-id="sapZcustUpdateCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcust_update</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"custid":"0000000000","status":"1","message":"Changes has been made successfully"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcust_update">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUST_UPDATE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcustUpdateCredential</credential-id>
+    </service>
+
+    <!-- ZPRODUCT_UPD -->
+    <service-credential service-credential-id="sapZproductUpdCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zproduct_upd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{"ItBatchEcomm":{"item":[{"Charg":"0019661605"}]}}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zproduct_upd">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZPRODUCT_UPD</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZproductUpdCredential</credential-id>
+    </service>
+
+    <!-- ZGIFT_VOUCHER -->
+    <service-credential service-credential-id="sapZgiftVoucherCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zgift_voucher</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gvNum":"0010317495","denomination":100,"validityDate":"20251113","status":"1","redeemedBill":"","message":"Valid gift voucher, can be consumed"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zgift_voucher">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZGIFT_VOUCHER</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZgiftVoucherCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZGIFT_VOUCHER -->
+    <service-credential service-credential-id="sapZgiftVoucherCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zgift_voucher</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gvNum":"0070005202","denomination":1000,"validityDate":"20260103","status":"1","redeemedBill":"","message":"Valid gift voucher, can be consumed"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zgift_voucher_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZGIFT_VOUCHER-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZgiftVoucherCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCUST_CREATE -->
+    <service-credential service-credential-id="sapZcustCreateCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcust_create</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"custid":"0000000000","status":"1","message":"Customer Created Successfully (CKCJ)"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcust_create_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUST_CREATE-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcustCreateCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCUST_UPDATE -->
+    <service-credential service-credential-id="sapZcustUpdateCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcust_update</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"custid":"0000000000","status":"1","message":"Changes has been made successfully (CKCJ)"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcust_update_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUST_UPDATE-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcustUpdateCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZDISCOUNT_VOUCH -->
+    <service-credential service-credential-id="sapZdiscountVoucherCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zdiscount_vouch</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"dvNum":"0069931086","denomination":1000,"validityDate":"20260108","status":"1","redeemedBill":"","message":"Available"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zdiscount_vouch_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZDISCOUNT_VOUCH-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZdiscountVoucherCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_ZFNG_PRD -->
+    <service-credential service-credential-id="sapZwsZfngPrdCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_zfng_prd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0001017434","lifnr":"0000010890","order":"Yes","brandId":"P","zzwgru3":"PRNAT","parDesc":"Plat","matkl":"PRNATP04","wgbez60":"RN for Gents - plain platinum","zzwgru2":"PRN","nQuan":1,"nUom":"EA","nPcs":"1","matnr":"PRNATP0437X","maktx":"RN for Gents - plain platinum","mtart":"ZFNG","steuc":"71131930","categ":"CLASSIC COLLECTIONS","cmtart":"ZRMP","cmatnr":"RPLA950","netwt":11.9,"ugrwt":"G","werks":"J101","lgort":"1001","zbussize":" 19","zbuslen":"","itemDia":"","itemUnit":"","zzpoHook":"","zzpoHookDesc":"","zzpoScrew":"","zzpoScrewDesc":"","zzpoClsp":"","zzpoClspDesc":"","zpolish":"1","zpolishDesc":" Usual","zzpoSettp":"","zzpoSettpDesc":"","zzpoLoop":"","zzpoLoopDesc":"","zzdreq":"","zzpoMp":"R","zzpoMpDesc":"Standard Platinum Article 950","grswt":11.9,"ugrwt1":"G","taxApl":"Y","banSze":"","banWid":0,"banSha":"","banHei":0,"uom":"","metType":"Gold","metName":"","artDes":"RN for Gents - plain platinum","entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_zfng_prd_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ZFNG_PRD-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsZfngPrdCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_ECOMM_ACC -->
+    <service-credential service-credential-id="sapZwsEcommAccCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_ecomm_acc</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"matnr":"ACC1386","maktx":"Rare Scents by CKC - Adamas - 2ML","mtart":"ZFAC","werks":"J101","menge":149,"meins":"EA","steuc":"330300","gst":3.96,"selPrcW":30,"selPrcWo":30,"entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_ecomm_acc_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ECOMM_ACC-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsEcommAccCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_ECOMM_ACC -->
+    <service-credential service-credential-id="sapZwsEcommAccCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_ecomm_acc</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"matnr":"ACC1387","maktx":"Rare Scents by CKC - Aurum - 2ML","mtart":"ZFAC","werks":"S101","menge":148,"meins":"EA","steuc":"330300","gst":3.96,"selPrcW":30,"selPrcWo":30,"entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_ecomm_acc">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ECOMM_ACC</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsEcommAccCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_ZFNG_PRD -->
+    <service-credential service-credential-id="sapZwsZfngPrdCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_zfng_prd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0016938731","lifnr":"0000010650","order":"Yes","brandId":"G","zzwgru3":"GPNAC","parDesc":"Cast","matkl":"GPNACG04","wgbez60":"PN Casting Plain","zzwgru2":"GPN","nQuan":1,"nUom":"EA","nPcs":"1","matnr":"GPNACG04B","maktx":"Plain Gold Pendant in casting","mtart":"ZFNG","steuc":"71131910","categ":"","cmtart":"ZRMG","cmatnr":"RGLD916","netwt":1.85,"ugrwt":"G","werks":"S102","lgort":"1001","zbussize":"","zbuslen":"","itemDia":"","itemUnit":"","zzpoHook":"","zzpoHookDesc":"","zzpoScrew":"","zzpoScrewDesc":"","zzpoClsp":"4","zzpoClspDesc":"Unisex","zpolish":"1","zpolishDesc":" Usual","zzpoSettp":"","zzpoSettpDesc":"","zzpoLoop":"","zzpoLoopDesc":"","zzdreq":"","zzpoMp":"R","zzpoMpDesc":"Standard Gold Article 916 (22","grswt":1.98,"ugrwt1":"G","taxApl":"Y","banSze":"","banWid":0,"banSha":"","banHei":0,"uom":"","metType":"Gold","metName":"22 KT","artDes":"Plain Gold Pendant in casting","entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_zfng_prd">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ZFNG_PRD</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsZfngPrdCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_PRICE_ECOMM -->
+    <service-credential service-credential-id="sapZwsPriceEcommCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_price_ecomm</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">["Batches saved in ERP We will sync back"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_price_ecomm">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_PRICE_ECOMM</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsPriceEcommCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_ECOMM_DIA -->
+    <service-credential service-credential-id="sapZwsEcommDiaCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_ecomm_dia</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0017890908","matText":"Diamond Smart Watch Stud/ Band","mtart":"ZFNG","werks":"S102","entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_ecomm_dia">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ECOMM_DIA</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsEcommDiaCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZEL_ECOMM_GEM -->
+    <service-credential service-credential-id="sapZelEcommGemCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zel_ecomm_gem</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0018702507","maktx":"Red Stone-Cts","werks":"S102","matnr":"IGOTRI1BI","entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_ecomm_gem">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_ECOMM_GEM</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelEcommGemCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_SHOW_METAL -->
+    <service-credential service-credential-id="sapZwsShowMetalCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_show_metal</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"matnr":"RGLD999","rate":6000}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_show_metal">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_SHOW_METAL</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsShowMetalCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZEL_WS_STN_PRO -->
+    <service-credential service-credential-id="sapZelWsStnProCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zel_ws_stn_pro</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"barCode":"0015926180","btcCode":"0015926777","sMaktx":"White Cubic Zirconia","noOfPcs":99,"weight":0.45,"unit":"CTS","selPrc":92.98}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_ws_stn_pro">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_WS_STN_PRO</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelWsStnProCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZEL_ECOMM_GEM -->
+    <service-credential service-credential-id="sapZelEcommGemCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zel_ecomm_gem</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0001500301","zcategory":"","zbrand":"","maktx":"Emerald Single","ztaxApp":"","ztags":"","zmeta":"","zlocation":"","lifnr":"0000010510","zactive":"","zcustomize":"","zfree":"","zprice":"","zminimum":0,"zmaximum":0,"zdelivery":"","werks":"J101","zplpImage":"","matnr":"PGEMES1DM","wwghb":"","maktg":"EMERALD SINGLE","zproduct":"","noOfPieces":"","dZgemname":"","dZgemorigin":"","ztreatment":"","shape":"","zgemweight":0,"uom":"","zcut":"","zclarity":"","zgemcolor":"","zattribute1":"","zattribute2":"","zattribute3":"","zattribute4":"","zattribute5":"","zimage1":"","zimage2":"","zimage3":"","zimage4":"","zvideo":"","zckccert":0,"zextlab1":"","zexcert1":"","zextlab2":"","zexcert2":"","zextlab3":"","zexcert3":"","zdimension":"","zpublish":"","zreturnable":"","zcancellable":"","zgiftWrap":"","zpickupStone":"","entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_ecomm_gem_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_ECOMM_GEM-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelEcommGemCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_ECOMM_DIA -->
+    <service-credential service-credential-id="sapZwsEcommDiaCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_ecomm_dia</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0000005685","matText":"Melees Round 0.01-0.068 IF-VVS/DEF","mtart":"ZRDM","werks":"J101","entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_ecomm_dia_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ECOMM_DIA-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsEcommDiaCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZEL_WS_STN_PRO -->
+    <service-credential service-credential-id="sapZelWsStnProCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zel_ws_stn_pro</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"barCode":"0001894165","btcCode":"0001894257","sMtart":"ZROS","sCode":"NGOTPE1BU","sMaktx":"Peridot","noOfPcs":4,"orgin":"BRAZIL","treatment":"","shape":"","weight":3.25,"unit":"CTS","cut":"","clarity":"","color":"","selPrc":2014.55}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_ws_stn_pro_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_WS_STN_PRO-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelWsStnProCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZDISCOUNT_VOUCH -->
+    <service-credential service-credential-id="sapZdiscountVoucherCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zdiscount_vouch</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"dvNum":"0069928833","denomination":50,"validityDate":"20251107","status":"1","redeemedBill":"","message":"Available"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zdiscount_vouch">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZDISCOUNT_VOUCH</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZdiscountVoucherCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCIB_ORD_DETAIL -->
+    <service-credential service-credential-id="sapZcibOrdDetailCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcib_ord_detail</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"orderNo":"4000892214","orderSlNo":10,"orderType":"ZIB","orderDate":"2024-06-10","metalType":"18KT Gold","jewelType":"DBP","jewelTypeDesc":"Diamond Bangle Pair","orderItemQuantity":"              1.000","grossWt":87.05,"netWt":77.052,"wtUnit":"G","noOfPieces":2,"diaStnWt":0,"othStWt":0,"size":"","orderItemDetails":"Diamond Bangle Pair Set Withgemstones","orderItemEstimation":1245100,"orderItemDueDate":"2024-06-12","orderItemDesignView":"","orderItemStatus":"","orderCompDetails":"Diamond Bangle Pair Set Withgemstones","orderStatus":"OPEN","orderAdvance":0,"orderTakenBy":"SRINIVAS K A","orderTakenStoreId":"S102","orderTakenStoreName":"Ts Flagship Diamond &amp; Gold Experien","orderDelDate":"","orderSettledVal":20,"productImage":"","orderInvoiceCopy":"9424000221","orderInvoiceDate":"","batchNumber":"","serverName":"CKCS","design":[{"orderNum":"4000892214","itemNum":10,"docType":"CKA","docNum":"0000000000000010000138454","docVer":"00","docPart":"000","docStatus":"PIC Attached","imageUrl":"httpss://CKCRQ1.CKCSONS.COM:8080/sap/bc/webdynpro/sap/2197C5467CAC1EDFB7DA993A9B51674E.JPG"}]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcib_ord_detail">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCIB_ORD_DETAIL</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcibOrdDetailCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZIBCIB_ORD_DET -->
+    <service-credential service-credential-id="sapZibcibOrdDetCkcjCredential">
+        <url>http://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zibcib_ord_det</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"orderNo":"2000147839","orderSlNo":150,"orderType":"ZCO","orderDate":"2024-05-20","metalType":"DNKAMD01","jewelType":"DNK","jewelTypeDesc":"Diamond Necklace","orderItemQuantity":"              1.000","grossWt":1,"netWt":1,"wtUnit":"G","noOfPieces":1,"diaStnWt":0,"othStWt":0,"size":"","orderItemDetails":"NK set with dia","orderItemEstimation":7890,"orderItemDueDate":"2024-05-20","orderItemDesignView":"","orderCompDetails":"NK set with dia","orderStatus":"CONFIRMED","orderAdvance":6000,"orderTakenBy":"JAYARAMAN M","orderTakenStoreId":"J101","orderTakenStoreName":"Tsw Luxury Jewellery Experience","orderDelDate":"","orderSettledVal":3050,"productImage":"","orderInvoiceCopy":"9424000115","orderInvoiceDate":"","batchNumber":"","serverName":"CKCJ","length":"","banSze":"","ringSize":"","diameter":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zibcib_ord_det_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZIBCIB_ORD_DET-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZibcibOrdDetCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCREATE_NOMINEE (zgstd_cr_nomine) -->
+    <service-credential service-credential-id="sapZgstdCrNomineCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zgstd_cr_nomine</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"status":"1","message":"Nominee created successfully","nomineeId":"302549"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zgstd_cr_nomine_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZGSTD_CR_NOMINE-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZgstdCrNomineCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZIBCIB_ORD_DET -->
+    <service-credential service-credential-id="sapZibcibOrdDetCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zibcib_ord_det</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"orderNo":"4000892214","orderSlNo":10,"orderType":"ZIB","orderDate":"2024-06-10","metalType":"18KT Gold","jewelType":"DBP","jewelTypeDesc":"Diamond Bangle Pair","orderItemQuantity":"              1.000","grossWt":87.05,"netWt":77.052,"wtUnit":"G","noOfPieces":2,"diaStnWt":0,"othStWt":0,"size":"","orderItemDetails":"Diamond Bangle Pair Set Withgemstones","orderItemEstimation":1245100,"orderItemDueDate":"2024-06-12","orderItemDesignView":"","orderItemStatus":"","orderCompDetails":"Diamond Bangle Pair Set Withgemstones","orderStatus":"OPEN","orderAdvance":0,"orderTakenBy":"SRINIVAS K A","orderTakenStoreId":"S102","orderTakenStoreName":"Ts Flagship Diamond &amp; Gold Experien","orderDelDate":"","orderSettledVal":20,"productImage":"","orderInvoiceCopy":"9424000221","orderInvoiceDate":"","batchNumber":"","serverName":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zibcib_ord_det">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZIBCIB_ORD_DET</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZibcibOrdDetCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCREATE_NOMINEE (zgstd_cr_nomine) -->
+    <service-credential service-credential-id="sapZgstdCrNomineCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zgstd_cr_nomine</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"status":"1","message":"Nominee created successfully","nomineeId":"319290"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zgstd_cr_nomine">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZGSTD_CR_NOMINE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZgstdCrNomineCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCL_GSTD_CUST -->
+    <service-credential service-credential-id="sapZclGstdCustCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcl_gstd_cust</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gsCusDet":{"customerId":"0000257975","name":"Cleapatra M"},"gsBill":{"perio":"Z1"},"gvLoyId":"0000000086217139"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_gstd_cust_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_GSTD_CUST-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclGstdCustCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZLOS_POINTS -->
+    <service-credential service-credential-id="sapZlosPointsCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zlos_points</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"availablePoints":2391}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zlos_points_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZLOS_POINTS-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZlosPointsCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_DIA_PRICE -->
+    <service-credential service-credential-id="sapZwsDiaPriceCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_dia_price</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0000067133","selPrcW":102910,"selPrcWo":102910,"entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_dia_price_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_DIA_PRICE-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsDiaPriceCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCL_GSTD_CUST -->
+    <service-credential service-credential-id="sapZclGstdCustCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcl_gstd_cust</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gsCusDet":{"customerId":"0000257975","name":"Cleapatra M"},"gsBill":{"perio":"Z1"},"gvLoyId":"0000000085882541"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_gstd_cust">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_GSTD_CUST</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclGstdCustCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZEL_WS_PRC_SYNC -->
+    <service-credential service-credential-id="sapZelWsPrcSyncCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zel_ws_prc_sync</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0002431451","metCost":8268.8,"stnCost":0,"diaCost":0,"accCost":0,"makCost":1301,"wasCost":1951.51,"gst":345.64,"selPrcW":11870,"selPrcWo":11870,"entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_ws_prc_sync_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_WS_PRC_SYNC-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelWsPrcSyncCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_PRICE_ECOMM -->
+    <service-credential service-credential-id="sapZwsPriceEcommCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_price_ecomm</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">["Batches saved in ERP We will sync back"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_price_ecomm_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_PRICE_ECOMM-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsPriceEcommCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCUS_BILL_DET -->
+    <service-credential service-credential-id="sapZcusBillDetCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcus_bill_det</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"lvMsg":"","gtBillDet":[{"customerId":"0002582399","customerName":"Nandhini","rmId":"00500000","rmName":"JAYARAMAN M","salesDocNo":"0000747394","salesDocCreationDate":"2025-02-13","salesDocType":"ZST","billingDocNo":"1240004957","billingDocDate":"2025-02-13","metalType":"G","jewelType":"GDR","jewelTypeDesc":"GOLD DROPS","article":"GDRADG05I","grossWt":26.57,"netWt":26.57,"wtUnit":"G","totalAmount":190800,"batchNumber":"0002831336","site":"J101","storeName":"","diaStMelWt":0,"diaStMelNoOfPcs":0,"diaStSoliWt":0,"diaStSoliNoOfPcs":0,"othStWt":0,"productImage":"http://CKCJSAPDEV.CKCJEWELLERS.COM:8000/sap/bc/webdynpro/sap/9D3A525D9F121EEFBABAFEDF791D32C1.JPG","serverName":"CKCJ"}] }]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcus_bill_det_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUS_BILL_DET-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcusBillDetCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZHANDLING_CHARG -->
+    <service-credential service-credential-id="sapZhandlingChargCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zhandling_charg</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gtBill":[{"sVbeln":"5320150770","dVbeln":"","bVbeln":"1240004827","sNetwr":3000,"sMwsbk":540}],"ltReturn":[],"gtSimulate":[]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zhandling_charg">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZHANDLING_CHARG</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZhandlingChargCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_GEM_PRICE -->
+    <service-credential service-credential-id="sapZwsGemPriceCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_gem_price</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0018098792","metCost":10440,"stnCost":351.25,"accCost":0,"makCost":807.18,"wasCost":1210.78,"gst":384.28,"selPrcW":13190,"selPrcWo":13190,"entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gem_price">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GEM_PRICE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGemPriceCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_DIA_PRICE -->
+    <service-credential service-credential-id="sapZwsDiaPriceCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_dia_price</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0018176254","selPrcW":59680,"selPrcWo":59680,"entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_dia_price">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_DIA_PRICE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsDiaPriceCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_GSTD_PLAN -->
+    <service-credential service-credential-id="sapZwsGstdPlanCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_gstd_plan</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">["GAAP Plan extended successfully"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gstd_plan">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GSTD_PLAN</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGstdPlanCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZAPP_ADV_ORD -->
+    <service-credential service-credential-id="sapZappAdvOrdCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zapp_adv_ord</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"type":"Order ID","message":"0600460204"},{"type":"Bill ID","message":"9424000610"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zapp_adv_ord_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZAPP_ADV_ORD-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZappAdvOrdCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZAPP_ADV_ORD -->
+    <service-credential service-credential-id="sapZappAdvOrdCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zapp_adv_ord</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"type":"Order ID","message":"0604441193"},{"type":"Bill ID","message":"9424000948"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zapp_adv_ord">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZAPP_ADV_ORD</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZappAdvOrdCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZEL_WS_PRC_SYNC -->
+    <service-credential service-credential-id="sapZelWsPrcSyncCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zel_ws_prc_sync</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0018385960","metCost":9960,"stnCost":0,"diaCost":0,"accCost":0,"makCost":914.69,"wasCost":1372.04,"gst":0,"selPrcW":12250,"selPrcWo":12250,"entity":"CKCS"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_ws_prc_sync">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_WS_PRC_SYNC</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelWsPrcSyncCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZDOP_PEND_ORDS -->
+    <service-credential service-credential-id="sapZdopPendOrdsCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zdop_pend_ords</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itOrder":[{"orderNum":"2000147341","itemNum":20,"orderDesc":"Design Order","dueDate":"2024-03-31","status":"OPEN"}],"lvMsg":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zdop_pend_ords_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZDOP_PEND_ORDS-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZdopPendOrdsCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZMAT_OPEN_GAAP -->
+    <service-credential service-credential-id="sapZmatOpenGaapCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zmat_open_gaap</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itBen":[{"gaapId":"0000638371","status":"OPEN"}],"waReturn":{"status":"","message":""}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmat_open_gaap_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMAT_OPEN_GAAP-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmatOpenGaapCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCL_CUST_ORDER -->
+    <service-credential service-credential-id="sapZclCustOrderCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcl_cust_order</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gsTotAmt":12160,"gsAdvAmt":5000,"gsDueAmt":7160,"lvMsg":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_cust_order_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_CUST_ORDER-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclCustOrderCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_GSTD_CONT -->
+    <service-credential service-credential-id="sapZwsGstdContCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_gstd_cont</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"name1":"Reni","parnr":302506,"gbdat":"1985-01-27","pafkt":"Z1","vtext":"Mother"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gstd_cont_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GSTD_CONT-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGstdContCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_GSTD_CONT -->
+    <service-credential service-credential-id="sapZwsGstdContCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_gstd_cont</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"name1":"test4","parnr":319156,"gbdat":"2002-04-04","pafkt":"02","vtext":"Head of Purchasing"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gstd_cont">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GSTD_CONT</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGstdContCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZMAT_OPEN_GAAP -->
+    <service-credential service-credential-id="sapZmatOpenGaapCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zmat_open_gaap</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itBen":[{"gstdId":"0005807147","status":"OPEN"}],"waReturn":{"status":"","message":""}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmat_open_gaap">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMAT_OPEN_GAAP</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmatOpenGaapCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZLOS_POINTS -->
+    <service-credential service-credential-id="sapZlosPointsCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zlos_points</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"availablePoints":48581}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zlos_points">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZLOS_POINTS</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZlosPointsCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZHANDLING_CHARG -->
+    <service-credential service-credential-id="sapZhandlingChargCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zhandling_charg</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gtBill":[{"sVbeln":"5320039815","dVbeln":"","bVbeln":"1240004803","sNetwr":2000,"sMwsbk":360}],"ltReturn":[],"gtSimulate":[]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zhandling_charg_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZHANDLING_CHARG-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZhandlingChargCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_GEM_PRICE -->
+    <service-credential service-credential-id="sapZwsGemPriceCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_gem_price</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"charg":"0002454887","metCost":12595,"stnCost":11.36,"accCost":0,"makCost":1169.57,"wasCost":1754.36,"gst":465.9,"selPrcW":16000,"selPrcWo":16000,"entity":"CKCJ"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gem_price_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GEM_PRICE-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGemPriceCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCL_CUST_ORDER -->
+    <service-credential service-credential-id="sapZclCustOrderCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcl_cust_order</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gsServer":"","gsTotAmt":39850,"gsAdvAmt":34500,"gsDueAmt":5350,"lvMsg":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_cust_order">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_CUST_ORDER</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclCustOrderCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_GAAP_PLAN -->
+    <service-credential service-credential-id="sapZwsGaapPlanCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_gaap_plan</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">["GAAP Plan extended successfully"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gaap_plan_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GAAP_PLAN-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGaapPlanCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZORDER_DES_VIEW -->
+    <service-credential service-credential-id="sapZorderDesViewCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zorder_des_view</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"orderNum":"2000148041","itemNum":20,"docType":"CID","docNum":"0000000010000000000011144","docVer":"00","docPart":"000","docStatus":"HOD Approved","imageUrl":"https://CKCJSAPDEV.CKCJEWELLERS.COM:8000/sap/bc/webdynpro/sap/9D3A525D9F121EEFB9A8E7C532E772BE.JPG"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zorder_des_view_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZORDER_DES_VIEW-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZorderDesViewCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZEL_ENROL_GSTD -->
+    <service-credential service-credential-id="sapZelEnrolGstdCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zel_enrol_gstd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">["GSTD plan enrolled successfully"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_enrol_gstd">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_ENROL_GSTD</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelEnrolGstdCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZEL_ENROL_GSTD -->
+    <service-credential service-credential-id="sapZelEnrolGstdCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zel_enrol_gstd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">["GAAP plan enrolled successfully"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_enrol_gstd_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_ENROL_GSTD-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelEnrolGstdCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZPAN_CHECK_UPL -->
+    <service-credential service-credential-id="sapZpanCheckUplCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zpan_check_upl</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"lvMsg":"Customer 0000197357 PANCARD is successfully uploaded","lvPancard":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zpan_check_upl_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZPAN_CHECK_UPL-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZpanCheckUplCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZEL_SALE_PGI -->
+    <service-credential service-credential-id="sapZelSalePgiCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zel_sale_pgi</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itBill":[{"sVbeln":"4000103037","dVbeln":"80121893","bVbeln":"","sNetwr":0,"sMwsbk":0}],"itReturn":[],"itBatch":[]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_sale_pgi_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_SALE_PGI-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelSalePgiCkcjCredential</credential-id>
+    </service>
+
+    <!--RazorPar Service-->
+    <service-credential service-credential-id="razorpay.service.order">
+        <url>https://api.razorpay.com/v1</url>
+        <user-id/>
+        <password encrypted="false" />
+    </service-credential>
+    <service-profile service-profile-id="razorpar.service.profile">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+    <service service-id="int_razorpay.http.service">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>razorPay</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>razorpar.service.profile</profile-id>
+        <credential-id>razorpay.service.order</credential-id>
+    </service>
+
+    <!-- CKCPL ZEL_SALE_PGI -->
+    <service-credential service-credential-id="sapZelSalePgiCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zel_sale_pgi</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itBill":[{"sVbeln":"4000892986","dVbeln":"80896111","bVbeln":"","sNetwr":0,"sMwsbk":0}],"itReturn":[],"itBatch":[]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zel_sale_pgi">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZEL_SALE_PGI</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZelSalePgiCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_Payment_SUM -->
+    <service-credential service-credential-id="sapZwsPaymentSumCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_payment_sum</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"esSummaryDetails":{"gstno":"0000745901","bilno":"9324000826","custid":"0000257975"},"esReturn":{"type":"","id":"","number":0,"message":"","logNo":"","logMsgNo":0,"messageV1":"","messageV2":"","messageV3":"","messageV4":"","parameter":"","row":0,"field":"","system":""}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_payment_sum_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_PAYMENT_SUM-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsPaymentSumCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_Payment_SUM -->
+    <service-credential service-credential-id="sapZwsPaymentSumCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_payment_sum</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"esSummaryDetails":{"gstno":"0005815494","bilno":"9324002783","custid":"0000257975"},"esReturn":{"type":"S","id":"RW","number":605,"message":"Document posted successfully: IDOC $ RP1CLNT300","logNo":"","logMsgNo":0,"messageV1":"IDOC","messageV2":"$","messageV3":"RP1CLNT300","messageV4":"","parameter":"","row":0,"field":"","system":"RP1CLNT300"}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_payment_sum">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_PAYMENT_SUM</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsPaymentSumCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCL_MADE_TO_ORD -->
+    <service-credential service-credential-id="sapZclMadeToOrdCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcl_made_to_ord</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gvTotAmt":32960,"gvMsg":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_made_to_ord_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_MADE_TO_ORD-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclMadeToOrdCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCL_MADE_TO_ORD -->
+    <service-credential service-credential-id="sapZclMadeToOrdCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcl_made_to_ord</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gvTotAmt":15770,"gvMsg":""}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_made_to_ord">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_MADE_TO_ORD</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclMadeToOrdCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_MYDAY_BENE -->
+    <service-credential service-credential-id="sapZwsMydayBeneCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_myday_bene</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"mydayDet":{"randomId":83345187,"percentage":5,"validTill":"2025-06-28"},"mydayMsg":{"status":"1","message":""},"mydayZstbatch":{"charg":"0003091944","status":"1"}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_myday_bene_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_MYDAY_BENE-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsMydayBeneCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_MYDAY_BENE -->
+    <service-credential service-credential-id="sapZwsMydayBeneCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_myday_bene</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"mydayDet":{"randomId":20475482,"percentage":5,"validTill":"2025-08-20"},"mydayMsg":{"status":"1","message":""},"mydayZstbatch":{"charg":"0016625501","status":"1"}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_myday_bene">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_MYDAY_BENE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsMydayBeneCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZPRODUCT_UPD_1 -->
+    <service-credential service-credential-id="sapZproductUpd1CkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zproduct_upd_1</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[
+  {"charg":"0002815374","status":"0","text":"Succesfully Uploaded","statusMsg":"Sold","site":"Null"},
+  {"charg":"0002944494","status":"0","text":"Succesfully Uploaded","statusMsg":"Sold","site":"J101"},
+  {"charg":"0002749983","status":"2","text":"Succesfully Uploaded","statusMsg":"Out of Stock","site":"J103"},
+  {"charg":"0003145661","status":"1","text":"Succesfully Uploaded","statusMsg":"Available","site":"Null"},
+  {"charg":"0003136485","status":"2","text":"Succesfully Uploaded","statusMsg":"Out of Stock","site":"J101"}
+]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zproduct_upd_1_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZPRODUCT_UPD_1-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZproductUpd1CkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZPRODUCT_UPD_1 -->
+    <service-credential service-credential-id="sapZproductUpd1Credential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zproduct_upd_1</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[
+  {"charg":"0019661605","status":"2","text":"Succesfully Uploaded","statusMsg":"Out of Stock","site":"S102"},
+  {"charg":"0019651651","status":"1","text":"Succesfully Uploaded","statusMsg":"Available","site":"Null"},
+  {"charg":"0019662879","status":"0","text":"Succesfully Uploaded","statusMsg":"Sold","site":"S102"},
+  {"charg":"0019662763","status":"1","text":"Succesfully Uploaded","statusMsg":"Available","site":"S102"},
+  {"charg":"0019651422","status":"1","text":"Succesfully Uploaded","statusMsg":"Available","site":"S102"}
+]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zproduct_upd_1">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZPRODUCT_UPD_1</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZproductUpd1Credential</credential-id>
+    </service>
+
+    <!-- CKCJ ZMAT_QTY_BENFT -->
+    <service-credential service-credential-id="sapZmatQtyBenftCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zmat_qty_benft</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itBen":[{"gaapId":"0000739313","cashBen":11000,"quanBen":3159.55,"totAmt":100000,"status":"OPEN MATURED"},{"gaapId":"0000739337","cashBen":0,"quanBen":0,"totAmt":25000,"status":"OPEN"}],"waReturn":{"status":"","message":""}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmat_qty_benft_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMAT_QTY_BENFT-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmatQtyBenftCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZMAT_QTY_BENFT -->
+    <service-credential service-credential-id="sapZmatQtyBenftCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zmat_qty_benft</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"itBen":[{"gstdId":"0005589272","cashBen":0,"quanBen":0,"totAmt":500,"status":"OPEN"},{"gstdId":"0005807710","cashBen":50,"quanBen":1216,"totAmt":3000,"status":"OPEN MATURED"},{"gstdId":"0005807741","cashBen":45.83,"quanBen":252,"totAmt":500,"status":"OPEN MATURED"},{"gstdId":"0005808786","cashBen":0,"quanBen":0,"totAmt":5250,"status":"OPEN"},{"gstdId":"0005808854","cashBen":0,"quanBen":0,"totAmt":6000,"status":"OPEN"},{"gstdId":"0005808953","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005808960","cashBen":0,"quanBen":0,"totAmt":680,"status":"OPEN"},{"gstdId":"0005808984","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005808991","cashBen":0,"quanBen":0,"totAmt":300,"status":"OPEN"},{"gstdId":"0005809066","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005809097","cashBen":0,"quanBen":0,"totAmt":3450,"status":"OPEN"},{"gstdId":"0005809110","cashBen":0,"quanBen":0,"totAmt":300,"status":"OPEN"},{"gstdId":"0005809431","cashBen":0,"quanBen":0,"totAmt":14000,"status":"OPEN"},{"gstdId":"0005809561","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005809820","cashBen":0,"quanBen":0,"totAmt":350,"status":"OPEN"},{"gstdId":"0005809868","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005809875","cashBen":0,"quanBen":0,"totAmt":550,"status":"OPEN"},{"gstdId":"0005809882","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005809929","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005810017","cashBen":0,"quanBen":0,"totAmt":2000,"status":"OPEN"},{"gstdId":"0005810192","cashBen":0,"quanBen":0,"totAmt":1000,"status":"OPEN"},{"gstdId":"0005810208","cashBen":0,"quanBen":0,"totAmt":70000,"status":"OPEN"},{"gstdId":"0005810376","cashBen":0,"quanBen":0,"totAmt":10000,"status":"OPEN"},{"gstdId":"0005811663","cashBen":0,"quanBen":0,"totAmt":2000,"status":"OPEN"},{"gstdId":"0005811687","cashBen":0,"quanBen":0,"totAmt":1600,"status":"OPEN"},{"gstdId":"0005811694","cashBen":0,"quanBen":0,"totAmt":500,"status":"OPEN"},{"gstdId":"0005811700","cashBen":0,"quanBen":0,"totAmt":1000,"status":"OPEN"},{"gstdId":"0005812035","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005812752","cashBen":50,"quanBen":584,"totAmt":3000,"status":"OPEN MATURED"},{"gstdId":"0005814480","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005814527","cashBen":0,"quanBen":0,"totAmt":150000,"status":"OPEN"},{"gstdId":"0005814589","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005814596","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005815845","cashBen":0,"quanBen":0,"totAmt":1100,"status":"OPEN"},{"gstdId":"0005815852","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005816750","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005816774","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005816781","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005816835","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005816903","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005816972","cashBen":0,"quanBen":0,"totAmt":2000,"status":"OPEN"},{"gstdId":"0005817108","cashBen":0,"quanBen":0,"totAmt":200000,"status":"OPEN"},{"gstdId":"0005817115","cashBen":0,"quanBen":0,"totAmt":0,"status":"OPEN"},{"gstdId":"0005817122","cashBen":0,"quanBen":0,"totAmt":200000,"status":"OPEN"},{"gstdId":"0005817139","cashBen":0,"quanBen":0,"totAmt":1000,"status":"OPEN"}] ,"waReturn":{"status":"","message":""}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmat_qty_benft">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMAT_QTY_BENFT</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmatQtyBenftCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZMAT_QTY_CASH -->
+    <service-credential service-credential-id="sapZmatQtyCashCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zmat_qty_cash</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{ &#13;
+            "waBen": { &#13;
+            "gaapId": "0000728058", &#13;
+            "cashBen": 444.58, &#13;
+            "quanBen": 5391, &#13;
+            "totAmt": 4850, &#13;
+            "status": "OPEN MATURED", &#13;
+            "maturityDate": "02.01.2025" &#13;
+            }, &#13;
+            "waReturn": { &#13;
+            "status": "", &#13;
+            "message": "" &#13;
+            } &#13;
+            }]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmat_qty_cash_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMAT_QTY_CASH-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmatQtyCashCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZMAT_QTY_CASH -->
+    <service-credential service-credential-id="sapZmatQtyCashCkcplCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zmat_qty_cash</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{&#13;
+            "waBen": {&#13;
+            "gstdId": "0005824137",&#13;
+            "cashBen": 109.83,&#13;
+            "quanBen": 725.32,&#13;
+            "totAmt": 49800,&#13;
+            "status": "OPEN",&#13;
+            "maturityDate": "05.11.2025"&#13;
+            },&#13;
+            "waReturn": {&#13;
+            "status": "",&#13;
+            "message": ""&#13;
+            }&#13;
+            }]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmat_qty_cash_ckcpl">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMAT_QTY_CASH-CKCPL</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmatQtyCashCkcplCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCL_CUSTOMER_OR -->
+    <service-credential service-credential-id="sapZclCustomerOrCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcl_customer_or</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gsTotalAmount":202190,"gsAdvAmount":25000,"gsRemainAmount":177190,"gsMsg":"","gsCustItem":[{"charg":"0002508092","matnr":"GDRASG22G","totAmount":198640},{"charg":"0003015933","matnr":"GNSASG10A","totAmount":3550}]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_customer_or_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_CUSTOMER_OR-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclCustomerOrCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCL_CUSTOMER_OR -->
+    <service-credential service-credential-id="sapZclCustomerOrCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcl_customer_or</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"gsTotalAmount":39850,"gsAdvAmount":34500,"gsRemainAmount":5350,"gsMsg":"","gsCustItem":[{"charg":"0014925146","matnr":"SPAAAV08B","totAmount":19790},{"charg":"0017530002","matnr":"SPAAAV08B","totAmount":10030},{"charg":"0017530019","matnr":"SPAAAV08B","totAmount":10030}]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_customer_or">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_CUSTOMER_OR</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclCustomerOrCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZECOMM_ACC_PRD -->
+    <service-credential service-credential-id="sapZecommAccPrdCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zecomm_acc_prd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"matnr":"CKCJ_ACC1432","maktx":"Rare Scents by CKC Platinum (SPL) 100ML","entity":"CKC","mtart":"ZFAC","werks":"J101","menge":1,"meins":"EA","steuc":"330300","lifnr":"0000011127","name1":"JIYO FRAGRANCES"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zecomm_acc_prd_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZECOMM_ACC_PRD-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZecommAccPrdCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZECOMM_ACC_PRD -->
+    <service-credential service-credential-id="sapZecommAccPrdCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zecomm_acc_prd</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"matnr":"CKCS_ACC-014","maktx":"wooden base with Acrilic 10x2.2x14\"","entity":"CKC","mtart":"ZFAC","werks":"S102","menge":8,"meins":"EA","steuc":"","lifnr":"0000020029","name1":"VIGNESH ENTERPRISES"},{"matnr":"CKCS_ACC1432","maktx":"Rare Scents by CKC Platinum (SPL) 100ML","entity":"CKC","mtart":"ZFAC","werks":"S101","menge":2,"meins":"EA","steuc":"330300","lifnr":"0000011220","name1":"JIYO FRAGRANCES"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zecomm_acc_prd">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZECOMM_ACC_PRD</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZecommAccPrdCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCUS_BRK_POINTS -->
+    <service-credential service-credential-id="sapZcusBrkPointsCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcus_brk_points</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"ltBill":[{"kunnr":"0000257975","cusName":"Cleapatra M","bVbeln":"1240001147","bItem":10,"bFkdat":"2024-08-25","loyal":0,"casBen":0,"avgBen":0,"promotion":0,"flatDis":0,"myDay":0,"zcupDv":0,"zdvrDv":0,"zstaffDis":0,"zgfVoc":0}]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcus_brk_points_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUS_BRK_POINTS-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcusBrkPointsCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCUS_BRK_POINTS -->
+    <service-credential service-credential-id="sapZcusBrkPointsCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcus_brk_points</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"ltBill":[{"kunnr":"0000158120","cusName":"Madhavi Latha","bVbeln":"1002945139","bItem":10,"bFkdat":"2015-04-15","loyal":0,"casBen":0,"avgBen":0,"promotion":5528.01,"flatDis":0,"myDay":0,"zcupDv":0,"zdvrDv":0,"zstaffDis":0,"zgfVoc":0}]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcus_brk_points">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUS_BRK_POINTS</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZcusBrkPointsCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZCL_LOL_TIER_UP -->
+    <service-credential service-credential-id="sapZclLolTierUpCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zcl_lol_tier_up</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"type":"Current Tier","message":"SILVER"},{"type":"Next Tier","message":"GOLD"},{"type":"Message","message":"To upgrade to the Gold tier, a minimum purchase of Rs. 750000.00  (net amount excluding taxes) is required"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_lol_tier_up">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_LOL_TIER_UP</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclLolTierUpCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZCL_LOL_TIER_UP -->
+    <service-credential service-credential-id="sapZclLolTierUpCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcl_lol_tier_up</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"type":"Current Tier","message":"SILVER"},{"type":"Next Tier","message":"GOLD"},{"type":"Amount","message":"234640.8"},{"type":"Message","message":"To upgrade to the Gold tier, a minimum purchase of Rs. 515359.20  (net amount excluding taxes) is required"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zcl_lol_tier_up_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCL_LOL_TIER_UP-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclLolTierUpCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_ECOM_ENROL -->
+    <service-credential service-credential-id="sapZwsEcomEnrollCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_ecom_enroll</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"EtEcomm":{"item":[{"Order No":"123456","Loyalty Id":"LOY0009876","Message":"Enrollment successful"}]}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_ecom_enroll_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_ECOM_ENROLL-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsEcomEnrollCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_LOYAL_ENROL -->
+    <service-credential service-credential-id="sapZwsLoyalEnrolCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_loyal_enrol</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"ES_RETURN":{"TYPE":"S","ID":"ZLOYAL","NUMBER":"000","MESSAGE":"Profile updated successfully","LOG_NO":"","LOG_MSG_NO":"000000","MESSAGE_V1":"","MESSAGE_V2":"","MESSAGE_V3":"","MESSAGE_V4":"","PARAMETER":"","ROW":"0","FIELD":"","SYSTEM":"CKCJ"}}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_loyal_enrol_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_LOYAL_ENROL-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsLoyalEnrolCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZWS_GIFT_ORDER -->
+    <service-credential service-credential-id="sapZwsGiftOrderCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_gift_order</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[
+      {"type":"Order ID","message":"0000760942","gtBatchDetails":[]},
+      {"type":"Delivery","message":"0080122903","gtBatchDetails":[]},
+      {"type":"Bill ID","message":"1225101435","gtBatchDetails":[]},
+      {"type":"String","message":"255044462D312E33...","gtBatchDetails":[]},
+      {"type":"S","message":"Barcode Details","gtBatchDetails":[
+        {"barcodeId":"0070006773","quantity":1,"matnr":"PPGVDEN-1.25L","denomination":125000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0070006780","quantity":1,"matnr":"PPGVDEN-1.25L","denomination":125000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0070006797","quantity":1,"matnr":"PPGVDEN-1.25L","denomination":125000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0070006803","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0070006810","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0070006827","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0070006834","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"}
+      ]}
+    ]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gift_order_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GIFT_ORDER-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGiftOrderCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZWS_GIFT_ORDER -->
+    <service-credential service-credential-id="sapZwsGiftOrderCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zws_gift_order</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[
+      {"type":"Order ID","message":"0005820559","gtBatchDetails":[]},
+      {"type":"Delivery","message":"0080896605","gtBatchDetails":[]},
+      {"type":"Bill ID","message":"1224000616","gtBatchDetails":[]},
+      {"type":"String","message":"255044462D312E33...","gtBatchDetails":[]},
+      {"type":"S","message":"Barcode Details","gtBatchDetails":[
+        {"barcodeId":"0010318010","quantity":1,"matnr":"PPGVDEN-1.25L","denomination":125000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0010318027","quantity":1,"matnr":"PPGVDEN-1.25L","denomination":125000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0010318034","quantity":1,"matnr":"PPGVDEN-1.25L","denomination":125000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0010318041","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0010318058","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0010318065","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"},
+        {"barcodeId":"0010318072","quantity":1,"matnr":"PPGVDEN-1000","denomination":1000,"issuedOn":"2025-08-08","validUpto":"2026-08-08"}
+      ]}
+    ]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_gift_order">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_GIFT_ORDER</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZwsGiftOrderCredential</credential-id>
+    </service>
+
+    <!-- CKCJ ZECOMM_PROD_CART -->
+    <service-credential service-credential-id="sapZecommProdCartCkcjCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zecom_prod_cart</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[
+      {"charg":"0002170527","priceWoPromotion":2753.35,"priceWithPromotion":2753.35},
+      {"charg":"0003150986","priceWoPromotion":1963.4,"priceWithPromotion":1963.4}
+    ]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zecomm_prod_cart_ckcj">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZECOMM_PROD_CART-CKCJ</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZecommProdCartCkcjCredential</credential-id>
+    </service>
+
+    <!-- CKCPL ZECOMM_PROD_CART -->
+    <service-credential service-credential-id="sapZecommProdCartCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zecom_prod_cart</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[
+      {"charg":"0019233536","priceWoPromotion":7.6,"priceWithPromotion":7.6},
+      {"charg":"0018200027","priceWoPromotion":2478.48,"priceWithPromotion":2478.48}
+    ]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zecomm_prod_cart">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZECOMM_PROD_CART</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZecommProdCartCredential</credential-id>
+    </service>
+
+    <!-- ZMYDAY_SFCC - MyDay Data Service -->
+    <service-credential service-credential-id="sapZmydaySfccCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/zmyday_sfcc</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"customerName":"Sandya V Srinivasa","customerId":"0000189030","eligible":"True","lastUsedStoreId":"J101","lastUsedDate":"16.12.2025","discountPercentage":5.000,"eligibleStores":[{"store":"J102","validTillDate":"12.11.2026"},{"store":"J103","validTillDate":"12.11.2026"},{"store":"J104","validTillDate":"12.11.2026"}]}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zmyday_sfcc">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZMYDAY_SFCC</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZmydaySfccCredential</credential-id>
+    </service>
+
+    <!-- ZclLol.TierUp - Loyalty Tier Upgrade Service -->
+    <service-credential service-credential-id="sapZclLolTierUpCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/ZclLol.TierUp</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"type":"Current Tier","message":"SILVER"},{"type":"Next Tier","message":"GOLD"},{"type":"Amount","message":"           234640.8"},{"type":"Message","message":"To upgrade to the Gold tier, a minimum purchase of Rs. 515359.20  (net amount excluding taxes) is required"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.ZclLol.TierUp">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCLLOL-TIERUP</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZclLolTierUpCredential</credential-id>
+    </service>
+
+    <!-- Zlos.PointsTier - Loyalty Points Details Service -->
+    <service-credential service-credential-id="sapZlosPointsTierCredential">
+        <url>https://ckcrq1.ckcsons.com:8080/sap/bc/Zlos.PointsTier</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[{"wsTotal":{"customerId":"0000023046","ptsTotal":192492,"ptsRedeemed":118693,"ptsExpired":500,"ptsAvailable":73299},"wsResCkcj":{"customerId":"0000023046","ptsTotal":73798,"ptsRedeemed":0,"ptsExpired":500,"ptsAvailable":73298},"wsResCkcs":{"customerId":"0000023046","ptsTotal":118694,"ptsRedeemed":118693,"ptsExpired":0,"ptsAvailable":1},"itCard":[{"points":377,"validTill":"2026-04-23","serverName":"CKCS"}],"wsCust":{"customerName":"Dr.Srinivas K A","customerMobNo":"8971326406","customerEmailId":"janagaraj5332@gmail.com"},"lvMsg":"","lvTier":"DIAMOND"}]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.Zlos.PointsTier">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZLOS-POINTSTIER</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>sapZlosPointsTierCredential</credential-id>
+	</service>
+	
+  <!-- CRM Leads for Catalogue Request -->
+    <service-credential service-credential-id="request.catalog.creds">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest//FranchiseCatalogueRequest/v1</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">wLPJbqB07NMbiJSb/zCY26T+W8j/RMBuAECIf0gHzts=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+    "success": true,&#13;
+    "recordId": "00QHF00000FoaME2AZ",&#13;
+    "message": "Your request has been submitted successfully. Our team will reach out to you shortly.",&#13;
+    "duplicate": false&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <!-- Franchise and Catalogue Request Service -->
+    <service-credential service-credential-id="franchise.request.creds">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest//FranchiseCatalogueRequest/v1</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">7NLSpFNB+caQAFlQY+TvC3qEkTiIgdzzWuaS8lEQeWU=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+                "requestType": "Franchise Request", //Supported values: Franchise Request, Catalogue                        Request&#13;
+                "title": "Mr",&#13;
+                "firstName": "Pringfya",&#13;
+                "lastName": "Rahjgfo",&#13;
+                "city": "Karnataka",&#13;
+                "email": "jahbgvfcys@yopmail.com",&#13;
+                "countryCode": "+91",&#13;
+                "phone": "8389738993",&#13;
+                "fileName": "",&#13;
+                "fileURL": "www.imageurl.com"&#13;
+                }</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service-profile service-profile-id="sapDefaultProfile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.request.catalog.create">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>RequestCatalog</log-prefix>
+    <service service-id="crm.http.franchise.request.create">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>Franchise-Request</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>request.catalog.creds</credential-id>
+    </service>
+        <credential-id>franchise.request.creds</credential-id>
+    </service>
+
+    <!-- CRM Live Video Call -->
+    <service-credential service-credential-id="crm.http.service.appointment.creds">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/ServiceAppointmentAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">Xam8u5/WINFLE7ezHFy8JsKnmWDQyfNPeaqIt6Bk2qY=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+	"success": true,&#13;
+	"recordId": "a08HF00000HxHSvYAN",&#13;
+	"message": "Appointment created successfully"&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="sapDefaultProfile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.service.livevideoappointment">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>LiveCideoCall</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.service.appointment.creds</credential-id>
+    </service>
+
+    <!--CRM Astro Appointments-->
+    <service-credential service-credential-id="crm.http.astologer.list.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AstroAppointmentAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">nGzrY8sEUQvboiH+iI6b1MKR7WjiWUsXtLd82sT9Zbc=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[&#13;
+    {&#13;
+        "showroomId": "D101",&#13;
+        "availableStaff": [&#13;
+            {&#13;
+                "staffId": "EMP-0001",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Venu Gopal",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0002",&#13;
+                "specializedService": "Book Free Pick up &amp; Drop",&#13;
+                "rating": null,&#13;
+                "name": "Haripriya",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0004",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Abhishek M",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0003",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Wasim sheikh",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            }&#13;
+        ]&#13;
+    },&#13;
+    {&#13;
+        "showroomId": "D102",&#13;
+        "availableStaff": [&#13;
+            {&#13;
+                "staffId": "EMP-0003",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Wasim sheikh",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0002",&#13;
+                "specializedService": "Book Free Pick up &amp; Drop",&#13;
+                "rating": null,&#13;
+                "name": "Haripriya",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0001",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Venu Gopal",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0004",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Abhishek M",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            }&#13;
+        ]&#13;
+    }&#13;
+]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="sapDefaultProfile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.astologer.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>AstrologerList</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.astologer.list.cred</credential-id>
+    </service>
+
+    <!--EarPiercing and Astro Appointments-->
+    <service-credential service-credential-id="crm.http.astologer.list.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AstroAppointmentAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">w55d9Gcz0diuWcm5+++f8D4VaZewCoyrNPCZ2cszX0w=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">[&#13;
+    {&#13;
+        "showroomId": "D101",&#13;
+        "availableStaff": [&#13;
+            {&#13;
+                "staffId": "EMP-0001",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Venu Gopal",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0002",&#13;
+                "specializedService": "Book Free Pick up &amp; Drop",&#13;
+                "rating": null,&#13;
+                "name": "Haripriya",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0004",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Abhishek M",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0003",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Wasim sheikh",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            }&#13;
+        ]&#13;
+    },&#13;
+    {&#13;
+        "showroomId": "D102",&#13;
+        "availableStaff": [&#13;
+            {&#13;
+                "staffId": "EMP-0003",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Wasim sheikh",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0002",&#13;
+                "specializedService": "Book Free Pick up &amp; Drop",&#13;
+                "rating": null,&#13;
+                "name": "Haripriya",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0001",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Venu Gopal",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            },&#13;
+            {&#13;
+                "staffId": "EMP-0004",&#13;
+                "specializedService": "Astral Appointments",&#13;
+                "rating": null,&#13;
+                "name": "Abhishek M",&#13;
+                "languagePreference": null,&#13;
+                "consultationCharges": null,&#13;
+                "areaofintrests": []&#13;
+            }&#13;
+        ]&#13;
+    }&#13;
+]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-credential service-credential-id="crm.http.astro.showroom.list.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AstroHolidayAPI</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">7g80wk46dGHVSJG+M1QWJu8iHUk8ZZ003sJm9VHY8AQ=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="crm.http.earpiercingprice.cred">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/ServiceChargesAPI</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">FXEyMig0LBQJlLlaC1+FPEdsN3S5oKuqY/5oCgWyK8I=</password>
+    </service-credential>
+
+    <service-credential service-credential-id="crm.http.service.appointment.creds">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/ServiceAppointmentAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">3s1TlHtUY8fKXaBKzc6C6g40kqXUT7JX/LQ6wxoze9g=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+	"success": true,&#13;
+	"recordId": "a08HF00000HxHSvYAN",&#13;
+	"message": "Appointment created successfully"&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="sapDefaultProfile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.astologer.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>AstrologerList</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.astologer.list.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.astro.appointment">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>AstrologerBookingAppointm</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.service.appointment.creds</credential-id>
+    </service>
+
+    <service service-id="crm.http.astro.showroom.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>AstrologerShowRoomList</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.astro.showroom.list.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.earpiercingprice.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>EarPiercing-Price</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.earpiercingprice.cred</credential-id>
+    </service>
+
+    <service service-id="crm.http.service.earpiercingappointment">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>Earpiercing-Appointment</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.service.appointment.creds</credential-id>
+    </service>
+
+    <!--PickUpAt ShowRoom TimeSlots-->
+    <service-credential service-credential-id="crm.http.pickup.timeslots.creds">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AvailableTimeSlotsAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">sKSMr4MrgdHJzsDq4Do79W5wrCZszn1zxlbBtuwDJnY=</password>
+    </service-credential>
+
+    <service-profile service-profile-id="sapDefaultProfile">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="crm.http.pickup.timeslots">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>PickATTimeSlots</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.pickup.timeslots.creds</credential-id>
+    </service>
+
+    <!-- CRM Leads for Appointment -->
+    <service-credential service-credential-id="crm.http.appointment.booking">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/SalesPipelineAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">e/+A1BWCYHUEaRxItDlVjVzZJbKNgYxARqiUghJOCy8=</password>
+    </service-credential>
+    <service service-id="crm.http.appointment.booking.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>TryAtSHowRoomAppointMent</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.appointment.booking</credential-id>
+    </service>
+
+    <service-credential service-credential-id="crm.http.timeslots.list-creds">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce.com/services/apexrest/AvailableTimeSlotsAPI/</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">HnD9+Ji9W99jSTwfasYtdZRfhQn8Bt2v1R7xZLVcXTs=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+	"appointmentdate": "2025-12-17",&#13;
+	"showroomId": "D101",&#13;
+	"email": "wagfx532387@yopmail.com",&#13;
+	"phone": "9234567890"&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="crm.http.holidays.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>Stores-HolidayList</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>store-holidays-list</credential-id>
+    </service>
+
+    <service-credential service-credential-id="store-holidays-list">
+        <url>https://power-inspiration-4105--ckcscdev.sandbox.my.salesforce-sites.com/LeadInboundAPI/services/apexrest/HolidayDatesAPI</url>
+        <user-id/>
+        <password encrypted="true" encryption-type="common.export">V86s1TRuF1IR+hPo8DzKtxhLNegdu7HeJIrzulHFbvk=</password>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+	"showroomHolidays": [&#13;
+		{&#13;
+			"storeId": "CKCJ-0001",&#13;
+			"holidays": [&#13;
+				"24/10/2025",&#13;
+				"28/10/2025"&#13;
+			]&#13;
+		},&#13;
+		{&#13;
+			"storeId": "CKCJ-0002",&#13;
+			"holidays": [&#13;
+				"06/11/2025",&#13;
+				"19/11/2025"&#13;
+			]&#13;
+		},&#13;
+		{&#13;
+			"storeId": "CKCJ-0006",&#13;
+			"holidays": []&#13;
+		},&#13;
+		{&#13;
+			"storeId": "CKCJ-0005",&#13;
+			"holidays": []&#13;
+		},&#13;
+		{&#13;
+			"storeId": "CKCJ-0003",&#13;
+			"holidays": []&#13;
+		},&#13;
+		{&#13;
+			"storeId": "CKCJ-0004",&#13;
+			"holidays": []&#13;
+		}&#13;
+	],&#13;
+	"commonHolidays": [&#13;
+		"02/02/2025",&#13;
+		"05/10/2025",&#13;
+		"11/10/2025",&#13;
+		"12/10/2025",&#13;
+		"19/10/2025",&#13;
+		"20/10/2025",&#13;
+		"23/10/2025",&#13;
+		"25/10/2025",&#13;
+		"26/10/2025",&#13;
+		"31/10/2025",&#13;
+		"02/11/2025",&#13;
+		"08/11/2025",&#13;
+		"09/11/2025",&#13;
+		"16/11/2025",&#13;
+		"22/11/2025",&#13;
+		"23/11/2025",&#13;
+		"30/11/2025",&#13;
+		"06/12/2025",&#13;
+		"07/12/2025",&#13;
+		"14/12/2025",&#13;
+		"20/12/2025",&#13;
+		"21/12/2025",&#13;
+		"25/12/2025",&#13;
+		"28/12/2025"&#13;
+	]&#13;
+}</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="crm.http.timeslots.list">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>TryAtSHowRoomTimeSlots</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>crm.http.timeslots.list-creds</credential-id>
+    </service>
+
+    <!-- RPACPC PAN Verification Service -->
+    <service-credential service-credential-id="pan-verification-credential">
+        <url>https://api.rpacpc.com/services/id005</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">{&#13;
+                "status": "SUCCESS",&#13;
+                "status_code": "200",&#13;
+                "message": "Data fetched successfully",&#13;
+                "billable": "Y",&#13;
+                "error": null,&#13;
+                "data": {&#13;
+                    "document_type": "PAN",&#13;
+                    "aadhaar_linked": true,&#13;
+                    "name_match_status": "NO_MATCH",&#13;
+                    "dob_match_status": "NO_MATCH",&#13;
+                    "status": "E"&#13;
+                },&#13;
+                "s_type": "P",&#13;
+                "request_id": "666f1948-a28f-4076-b70a-2cb92b5395fe",&#13;
+                "sequence_id": "3baeaa23-1d48-42e5-b937-0f7e343368b6",&#13;
+                "request_time": "2025-12-11T11:26:18.408Z",&#13;
+                "response_time": "2025-12-11T11:26:19.554Z"&#13;
+            }</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+
+    <service-profile service-profile-id="rpacpcServices">
+        <timeout-millis>60000</timeout-millis>
+        <rate-limit-enabled>false</rate-limit-enabled>
+        <rate-limit-calls>0</rate-limit-calls>
+        <rate-limit-millis>0</rate-limit-millis>
+        <cb-enabled>false</cb-enabled>
+        <cb-calls>0</cb-calls>
+        <cb-millis>0</cb-millis>
+    </service-profile>
+
+    <service service-id="RPACPC_PAN_Verification">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>pan-card-validation</log-prefix>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>rpacpcServices</profile-id>
+        <credential-id>pan-verification-credential</credential-id>
+    </service>
+
+    <!-- ZCUS Customer Past Orders -->
+    <service-credential service-credential-id="SapZcusPastOrdersCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zcus_bill_det</url>
+        <user-id/>
+        <password encrypted="false"/>
+    </service-credential>
+    <service service-id="int.sap.zcus_bill_det">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZCUS_BILL_DET</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>SapZcusPastOrdersCredential</credential-id>
+    </service>
+
+    <!-- CKC Invoice Service - ZWS_COM_INVOICE -->
+    <service-credential service-credential-id="ckcInvoiceCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080/sap/bc/zws_com_invoice</url>
+        <user-id/>
+        <password encrypted="false"/>
+        <custom-attributes>
+            <custom-attribute attribute-id="mockData">JVBERi0xLjMNCiXi48/TDQolUlNUWFBERjMgUGFyYW1ldGVyczogRFJTVFhoDQoyIDAgb2JqDQo8PA0KL0ZpbHRlciAzIDAgUg0KL0xlbmd0aCA0IDAgUg0KPj4NCnN0cmVhbQ0KeJwdUrutGDEM4ygchaNoFI3CIsgcrDNDCo3w+hQXyQYOZwiy+BOAxn39fv1u2fM3v//8iCiiCRMhhoBAQUIJLViIMAIKLKhQhS64kMLUTWZDjXoQbqQxi2XQkFFGGzZijIGAgYIKOnCQYAIMONCgBj3wIIOZ5bwcl84iL8jO26fbdSxJiSqqKVOh5lHf8p6SWrIUaZ4e1lWr1CWXUponkn2t1eqWW2nNU07f+7LashVrnh3MDa2oI0eJ5nnEOaQa9cijjOaMW3d33Hp25vtEr75zjTzsYjfb7LDnWckjvhyXziIvyM47f1nHsqq72tWpnmc6r3Frd7zhds9Lgj495avaHfe8eJgTWblWZ5eh52XGOeU1997TmZ4Lcvdi5W3a27QZblybzKVInhfFm2gmzLxoeZavuwfjs2eduLxZ51rVYbuSyrwl4ElcNUfIR2eRbzPo87d8LO3EmbcuvJH7+qhv+fv3Y/9a7d8uy4fv/b532/MfFspEzg0KZW5kc3RyZWFtDQplbmRvYmoNCjQgMCBvYmoNCjM3Ng0KZW5kb2JqDQozIDAgb2JqDQoNClsvRmxhdGVEZWNvZGVdDQplbmRvYmoNCjUgMCBvYmoNCjw8DQovVHlwZSAvWE9iamVjdA0KL1N1YnR5cGUgL0ltYWdlDQovRmlsdGVyIDYgMCBSDQovTGVuZ3RoIDcgMCBSDQovTmFtZSAvMDAwMDAwMDUNCi9XaWR0aCAyMzExDQovSGVpZ2h0IDI2NA0KL0JpdHNQZXJDb21wb25lbnQgOA0KL0NvbG9yU3BhY2UgWyAvSW5kZXhlZCAvRGV2aWNlUkdCIDI1NSAyIDAgUl0NCj4+DQpzdHJlYW0NCnic7L3NkqO41r/LTJrs9vBcE454y3HI6CTiz+ny7NRFkfv1YFPNpGIzrOG5omxGLaJGnPUhCYkP22TiTGfn+u3dlTYGIYSQHtZakvpeJBKJRCKRaIUMqD4cDo9//PHH75Eef3+0+hLpcJf61b53SYpEIpFIJPpgAgrq2/zAHBSD0OPjLAe9N/DMSzBIJBKJRCLRShlnDvrgHCQYJBKJRCKRaKUIg9p8ByTx+7V+sfdGnjkJBolEIpFIJFopwiDT7BAlpvagj2MQEgwSiUQikUi0Usaag4glzvnF7pyDBINEIpFIJBKtFGOQrhkmfv+wHCQYJBKJRCKRaK0Yg5Q1B03tQY8LHPSu0DOVYJBIJBKJRKK1GpmDZuZR/BBx0oJBIpFIJBKJ1spikDruLFBM/WIfgYMEg0QikUgkEq2VxSBTe6L44yOOmxcMEolEIpFItFYOg1TukWI6Xuz3u4+TFgwSiUQikUi0Vh6Dvg1M8fvUIHTv9iDBIJFIJBKJRGvlMEg3gzkoP4dB98lBgkEikUgkEonWymPQECQ9z0H37RcTDBKJRCKRSLRWHoN0HWLFH+cCpe+QgwSDRCKRSCQSrdWAQYFXbNYedNccJBgkEolEIpFopcyAQSrEoFkOuuP4IMEgkUgkEolEKxViUOQV4"]</custom-attribute>
+        </custom-attributes>
+    </service-credential>
+    <service service-id="int.sap.zws_com_invoice">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>SAP-ZWS_COM_INVOICE</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+    <!-- CKC Order Cancel Service -->
+    <service-credential service-credential-id="ckcOrderCancelCredential">
+        <url>https://ckcjsapdev.ckcjewellers.com:8080</url>
+        <user-id/>
+        <password encrypted="false"/>
+    </service-credential>
+    <service service-id="oms.http.order.cancel">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <log-prefix>OMSOrderCancel</log-prefix>
+        <comm-log-enabled>true</comm-log-enabled>
+        <force-prd-enabled>true</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>sapDefaultProfile</profile-id>
+        <credential-id>ckcOrderCancelCredential</credential-id>
+    </service>
+</services>

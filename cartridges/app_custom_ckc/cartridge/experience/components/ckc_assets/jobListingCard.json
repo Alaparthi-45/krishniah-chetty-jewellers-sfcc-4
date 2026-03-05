@@ -1,0 +1,49 @@
+{
+  "name": "[CKC] Job Listing card",
+  "group": "ckc_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "job_details",
+      "name": "job Component Details",
+      "attribute_definitions": [
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "labelText",
+          "name": "Job Type Label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "belowText",
+          "name": "Below Text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "navigationLink",
+          "name": "Navigation Link (URL)",
+          "type": "url",
+          "required": false
+        },
+        {
+          "id": "customId",
+          "name": "Component ID",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

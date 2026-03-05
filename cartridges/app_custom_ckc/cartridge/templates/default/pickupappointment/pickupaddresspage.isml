@@ -1,0 +1,114 @@
+  <p class="title-caption astral-caption">
+        | <span class="text">${Resource.msg('free.pickup.drop.service', 'common', null)}</span>
+    </p>
+<div class="storepickup-container">
+    <div class="store-pickup-details">
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <div>
+                <p class="title">${Resource.msg('label-appointment-summary', 'common', null)}</p>
+            </div>
+            <div>
+                <img src="${URLUtils.staticURL('/images/svgIcons/editable-icon.svg')}" class="pickup-editbtn" id="pickupedit-btn" alt="">
+            </div>
+        </div>
+        <div class="pickup-progress-indicator">
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-icon.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/saved-icon.svg')}" class="pickup-icon" alt="">
+            <div class="fill-line"></div>
+            <img src="${URLUtils.staticURL('/images/svgIcons/sportscar4.svg')}" class="pickup-icon" alt="">
+        </div>
+        <form class="w-100 pickup-address-page" id="pickup-address-forms">
+            <p class="pickup-details pickdetail">${Resource.msg('label-customer-showroom-booked-at', 'common', null)}</p>
+            <div id="store-selected-map" class="store-selected-map d-flex">
+                <img src="${URLUtils.staticURL('/images/svgIcons/our-location.svg')}" class="pickup-icon" alt="">
+                <p class="storename">${pdict.appointmentData.storeName}</p>
+            </div>
+            <div class="customer-details-section d-flex flex-column w-100">
+                <isif condition="${pdict.rideoptionSelected === 'pickup'}">
+                    <div class="form-group required">
+                        <label for="Address1" class="form-label">
+                            ${Resource.msg('label-pickup-location-title', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control" id="Address1"
+                            value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}, ${pdict.appointmentData.city} - ${pdict.appointmentData.pinCode}"
+                            data-original-value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}"
+                            readonly>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </isif>
+                <isif condition="${pdict.rideoptionSelected === 'drop'}">
+                <div class="form-group required">
+                        <label for="Address1" class="form-label">
+                            ${Resource.msg('label-drop-location-title', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control" id="Address1"
+                            value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}, ${pdict.appointmentData.city} - ${pdict.appointmentData.pinCode}"
+                            data-original-value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}"
+                            readonly>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </isif>
+                <isif condition="${pdict.rideoptionSelected === 'both'}">
+                    <isif condition="${pdict.appointmentData.pickupconfirmation}">
+                        <div class="form-group required">
+                            <label for="Address2" class="form-label">
+                                ${Resource.msg('label-pickup-location-title', 'common', null)}
+                            </label>
+                            <input type="text" class="form-control" id="Address1"
+                                value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}, ${pdict.appointmentData.city} - ${pdict.appointmentData.pinCode}"
+                                data-original-value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}"
+                                readonly>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group required">
+                            <label for="Address2" class="form-label">
+                                ${Resource.msg('label-drop-location-title', 'common', null)}
+                            </label>
+                            <input type="text" class="form-control" id="Address2"
+                                value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}, ${pdict.appointmentData.city} - ${pdict.appointmentData.pinCode}"
+                                data-original-value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}"
+                                readonly>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                <iselse/>
+                    <div class="form-group required">
+                        <label for="Address2" class="form-label">
+                        ${Resource.msg('label-pickup-location-title', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control" id="Address1"
+                            value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}, ${pdict.appointmentData.city} - ${pdict.appointmentData.pinCode}"
+                            data-original-value="${pdict.appointmentData.address1} ${pdict.appointmentData.address2}"
+                            readonly>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="form-group required">
+                        <label for="Address2" class="form-label">
+                            ${Resource.msg('label-drop-location-title', 'common', null)}
+                        </label>
+                        <input type="text" class="form-control" id="Address2"
+                            value="${pdict.appointmentData.upadateaddress1} ${pdict.appointmentData.upadateaddress2}, ${pdict.appointmentData.upadatecity} - ${pdict.appointmentData.upadatepinCode}"
+                            data-original-value="${pdict.appointmentData.upadateaddress1} ${pdict.appointmentData.upadateaddress2}"
+                            readonly>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </isif>
+                </isif>
+            </div>
+            <input type="hidden" id="successPageUrl" value="${URLUtils.url('Storepickup-GetConfirmationPage')}">
+            <input type="hidden" id="saveAddressUrl" value="${URLUtils.url('Storepickup-SavePickupDropAddress')}">
+            <input type="hidden" id="cancelBookingUrl" value="${URLUtils.url('Storepickup-CancelAppointment')}">
+            <input type="hidden" id="appointmentID" value="${pdict.appointmentID}">
+            <div class="submit-btn pickupsubmit-btn d-flex justify-content-between align-items-center w-100">
+                <div class="pickup-section comfirmbtn default-buttons">
+                    <button class="confirmpage-button btn-spacing cancel-book-btn ckc-button-secondary ckc-button">${Resource.msg('label-cancel-booking', 'common', null)}</button>
+                    <button class="confirmpage-button comfirm-ride-proceed ckc-button-primary-red ckc-button">${Resource.msg('label-proceed', 'common', null)}</button>
+                </div>
+                <div class="pickup-section comfirmbtn edit-buttons d-none">
+                    <button class="confirmpage-button cancel-edit-btn ckc-button-secondary ckc-button">${Resource.msg('label-cancel', 'common', null)}</button>
+                    <button class="confirmpage-button save-edit-btn ckc-button-primary-red ckc-button">${Resource.msg('label-save', 'common', null)}</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

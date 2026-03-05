@@ -1,0 +1,20 @@
+#bm_content_column { // stylelint-disable-line
+    padding: 30px 12px 15px;
+}
+
+.slds-cell-wrap.white-space-normal {
+    white-space: normal;
+}
+
+.bundle-table {
+    td {
+        padding: 0.5rem;
+    }
+}
+
+.no-bundle-selected {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 15px;
+}

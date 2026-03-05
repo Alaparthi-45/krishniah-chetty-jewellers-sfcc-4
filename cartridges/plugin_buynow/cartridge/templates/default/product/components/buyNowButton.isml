@@ -1,0 +1,27 @@
+<button class="add-to-cart btn ckc-button ckc-button-primary-red buy-now col-6 add-buy-now d-none d-lg-block ${product.isCustomizable ? 'd-none' : ''}"
+        data-toggle="modal" data-action-url="${URLUtils.url('Cart-AddProduct')}" data-target="#chooseBonusProductModal"
+        data-pid="${product.id}"
+        data-redirecturl="${URLUtils.url('Checkout-Begin').toString()}"
+        data-authcustomer="${customer.authenticated}"
+        data-buttontype="buyNow"
+    data-guestloginmessage="${pdict.guestLoginMessage}"
+    data-guestloginamount="${pdict.guestLoginAmount}"
+        ${!product.readyToOrder || !product.available ? "disabled" : "" data-plpActionButtons="${JSON.stringify(plpActionButtons)}" ${displayButton ? "" : "disabled"}
+        >
+    <iscomment> <i class="fa fa-shopping-bag"></i> </iscomment>
+    ${Resource.msg('button.buynow', 'common', null)}
+</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

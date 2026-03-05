@@ -1,0 +1,9 @@
+<div class="image-container">
+    <div class="image-anchor">
+        <img class="tile-image w-100"
+            src="${product.images.medium[0].url}"
+            alt="${product.productName}"
+            title="${product.images.medium[0].title}"
+            />
+    </div>
+</div>

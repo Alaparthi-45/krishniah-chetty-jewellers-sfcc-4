@@ -1,0 +1,63 @@
+{
+  "step-types": {
+    "script-module-step": [
+      {
+        "@type-id": "custom.ResourceManager.ProcessBundle",
+        "module": "bm_resource_manager/cartridge/scripts/job/ProcessBundle.js",
+        "description": "Process Resource Bundles",
+        "function": "Run",
+        "parameters": {
+          "parameter": [
+            {
+              "@name": "BundleName",
+              "@type": "string",
+              "@required": "true",
+              "@trim": "true",
+              "description": "Name of the Properties bundle",
+              "default-value": "all"
+            },
+            {
+              "@name": "Locale",
+              "description": "Locale to use",
+              "@type": "string",
+              "@required": "true",
+              "@trim": "true",
+              "default-value": "all"
+            },
+            {
+              "@name": "ExecutionSiteId",
+              "description": "Site to use",
+              "@type": "string",
+              "@required": "true",
+              "@trim": "true",
+              "default-value": "Sites-Site"
+            },
+            {
+              "@name": "IsDisabled",
+              "description": "Mark the step as disabled. This will skip the step and returns an OK status",
+              "@type": "boolean",
+              "@required": false,
+              "@trim": true
+            }
+          ]
+        },
+        "status-codes": {
+          "status": [
+            {
+              "@code": "ERROR",
+              "description": "Used when an error occurred."
+            },
+            {
+              "@code": "OK",
+              "description": "Used when execution was successful."
+            },
+            {
+              "@code": "NOT_FOUND",
+              "description": "Used when no Resource Bundle could be found in with the provided name."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,554 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<isinclude template="/components/modules" />
+<div class="rate-protection-plans-wrapper">
+    <input type="hidden" data-url="${URLUtils.https('Payment-HandleCallBack', 'isRPPPayment', 'true')}" class="handlecallback" value="" />
+    <input type="hidden" data-url="${URLUtils.url('RazorPay-InitiatePayment')}" class="razorpayservicecall" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Account-Show', 'page', 'protectionplans')}"
+        class="redirectCheckout" value="" />
+    <input type="hidden" data-url="${URLUtils.url('Payment-OnRazorPayPopUpDismissal')}" class="cancelurl" value="" />
+    <input type="hidden" name="isGAAPOrder" class="isGAAPOrder" value="" />
+    <input type="hidden" id="plan-min-amount" value="${pdict.minAmountValue}" />
+    <input type="hidden" id="selected-plan-period" value="${pdict.maxAmountValue}" />
+    <input type="hidden" class="js-rpp-payment-amount-note" value="${Resource.msg('rpp.account.payment.amountNote', 'rpp', null)}" />
+    <input type="hidden" class="js-rpp-payment-amount-missing-msg" value="${Resource.msg('rpp.account.payment.amount.missing', 'rpp', null)}" />
+    <input type="hidden" class="js-rpp-payment-amount-invalid-msg" value="${Resource.msg('rpp.account.payment.amount.invalid', 'rpp', null)}" />
+    <input type="hidden" class="js-rpp-payment-selected-months-missing-msg" value="${Resource.msg('rpp.account.payment.selectedMonths.missing', 'rpp', null)}" />
+    <input type="hidden" class="js-rpp-generic-error-msg" value="${Resource.msg('rpp.js.error.generic', 'rpp', null)}" />
+    <input type="hidden" class="js-rpp-extension-failed-msg" value="${Resource.msg('rpp.account.extension.failed', 'rpp', null)}" />
+    <input type="hidden" class="js-rpp-enrolled-amount-error-msg" value="${Resource.msg('rpp.error.installment.lessThanEnrolled', 'rpp', null)}" />
+
+    <div class="title-wrapper">
+        <div class="title">${Resource.msg('account.nav.protectionplans', 'account', null)}</div>
+        <div class="subtitle">${Resource.msg('rpp.account.subtitle', 'rpp', null)}</div>
+    </div>
+    <iscomment>Nav tabs</iscomment>
+    <ul class="nav nav-tabs tab-wrapper d-flex justify-content-center" id="myTab" role="tablist">
+        <li class="nav-item">
+            <a class="nav-link active" id="home-tab" data-toggle="tab" href="#myPlans" role="tab">
+                ${Resource.msg('rpp.account.tabs.myPlans', 'rpp', null)}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#newEnrollment" role="tab">
+                ${Resource.msg('rpp.account.tabs.newEnrollment', 'rpp', null)}
+            </a>
+        </li>
+    </ul>
+
+    <iscomment>Tab content</iscomment>
+    <div class="tab-content mt-3 tab-content-wrapper" id="myTabContent">
+        <div class="tab-pane fade show active" id="myPlans" role="tabpanel">
+            <isif condition="${pdict.plans.length == 0}">
+                <div class="no-active-plans-message d-flex justify-content-center align-items-center flex-column text-dark">
+                    <div class="no-plan-message text-capitalize">${Resource.msg('account.rpp.no.active.plans', 'account', null)}</div>
+                    <a href="${URLUtils.url('Page-Show', 'cid', 'rpplandingpage')}" class="explore-plans-link btn ckc-button ckc-button-primary-red">${Resource.msg('account.rpp.enroll.no.button', 'account', null)}</a>
+                </div>
+            <iselse/>
+                <div class="plan-overview-section d-flex flex-wrap">
+                    <div class="active-class-section">
+                        <div class="value">${pdict.plans.length}</div>
+                        <div class="title">${Resource.msg('account.rpp.active.plans', 'account', null)}</div>
+                    </div>
+                    <div class="matured-plans-section">
+                        <div class="value">${Resource.msgf('rpp.account.maturedPlans.count.format', 'rpp', null, pdict.maturedPlanCount.toString())}<span>/ ${pdict.planCount.toString()}</span></div>
+                        <div class="title">${Resource.msg('account.rpp.matured.plans', 'account', null)}</div>
+                    </div>
+                    <div class="total-savings-section">
+                        <div class="value">${pdict.savedValue}</div>
+                        <div class="title">${Resource.msg('account.rpp.savings.value', 'account', null)}</div>
+                    </div>
+                </div>
+                <div class="active-plans-section text-dark">
+                    <div class="active-plan-heading">${Resource.msg('account.rpp.my.active.plans.title', 'account', null)}</div>
+                    <isloop items="${pdict.plans}" var="individaulPlan" status="loopstatus">
+                        <div class="plan-container">
+                            <div class="name-button-wrapper">
+                                <div class="plan-name">
+                                    <isif condition="${individaulPlan.isGAAPPlan}">
+                                        ${Resource.msg('account.rpp.gaap.plan.title', 'account', null)}
+                                    <iselse/>
+                                        ${Resource.msg('account.rpp.gstd.plan.title', 'account', null)}
+                                    </isif>
+                                </div>
+                                <div class="button-wrapper d-flex align-items-center">
+                                    <button type="button" class="toggle-summary active">${Resource.msg('rpp.account.toggle.summary', 'rpp', null)}</button>
+                                    <button type="button" class="toggle-history">${Resource.msg('rpp.account.toggle.history', 'rpp', null)}</button>
+                                </div>
+                            </div>
+                            <div class="inner-wrapper">
+                                <div class="plan-details-overview-section">
+                                    <div class="maturity-progress text-capitalized">
+                                        <div class="maturity d-flex justify-content-between align-items-center">
+                                            <div class="date d-flex align-items-center">
+                                                <svg width="16" height="16">
+                                                    <use xlink:href="#mat-date-icon"></use>
+                                                </svg>
+                                                ${Resource.msg('account.rpp.maturity.title', 'account', null)} ${individaulPlan.maturityDate.replace(/-/g, '/')}
+                                            </div>
+                                            <div class="percent">
+                                                ${individaulPlan.maturityPercentage.toString()}%
+                                            </div>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" data-progress="${individaulPlan.maturityPercentage.toString()}"></div>
+                                        </div>
+                                    </div>
+                                    <div class="plan-details d-flex">
+                                        <div class="detail">
+                                            <div class="title">
+                                                ${individaulPlan.isGAAPPlan ? Resource.msg('account.rpp.gaap.id.title', 'account', null) : Resource.msg('account.rpp.gstd.id.title', 'account', null)}
+                                            </div>
+                                            <div class="value">
+                                                ${individaulPlan.orderNo}
+                                            </div>
+                                        </div>
+                                        <div class="detail">
+                                            <div class="title">
+                                                ${Resource.msg('account.rpp.status.title', 'account', null)}
+                                            </div>
+                                            <div class="value green">
+                                                <isif condition="${individaulPlan.planStatus !== 'SETTLED CLOSED' && !individaulPlan.isOneTimePayment}">
+                                                    ${Resource.msg('rpp.account.planStatus.open', 'rpp', null)}
+                                                <iselse/>
+                                                    ${Resource.msg('rpp.account.planStatus.closed', 'rpp', null)}
+                                                </isif>
+                                            </div>
+                                        </div>
+                                        <div class="detail">
+                                            <div class="title">
+                                                ${Resource.msg('account.rpp.min.amount.title', 'account', null)}
+                                            </div>
+                                            <div class="value">
+                                                ${Resource.msgf('rpp.account.currency.amount.format', 'rpp', null, individaulPlan.etBillPlan[0].fakwr.toString())}
+                                            </div>
+                                        </div>
+                                        <div class="detail">
+                                            <div class="title">
+                                                ${Resource.msg('account.rpp.months.paid.title', 'account', null)}
+                                            </div>
+                                            <div class="value">
+                                                <isif condition="${individaulPlan.isOneTimePayment}">
+                                                    ${individaulPlan.totalInstallmentsMonths.toString()} / ${individaulPlan.totalInstallmentsMonths.toString()}
+                                                <iselse/>
+                                                    ${individaulPlan.totalInstallmentsMonthsPaid.toString()} / ${individaulPlan.totalInstallmentsMonths.toString()}
+                                                </isif>
+                                            </div>
+                                        </div>
+                                        <isif condition="${!empty(individaulPlan.nextInstallmentDueDate)}">
+                                            <div class="detail">
+                                                <div class="title">
+                                                    ${Resource.msg('account.rpp.next.due.title', 'account', null)}
+                                                </div>
+                                                <div class="value">
+                                                    ${individaulPlan.nextInstallmentDueDate}
+                                                </div>
+                                            </div>
+                                        </isif>
+                                        <div class="detail">
+                                            <div class="title">
+                                                ${Resource.msg('account.rpp.payment.type.title', 'account', null)}
+                                            </div>
+                                            <div class="value">
+                                                ${individaulPlan.paymentType}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="history-section d-none" data-plan-id="${individaulPlan.id}">
+                                        <input type="hidden" class="graph-data" value="${JSON.stringify(individaulPlan.graphData)}" />
+                                        <isloop items="${individaulPlan.etBillPlan}" var="bill" status="loopstatus">
+                                            <input type="hidden" class="bill-plan" data-plan-id="${individaulPlan.id}" data-min-amount="${individaulPlan.etBillPlan[0].fakwr.toString()}" data-month="${bill.month}" data-duedate="${bill.afdat}" data-paiddate="${bill.fkdat}" data-paidamount="${bill.netwr}" data-recieptno="${bill.vbeln}" data-installment="${bill.installment}" data-additional="${bill.additionalBenefit}" data-delayed="${bill.delayedIndication === null ? true : false}"/>
+                                        </isloop>
+                                        <div class="inner-container">
+                                            <div class="buttons-section">
+                                                <div class="buttons-wrapper d-flex d-lg-inline-flex">
+                                                    <button type="button" class="gold-graph active">${Resource.msg('rpp.account.graph.gold', 'rpp', null)}</button>
+                                                    <button type="button" class="silver-graph">${Resource.msg('rpp.account.graph.silver', 'rpp', null)}</button>
+                                                    <button type="button" class="platinum-graph">${Resource.msg('rpp.account.graph.platinum', 'rpp', null)}</button>
+                                                    <input type="hidden" id="goldsaved" value="${individaulPlan.gldSavedValue}">
+                                                    <input type="hidden" id="silversaved" value="${individaulPlan.slvSavedValue}">
+                                                    <input type="hidden" id="platinumsaved" value="${individaulPlan.pltSavedValue}">
+                                                </div>
+                                            </div>
+                                            <div class="benefits-wrapper d-flex justify-content-between">
+                                                <div class="benefit-item d-flex align-items-left flex-column">
+                                                    <div class="metal-type">
+                                                        ${Resource.msg('rpp.account.metal.gold18', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-weight">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.weight', 'rpp', null)}</span> ${individaulPlan.totalAccgld18kWeight.toFixed(3)} ${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-rate">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.rate', 'rpp', null)}</span> ${individaulPlan.gld18kSavedValue}
+                                                    </div>
+                                                </div>
+                                                <div class="benefit-item d-flex align-items-left flex-column">
+                                                    <div class="metal-type">
+                                                        ${Resource.msg('rpp.account.metal.gold22', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-weight">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.weight', 'rpp', null)}</span> ${individaulPlan.totalAccgld22kWeight.toFixed(3)} ${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-rate">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.rate', 'rpp', null)}</span> ${individaulPlan.gldSavedValue}
+                                                    </div>
+                                                </div>
+                                                <div class="benefit-item d-flex align-items-left flex-column">
+                                                    <div class="metal-type">
+                                                        ${Resource.msg('rpp.account.metal.silver', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-weight">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.weight', 'rpp', null)}</span> ${individaulPlan.totalAccSlvWeight.toFixed(3)} ${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-rate">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.rate', 'rpp', null)}</span> ${individaulPlan.slvSavedValue}
+                                                    </div>
+                                                </div>
+                                                <div class="benefit-item d-flex align-items-left flex-column">
+                                                    <div class="metal-type">
+                                                        ${Resource.msg('rpp.account.metal.platinum', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-weight">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.weight', 'rpp', null)}</span> ${individaulPlan.totalAccPltWeight.toFixed(2)} ${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                                                    </div>
+                                                    <div class="metal-rate">
+                                                        <span class="d-none d-lg-inline">${Resource.msg('rpp.account.label.rate', 'rpp', null)}</span> ${individaulPlan.pltSavedValue}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="total-stats">
+                                                <div class="stats d-flex">
+                                                    <div class="stat">
+                                                        <div class="price">
+                                                            ${Resource.msgf('rpp.account.currency.amountWithSpace.format', 'rpp', null, individaulPlan.totalInstallmentsAmountPaid)}
+                                                        </div>
+                                                        <div class="text">
+                                                            ${Resource.msg('rpp.account.cumulativeAverage', 'rpp', null)}
+                                                        </div>
+                                                    </div>
+                                                    <div class="stat">
+                                                        <div class="price saved-per-metal">
+                                                            ${individaulPlan.gldSavedValue}
+                                                        </div>
+                                                        <div class="text">
+                                                            ${Resource.msg('account.rpp.saved.with.current.rpp.title', 'account', null)}
+                                                        </div>
+                                                    </div>
+                                                    <div class="material-price-percent d-none d-lg-flex">
+                                                        <div class="gld-savedvalue savedValue">
+                                                            <div class="label">
+                                                                ${Resource.msg('rpp.account.metal.gold22', 'rpp', null)}
+                                                            </div>
+                                                            <div class="value d-flex flex-column align-items-end">
+                                                                <span class="price">${Resource.msgf('rpp.account.currency.amountWithSpace.format', 'rpp', null, individaulPlan.avgGldRatePerGram.toFixed(0))}</span>
+                                                                <span class="percent">${individaulPlan.gldRatePercentageDifference}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="slv-savedvalue savedValue d-none">
+                                                            <div class="label">
+                                                                ${Resource.msg('rpp.account.metal.silver', 'rpp', null)}
+                                                            </div>
+                                                            <div class="value d-flex flex-column align-items-end">
+                                                                <span class="price">${Resource.msgf('rpp.account.currency.amountWithSpace.format', 'rpp', null, individaulPlan.avgSlvRatePerGram.toFixed(0))}</span>
+                                                                <span class="percent">${individaulPlan.slvRatePercentageDifference}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="plt-savedvalue savedValue d-none">
+                                                            <div class="label">
+                                                                ${Resource.msg('rpp.account.metal.platinum', 'rpp', null)}
+                                                            </div>
+                                                            <div class="value d-flex flex-column align-items-end">
+                                                                <span class="price">${Resource.msgf('rpp.account.currency.amountWithSpace.format', 'rpp', null, individaulPlan.avgPltRatePerGram.toFixed(0))}</span>
+                                                                <span class="percent">${individaulPlan.pltRatePercentageDifference}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="progress-graph" id="progressGraph"></div>
+                                        </div>
+                                    </div>
+                                    <div class="make-payment-section d-flex justify-content-between align-items-center">
+                                        <div class="stay-on-track">
+                                            ${Resource.msg('account.rpp.stay.on.track.msg', 'account', null)}
+                                        </div>
+                                        <isif condition="${!individaulPlan.isOneTimePayment}">
+                                            <isif condition="${individaulPlan.planStatus !== 'SETTLED CLOSED'}">
+                                                <a href="#paymentModal" class="make-payment-button d-flex justify-content-center align-items-center btn ckc-button ckc-button-primary-red" data-current-plan-period="${individaulPlan.totalInstallmentsMonths.toString()}" data-duedate="${individaulPlan.nextInstallmentDueDate}" data-orderno="${individaulPlan.orderNo}" data-isgaapplan="${individaulPlan.isGAAPPlan}" data-extensionplan="${individaulPlan.elgibleforplanextension}" data-cuurentduration="${individaulPlan.totalInstallmentsMonths.toString()}" data-url="${URLUtils.url('RateProtection-GetPlanReceipts')}">${Resource.msg('account.rpp.make.payment.button.title', 'account', null)}</a>
+                                            <iselse/>
+                                                <button type="button" class="view-details-button d-flex justify-content-center align-items-center btn ckc-button ckc-button-secondary" data-view-details="${JSON.stringify(individaulPlan.viewDetailData)}" data-min-amount="${pdict.minAmountValue.toFixed(0)}" data-gld18wt="${individaulPlan.totalAccgld18kWeight}" data-gld18rate="${individaulPlan.gld18kSavedValue}" data-gld22wt="${individaulPlan.totalAccgld22kWeight}" data-gld22rate="${individaulPlan.gldSavedValue}" data-slvwt="${individaulPlan.totalAccSlvWeight}" data-slvrate="${individaulPlan.slvSavedValue}" data-pltwt="${individaulPlan.totalAccPltWeight}" data-pltrate="${individaulPlan.pltSavedValue}">${Resource.msg('account.rpp.view.details.button.title', 'account', null)}</button>
+                                            </isif>                                            
+                                        </isif>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </isloop>
+                </div>
+            </isif>
+        </div>
+        <div class="tab-pane fade" id="newEnrollment" role="tabpanel">
+            <iscontentasset aid="rpp-existing-plan-cards" />
+        </div>
+    </div>
+</div>
+
+<div class="d-none position-fixed" id="installment-reciept-popup" data-hide="true">
+    <div class="head d-flex justify-content-between">
+        <svg width="20" height="20" class="close d-lg-none">
+            <use xlink:href="#close-icon"></use>
+        </svg>
+        <span>${Resource.msg('rpp.account.installmentReceipt.installmentNo', 'rpp', null)} <span class="installment-no"></span></span>
+        <a href="${URLUtils.url('Order-Invoice')}" id="download-invoice-btn">${Resource.msg('rpp.account.installmentReceipt.download', 'rpp', null)}</a>
+    </div>
+    <div class="details">
+        <div class="detail">
+            ${Resource.msg('rpp.account.installmentReceipt.dueDate', 'rpp', null)} <span class="due-date"></span>
+        </div>
+        <div class="detail">
+            ${Resource.msg('rpp.account.installmentReceipt.paidDate', 'rpp', null)} <span class="paid-date"></span>
+        </div>
+        <div class="detail">
+            ${Resource.msg('rpp.account.installmentReceipt.minimumAmountDue', 'rpp', null)} <span class="minimum-amount-due"></span>
+        </div>
+        <div class="detail">
+            ${Resource.msg('rpp.account.installmentReceipt.amountPaid', 'rpp', null)} <span class="amount-paid"></span>
+        </div>
+        <div class="detail">
+            ${Resource.msg('rpp.account.installmentReceipt.receiptNo', 'rpp', null)} <span class="receipt-no"></span>
+        </div>
+    </div>
+    <div class="foot">
+        <div class="d-flex justify-content-between">
+            <span>${Resource.msg('rpp.account.installmentReceipt.delayedPayment', 'rpp', null)} <span class="delayed-payment"></span></span>
+            <span>${Resource.msg('rpp.account.installmentReceipt.additionalBenefit', 'rpp', null)} <span class="additional-benefit"></span></span>
+        </div>
+    </div>
+</div>
+
+<iscomment>payment Modal</iscomment>
+<div class="modal" tabindex="-1" id="payment-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <div class="modal-title">${Resource.msg('rpp.account.payment.modal.title', 'rpp', null)}</div>
+                <div class="subtitle">
+                    <div class="sub">
+                        ${Resource.msg('rpp.account.payment.delayedAlert.title', 'rpp', null)}
+                    </div>
+                    ${Resource.msg('rpp.account.payment.delayedAlert.message', 'rpp', null)}
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg class="close">
+                        <use xlink:href="#pe-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body scroll-bar">
+                <iscomment> Cards will be appended here </iscomment>
+            </div>
+            <div class="payment-wrapper d-flex flex-column">
+                <span>${Resource.msg('rpp.account.payment.suggestedNote', 'rpp', null)}</span>
+                <button class="planInstallmentubmitPaymentForm-btn install-button btn ckc-button ckc-button-primary-red" type="submit" data-url="${URLUtils.url('RateProtection-CreatePlanOrder')}">${Resource.msg('account.rpp.make.payment.button.title', 'account', null)}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscomment>view details Modal</iscomment>
+<div class="modal" tabindex="-1" id="view-details-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <div class="modal-title d-flex"><span class="values"></span>${Resource.msg('rpp.account.viewDetails.installmentSuffix', 'rpp', null)}<span class="badge">Paid</span></div>
+                <div class="reciept-no">
+                    ${Resource.msg('rpp.account.viewDetails.receiptLabel', 'rpp', null)} <span class="values"></span>
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <svg width="40" height="40" class="close d-none d-lg-block">
+                        <use xlink:href="#vd-close"></use>
+                    </svg>
+                    <svg width="16" height="16" class="close d-lg-none">
+                        <use xlink:href="#vd-down"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="details">
+                    <div class="due-date">
+                        ${Resource.msg('account.rpp.due.date.title', 'account', null)} <span class="values"></span>
+                    </div>
+                    <div class="paid-date">
+                        ${Resource.msg('account.rpp.paid.date.title', 'account', null)} <span class="values"></span>
+                    </div>
+                    <div class="min-amount">
+                        ${Resource.msg('account.rpp.min.amount.title', 'account', null)} <span class="values"></span>
+                    </div>
+                    <div class="paid-amount">
+                        ${Resource.msg('account.rpp.amount.paid.title', 'account', null)} <span class="values"></span>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    ${Resource.msg('rpp.account.viewDetails.footerNote', 'rpp', null)}
+                </div>
+                <div class="benefits-container">
+                    <div class="benefits-wrapper d-flex justify-content-between">
+                        <div class="benefit-item d-flex align-items-left flex-column">
+                            <div class="metal-type">
+                                ${Resource.msg('rpp.account.metal.gold18', 'rpp', null)} <span class="values"></span>
+                            </div>
+                            <div class="metal-rate gold18">
+                                <span class="values"></span>
+                            </div>
+                            <div class="metal-weight gold18">
+                                <span class="values"></span>${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex align-items-left flex-column">
+                            <div class="metal-type">
+                                ${Resource.msg('rpp.account.metal.gold22', 'rpp', null)} <span class="values"></span>
+                            </div>
+                            <div class="metal-rate gold22">
+                                <span class="values"></span>
+                            </div>
+                            <div class="metal-weight gold22">
+                                <span class="values"></span>${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex align-items-left flex-column">
+                            <div class="metal-type">
+                                ${Resource.msg('rpp.account.metal.silver', 'rpp', null)} <span class="values"></span>
+                            </div>
+                            <div class="metal-rate silver">
+                                <span class="values"></span>
+                            </div>
+                            <div class="metal-weight silver">
+                                <span class="values"></span>${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex align-items-left flex-column">
+                            <div class="metal-type">
+                                ${Resource.msg('rpp.account.metal.platinum', 'rpp', null)} <span class="values"></span>
+                            </div>
+                            <div class="metal-rate platinum">
+                                <span class="values"></span>
+                            </div>
+                            <div class="metal-weight platinum">
+                                <span class="values"></span>${Resource.msg('rpp.account.label.grams', 'rpp', null)}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<input type="hidden" name="planextensionModal" class="closedPlanExtensionModal" value="false" />
+<input type="hidden" name="isextensionPlan" class="isExtensionPlan" value="" />
+<iscomment>Plan Extension Modal</iscomment>
+<div class="modal" tabindex="-1" id="plan-extension-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <img class="spacer d-none d-lg-block" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+                <div class="modal-title">${Resource.msg('rpp.account.extension.title', 'rpp', null)}</div>
+                <div class="subtitle">
+                    ${Resource.msg('rpp.account.extension.subtitle', 'rpp', null)}
+                </div>
+                <button type="button" class="close d-block" data-dismiss="modal" aria-label="Close">
+                    <svg class="close">
+                        <use xlink:href="#pe-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-wrapper d-flex justify-content-center">
+                    <button class="plan-extension-no-button install-button btn ckc-button ckc-button-secondary d-flex align-items-center justify-content-center" type="submit" data-url="${URLUtils.url('RateProtection-CreatePlanOrder')}">${Resource.msg('rpp.account.extension.no', 'rpp', null)}</button>
+                    <button class="plan-extension-yes-button install-button btn ckc-button ckc-button-primary-red d-flex align-items-center justify-content-center" type="submit" data-url="${URLUtils.url('RateProtection-CreatePlanOrder')}">${Resource.msg('rpp.account.extension.yes', 'rpp', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscomment>Plan Extension Details window Modal</iscomment>
+<div class="modal" tabindex="-1" id="plan-extension-details-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <img class="spacer d-none d-lg-block" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+                <div class="title">${Resource.msg('rpp.account.extension.title', 'rpp', null)}</div>
+                <button type="button" class="close d-block d-lg-none" data-dismiss="modal" aria-label="Close">
+                    <svg class="close">
+                        <use xlink:href="#pe-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="scroll-bar plan-extension-details-body">
+                    <div class="subtitle text-left text-lg-center">
+                        ${Resource.msg('rpp.page.subtitle', 'rpp', null)}
+                    </div>
+                    <div class="wrapper d-flex justify-content-between flex-column flex-lg-row">
+                        <div class="wrap d-flex flex-column">
+                            <span>${Resource.msg('rpp.account.extension.currentPlanPeriod', 'rpp', null)}</span>
+                            <span class="months">${individaulPlan.totalInstallmentsMonths.toString()} ${Resource.msg('rpp.account.extension.monthsSuffix', 'rpp', null)}</span>
+                        </div>
+                        <div class="wrap d-flex flex-column mb-3 mb-lg-0">
+                            <span>${Resource.msg('rpp.account.extension.selectDuration', 'rpp', null)}</span>
+                            <span>
+                                <div class="wrapper extension-duration-wrapper" data-placeholder="Select Duration">
+                                    <div class="custom-drop-down-section">
+                                        <div class="custom-drop-down d-flex">
+                                            <span class="selected-value plan-ext-sel-val">${Resource.msg('rpp.account.extension.selectDurationPlaceholder', 'rpp', null)}</span>
+                                            <svg class="down-arrow sort-down">
+                                                <use xlink:href="#dropdown-arrow-login"></use>
+                                            </svg>
+                                        </div>
+                                        <div class="custom-option-values">
+                                            <ul class="custom-options scroll-bar ext-plan-duration-options">
+                                                <li class="custom-option-value" value="6">${Resource.msg('rpp.account.extension.duration.6', 'rpp', null)}</li>
+                                                <li class="custom-option-value" value="9">${Resource.msg('rpp.account.extension.duration.9', 'rpp', null)}</li>
+                                                <li class="custom-option-value" value="11">${Resource.msg('rpp.account.extension.duration.11', 'rpp', null)}</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="custom-feedback">${Resource.msg('rpp.modal.relation.missing','rpp',null)}</div>
+                                </div>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-wrapper d-flex flex-column">
+                    <button class="plan-extension-next-button install-button btn ckc-button ckc-button-primary-red" type="submit" data-url="${URLUtils.url('RateProtection-PlanExtension')}">${Resource.msg('rpp.account.extension.next', 'rpp', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iscomment>Plan Extension Success Modal</iscomment>
+<div class="modal" tabindex="-1" id="plan-extension-success-modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex flex-column">
+                <img class="spacer d-none d-lg-block" src="${URLUtils.staticURL('/images/svgIcons/sapcer-icon.jpg')}" alt="${Resource.msg('spacer.icon', 'common', null)}" />
+                <div class="modal-title">${Resource.msg('rpp.account.extension.title', 'rpp', null)}</div>
+                <div class="subtitle text-center">
+                    ${Resource.msg('rpp.account.extension.success.subtitle', 'rpp', null)}
+                </div>
+                <button type="button" class="close d-block d-lg-none" data-dismiss="modal" aria-label="Close">
+                    <svg class="close">
+                        <use xlink:href="#pe-close-icon"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-wrapper d-flex justify-content-center">
+                    <button class="plan-extension-proceed-button w-100 install-button btn ckc-button ckc-button-primary-red" type="submit" data-url="${URLUtils.url('RateProtection-CreatePlanOrder')}">${Resource.msg('rpp.account.extension.success.proceed', 'rpp', null)}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

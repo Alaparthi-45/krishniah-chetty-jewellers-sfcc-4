@@ -1,0 +1,194 @@
+<isset name="addressFields" value="${pdict.forms.shippingForm.addressFields}" scope="page" />
+
+<div class="guest-checkout-address-form-container" id="guest-shipping-form">
+    <div class="form-section">
+        <p class="section-heading">${Resource.msg('label.register.call.you', 'login', null)}</p>
+
+        <div class="form-group-section d-flex flex-wrap name-wrapper">
+            <div class="name-title-wrapper d-flex form-group required flex-wrap align-items-start">
+                <div class="firstname-wrapper d-flex w-100">
+                    <div class="title-section">
+                        <input type="hidden" id="guestShippingCustomerTitle" class="title-code"
+                            value="${pdict.customerTitlesList[0].code}" <isprint
+                            value="${addressFields.customerTitle.attributes}" encoding="off" /> />
+                        <div class="custom-drop-down-section">
+                            <div class="custom-drop-down d-flex">
+                                <span class="selected-value">${pdict.customerTitlesList[0].title}</span>
+                                <svg class="down-arrow sort-down">
+                                    <use xlink:href="#dropdown-arrow-login"></use>
+                                </svg>
+                            </div>
+                            <div class="custom-option-values">
+                                <ul class="custom-options scroll-bar">
+                                    <isloop items="${pdict.customerTitlesList}" var="customerTitle" status="loopstatus">
+                                        <li class="custom-option-value title-code-option ${loopstatus.count == 1 ? 'selected' : ''}"
+                                            data-code="${customerTitle.code}" data-title="${customerTitle.title}">
+                                            ${customerTitle.title}</li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="text" class="form-control ${addressFields.firstName.valid ? '' : 'is-invalid'}"
+                        id="guestShippingFirstName"
+                        placeholder="${Resource.msg('field.address.first.name', 'address', null)}"
+                        data-invalid-error="${Resource.msg('error.invalid.name', 'address', null)}"
+                        data-missing-error="${Resource.msg('error.missing.first.name', 'address', null)}" <isprint
+                        value="${addressFields.firstName.attributes}" encoding="off" /> />
+                </div>
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-group required">
+                <input type="text" class="form-control" id="guestShippingLastName"
+                    placeholder="${Resource.msg('field.address.last.name', 'address', null)}"
+                    data-invalid-error="${Resource.msg('error.invalid.name', 'address', null)}"
+                    data-missing-error="${Resource.msg('error.missing.last.name', 'address', null)}" <isprint
+                    value="${addressFields.lastName.attributes}" encoding="off" /> />
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMAIL + PHONE -->
+    <div class="form-section">
+        <p class="section-heading">${Resource.msg('register.label.contact.you', 'login', null)}</p>
+
+        <div class="form-group-section d-flex flex-wrap email-mobile-group">
+
+            <!-- EMAIL -->
+            <div class="form-group required">
+                <input type="email" class="form-control" id="guestShippingEmail"
+                    placeholder="${Resource.msg('field.address.email.id', 'address', null)}"
+                    data-missing-error="${Resource.msg('error.missing.email.id', 'address', null)}"
+                    data-pattern-mismatch="${Resource.msg('error.invalid.email.id', 'address', null)}" <isprint
+                    value="${addressFields.email.attributes}" encoding="off" /> />
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- PHONE -->
+            <div class="form-group ckc-phone-group required">
+                <div class="phone-input-wrapper d-flex">
+                    <div class="country-select-wrapper">
+                        <input type="text" id="guestShippingDialingCode" class="form-control mobile-dialing-code"
+                            value="+91" readonly <isprint value="${addressFields.mobileDialingCode.attributes}"
+                            encoding="off" /> />
+                    </div>
+
+                    <input type="tel" class="form-control phone-input" id="guestShippingPhone"
+                        placeholder="${Resource.msg('field.address.mobile.number', 'address', null)}"
+                        data-missing-error="${Resource.msg('error.missing.mobile.number', 'address', null)}"
+                        data-pattern-mismatch="${Resource.msg('error.invalid.mobile.number', 'address', null)}"
+                        data-range-error="${Resource.msg('error.message.50orless', 'forms', null)}"
+                        data-format-error="${Resource.msg('error.invalid.mobile.number.format', 'address', null)}"
+                        aria-describedby="form-phone-error" data-phonelength="10" maxlength="10" data-countrycode="+91"
+                        <isprint value=${addressFields.phone.attributes} encoding="off" />
+                    />
+                </div>
+                <div class="invalid-feedback"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ADDRESS LINE 1 -->
+    <div class="form-section form-address-section">
+        <p class="section-heading">${Resource.msg('label.address.line1', 'login', null)}</p>
+        <div class="form-group required">
+            <input type="text" class="form-control address-section" id="guestShippingAddressLine1"
+                placeholder="${Resource.msg('field.address.one', 'address', null)}"
+                data-missing-error="${Resource.msg('error.missing.address.line1', 'address', null)}" <isprint
+                value="${addressFields.address1.attributes}" encoding="off" /> />
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+
+    <!-- ADDRESS LINE 2 -->
+    <div class="form-section form-address-section">
+        <p class="section-heading">${Resource.msg('label.address.line2', 'login', null)}</p>
+        <div class="form-group">
+            <input type="text" class="form-control address-section" id="guestShippingAddressLine2"
+                placeholder="${Resource.msg('field.address.two', 'address', null)}" <isprint
+                value="${addressFields.address2.attributes}" encoding="off" /> />
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+
+    <div class="form-section form-group-with-heading d-flex flex-wrap">
+        <div class="form-group-wrapper">
+            <p class="section-heading">${Resource.msg('label.pincode', 'login', null)}</p>
+            <div class="form-group required">
+                <input type="text" class="form-control pincode-section" id="guestShippingPincode" data-group="guest"
+                    data-prefix="shipping" placeholder="${Resource.msg('field.address.pincode', 'address', null)}"
+                    data-invalid-error="${Resource.msg('error.invalid.pincode', 'address', null)}"
+                    data-missing-error="${Resource.msg('error.missing.pincode', 'address', null)}" <isprint
+                    value="${addressFields.postalCode.attributes}" encoding="off" /> />
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+
+        <div class="form-group-wrapper">
+            <p class="section-heading">${Resource.msg('label.city', 'login', null)}</p>
+            <div class="form-group required">
+                <input type="text" class="form-control city-section" id="guestShippingCity"
+                    placeholder="${Resource.msg('field.address.city', 'address', null)}"
+                    data-missing-error="${Resource.msg('error.missing.city', 'address', null)}" <isprint
+                    value="${addressFields.city.attributes}" encoding="off" /> />
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+
+        <div class="form-group-wrapper">
+            <p class="section-heading">${Resource.msg('label.state', 'login', null)}</p>
+            <div class="form-group required">
+                <input type="text" class="form-control state-section" id="guestShippingState"
+                    readonly
+                    placeholder="${Resource.msg('field.address.state', 'address', null)}"
+                    data-missing-error="${Resource.msg('error.missing.state', 'address', null)}" <isprint
+                    value="${addressFields.stateCode.attributes}" encoding="off" /> />
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+
+        <div class="form-group-wrapper">
+            <p class="section-heading">${Resource.msg('label.register.joining.us', 'login', null)}</p>
+
+            <div class="form-group required">
+                <input id="guestShippingCountry" class="custom-select d-none country-code" type="hidden"
+                    data-missing-error="${Resource.msg('error.missing.country', 'address', null)}"
+                    data-countryname="${pdict.parsedCountries[0].countryName}"
+                    value="${pdict.parsedCountries[0].countryCode}" <isprint value="${addressFields.country.attributes}"
+                    encoding="off" />
+                />
+            </div>
+
+            <div class="custom-drop-down-section ckc-country-drop-down-section">
+                <div class="custom-drop-down guest-dropdown">
+                    <span class="selected-value">
+                        ${pdict.parsedCountries[0].countryName}
+                    </span>
+                    <svg class="down-arrow">
+                        <use xlink:href="#dropdown-arrow-login"></use>
+                    </svg>
+                </div>
+
+                <div class="custom-option-values" style="display: none;">
+                    <ul class="custom-options scroll-bar">
+                        <isloop items="${pdict.parsedCountries}" var="country" status="loopstatus">
+                            <li class="custom-option-value country-value
+                                ${loopstatus.count == 1 ? 'selected' : ''}" data-id="${country.countryCode}"
+                                data-regexp="${country.phoneRegExp}" data-countryname="${country.countryName}"
+                                data-countrycode="${country.phoneDialingCode}" data-pincoderegex="${country.regex}"
+                                data-phonelength="${country.phoneMaxLength}"
+                                data-hasstates="${country.state != false ? 'true' : 'false'}"
+                                data-haspostal="${country.postal != false ? 'true' : 'false'}">
+                                ${country.countryName}
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

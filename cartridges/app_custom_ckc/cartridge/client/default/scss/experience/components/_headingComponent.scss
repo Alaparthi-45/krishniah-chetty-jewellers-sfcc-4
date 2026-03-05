@@ -1,0 +1,36 @@
+.pd-heading {
+    padding-top: rem(180);
+    margin-top: rem(-180);
+
+    .text-aligned-mobile {
+        text-align: start;
+        padding-left: rem(8);
+
+        @include media-breakpoint-up(lg) {
+            text-align: center;
+            padding-left: 0;
+        }
+    }
+
+    .main-heading {
+        color: $ckc-black-1;
+        margin-bottom: rem(30);
+
+        @include media-breakpoint-up(lg) {
+            margin-bottom: rem(60);
+        }
+    }
+
+    .heading-description {
+        font-size: rem(10);
+        line-height: rem(13);
+        font-family: $ckc-quicksand-font;
+        font-weight: $ckc-medium-font;
+        color: $ckc-black-9;
+
+        @include media-breakpoint-up(lg) {
+            font-size: rem(20);
+            line-height: rem(24);
+        }
+    }
+}

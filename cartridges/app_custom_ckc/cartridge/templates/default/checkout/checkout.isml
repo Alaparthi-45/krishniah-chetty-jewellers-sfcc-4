@@ -1,0 +1,187 @@
+<isinclude template="/components/modules" />
+<isdecorate template="common/layout/cartCheckoutPage">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/checkout.js');
+        assets.addJs('/js/checkout/checkoutOTP.js');
+        assets.addCss('/css/checkout.css');
+    </isscript>
+
+    <isinclude template="/common/layout/svgicons/commonCheckoutIcons" sf-toolkit="on" />
+
+    <isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+        <isinclude template="reporting/reportingUrls" />
+    </isif>
+
+    <div id="checkout-main"
+        class="data-checkout-stage ${pdict.order.usingMultiShipping && pdict.order.shipping.length > 1 ? 'multi-ship' : ''}"
+        data-customer-type="${pdict.customer.registeredUser ? 'registered' : 'guest'}"
+        data-checkout-stage="${pdict.currentStage}" data-checkout-get-url="${URLUtils.https('CheckoutServices-Get')}">
+
+        <div class="carttab-container">
+            <div
+                class="checkout-steps container d-lg-flex justify-content-between align-items-center justify-content-lg-end">
+                <div class="sub-tab d-flex align-items-center justify-content-between">
+                    <div class="tab-arrow d-flex align-items-center d-lg-none">
+                        <svg width="16" height="16">
+                            <use xlink:href="#tab-arrow" class="d-lg-none"></use>
+                        </svg>
+                        <p class="checkout-step-title mb-0">${Resource.msg('label.shipping.page', 'checkout', null)}</p>
+                        <div class="payment-step-title d-none">
+                            <p class="payment-method-title mb-0">${Resource.msg('label.payment.page', 'checkout', null)}</p>
+                            <p class="checkout-product-count mb-0">${Resource.msgf('label.number.items.in.checkout','checkout', null, pdict.order.items.totalQuantity)}</p>
+                        </div>
+                    </div>
+                    <div class="step-count">${Resource.msgf('label.step.count', 'cart', null, 2, 3)}</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="tab-content">
+            <div class="custom-container checkout-container">
+                <div class="checkout-page">
+                    <div class="row m-0 checkout-details justify-content-between">
+                        <div class="col-12 col-lg-7 checkout-shipping-details p-0">
+
+                            <!-- Step 1: Shipping -->
+                            <div class="shipping-section">
+                                <div class="d-block d-lg-none mobile-billing-card-summary">
+                                    <isinclude template="checkout/billing/billingCard" />
+                                </div>
+
+                                <div class="checkout-shipping-toggle-section">
+                                    <isif condition="${pdict.order.items.items.length > 1}">
+                                        <p class="main-heading">${Resource.msg('label.checkout.heading', 'checkout', null)}
+                                        </p>
+                                        <div id="shippingTypeWrapper"
+                                            class="toggle-section d-flex flex-column flex-lg-row"
+                                            data-url="${URLUtils.url('CheckoutShippingServices-ToggleMultiShip')}">
+                                            <div class="form-check ckc-radio radio-btn-section">
+                                                <input class="form-check-input" type="radio" name="shippingType"
+                                                    id="single" value="single" ${!pdict.order.usingMultiShipping ? 'checked' : ''}  ${pdict.order.usingMultiShipping ? 'disabled' : ''} />
+                                                <label class="form-check-label" for="single">
+                                                    <span class="custom-radio"></span>
+                                                    ${Resource.msg('label.checkout.single', 'checkout', null)}
+                                                </label>
+                                            </div>
+                                            <div class="form-check ckc-radio radio-btn-section">
+                                                <input class="form-check-input" type="radio" name="shippingType"
+                                                    id="multiple" ${pdict.order.usingMultiShipping ? 'checked' : ''}
+                                                    value="multiple" />
+                                                <label class="form-check-label" for="multiple">
+                                                    <span class="custom-radio"></span>
+                                                    ${Resource.msg('label.checkout.multiple', 'checkout', null)}
+                                                </label>
+                                            </div>
+                                        </div>
+                                    <iselse/>
+                                        <p class="main-heading">${Resource.msg('label.shipping.page', 'checkout', null)}</p>
+                                    </isif>
+
+                                    <isinclude template="checkout/shipping/shippingSummary" sf-toolkit="on" />
+                                </div>
+                                <isif condition="${pdict.order.items.items.length > 1}">
+                                    <p class="items-count">${Resource.msgf('label.items.in.cart', 'checkout', null, pdict.order.items.items.length)}</p>
+                                <iselse/>
+                                    <p class="items-count">${Resource.msgf('label.item.in.cart', 'checkout', null, pdict.order.items.items.length)}</p>
+                                </isif>
+                                <isinclude template="checkout/shipping/shipping" />
+                            </div>
+
+                            <iscomment> TODO need to work on when to only show this section </iscomment>
+                            <iscomment> pan form60 section </iscomment>
+                            <isinclude template="checkout/billing/panVerification" />
+
+                            <iscomment> gstn section </iscomment>
+                            <isset name="hasNonCustomizedProduct" value="${false}" scope="page" />
+                            <isloop items="${pdict.order.items.items}" var="item">
+                                <isif condition="${!item.customized}">
+                                    <isset name="hasNonCustomizedProduct" value="${true}" scope="page" />
+                                </isif>
+                            </isloop>
+                            <isif condition="${hasNonCustomizedProduct}">
+                                <isinclude template="checkout/billing/gstn" />
+                            </isif>
+
+                            <!-- Step 2: Payment and Billing-->
+                            <isinclude template="checkout/billing/billing" />
+
+                            <div class="terms-consent">
+                                <div class="form-check ckc-checkbox">
+                                    <input class="form-check-input" type="checkbox" value="" id="terms-consent-checkbox"  data-terms-url="${URLUtils.url('Checkout-SetTermsAccepted')}" <isif condition="${pdict.termsAccepted}">checked</isif> />
+                                    <label class="form-check-label" for="terms-consent-checkbox">
+                                        ${Resource.msg('label.terms.text.1', 'inscription', null)} <span>${Resource.msg('label.terms.text.2', 'inscription', null)}</span> ${Resource.msg('label.terms.text.3', 'inscription', null)} <span>${Resource.msg('label.terms.text.4', 'inscription', null)}</span> ${Resource.msg('label.terms.text.5', 'inscription', null)}
+                                    </label>
+                                </div>
+                                <p class="invalid-feedback">${Resource.msg('msg.error.agree.terms', 'inscription', null)}</p>
+                            </div>
+
+                            <iscontentasset aid="terms-n-conditions-modal" />
+
+                            <div class="card payment-summary">
+                                <div class="card-header clearfix">
+                                    <h2 class="pull-left card-header-custom">${Resource.msg('heading.payment', 'checkout', null)}
+                                    </h2>
+                                    <button class="edit-button pull-right"
+                                        aria-label="${Resource.msg('action.edit.step.msg.payment', 'checkout', null)}">${Resource.msg('action.edit.step', 'checkout', null)}</button>
+                                </div>
+
+                                <div class="card-body">
+                                    <isinclude template="checkout/billing/billingSummary" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-5 checkout-summary-details">
+
+                            <isinclude template="checkout/orderProductSummary" />
+
+                            <div class="order-total-summary totals">
+                                <iscomment>
+                                    <isinclude template="checkout/orderTotalSummary" />
+                                </iscomment>
+                                <isset name="ischeckout" value="true" scope="page" />
+                                <div class="cart-summary-display">
+                                    <isinclude template="cart/orderSummary" />
+                                </div>
+                                <div class="d-none d-lg-block">
+                                    <isinclude template="checkout/billing/billingCard" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <isinclude template="checkout/checkoutsticky/priceLocker" />
+        <div class="modal address-modal-container p-0" id="addressModal" data-backdrop="true" data-keyboard="true"
+            aria-modal="true"></div>
+    </div>
+    <input type="hidden" id="carturl" value="${URLUtils.url('Cart-Show')}" />
+    <isinclude template="checkout/shipping/shippingAddressTemplate" />
+
+    <input type="hidden" id="otp-urls" 
+        data-generate="${URLUtils.url('Cart-GenerateOTP')}" 
+        data-verify="${URLUtils.url('Cart-VerifyOTP')}" 
+        data-resend="${URLUtils.url('Cart-ResendOTP')}" 
+        data-otp-fail="${Resource.msg('label.fail.otp', 'checkout', null)}"
+        data-otp-error="${Resource.msg('label.error.send.otp', 'checkout', null)}"
+        data-otp-required="${pdict.otpRequired}" />
+
+    <div class="modal fade overflow-hidden" id="ckc-checkout-otp-modal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog scroll-bar-hide d-flex" role="document">
+            <div class="login-modal-panel modal-content scroll-bar">
+            <div id="checkoutOtpModalClose" class="login-modal-close" data-dismiss="modal" aria-label="label.close">
+                    <svg width="24" height="24">
+                        <use xlink:href="#close-icon-black"></use>
+                    </svg>
+                </div> 
+                <div class="ckc-reset-login-password-otp">
+                    <isinclude template="checkout/otp/checkoutOTPModal" sf-toolkit="on" />
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</isdecorate>

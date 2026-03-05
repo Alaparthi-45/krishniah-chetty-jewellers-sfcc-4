@@ -1,0 +1,246 @@
+<isdecorate template="common/layout/page">
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets');
+        assets.addJs('/js/productDetail.js');
+        assets.addJs('/js/product/addtocart.js');
+        assets.addCss('/css/product/detail.css');
+        assets.addCss('/css/shareOption.css');
+        assets.addJs('/js/shareopt.js');
+        assets.addJs('/js/login.js');
+        assets.addJs('/js/product/giftVoucherCurrencyHandler.js');
+    </isscript>
+
+    <isinclude template="/components/modules" />
+
+    <input type="hidden" class="isGiftCardPage" value="true" />
+    <input type="hidden" class="product-article-type" value="${pdict.product.raw.custom.articleType}" />
+    <input type="hidden" class="session-currency-code" value="${pdict.currencyCode}" />
+    <input type="hidden" class="session-locale-selected" value="${pdict.localeSelected}" />
+    <input type="hidden" class="pref-gift-voucher-article-type" value="${pdict.giftVoucherArticleType}" />
+    <input type="hidden" class="pref-paper-gold-article-type" value="${pdict.paperGoldArticleType}" />
+    <input type="hidden" class="pref-paper-silver-article-type" value="${pdict.paperSilverArticleType}" />
+    <input type="hidden" class="msg-gift-voucher-error" value="${Resource.msg('giftVoucher.non.in.error.message', 'checkout', null)}" />
+    <input type="hidden" class="msg-paper-gold-error" value="${Resource.msg('paperGold.non.in.error.message', 'checkout', null)}" />
+    <input type="hidden" class="msg-paper-silver-error" value="${Resource.msg('paperSilver.non.in.error.message', 'checkout', null)}" />
+
+    <isinclude template="/common/layout/svgicons/commonPDPIcon" sf-toolkit="on" />
+
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <isset name="isQuickView" value="${false}" scope="page" />
+    <isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
+
+    <isobject object="${product.raw}" view="detail">
+        <div class="container product-detail product-wrapper gift-voucher-wrapper" data-pid="${product.id}"
+            style="color: #1f1f33;" data-Carttitle="${Resource.msg('Cart.title', 'common', null)}"
+            data-Cartmsg="${Resource.msg('Cart.message', 'common', null)}"
+            data-WishlistTile="${Resource.msg('Wishlist.add.Tile', 'common', null)}"
+            data-RemoveLabel="${Resource.msg('wishlist.remove', 'common', null)}"
+            data-removedtile="${Resource.msg('wishlist.remove.tile', 'common', null)}">
+
+
+            <div class="col-12 d-none d-md-block p-0">
+                <isinclude template="search/components/plpBreadcrumbs" />
+            </div>
+
+            <div class="row product-gallery-pdp align-items-lg-end">
+
+                <!-- Product Images Carousel -->
+                <div class="image-carousel-wrapper col-lg-6">
+                    <isinclude template="product/components/imageCarousel" />
+                </div>
+
+                <!-- Product Details -->
+                <div class="product-details-right col-lg-6 voucher-main-details">
+                    <!-- Product Name -->
+                    <div class="row giftvoucher-name-wrapper">
+                        <div class="col">
+                            <p class="product-name product-first-name">${product.productName}</p>
+                            <div class="product-child d-flex align-items-center giftvoucher-child">
+                                <p class="product-childthemedescription text-uppercase">
+                                    ${product.childThemeDescription}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="share-btn d-flex align-items-center">
+                            <button type="button" class="btn" data-toggle="modal" data-target="#staticBackdrop">
+                                <svg width="15" height="17">
+                                    <use xlink:href="#share-icon" class="d-lg-block"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="warning-msg d-none">
+                        ${Resource.msg('label.quantity.limit.exceeded', 'common', null)}
+                    </div>
+
+                    <isif condition="${session.currency.currencyCode === 'INR'}">
+                        <div class="giftvoucher-border">
+                            <div class="giftvoucher-details">
+                                <!-- Radio -->
+                                <div class="d-flex ckc-radio gift-voucher-radio-btn">
+                                    <div class="form-check">
+                                        <input type="radio" id="giftvoucher-myself" checked value="formyself"
+                                            name="giftvoucher-selection" class="voucher-for-myself"
+                                            ${pdict.giftVoucher.giftfor.attributes} />
+                                        <label class="form-check-label" for="giftvoucher-myself">
+                                            <span class="custom-radio"></span>
+                                            <span class="giftvoucher-myself-text d-flex">
+                                                ${Resource.msg('giftvoucher.myself.label', 'product', null)}
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input type="radio" id="giftvoucher-others" value="forothers"
+                                            name="giftvoucher-selection" class="voucher-for-others"
+                                            ${pdict.giftVoucher.giftfor.attributes} />
+                                        <label class="form-check-label voucher-for-others" for="giftvoucher-others">
+                                            <span class="custom-radio"></span>
+                                            <span class="giftvoucher-others-text d-flex">
+                                                ${Resource.msg('giftvoucher.others.label', 'product', null)}
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="attributes giftvoucher-attributes">
+
+                                <!-- Attributes and Quantity -->
+                                <isinclude template="product/components/mainAttributes" />
+
+                                <isset name="isBundle" value="${false}" scope="page" />
+                                <isset name="loopState" value="${{
+                                                            count: 1}}" scope="page" />
+                                <isset name="itemValue" value="${pdict.product.price.sales.value}" scope="page" />
+
+                                <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                    <div class="row align-items-start giftvoucher-product-details" data-attr="${attr.id}">
+                                        <div class="giftvoucher-attribute-details p-0">
+                                            <p class="gift-voucher-value">${Resource.msg('giftVoucher.voucher.value', 'product', null)}</p>
+                                            <isinclude template="product/components/variationAttribute" />
+                                        </div>
+
+                                        <div
+                                            class="price-and-pricebreakup giftvoucher-quantity-details d-lg-flex flex-column">
+                                            <isset name="price" value="${product.price}" scope="page" />
+                                            <!-- Quantity Drop Down Menu -->
+                                            <div
+                                                class="attribute quantity d-flex flex-column justify-content-center align-items-start h-100">
+                                                <p class="gift-voucher-value">${Resource.msg('giftVoucher.voucher.quantity', 'product', null)}</p>
+                                                <isinclude url="${URLUtils.url('Product-QuantityValue', 'pid', product.id, 'currencyCode', pdict.currencyCode, 'giftVoucherArticleType', pdict.giftVoucherArticleType, 'paperGoldArticleType', pdict.paperGoldArticleType, 'paperSilverArticleType', pdict.paperSilverArticleType)}" sf-toolkit="on" />
+                                            </div>
+                                            <!-- Quantity Drop Down Menu -->
+                                            <isif
+                                                condition="${pdict.productStatusMessage.serviceResponseMsg !== pdict.productStatusMessage.productStatusMessage}">
+                                                <span class="availability sold-out">
+                                                    ${!empty(pdict.productStatusMessage.serviceResponseMsg) ? pdict.productStatusMessage.serviceResponseMsg : Resource.msg(
+                                                    'label.sold.out', 'common', null)}
+                                                </span>
+                                            <iselse/>
+                                            </isif>
+                                        </div>
+                                        <!--Price -->
+                                        <div class="giftvoucher-price-details">
+                                            <p class="gift-voucher-value">${Resource.msg('giftVoucher.voucher.totalPrice', 'product', null)}</p>
+                                            <isinclude template="product/components/pricing/main" />
+                                        </div>
+                                    </div>
+                                </isloop>
+
+                                <isif condition="${!product.variationAttributes}">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="simple-quantity">
+                                                <isinclude template="product/components/quantity" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </isif>
+
+                                <isif condition="${pdict.sizeGuideProductId}">
+                                    <button
+                                        class="btn size-guide-btn d-none d-lg-flex align-items-center justify-content-center"
+                                        data-toggle="modal" data-target="#sizeGuideModal">
+                                        ${Resource.msg('label.find.your.ring.size.btn', 'productTile', null)}
+                                    </button>
+                                    <button class="btn size-guide-btn w-100 d-flex justify-content-between d-lg-none"
+                                        data-toggle="modal" data-target="#sizeGuideModal">
+                                        ${Resource.msg('label.check.availabilty', 'productTile', null)}
+                                    </button>
+                                    <isinclude url="${URLUtils.url('Product-SizeGuide', 'pid', product.id)}" />
+                                </isif>
+                            </div>
+                            <!-- checkbox -->
+                            <div class="ckc-checkbox d-inline-block">
+                                <input type="checkbox" class="giftvoucher-accept" id="add-to-email-list" <isprint
+                                    value=${pdict.giftVoucher.giftfor.attributes} encoding="off" />>
+                                <label class="form-check-label" for="add-to-email-list">
+                                    <isprint
+                                        value="${Resource.msg('giftvoucher.termsandconditions.label', 'product', null)}"
+                                        encoding="htmlcontent" />
+                                </label>
+                                <p class="giftvoucher-readmore d-inline">
+                                    ${Resource.msg('giftvoucher.others.readmore.label', 'product', null)}
+                                </p>
+                            </div>
+                            <p class="gift-voucher-error d-none">${Resource.msg('giftVoucher.unchecked.error', 'product', null)}</p>
+                        </div>
+                    <iselse/>
+                        <div class="giftvoucher-currency-error d-none">
+                            ${pdict.giftVoucherCurrencyErrorMessage}
+                        </div>
+                    </isif>
+                    <isinclude template="product/components/giftVoucher" />
+
+                    <div class="product-options">
+                        <isif condition="${product.options && product.options.length > 0}">
+                            <isinclude template="product/components/options" />
+                        </isif>
+                    </div>
+
+                    <!-- Size Chart -->
+                    <isif condition="${product.variationAttributes && product.sizeChartId}">
+                        <div class="row">
+                            <div class="size-chart col-12">
+                                <isinclude template="product/components/sizeChart" />
+                            </div>
+                        </div>
+                    </isif>
+
+                    <isinclude url="${URLUtils.url('Product-PDPButtonActions', 'pid', product.id)}" sf-toolkit="on" />
+
+                    <div class="d-flex justify-content-center divider-image-section">
+                        <img src="${URLUtils.staticURL('/images/divider.png')}" class="divider-icon"
+                            alt="divider icon" />
+                    </div>
+
+                    <isinclude template="product/components/descriptionAndDetails" />
+                </div>
+            </div>
+
+            <isset name="loopState" value="${{
+                                           count: 1}}" scope="page" />
+            <isinclude template="product/components/productRecommendations" />
+        </div>
+
+        <div>
+            <isslot id="cts-recommendations-m" description="Complete the set products" context="global"
+                context-object="${pdict.product.raw}" />
+        </div>
+
+        <isinclude url="${URLUtils.url('Product-StoneFacts', 'pid', product.id)}" />
+        <isinclude template="components/priceRequestModal" />
+
+    </isobject>
+    <isif condition="${pdict.productAvailabilityDetails.productAvailabilityMessage === 'Available'}">
+        <isinclude url="${URLUtils.url('Product-StickyRow', 'pid', product.id, 'isCustomizable', pdict.isCustomizable)}" sf-toolkit="on" />
+    </isif>
+    <!-- Sharing Modal -->
+    <isinclude template="product/shareOptions" sf-toolkit="on" />
+    <!-- Term and Conditions Modal -->
+    <iscontentasset aid="giftvoucher-terms-n-conditions" />
+
+</isdecorate>
